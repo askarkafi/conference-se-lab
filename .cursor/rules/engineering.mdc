@@ -1,0 +1,5 @@
+---
+description: "Entry point for ConferenceSE Lab engineering governance"
+alwaysApply: true
+---
+Read the repository root AGENTS.md before any change, then follow its linked role, task, and governance documents. Do not treat this adapter as a separate policy. Report the task ID, allowed scope and applicable gates before edits. If automatic loading is unavailable, explicitly read AGENTS.md in the session.
