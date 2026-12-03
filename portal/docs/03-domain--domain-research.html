@@ -1,0 +1,167 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DA-01 | گزارش تحقیقات دامنه</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1><bdi dir="ltr">DA-01</bdi> | گزارش تحقیقات دامنه</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (<bdi dir="ltr">2026-11-29</bdi>) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>مسئله و محدوده</h2>
+<p>کنفرانس علمی دارای دو جریان مرتبط اما متمایز است: جریان علمی (فراخوان، اثر ارسالی، داوری، تصمیم، انتشار) و جریان اجرایی (ثبت‌نام، پرداخت، برنامه‌ریزی، حضور، گواهی). سامانه جامع باید این دو جریان را هماهنگ کند بی‌آنکه ثبت‌نام یا پرداخت به خودی خود تصمیم علمی را تعیین کند. واحد تحلیل یک رویداد و نقش‌های وابسته به آن است؛ سازمان چند رویداد دارد. در مرحله شناخت، امکانات پیشرفته نیز بررسی می‌شوند حتی اگر خارج از پایلوت باشند.</p>
+<h2>پرسش‌ها و روش</h2>
+<p><bdi dir="ltr">RQ-D1</bdi>: چه قابلیت‌های مشترک و متغیری در مدیریت علمی و اجرایی وجود دارد؟ <bdi dir="ltr">RQ-D2</bdi>: چه سیاست‌ها و نقاط تصمیمی به پیکربندی نیاز دارند؟ <bdi dir="ltr">RQ-D3</bdi>: چه قابلیت‌هایی برای نمونه آموزشی ارزش بیشتر دارند؟ نمونه‌گیری هدفمند از ۱۲ محصول خارجی و ۳ داخلی، بر اساس ارتباط دامنه و دسترس‌پذیری منابع انجام شد؛ نه نمونه آماری بازار. منابع رسمی، راهنماها و معرفی عمومی بررسی شدند. فقط امکانات صریح به ماتریس وارد شدند؛ نقش‌ها و تعریف‌ها استنباط تحلیلی‌اند. هیچ پنل مدیریتی یا نسخه پولی اجرا نشد. داده‌ها و ارجاعات در sources.md و شواهد در evidence.csv قرار دارند.</p>
+<h2>چشم‌انداز محصولات</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>محصول</th>
+  <th>دسته</th>
+  <th>اولویت تحلیلی</th>
+  <th>ارزش مرجع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ConfTool Pro</td>
+  <td>جامع علمی و اجرایی</td>
+  <td>زیاد</td>
+  <td>مدیریت تنظیمات، تخصیص، ثبت‌نام و برنامه</td>
+</tr>
+<tr>
+  <td>EasyChair</td>
+  <td>جامع علمی</td>
+  <td>زیاد</td>
+  <td>فرایند از ارسال تا انتشار و خدمات ثبت‌نام</td>
+</tr>
+<tr>
+  <td>Indico</td>
+  <td>متن‌باز علمی</td>
+  <td>زیاد</td>
+  <td>ساختار رویداد، زمان‌بندی، ثبت‌نام و رزرو</td>
+</tr>
+<tr>
+  <td>OpenReview</td>
+  <td>تخصصی داوری</td>
+  <td>زیاد</td>
+  <td>تطبیق مقاله و داور، سیاست دسترسی، پاسخ نویسنده</td>
+</tr>
+<tr>
+  <td>Ex Ordo</td>
+  <td>جامع علمی و اجرایی</td>
+  <td>زیاد</td>
+  <td>پیوستگی دریافت، داوری، برنامه و حضور</td>
+</tr>
+<tr>
+  <td>Microsoft CMT</td>
+  <td>تخصصی علمی</td>
+  <td>زیاد</td>
+  <td>فرم، نقش‌ها و تعارض منافع</td>
+</tr>
+<tr>
+  <td>Oxford Abstracts</td>
+  <td>جامع علمی</td>
+  <td>متوسط</td>
+  <td>مدیریت چکیده و برنامه و گزارش</td>
+</tr>
+<tr>
+  <td>Fourwaves</td>
+  <td>جامع علمی</td>
+  <td>متوسط</td>
+  <td>وب‌سایت رویداد و جریان یکپارچه شرکت‌کننده</td>
+</tr>
+<tr>
+  <td>EDAS</td>
+  <td>علمی و انتشار</td>
+  <td>متوسط</td>
+  <td>وضعیت مقاله، کنترل نسخه نهایی، داوری چندسطحی</td>
+</tr>
+<tr>
+  <td>OpenConf</td>
+  <td>تخصصی علمی</td>
+  <td>متوسط</td>
+  <td>تفاوت قابلیت‌ها در نسخه‌ها و داوری</td>
+</tr>
+<tr>
+  <td>Cvent</td>
+  <td>اجرایی رویداد</td>
+  <td>تکمیلی</td>
+  <td>ثبت‌نام، حضور و تجربه رویداد</td>
+</tr>
+<tr>
+  <td>Whova</td>
+  <td>اجرایی و تعامل</td>
+  <td>تکمیلی</td>
+  <td>برنامه شخصی، شبکه‌سازی و تعامل</td>
+</tr>
+<tr>
+  <td>همایش‌نگار</td>
+  <td>داخلی جامع</td>
+  <td>زیاد</td>
+  <td>فرایند بومی، داوری و خدمات روز همایش</td>
+</tr>
+<tr>
+  <td>یکتاوب</td>
+  <td>داخلی علمی</td>
+  <td>متوسط</td>
+  <td>داوری، ثبت‌نام کارگاه و اطلاع‌رسانی</td>
+</tr>
+<tr>
+  <td>یوکانف</td>
+  <td>داخلی جامع</td>
+  <td>متوسط</td>
+  <td>پرتال، وب‌سایت مستقل و پرداخت داخلی</td>
+</tr>
+</tbody>
+</table></div>
+<h2>یافته‌های ترکیبی و تغییرپذیری</h2>
+<p>ConfTool و CMT در سیاست‌ها و فرایند داوری اطلاعات قابل استفاده دارند [CT2,CM2]؛ OpenReview علاوه بر گردش مرحله‌ای، تطبیق تخصص و تعارض را پوشش می‌دهد [OR1,OR3]. در CMT، هزینه و لجستیک در محدوده اعلام‌شده نیست [CM1]. Indico بر مفهوم رویداد، منابع و برنامه تأکید دارد [IN2]. Ex Ordo و Fourwaves جریان علمی را به ثبت‌نام و برنامه متصل می‌کنند [EX4,FW1]. محصولات ایرانی خدمات بومی نظیر پرداخت، کارگاه و کارت ورود را برجسته می‌کنند [HN1,YK1,UC1]. Cvent و Whova مکمل تحلیل تجربه حضور هستند [CV1,WH1].</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>محور تغییر</th>
+  <th>گونه‌ها</th>
+  <th>پیامد برای تحلیل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>نوع اثر</td>
+  <td>چکیده، متن کامل، پوستر</td>
+  <td>تعریف Submission مستقل از فایل</td>
+</tr>
+<tr>
+  <td>داوری</td>
+  <td>باز، یک‌سوکور، دوسوکور، چندسطحی</td>
+  <td>سیاست مشاهده و مراحل مستقل</td>
+</tr>
+<tr>
+  <td>تخصیص</td>
+  <td>دستی، ترجیح، خودکار</td>
+  <td>جدا کردن پیشنهاد از تصمیم</td>
+</tr>
+<tr>
+  <td>سیاست COI</td>
+  <td>فرد، وابستگی، همکاری</td>
+  <td>ثبت علت و نسخه سیاست</td>
+</tr>
+<tr>
+  <td>تصمیم</td>
+  <td>ثبت داخلی، اعلان بعدی، بازنگری</td>
+  <td>جدا کردن وضعیت از انتشار</td>
+</tr>
+<tr>
+  <td>حضور</td>
+  <td>حضوری، آنلاین، ترکیبی</td>
+  <td>نشست و ثبت‌نام جداگانه</td>
+</tr>
+<tr>
+  <td>مالی</td>
+  <td>رایگان، پولی، تخفیف</td>
+  <td>تراکنش و ثبت‌نام دو مفهوم</td>
+</tr>
+<tr>
+  <td>انتشار</td>
+  <td>کتابچه، مجموعه مقالات، ناشر</td>
+  <td>کنترل رضایت و نسخه نهایی</td>
+</tr>
+</tbody>
+</table></div>
+<h2>فرصت‌ها و ریسک‌ها</h2>
+<p>تعارض منافع، افشای هویت، هم‌زمانی تصمیم و زمان‌بندی، اعتبار تراکنش، جداسازی کنفرانس‌ها، و ممیزی تصمیم علمی نقاط ارزشمند آموزشی هستند. استفاده احتمالی از AI در محصول (پیشنهاد داور، ترجمه یا خلاصه) باید جداگانه با معیار خطا، سوگیری و حریم خصوصی ارزیابی شود؛ در این مرحله به عنوان قابلیت الزامی تعریف نشده است. مطالعه محصول به تنهایی نیاز واقعی را اثبات نمی‌کند. فقدان رتبه‌بندی مستقل بازار ایران، نسخه دقیق محصولات، آزمون عملکرد و دسترسی پنل از محدودیت‌هاست.</p>
+<h2>جمع‌بندی</h2>
+<p>کاتالوگ <bdi dir="ltr">DA-03</bdi> و ماتریس <bdi dir="ltr">DA-04</bdi> نمای یکسان از شواهد هستند. در ادامه مدل مفهومی و فرایند از دانش دامنه ساخته شده و سیاست‌های منتخب در <bdi dir="ltr">DA-08</bdi> با وضعیت proposed نگهداری می‌شوند.</p>
+</article></main><footer><a href="../../03-domain/domain-research.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

@@ -1,0 +1,1159 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RE-07 | معیارهای پذیرش و سناریوهای آزمون</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1><bdi dir="ltr">RE-07</bdi> | معیارهای پذیرش و سناریوهای آزمون</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (<bdi dir="ltr">2026-11-29</bdi>) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<p>این سند شامل 104 سناریوی پیشنهادی است. منبع اصلی <code>acceptance-criteria.yaml</code>؛ وضعیت همه not_executed است. هر سناریو شرایط، عمل و پیامد مشاهده‌پذیر را در یک گزاره ثبت می‌کند؛ طراحی داده آزمون، مراحل اجرایی و نتیجه واقعی در مرحله تست انجام می‌شود. پیش‌شرط عمومی: داده مصنوعی، نقش صحیح، کنفرانس مستقل، سیاست پیشنهادی نسخه‌دار؛ در آزمون منفی فقط شرط مورد بررسی تغییر کند. برای موارد عملکردی، کنترل‌های مرتبط BR نیز باید بررسی شوند.</p>
+<h3><bdi dir="ltr">FR-CON-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-001-01</bdi></td>
+  <td>عادی</td>
+  <td>برگزارکننده مجاز با داده معتبر کنفرانس مستقل ایجاد می‌کند و شناسه دریافت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>کاربر بدون اختیار ایجاد، درخواست می‌دهد؛ هیچ کنفرانسی ساخته نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-CON-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-002-01</bdi></td>
+  <td>عادی</td>
+  <td>کنفرانس دارای محور و بازه معتبر از پیش‌نویس به منتشرشده می‌رود و صفحه فراخوان قابل مشاهده است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>با پایان قبل از آغاز یا بدون محور، انتشار رد و وضعیت پیش‌نویس باقی می‌ماند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-CON-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-003-01</bdi></td>
+  <td>عادی</td>
+  <td>درخواست در آغاز پنجره معتبر پذیرفته و نسخه سیاست اعمال‌شده ثبت می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>در لحظه پایان پنجره درخواست جدید رد می‌شود؛ تمدید تنها با مجوز و ثبت علت اثر دارد.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-CON-004</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-004-01</bdi></td>
+  <td>عادی</td>
+  <td>بازدیدکننده ناشناس صفحه منتشرشده با داده عمومی را می‌بیند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-CON-004-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بازدیدکننده برای رویداد پیش‌نویس یا داده خصوصی درخواست می‌دهد؛ محتوا افشا نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-IAM-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-001-01</bdi></td>
+  <td>عادی</td>
+  <td>حساب معتبر با اعتبارنامه صحیح وارد و پس از خروج نشست پایان می‌یابد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>اعتبارنامه نامعتبر یا نشست خاتمه‌یافته دسترسی به منبع خصوصی ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-IAM-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-002-01</bdi></td>
+  <td>عادی</td>
+  <td>مدیر کنفرانس نقش داور را در همان کنفرانس اعطا می‌کند و رویداد ممیزی ایجاد می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>مدیر کنفرانس A نمی‌تواند نقش کنفرانس B را تغییر دهد؛ عضویت بدون تغییر می‌ماند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-IAM-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-003-01</bdi></td>
+  <td>عادی</td>
+  <td>دبیر محور مجاز فهرست آثار محور خود را دریافت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-IAM-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>با تغییر مستقیم شناسه اثر به محور یا کنفرانس غیرمجاز، درخواست رد می‌شود و داده‌ای افشا نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SUB-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-001-01</bdi></td>
+  <td>عادی</td>
+  <td>ارسال کامل در پنجره باز شناسه اثر و نسخه اول ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>با نبود نویسنده مسئول، فایل نامعتبر یا پایان مهلت، اثر ثبت‌شده جدید ایجاد نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SUB-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-002-01</bdi></td>
+  <td>عادی</td>
+  <td>نویسنده مسئول فایل اصلاح‌شده را ثبت می‌کند؛ نسخه قبلی حفظ می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>نویسنده غیرمسئول یا درخواست خارج از پنجره نمی‌تواند نسخه را تغییر دهد.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SUB-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-003-01</bdi></td>
+  <td>عادی</td>
+  <td>نویسنده اثر خود را با وضعیت در داوری مشاهده می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>نویسنده دیگر یا درخواست نتیجه داخلی، اطلاعات ممنوع را نمی‌بیند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SUB-004</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-004-01</bdi></td>
+  <td>عادی</td>
+  <td>دبیر محور اثر کامل را واجد تخصیص می‌کند؛ وضعیت به غربال‌شده تغییر می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-004-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>اثر رد اولیه یا غربال‌نشده برای تخصیص داور واجد شرایط نیست.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SUB-005</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-005-01</bdi></td>
+  <td>عادی</td>
+  <td>انصراف اثر در داوری، وضعیت انصراف و لغو تخصیص فعال را ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SUB-005-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بعد از تصمیم، انصراف مستقیم انجام نمی‌شود؛ درخواست بررسی به دبیر ارجاع می‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-001-01</bdi></td>
+  <td>عادی</td>
+  <td>داور واجد شرایط با ظرفیت آزاد تخصیص فعال و دعوت دریافت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>تخصیص تکراری، ظرفیت تکمیل یا اثر نامعتبر هیچ تخصیص فعال جدیدی ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-002-01</bdi></td>
+  <td>عادی</td>
+  <td>در صورت نبود تعارض و تحقق سایر قیود، تخصیص مجاز است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>تعارض فعال حتی با ظرفیت خالی تخصیص را رد می‌کند؛ علت برای نقش مجاز قابل مشاهده است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-003-01</bdi></td>
+  <td>عادی</td>
+  <td>اظهار تعارض پس از داوری، تخصیص را معلق و شمار داوری معتبر را کم می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بدون رفع تعارض مستند، داوری معلق دوباره معتبر نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-004</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-004-01</bdi></td>
+  <td>عادی</td>
+  <td>داور دعوت را می‌پذیرد و در پنجره باز به اثر مجاز دسترسی پیدا می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-004-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>رد دعوت ظرفیت را آزاد می‌کند و دسترسی داوری را برقرار نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-005</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-005-01</bdi></td>
+  <td>عادی</td>
+  <td>داور تخصیص‌یافته نسخه ناشناس و نویسنده نظر مجاز بدون هویت داور را می‌بیند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-005-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>درخواست مستقیم فیلد هویت یا خروجی غیرمجاز رد می‌شود؛ فایل دارای هویت خوداظهاری برای بررسی علامت می‌خورد.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-006</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-006-01</bdi></td>
+  <td>عادی</td>
+  <td>داور با فرم کامل داوری معتبر ثبت می‌کند و تاریخ ثبت قابل پیگیری است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-006-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>فرم ناقص، دعوت ردشده یا پنجره بسته داوری معتبر تولید نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-007</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-007-01</bdi></td>
+  <td>عادی</td>
+  <td>دو داوری کامل و غیرمعلق، شمار معتبر دو را نشان می‌دهد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-007-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>داوری معلق یا ناقص در شمار معتبر لحاظ نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-008</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-008-01</bdi></td>
+  <td>عادی</td>
+  <td>نویسنده در پنجره پاسخ فعال پاسخ مرتبط ثبت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-008-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>در صورت غیرفعال بودن مرحله، بسته بودن پنجره یا نظر منتشرنشده، پاسخ ثبت نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-009</bdi> | Could</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-009-01</bdi></td>
+  <td>عادی</td>
+  <td>پیشنهاد برای اثر و داور واجد شرایط نشان داده می‌شود؛ هنوز تخصیص فعال ایجاد نشده است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-009-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>داور دارای تعارض در پیشنهاد مجاز نیست؛ بدون تأیید دبیر هیچ تخصیصی ثبت نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REV-010</bdi> | Could</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-010-01</bdi></td>
+  <td>عادی</td>
+  <td>داور ترجیح خود را برای اثر مجاز ثبت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REV-010-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>ترجیح داور موجب دور زدن کنترل تعارض، ظرفیت یا محرمانگی نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-DEC-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-001-01</bdi></td>
+  <td>عادی</td>
+  <td>با حداقل دو داوری معتبر و سیاست پیش‌فرض، تصمیم داخلی ثبت می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>با یک داوری معتبر یا نقش غیرمجاز، تصمیم عادی ثبت نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-DEC-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-002-01</bdi></td>
+  <td>عادی</td>
+  <td>پس از انتشار، نویسنده نتیجه را مشاهده می‌کند و اعلان در صف قرار می‌گیرد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>قبل از انتشار نتیجه پنهان است؛ تکرار تلاش اعلان تصمیم جدید ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-DEC-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-003-01</bdi></td>
+  <td>عادی</td>
+  <td>تغییر مجاز نسخه جدید، تاریخچه و اعلان تغییر ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-DEC-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بدون علت یا نقش مجاز، تصمیم منتشرشده بدون تغییر می‌ماند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-PUB-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-PUB-001-01</bdi></td>
+  <td>عادی</td>
+  <td>نویسنده اثر پذیرفته فایل معتبر را ثبت می‌کند و تاریخچه حفظ می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-PUB-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>اثر ردشده یا پذیرش منتشرنشده نمی‌تواند نسخه نهایی ارسال کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-PUB-002</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-PUB-002-01</bdi></td>
+  <td>عادی</td>
+  <td>اثر واجد شرایط در فهرست صادرات و فایل خروجی درج می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-PUB-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>اثر فاقد رضایت یا نسخه نهایی از خروجی حذف و علت برای دبیر گزارش می‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REG-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-001-01</bdi></td>
+  <td>عادی</td>
+  <td>ثبت‌نام رایگان معتبر با ظرفیت آزاد تأیید می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>ثبت‌نام فعال دوم یا ظرفیت تکمیل ثبت‌نام تأییدشده جدید ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REG-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-002-01</bdi></td>
+  <td>عادی</td>
+  <td>ثبت‌نام پولی معتبر با ظرفیت قابل رزرو به حالت انتظار پرداخت می‌رود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>تغییر مبلغ توسط مشتری یا رزرو ظرفیت نامعتبر موجب تأیید ثبت‌نام نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REG-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-003-01</bdi></td>
+  <td>عادی</td>
+  <td>پاسخ موفق معتبر ثبت‌نام را تأیید و یک رسید ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>پاسخ تکراری رسید جدید نمی‌سازد؛ مبلغ نادرست یا پاسخ نامعتبر تأیید ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REG-004</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-004-01</bdi></td>
+  <td>عادی</td>
+  <td>لغو مجاز وضعیت لغوشده و برای پرداخت موفق درخواست بررسی ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-004-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>لغو ثبت‌نام نباید تراکنش ثبت‌شده را حذف یا بازپرداخت خودکار ایجاد کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-REG-005</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-005-01</bdi></td>
+  <td>عادی</td>
+  <td>مدیر مالی مجموع پرداخت موفق را بدون دوباره‌شماری دریافت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-REG-005-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>نقش غیرمالی یا مدیر مالی کنفرانس دیگر گزارش خصوصی را دریافت نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SCH-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-001-01</bdi></td>
+  <td>عادی</td>
+  <td>دو نشست با پایان اول برابر آغاز دوم در یک محل پذیرفته می‌شوند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>دو نشست هم‌پوشان در یک محل ثبت نمی‌شوند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SCH-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-002-01</bdi></td>
+  <td>عادی</td>
+  <td>اثر پذیرفته و ارائه‌دهنده آزاد به نشست تخصیص می‌یابند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>ارائه‌دهنده دارای ارائه هم‌زمان یا اثر ردشده به نشست تخصیص نمی‌یابد.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-SCH-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-003-01</bdi></td>
+  <td>عادی</td>
+  <td>با انتشار برنامه معتبر، بازدیدکننده نسخه عمومی را دریافت می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-SCH-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>پیش‌نویس و تغییر منتشرنشده در صفحه عمومی ظاهر نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-ATT-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-ATT-001-01</bdi></td>
+  <td>عادی</td>
+  <td>ورود ثبت‌نام تأییدشده ثبت و شناسه حضور نمایش داده می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-ATT-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>ورود تکراری همان رکورد را نشان می‌دهد؛ ثبت‌نام نامعتبر ورود ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-ATT-002</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-ATT-002-01</bdi></td>
+  <td>عادی</td>
+  <td>حضور معتبر یک گواهی قابل بازیابی ایجاد می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-ATT-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بدون حضور معتبر یا با درخواست تکراری، گواهی نامعتبر یا تکراری تولید نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-NTF-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-NTF-001-01</bdi></td>
+  <td>عادی</td>
+  <td>اعلان آزمایشی برای مخاطب مجاز ایجاد و وضعیت تحویل یا شکست ثبت می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-NTF-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>خطای سرویس اعلان تصمیم را برنمی‌گرداند و پیام تکراری منطقی ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-AUD-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-AUD-001-01</bdi></td>
+  <td>عادی</td>
+  <td>تغییر نقش یا تصمیم یک رخداد با شناسه و زمان تولید می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-AUD-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>کاربر عادی امکان تغییر یا حذف رخداد ممیزی ندارد؛ متن مقاله و اسرار در رخداد ثبت نمی‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-AUD-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-AUD-002-01</bdi></td>
+  <td>عادی</td>
+  <td>صادرات مجاز داده محدود به کنفرانس جاری و فیلدهای مجاز است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-AUD-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>صادرات غیرمجاز یا فیلدهای ممنوع رد یا حذف می‌شود و رویداد مربوط ثبت می‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">FR-WKS-001</bdi> | Could</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-FR-WKS-001-01</bdi></td>
+  <td>عادی</td>
+  <td>شرکت‌کننده واجد شرایط یک جایگاه کارگاه آزاد رزرو می‌کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-FR-WKS-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>انتخاب تکراری یا کارگاه پر، رزرو اضافه ایجاد نمی‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-SEC-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-001-01</bdi></td>
+  <td>عادی</td>
+  <td>تمام آزمون‌های منفی تعریف‌شده در ماتریس دسترسی بدون افشای داده پاس می‌شوند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>هر پاسخ دارای داده ممنوع شکست معیار است، حتی اگر UI آن را نمایش ندهد.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-SEC-002</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-002-01</bdi></td>
+  <td>عادی</td>
+  <td>بازبینی پیکربندی استقرار آزمایشی TLS و هش گذرواژه را نشان می‌دهد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>وجود گذرواژه متنی یا ارسال اعتبارنامه روی HTTP غیرمحلی شکست معیار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-SEC-003</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-003-01</bdi></td>
+  <td>عادی</td>
+  <td>PDF مجاز در حد اندازه و با مجوز ثبت و دریافت می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-SEC-003-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>فایل غیر PDF، بزرگ‌تر از حد یا دریافت بدون مجوز رد می‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-PER-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-PER-001-01</bdi></td>
+  <td>عادی</td>
+  <td>آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-PER-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>عبور از هر آستانه یا نبود ثبت محیط به معنی عدم احراز معیار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-REL-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-REL-001-01</bdi></td>
+  <td>عادی</td>
+  <td>در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-REL-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-REL-002</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-REL-002-01</bdi></td>
+  <td>عادی</td>
+  <td>بازیابی داده مصنوعی و زمان‌سنجی در محیط ثبت‌شده به هر دو هدف می‌رسد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-REL-002-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>عدم امکان بازیابی داده یا عبور از یکی از اهداف، عدم احراز است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-USA-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-USA-001-01</bdi></td>
+  <td>عادی</td>
+  <td>ثبت مشاهده و نتیجه هر وظیفه نشان می‌دهد حداقل ۸۰ درصد کل وظایف موفق بوده‌اند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-USA-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>بدون مشارکت انسانی یا با موفقیت کمتر از آستانه، معیار احراز نشده است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-LOC-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-LOC-001-01</bdi></td>
+  <td>عادی</td>
+  <td>در هر دو زبان، ارسال، ثبت‌نام و مشاهده برنامه بدون بریدگی و با زمان صحیح قابل انجام است.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-LOC-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>چیدمان معکوس غلط، زمان نادرست یا متن ترجمه‌نشده در مسیرهای منتخب شکست معیار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-ACC-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-ACC-001-01</bdi></td>
+  <td>عادی</td>
+  <td>آزمون دستی صفحه‌کلید و بررسی برچسب‌ها در فرم‌های منتخب انجام و موارد تعریف‌شده پاس می‌شوند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-ACC-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>تله تمرکز یا فیلد بدون نام قابل دسترس موجب شکست معیار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-MNT-001</bdi> | Should</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-MNT-001-01</bdi></td>
+  <td>عادی</td>
+  <td>بررسی مخزن برای همه Mustهای پیاده‌شده پیوند معتبر و نتیجه آزمون/بازبینی دارد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-MNT-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>نیازمندی پیاده‌شده بدون پیوند معتبر یا ادعای پاس بدون نتیجه ثبت‌شده معیار را رد می‌کند.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><bdi dir="ltr">NFR-PRI-001</bdi> | Must</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>نوع</th>
+  <th>سناریو و نتیجه مورد انتظار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-PRI-001-01</bdi></td>
+  <td>عادی</td>
+  <td>بازبینی مجموعه داده و لاگ‌های نمونه فقط داده ساختگی و بدون اسرار را نشان می‌دهد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">AC-NFR-PRI-001-02</bdi></td>
+  <td>منفی / مرزی</td>
+  <td>کشف داده شخصی واقعی یا اعتبارنامه محرمانه بدون مجوز، شکست و توقف انتشار است.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>مثال Gherkin (قابل تکمیل در مرحله پیاده‌سازی)</h2>
+<pre><code class="language-gherkin">@<bdi dir="ltr">FR-REV-002</bdi> @<bdi dir="ltr">AC-FR-REV-002-02</bdi>
+Scenario: Active conflict blocks assignment
+  Given a screened submission in conference A
+  And an eligible reviewer with available capacity
+  And an active conflict under the current policy
+  When an authorized chair attempts assignment
+  Then no active assignment is created
+  And the authorized chair sees the conflict reason
+</code></pre>
+<p>این متن به خودی خود آزمون قابل اجرا نیست؛ به گام‌های اجرایی و داده آزمون نیاز دارد.</p>
+</article></main><footer><a href="../../04-requirements/acceptance-criteria.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

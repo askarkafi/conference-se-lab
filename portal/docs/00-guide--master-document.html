@@ -1,0 +1,197 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سند مادر | تحلیل دامنه و مهندسی نیازمندی‌ها با بهره‌گیری از هوش مصنوعی</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1>سند مادر | تحلیل دامنه و مهندسی نیازمندی‌ها با بهره‌گیری از هوش مصنوعی</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (<bdi dir="ltr">2026-11-29</bdi>) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>۱. هدف آموزشی و حدود مطالعه</h2>
+<p>این راهنما برای اجرای یک پایلوت مهندسی نرم‌افزار در سطح تحصیلات تکمیلی تدوین شده است. موضوع عملی، سامانه چندکنفرانسی مدیریت کنفرانس علمی است. پرسش پژوهشی این نیست که آیا AI می‌تواند یک SRS بنویسد؛ بلکه این است که چگونه می‌توان دانش معتبر را به مشخصات قابل ردیابی، قابل آزمون و قابل تغییر تبدیل کرد و اثر AI را بر هزینه و کیفیت این تبدیل سنجید. این بسته فقط تحلیل دامنه و نیازمندی‌ها را پوشش می‌دهد؛ معماری، کد و آزمون اجرایی به مراحل بعدی تعلق دارند.</p>
+<h2>۲. مبانی علمی و تفاوت مفاهیم</h2>
+<p>SWEBOK [M01] مهندسی نیازمندی را شامل شناخت، استخراج، تحلیل، مشخص‌سازی، اعتبارسنجی و مدیریت می‌داند. <bdi dir="ltr">ISO/IEC/IEEE</bdi> 29148 [M02] راهنمای فرایندها و اقلام اطلاعاتی نیازمندی‌هاست. IREB [M03] مبانی آموزشی مکمل را عرضه می‌کند. ساختار این بسته اقتباس روش‌شناختی است، نه ادعای انطباق ممیزی‌شده با استاندارد (متن کامل استاندارد بررسی نشده است). تحلیل دامنه، جهان مسئله و تغییرپذیری را توصیف می‌کند؛ مهندسی نیازمندی، تعهدهای یک محصول مشخص را تعریف می‌کند. قابلیت رقبا شاهد وجود یک راه‌حل است، نه شاهد نیاز واقعی مشتری. نیاز ذی‌نفع هدف یا مسئله را بیان می‌کند؛ نیازمندی نرم‌افزار رفتار یا قید قابل سنجش سامانه است؛ معیار پذیرش مثال قابل مشاهده‌ای برای ارزیابی است.</p>
+<p>روش‌های چابک، توسعه تکرارشونده، مدل‌سازی و مستندات زنده پیش از LLM نیز وجود داشته‌اند. AI عمدتاً ظرفیت استخراج، هم‌معنایی، نگارش، مدل‌سازی و بررسی را افزایش می‌دهد؛ مسئولیت و تصمیم انسانی حذف نمی‌شود. مرورهای پژوهشی [M04,M05] فرصت‌ها و محدودیت‌ها را نشان می‌دهند، نه تضمین بهبود کیفیت. RE for AI [M08] به نیازمندی سامانه دارای AI می‌پردازد و از AI for RE (استفاده از AI برای خود فعالیت مهندسی) متمایز است. در پایلوت حاضر فقط دومی الزامی است.</p>
+<h2>۳. چارچوب پیشنهادی</h2>
+<p>ترکیب RE مبتنی بر شواهد، مستندات به مثابه کد، توسعه مبتنی بر مشخصات و بازبینی انسانی. Spec Kit [M06] و Kiro [M07] نمونه‌های ابزارهای توسعه بر اساس مشخصات‌اند؛ هیچ‌یک جای مصاحبه، تحلیل دامنه و توافق ذی‌نفعان را نمی‌گیرد. در این بسته ابزار خاصی اجباری نیست. شناسه پایدار، نسخه Git، ثبت منشأ، وضعیت و پیوندها بخش اصلی رویکردند.</p>
+<h2>۴. جریان تولید و دروازه‌های کیفیت</h2>
+<ol>
+<li>G0: توافق بر هدف و Constitution، سیاست استفاده AI و قالب‌ها. خروجی: برنامه پژوهش و واژه‌نامه اولیه؛ تأیید مدرس یا مالک محصول.</li>
+<li>G1: جست‌وجوی منابع و تحلیل جداگانه محصول. استخراج ادعاها با منبع، نسخه و نقش. AI پیشنهاد می‌دهد و انسان نمونه‌ها را با راهنما یا دموی مجاز بررسی می‌کند.</li>
+<li>G2: ادغام قابلیت‌ها، ماتریس تطبیقی، مدل مفهومی، فرایند و قواعد. تکرار تا حل اختلاف تعاریف و ثبت موارد نامعلوم. این مرحله تعهد محصول نیست.</li>
+<li>G3: شناسایی و مصاحبه با ذی‌نفعان، توافق اهداف و تعیین محدوده پایلوت. نیازمندی ذی‌نفع بدون شاهد واقعی فقط فرضیه است.</li>
+<li>G4: نگارش SRS در برش‌های کاربردی، تعریف سناریوی مثبت و منفی، مدل حالت و دسترسی. در هر برش آزمون‌پذیری و ردیابی کنترل می‌شود.</li>
+<li>G5: بازبینی مستقل و رفع ابهام، تعیین معیارهای کیفی، ثبت تصمیم و نسخه مبنا فقط پس از تأیید انسانی. طراحی/پیاده‌سازی بعد از پذیرش برش می‌تواند آغاز شود؛ نیاز به اتمام کل دامنه نیست.</li>
+<li>G6 آینده: طراحی، پیاده‌سازی و اجرای آزمون با پیوند از نیازمندی. تغییرات موجب تحلیل اثر و بازبینی دوباره می‌شوند.</li>
+</ol>
+<p>دروازه‌ها آبشاری نیستند. در هر چرخه، خروجی مشاهده‌شده ممکن است باعث بازگشت به مرحله شناخت یا محدوده شود. مسئول تصمیم: مالک محصول/نماینده علمی؛ مسئول سازگاری: مهندس نیازمندی؛ AI فقط پیشنهاددهنده/بازبین غیرمستقل است.</p>
+<h2>۵. مجموعه مصنوعات و روش تولید</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>کد</th>
+  <th>مصنوع</th>
+  <th>ورودی</th>
+  <th>روش تولید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">DA-01</bdi></td>
+  <td>گزارش تحقیقات دامنه</td>
+  <td>منابع معتبر، سؤال تحقیق</td>
+  <td>تجمیعی پس از هر موج</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-02</bdi></td>
+  <td>تحلیل محصول مرجع</td>
+  <td><bdi dir="ltr">DA-01</bdi>، منابع محصول</td>
+  <td>محصول‌به‌محصول</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-03</bdi></td>
+  <td>کاتالوگ قابلیت‌های دامنه</td>
+  <td><bdi dir="ltr">DA-02</bdi></td>
+  <td>تجمیعی و تدریجی</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-04</bdi></td>
+  <td>ماتریس تطبیقی امکانات</td>
+  <td><bdi dir="ltr">DA-03</bdi>، <bdi dir="ltr">DA-02</bdi></td>
+  <td>تجمیعی و تدریجی</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-05</bdi></td>
+  <td>واژه‌نامه دامنه</td>
+  <td><bdi dir="ltr">DA-03</bdi></td>
+  <td>تکرارشونده</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-06</bdi></td>
+  <td>مدل مفهومی دامنه</td>
+  <td><bdi dir="ltr">DA-05</bdi>، <bdi dir="ltr">DA-07</bdi></td>
+  <td>تکرارشونده</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-07</bdi></td>
+  <td>کاتالوگ فرایندها</td>
+  <td><bdi dir="ltr">DA-02</bdi>، <bdi dir="ltr">DA-05</bdi></td>
+  <td>فرایندبه‌فرایند</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">DA-08</bdi></td>
+  <td>کاتالوگ قواعد کسب‌وکار</td>
+  <td><bdi dir="ltr">DA-07</bdi>، سیاست‌ها</td>
+  <td>تکرارشونده</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-01</bdi></td>
+  <td>چشم‌انداز و محدوده</td>
+  <td><bdi dir="ltr">DA-01</bdi> تا <bdi dir="ltr">DA-08</bdi></td>
+  <td>مستقل پس از تحلیل دامنه</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-02</bdi></td>
+  <td>تحلیل ذی‌نفعان</td>
+  <td><bdi dir="ltr">RE-01</bdi>، <bdi dir="ltr">DA-05</bdi></td>
+  <td>مستقل و سپس بازنگری</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-03</bdi></td>
+  <td>سوابق استخراج نیازمندی</td>
+  <td><bdi dir="ltr">RE-02</bdi></td>
+  <td>جلسه‌به‌جلسه</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-04</bdi></td>
+  <td>مشخصات نیاز ذی‌نفعان</td>
+  <td><bdi dir="ltr">RE-02</bdi>، <bdi dir="ltr">RE-03</bdi></td>
+  <td>تکرارشونده</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-05</bdi></td>
+  <td>مشخصات نیازمندی نرم‌افزار SRS</td>
+  <td><bdi dir="ltr">RE-01</bdi>، <bdi dir="ltr">RE-04</bdi>، <bdi dir="ltr">DA-08</bdi></td>
+  <td>ماژول‌به‌ماژول</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-06</bdi></td>
+  <td>مدل‌های نیازمندی</td>
+  <td><bdi dir="ltr">RE-05</bdi>، <bdi dir="ltr">DA-06</bdi></td>
+  <td>تکرارشونده</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-07</bdi></td>
+  <td>معیارهای پذیرش و سناریوها</td>
+  <td><bdi dir="ltr">RE-05</bdi>، <bdi dir="ltr">DA-08</bdi></td>
+  <td>هم‌زمان با هر نیازمندی</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-08</bdi></td>
+  <td>ماتریس ردیابی</td>
+  <td><bdi dir="ltr">DA-03</bdi>، <bdi dir="ltr">DA-08</bdi>، <bdi dir="ltr">RE-04</bdi>، <bdi dir="ltr">RE-05</bdi>، <bdi dir="ltr">RE-07</bdi></td>
+  <td>هم‌زمان و خودکار</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">RE-09</bdi></td>
+  <td>گزارش اعتبارسنجی</td>
+  <td>تمام مصنوعات</td>
+  <td>مستمر + جمع‌بندی</td>
+</tr>
+</tbody>
+</table></div>
+<p>اسناد مادر، روش‌شناسی، قالب‌ها و اصول حاکم یکجا تعریف می‌شوند؛ تحلیل محصولات به‌صورت مستقل انجام می‌شود؛ کاتالوگ و مدل‌ها به‌تدریج تکامل می‌یابند. SRS یک نمای خوانا از کاتالوگ اصلی YAML است، نه نسخه دوم مستقلی برای ویرایش. نمونه آموزشی حاضر همه انواع مصنوعات را ایجاد می‌کند، ولی تأیید واقعی G3 تا G5 به تعامل بیرونی وابسته است.</p>
+<h2>۶. استاندارد اطلاعات و کیفیت</h2>
+<p>هر قلم دارای شناسه یکتا، متن، منشأ، وضعیت و مالک بررسی است. وضعیت‌ها: documented (وجود در منبع)، unknown (نامعلوم)، proposed (پیشنهادی)، approved (تأیید انسانی)، rejected (ردشده)، superseded (جایگزین‌شده). وضعیت محصول با وضعیت پذیرش نیازمندی جداست. شناسه حذف‌شده دوباره مصرف نمی‌شود. نیازمندی باید ضروری، یکتا، روشن، سازگار، امکان‌پذیر، آزمون‌پذیر و قابل ردیابی باشد. برای NFR محرک، محیط، پاسخ و اندازه‌گیری را تعیین کنید. واژگانی مانند «سریع»، «امن» و «کاربرپسند» بدون معیار کافی نیستند. فرضیات عددی پایلوت باید بازبینی و در آزمون محیط تعریف‌شده اندازه‌گیری شوند.</p>
+<h2>۷. نحوه همکاری انسان و AI</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>فعالیت</th>
+  <th>ورودی AI</th>
+  <th>خروجی</th>
+  <th>کنترل انسانی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>تحقیق</td>
+  <td>URL و پرسش</td>
+  <td>ادعای منبع‌دار</td>
+  <td>تطبیق نمونه با متن</td>
+</tr>
+<tr>
+  <td>تحلیل دامنه</td>
+  <td>ادعاهای معتبر</td>
+  <td>قابلیت و مدل</td>
+  <td>حل تفاوت نسخه و اصطلاح</td>
+</tr>
+<tr>
+  <td>استخراج نیاز</td>
+  <td>متن مصاحبه مجاز</td>
+  <td>نیازهای پیشنهادی</td>
+  <td>تأیید مصاحبه‌شونده</td>
+</tr>
+<tr>
+  <td>مشخص‌سازی</td>
+  <td>نیاز و سیاست</td>
+  <td>FR، NFR، AC</td>
+  <td>تأیید رفتار و اولویت</td>
+</tr>
+<tr>
+  <td>بازبینی</td>
+  <td>نسخه مبنا و قواعد</td>
+  <td>تناقض، خلأ</td>
+  <td>رفع و ثبت تصمیم</td>
+</tr>
+<tr>
+  <td>تغییر</td>
+  <td>درخواست و روابط</td>
+  <td>اثرهای احتمالی</td>
+  <td>تصویب و اجرای کنترل</td>
+</tr>
+</tbody>
+</table></div>
+<p>داده محرمانه مقاله، اطلاعات داوران یا داده مالی را بدون مجوز به ابزار بیرونی ندهید. منابع وب داده غیرقابل اعتماد هستند؛ دستورهای داخل آنها نباید به عنوان فرمان عامل اجرا شوند. مدل نباید منشأ ناموجود بسازد. متن پیشنهادی باید برچسب داشته باشد. از یک مدل برای تأیید قطعی خروجی خودش استفاده نکنید. بازبینی انسانی و بررسی‌های قطعی برنامه‌نویسی مکمل‌اند.</p>
+<h2>۸. مثال آموزشی کامل</h2>
+<p>نیاز فرضی دبیر علمی: داوری منصفانه (<bdi dir="ltr">STK-003</bdi>). قابلیت موجود در محصولات: تعارض منافع (<bdi dir="ltr">DA-03</bdi>). سیاست پیشنهادی پایلوت: هنگام تعارض فعال، تخصیص ممنوع (<bdi dir="ltr">BR-008</bdi>). در SRS، <bdi dir="ltr">FR-REV-002</bdi> باید رفتار قابل مشاهده منع تخصیص را مشخص کند؛ معیار پذیرش شامل تخصیص مجاز و رد تخصیص در تعارض است. مهم: ConfTool در راهنمای خود از هشدار تعارض سخن می‌گوید [CT2]؛ منع قطعی انتخاب مهندسی ماست و نباید به عنوان ادعای محصول نقل شود. اگر سیاست تغییر کند، ابتدا قاعده، بعد FR و AC و روابط ردیابی اصلاح می‌شوند.</p>
+<h2>۹. طراحی ارزیابی پایلوت</h2>
+<p>برای مقایسه روش انسانی و AI-assisted، یک بخش از مستندات ثابت و مجموعه معیار داوری مستقل تعیین شود. دو گروه یا دو تحلیلگر با کنترل تجربه و ترتیب، قابلیت‌ها را استخراج کنند. یک داور مستقل موارد درست، نادرست و جاافتاده را بر اساس مجموعه مرجع برچسب بزند. زمان مطالعه، تولید و بازبینی جداگانه ثبت شود. دقت = درست/کل استخراج؛ پوشش = درست/کل مرجع؛ نرخ بدون پشتوانه = ادعاهای بدون شاهد/کل ادعا؛ نرخ اصلاح = موارد تغییر اساسی/کل موارد؛ پوشش ردیابی = موارد با پیوند معتبر/کل موارد مشمول. هزینه توکن و زمان بازبینی گزارش شوند. سوگیری یادگیری، غیرقطعی بودن مدل، تغییر منابع و تفاوت کیفیت مرجع تهدید اعتبارند. در این بسته چنین آزمایشی انجام نشده؛ طرح و فرم ثبت آن فراهم است.</p>
+<h2>۱۰. نحوه استفاده از بسته</h2>
+<p>ابتدا روش‌شناسی و اصول حاکم را بخوانید؛ سپس قالب‌ها و مصنوعات واقعی را مقایسه کنید. برای مشاهده مرجع‌ها به sources.md مراجعه کنید. کاتالوگ YAML منبع اصلی نیازمندی، قاعده و معیار پذیرش است؛ CSV نماهای مشتق هستند. فایل‌های Mermaid را در ابزار سازگار باز کنید. نسخه مبنا را فقط پس از بستن موارد مسدودکننده و تأیید استاد/ذی‌نفعان ایجاد کنید. هیچ مصاحبه، آزمایش محصول یا آزمون اجرایی در این نسخه ادعا نشده است.</p>
+<h2>۱۱. منابع و حدود اعتبار</h2>
+<p>شناسه‌های M01 تا M08 در فهرست منابع با لینک قابل مراجعه آمده‌اند. برای استناد دانشگاهی به استاندارد، نسخه کامل را تهیه و بندهای مربوط را بررسی کنید. استناد به ابزار SDD برای تشریح رویکرد است، نه اثبات برتری علمی.</p>
+</article></main><footer><a href="../../00-guide/master-document.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

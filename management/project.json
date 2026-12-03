@@ -1,0 +1,1198 @@
+{
+  "meta": {
+    "foundation_version": "0.2",
+    "requirements_version": "0.1",
+    "updated": "2026-12-03",
+    "project": "سامانه مدیریت کنفرانس علمی",
+    "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
+    "focus_task": "T-020",
+    "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
+    "approval": "تأیید کاربر برای ساخت زیرساخت؛ تصویب استاد/ذی‌نفعان ثبت نشده"
+  },
+  "phases": [
+    {
+      "id": "P-00",
+      "title": "شناخت دامنه و پیش‌نویس نیازمندی‌ها",
+      "window": "سابقه؛ 2026-11-29",
+      "learning": "شناخت دامنه، تفاوت قابلیت و نیاز، اعتبار شواهد",
+      "study_hours": "۳–۵",
+      "reading": [
+        "00-guide/master-document.md",
+        "00-guide/methodology.md",
+        "03-domain/domain-research.md",
+        "04-requirements/srs.md"
+      ],
+      "exercise": "یک قابلیت را از پروفایل محصول تا FR و AC دنبال کنید؛ فرضیه را از شاهد جدا کنید.",
+      "deliverable": "بسته DA/RE نسخه ۰٫۱ (پیش‌نویس)"
+    },
+    {
+      "id": "P-01",
+      "title": "زیرساخت راهبری و ورود",
+      "window": "اکنون؛ 2026-12-03",
+      "learning": "Docs as Code، ردیابی، زمینه عامل و مدیریت دانش",
+      "study_hours": "۱–۲",
+      "reading": [
+        "onboarding/START.md",
+        "02-governance/operating-model.md",
+        "02-governance/source-of-truth.md",
+        "handbook/01-lifecycle.md"
+      ],
+      "exercise": "مسیر نقش را طی کنید، بسته زمینه بسازید و کنترل‌ها را اجرا کنید.",
+      "deliverable": "زیرساخت ۰٫۲ و بازبینی ورود"
+    },
+    {
+      "id": "P-02",
+      "title": "ممیزی، پالایش و مبنای نیازمندی‌ها",
+      "window": "تکرار ۱؛ قبل از کدنویسی",
+      "learning": "کیفیت نیازمندی، سناریوی منفی، مذاکره و تأیید",
+      "study_hours": "۴–۶",
+      "reading": [
+        "handbook/02-requirements.md",
+        "04-requirements/validation-report.md",
+        "02-governance/decisions.md",
+        "04-requirements/elicitation.md"
+      ],
+      "exercise": "FR-REV-002 و BR-008 را در منابع باز کنید؛ مرز سیاست تعارض و AC را بررسی کنید.",
+      "deliverable": "گزارش ممیزی، پاسخ یا فرضیات مصوب، SRS پالایش‌شده، G0"
+    },
+    {
+      "id": "P-03",
+      "title": "نمونه‌سازی و اعتبارسنجی UX",
+      "window": "تکرار ۱–۲؛ موازی با پالایش",
+      "learning": "سناریو، نمونه دورریختنی، آزمون کاربردپذیری",
+      "study_hours": "۳–۴",
+      "reading": [
+        "handbook/03-prototyping.md",
+        "04-requirements/requirements-models.md",
+        "04-requirements/vision-and-scope.md"
+      ],
+      "exercise": "مسیر نویسنده تا تصمیم را با داده مصنوعی رسم و با نقش‌ها مرور کنید.",
+      "deliverable": "نمونه تعاملی، بازخورد، CR و G1"
+    },
+    {
+      "id": "P-04",
+      "title": "معماری و ریسک‌های فنی",
+      "window": "تکرار ۲؛ پس از محرک‌های کافی",
+      "learning": "ASR، گزینه‌های معماری، ADR، C4 و مدل تهدید",
+      "study_hours": "۵–۷",
+      "reading": [
+        "handbook/04-architecture.md",
+        "04-requirements/requirements.yaml",
+        "02-governance/quality-policy.md"
+      ],
+      "exercise": "جداسازی دو کنفرانس را به سناریوی کیفی و PoC قابل اندازه‌گیری تبدیل کنید.",
+      "deliverable": "SAD، ADR، PoC، مدل تهدید، G2"
+    },
+    {
+      "id": "P-05",
+      "title": "طراحی برش و زیربنای اجرایی",
+      "window": "تکرار ۳؛ بعد از G0/G2",
+      "learning": "مدل داده، قرارداد، تست و Walking Skeleton",
+      "study_hours": "۴–۶",
+      "reading": [
+        "handbook/05-design-implementation.md",
+        "handbook/06-testing.md",
+        "01-templates/foundation/feature-spec.md"
+      ],
+      "exercise": "یک spec برای ایجاد کنفرانس با نقش و تست منفی طراحی کنید.",
+      "deliverable": "spec، طراحی، CI، زیرساخت اجرایی و G3"
+    },
+    {
+      "id": "P-06",
+      "title": "توسعه مسیر علمی",
+      "window": "تکرار ۴–۶؛ افزایشی",
+      "learning": "برش عمودی، SDD، گردش وضعیت، بازبینی",
+      "study_hours": "۵–۸",
+      "reading": [
+        "handbook/05-design-implementation.md",
+        "handbook/06-testing.md",
+        "03-domain/business-rules.yaml",
+        "04-requirements/acceptance-criteria.yaml"
+      ],
+      "exercise": "ارسال مقاله، تعارض و داوری، تصمیم و اعلان را در چند برش قابل آزمون تقسیم کنید.",
+      "deliverable": "برش کنفرانس، ارسال، داوری و تصمیم با آزمون G4/G5"
+    },
+    {
+      "id": "P-07",
+      "title": "ثبت‌نام، برنامه و امکانات مکمل",
+      "window": "تکرار ۷–۸؛ وابسته به ظرفیت",
+      "learning": "تراکنش، زمان‌بندی، قرارداد و یکپارچگی",
+      "study_hours": "۳–۵",
+      "reading": [
+        "handbook/05-design-implementation.md",
+        "handbook/06-testing.md",
+        "04-requirements/vision-and-scope.md"
+      ],
+      "exercise": "callback تکراری پرداخت آزمایشی و تداخل برنامه را مدل کنید.",
+      "deliverable": "ثبت‌نام و برنامه؛ امکانات Should فقط با تصمیم"
+    },
+    {
+      "id": "P-08",
+      "title": "آزمون سراسری و پذیرش پایلوت",
+      "window": "تکرار ۹؛ پس از برش‌ها",
+      "learning": "V&V، امنیت، بار، دسترس‌پذیری و ردیابی",
+      "study_hours": "۴–۶",
+      "reading": [
+        "handbook/06-testing.md",
+        "02-governance/quality-policy.md",
+        "04-requirements/traceability.csv"
+      ],
+      "exercise": "ماتریس آزمون منفی جداسازی و محرمانگی بسازید؛ شواهد پذیرش را مرور کنید.",
+      "deliverable": "گزارش آزمون، ریسک باقیمانده، G6"
+    },
+    {
+      "id": "P-09",
+      "title": "استقرار و انتقال",
+      "window": "تکرار ۱۰؛ پس از آمادگی انتشار",
+      "learning": "استقرار تکرارپذیر، بازیابی، عملیات و تحویل",
+      "study_hours": "۲–۴",
+      "reading": [
+        "handbook/07-deployment-evaluation.md",
+        "01-templates/foundation/release.md",
+        "01-templates/foundation/handover.md"
+      ],
+      "exercise": "استقرار آزمایشی و بازیابی از backup را با داده مصنوعی برنامه‌ریزی کنید.",
+      "deliverable": "راهنمای اجرا/استقرار و شواهد بازیابی"
+    },
+    {
+      "id": "P-10",
+      "title": "ارزیابی پژوهشی و تکامل",
+      "window": "از اکنون ثبت؛ جمع‌بندی پایان",
+      "learning": "مطالعه موردی، معیارها، تهدید اعتبار و درس‌آموخته",
+      "study_hours": "۳–۵",
+      "reading": [
+        "handbook/07-deployment-evaluation.md",
+        "05-validation/evaluation-plan.md",
+        "01-templates/foundation/ai-run.md"
+      ],
+      "exercise": "زمان تولید و بازبینی را جدا ثبت کنید؛ یک خطای AI و اصلاح انسانی را مستند کنید.",
+      "deliverable": "گزارش مطالعه موردی و G7، مسیر تکامل"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "title": "آمادگی نیازمندی و محدوده",
+      "owner_role": "استاد/نماینده علمی",
+      "status": "pending",
+      "requires": [],
+      "criteria": [
+        "ممیزی معنایی و پاسخ یا فرضیات صریح مورد توافق برای موارد تعیین‌کننده",
+        "محدوده Must و سناریوهای کیفی قابل آزمون؛ تأیید انسانی نسخه مبنا",
+        "ردیابی ساختاری موفق و وضعیت یافته‌های بالا با تصمیم روشن؛ آزمون اجرایی محصول شرط این گیت نیست"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G1",
+      "title": "بازبینی نمونه اولیه",
+      "owner_role": "مالک محصول/نماینده نقش‌ها",
+      "status": "pending",
+      "requires": [],
+      "criteria": [
+        "مسیرهای کاربر با داده مصنوعی بررسی شده",
+        "بازخورد واقعی یا محدودیت عدم دسترسی ثبت شده؛ تأیید بازبین مجاز",
+        "CRهای ناشی از نمونه ثبت و اثر آنها بر G0 بررسی شده"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G2",
+      "title": "آمادگی معماری",
+      "owner_role": "راهبر فنی",
+      "status": "pending",
+      "requires": [
+        "G0"
+      ],
+      "criteria": [
+        "ASR، سناریوهای کیفیت، گزینه‌ها و ADR دارای تأیید",
+        "مدل تهدید و PoC ریسک‌های اصلی، نتایج و محدودیت‌ها ثبت شده",
+        "SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G3",
+      "title": "آمادگی برش اول",
+      "owner_role": "راهبر فنی/آزمون",
+      "status": "pending",
+      "requires": [
+        "G0",
+        "G2"
+      ],
+      "criteria": [
+        "مشخصات و طراحی برش، AC مثبت/منفی، وابستگی و مجوزها مشخص",
+        "بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G4",
+      "title": "کیفیت پیاده‌سازی برش‌ها",
+      "owner_role": "نگه‌دارنده مخزن",
+      "status": "pending",
+      "requires": [
+        "G3"
+      ],
+      "criteria": [
+        "برای هر برش G3 محلی، بازبینی کد و تست مرتبط، شواهد و trace",
+        "شکست بحرانی و امنیتی حل شده یا انتشار متوقف"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G5",
+      "title": "کیفیت یکپارچگی",
+      "owner_role": "مسئول آزمون",
+      "status": "pending",
+      "requires": [
+        "G4"
+      ],
+      "criteria": [
+        "آزمون جریان کامل و مرز ماژول‌ها، داده دو کنفرانس، اعلان و تراکنش",
+        "مهاجرت، بازیابی آزمایشی و کنترل امنیت؛ ردیابی به Must"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G6",
+      "title": "پذیرش پایلوت",
+      "owner_role": "استاد/نماینده ذی‌نفع",
+      "status": "pending",
+      "requires": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "criteria": [
+        "همه Must محدوده مصوب پذیرش یا استثنای مستدل و مجاز",
+        "گزارش آزمون محصول شامل VAL-12، امنیت و ویژگی کیفی",
+        "دمو قابل تکرار، تصمیم پذیرش انسانی و ریسک باقیمانده"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    },
+    {
+      "id": "G7",
+      "title": "ارزیابی مطالعه موردی",
+      "owner_role": "استاد/مسئول پژوهش",
+      "status": "pending",
+      "requires": [
+        "G6"
+      ],
+      "criteria": [
+        "داده واقعی ثبت‌شده یا محدودیت صریح، بدون عدد جعلی",
+        "تحلیل تهدید اعتبار، هزینه انسانی/AI و درس‌آموخته",
+        "تحویل و نقشه تکامل نسخه بعد"
+      ],
+      "reviewer": null,
+      "evidence": [],
+      "event": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-001",
+      "phase": "P-00",
+      "title": "تولید بسته اولیه تحلیل دامنه و نیازمندی",
+      "role": "تحلیلگر",
+      "owner": null,
+      "effort_hours": null,
+      "depends_on": [],
+      "required_gates": [],
+      "inputs": [
+        "00-guide/master-document.md"
+      ],
+      "outputs": [
+        "03-domain",
+        "04-requirements"
+      ],
+      "definition_of_done": [
+        "تحویل پیش‌نویس ۰٫۱ و کنترل ساختاری؛ نه تصویب نیازمندی"
+      ],
+      "status": "done",
+      "actual_start": null,
+      "actual_end": "2026-11-29",
+      "reviewer": "کنترل ساختاری تولیدکننده؛ نه بازبینی مستقل",
+      "evidence": [
+        "05-validation/structural-check.json",
+        "history/v0.1-manifest.json"
+      ],
+      "event": "EVT-001",
+      "note": "تحویل مستند پیش‌نویس؛ تاریخ شروع و زمان واقعی معلوم نیست."
+    },
+    {
+      "id": "T-010",
+      "phase": "P-01",
+      "title": "ساخت زیرساخت راهبری، نقشه راه و ورود",
+      "role": "راهبر مهندسی",
+      "owner": null,
+      "effort_hours": null,
+      "depends_on": [
+        "T-001"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "history/v0.1-manifest.json"
+      ],
+      "outputs": [
+        "AGENTS.md",
+        "onboarding",
+        "management",
+        "history",
+        "index.html"
+      ],
+      "definition_of_done": [
+        "حفظ فایل‌های ۰٫۱، تولید نما، کنترل ساختاری و تحویل زیرساخت؛ تأیید مستقل هنوز لازم است"
+      ],
+      "status": "done",
+      "actual_start": null,
+      "actual_end": "2026-12-03",
+      "reviewer": "کنترل ساختاری تولیدکننده؛ بازبینی مستقل در انتظار",
+      "evidence": [
+        "history/v0.1-manifest.json",
+        "05-validation/foundation-check.json"
+      ],
+      "event": "EVT-004",
+      "note": "تکمیل ساخت زیرساخت در این تحویل؛ پذیرش مستقل آن ثبت نشده است."
+    },
+    {
+      "id": "T-020",
+      "phase": "P-02",
+      "title": "ممیزی محتوایی مستقل بسته ۰٫۱",
+      "role": "تحلیلگر/بازبین",
+      "owner": null,
+      "effort_hours": [
+        6,
+        12
+      ],
+      "depends_on": [
+        "T-010"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "04-requirements/acceptance-criteria.yaml",
+        "03-domain/business-rules.yaml",
+        "04-requirements/validation-report.md",
+        "02-governance/decisions.md"
+      ],
+      "outputs": [
+        "04-requirements/audit-report.md",
+        "management/issues.json"
+      ],
+      "definition_of_done": [
+        "بازبینی تک‌تک ۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ AC با شناسه، شدت، شاهد و پیشنهاد؛ عدم ادعای تصویب؛ اصلاح پیشنهادی VAL-12 و STK-012"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "اقدام بعدی مشخص؛ خروجی هنوز ایجاد نشده."
+    },
+    {
+      "id": "T-021",
+      "phase": "P-02",
+      "title": "جلسه ذی‌نفع و تعیین تصمیم‌های مسدودکننده",
+      "role": "تحلیلگر/استاد",
+      "owner": null,
+      "effort_hours": [
+        4,
+        10
+      ],
+      "depends_on": [
+        "T-020"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/elicitation.md",
+        "02-governance/decisions.md",
+        "management/issues.json"
+      ],
+      "outputs": [
+        "04-requirements/elicitation-records",
+        "history/decisions.md"
+      ],
+      "definition_of_done": [
+        "ثبت پاسخ واقعی یا فرضیه صریح مورد قبول مالک؛ تعیین Qهای کلیدی، داده مصنوعی و محدوده"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-022",
+      "phase": "P-02",
+      "title": "پالایش نیازمندی و درخواست مبنا",
+      "role": "تحلیلگر",
+      "owner": null,
+      "effort_hours": [
+        6,
+        12
+      ],
+      "depends_on": [
+        "T-020",
+        "T-021"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "04-requirements/vision-and-scope.md",
+        "management/issues.json"
+      ],
+      "outputs": [
+        "04-requirements",
+        "05-validation"
+      ],
+      "definition_of_done": [
+        "رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-030",
+      "phase": "P-03",
+      "title": "نمونه UX کم‌هزینه و مرور سناریو",
+      "role": "طراح UI/UX",
+      "owner": null,
+      "effort_hours": [
+        6,
+        14
+      ],
+      "depends_on": [
+        "T-020"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/requirements-models.md",
+        "03-domain/domain-processes.md",
+        "04-requirements/vision-and-scope.md"
+      ],
+      "outputs": [
+        "07-prototypes/ux"
+      ],
+      "definition_of_done": [
+        "نمونه دورریختنی با داده مصنوعی و برچسب فرضیات؛ مرور مسیرهای اصلی و سناریوهای منفی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "موازی با پالایش؛ مجوز کد محصول نیست."
+    },
+    {
+      "id": "T-031",
+      "phase": "P-03",
+      "title": "بازبینی نمونه و ثبت بازخورد",
+      "role": "طراح/تحلیلگر",
+      "owner": null,
+      "effort_hours": [
+        3,
+        6
+      ],
+      "depends_on": [
+        "T-030"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "07-prototypes/README.md",
+        "management/issues.json"
+      ],
+      "outputs": [
+        "07-prototypes/ux-review.md",
+        "history/decisions.md"
+      ],
+      "definition_of_done": [
+        "ثبت بازخورد واقعی یا محدودیت، CR و درخواست G1؛ بازنگری G0 در صورت تغییر"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-040",
+      "phase": "P-04",
+      "title": "محرک‌های معماری و تحلیل گزینه‌ها",
+      "role": "معمار",
+      "owner": null,
+      "effort_hours": [
+        6,
+        12
+      ],
+      "depends_on": [
+        "T-020"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "02-governance/decisions.md",
+        "handbook/04-architecture.md"
+      ],
+      "outputs": [
+        "08-architecture/drivers.md",
+        "08-architecture/options.md"
+      ],
+      "definition_of_done": [
+        "ASR و سناریو کیفی، حداقل دو گزینه و trade-off، فرضیات و ریسک‌ها؛ بدون تصویب زودهنگام"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-041",
+      "phase": "P-04",
+      "title": "PoC ریسک‌های معماری و امنیت",
+      "role": "معمار/آزمون",
+      "owner": null,
+      "effort_hours": [
+        8,
+        18
+      ],
+      "depends_on": [
+        "T-040"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "08-architecture/README.md",
+        "04-requirements/requirements.yaml"
+      ],
+      "outputs": [
+        "07-prototypes/technical",
+        "08-architecture/poc-report.md"
+      ],
+      "definition_of_done": [
+        "آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-042",
+      "phase": "P-04",
+      "title": "توصیف معماری و تصمیم‌های مصوب",
+      "role": "معمار",
+      "owner": null,
+      "effort_hours": [
+        8,
+        16
+      ],
+      "depends_on": [
+        "T-040",
+        "T-041",
+        "T-022"
+      ],
+      "required_gates": [
+        "G0"
+      ],
+      "inputs": [
+        "08-architecture/README.md",
+        "handbook/04-architecture.md",
+        "04-requirements/requirements.yaml"
+      ],
+      "outputs": [
+        "08-architecture/sad.md",
+        "08-architecture/adr",
+        "08-architecture/threat-model.md",
+        "08-architecture/traceability.csv"
+      ],
+      "definition_of_done": [
+        "SAD و C4، مرز ماژول و داده، امنیت و استقرار، ADR و ارزیابی؛ درخواست G2"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-050",
+      "phase": "P-05",
+      "title": "طراحی و مشخصات برش ایجاد کنفرانس",
+      "role": "طراح/توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        4,
+        8
+      ],
+      "depends_on": [
+        "T-042"
+      ],
+      "required_gates": [
+        "G0",
+        "G2"
+      ],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "08-architecture/README.md",
+        "01-templates/foundation/feature-spec.md"
+      ],
+      "outputs": [
+        "09-design/conference",
+        "10-specifications/conference"
+      ],
+      "definition_of_done": [
+        "قرارداد، مدل داده، نقش، حالت منفی، تست و ردیابی؛ درخواست G3"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-051",
+      "phase": "P-05",
+      "title": "Walking Skeleton و زیرساخت CI",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        8,
+        16
+      ],
+      "depends_on": [
+        "T-050"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "09-design/README.md",
+        "10-specifications/README.md",
+        "handbook/05-design-implementation.md"
+      ],
+      "outputs": [
+        "src",
+        "tests",
+        "12-deployment/dev-run.md"
+      ],
+      "definition_of_done": [
+        "اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-060",
+      "phase": "P-06",
+      "title": "برش مدیریت کنفرانس و فراخوان",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        8,
+        16
+      ],
+      "depends_on": [
+        "T-051"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "04-requirements/acceptance-criteria.yaml"
+      ],
+      "outputs": [
+        "src",
+        "tests",
+        "10-specifications/conference"
+      ],
+      "definition_of_done": [
+        "FRهای مصوب برش، مجوز و جداسازی، G3 محلی و بازبینی G4 محلی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-061",
+      "phase": "P-06",
+      "title": "برش ارسال مقاله و نسخه‌ها",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        10,
+        20
+      ],
+      "depends_on": [
+        "T-060"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "04-requirements/submission-state.mmd"
+      ],
+      "outputs": [
+        "09-design/submission",
+        "10-specifications/submission",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "گردش وضعیت، مهلت و فایل امن؛ تست منفی مالکیت و مهلت و ردیابی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-062",
+      "phase": "P-06",
+      "title": "برش داوری و تعارض منافع",
+      "role": "توسعه‌دهنده/امنیت",
+      "owner": null,
+      "effort_hours": [
+        14,
+        28
+      ],
+      "depends_on": [
+        "T-061"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "03-domain/business-rules.yaml",
+        "04-requirements/requirements.yaml",
+        "04-requirements/acceptance-criteria.yaml"
+      ],
+      "outputs": [
+        "09-design/review",
+        "10-specifications/review",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "سیاست مصوب Q-002/Q-008، عدم افشا و تخصیص نامعتبر، تست منفی مستقل"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-063",
+      "phase": "P-06",
+      "title": "برش تصمیم علمی و اعلان",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        8,
+        16
+      ],
+      "depends_on": [
+        "T-062"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "02-governance/decisions.md"
+      ],
+      "outputs": [
+        "09-design/decision",
+        "10-specifications/decision",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "اختیار تصمیم، حالت استثنا، انتشار و ممیزی؛ آزمون و ردیابی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-070",
+      "phase": "P-07",
+      "title": "ثبت‌نام و پرداخت آزمایشی",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        8,
+        18
+      ],
+      "depends_on": [
+        "T-060",
+        "T-063"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/vision-and-scope.md",
+        "04-requirements/requirements.yaml"
+      ],
+      "outputs": [
+        "09-design/registration",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "Q-004 یا سیاست فرضی مصوب، idempotency و callback دیرهنگام؛ بدون پول واقعی"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-071",
+      "phase": "P-07",
+      "title": "برنامه علمی و جلوگیری از تداخل",
+      "role": "توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        8,
+        16
+      ],
+      "depends_on": [
+        "T-063"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/requirements.yaml",
+        "03-domain/domain-processes.md"
+      ],
+      "outputs": [
+        "09-design/scheduling",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "زمان‌بندی نشست و انتشار، تست مرزی زمان و تداخل"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-072",
+      "phase": "P-07",
+      "title": "امکانات تکمیلی در صورت ظرفیت",
+      "role": "راهبر/توسعه‌دهنده",
+      "owner": null,
+      "effort_hours": [
+        6,
+        24
+      ],
+      "depends_on": [
+        "T-070",
+        "T-071"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "04-requirements/vision-and-scope.md"
+      ],
+      "outputs": [
+        "10-specifications/extensions",
+        "src",
+        "tests"
+      ],
+      "definition_of_done": [
+        "تصمیم محدوده Should/Could پیش از کار؛ در صورت تعویق با تصمیم لغو و اثر ثبت شود"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "اختیاری؛ برای پذیرش Must شرط نیست."
+    },
+    {
+      "id": "T-080",
+      "phase": "P-08",
+      "title": "بازبینی مجموعه برش‌ها و G4",
+      "role": "بازبین/آزمون",
+      "owner": null,
+      "effort_hours": [
+        4,
+        8
+      ],
+      "depends_on": [
+        "T-060",
+        "T-061",
+        "T-062",
+        "T-063",
+        "T-070",
+        "T-071"
+      ],
+      "required_gates": [
+        "G3"
+      ],
+      "inputs": [
+        "11-testing/README.md",
+        "04-requirements/traceability.csv"
+      ],
+      "outputs": [
+        "11-testing/code-quality-report.md"
+      ],
+      "definition_of_done": [
+        "گزارش بازبینی و تست هر برش، عیوب و درخواست G4"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-081",
+      "phase": "P-08",
+      "title": "آزمون یکپارچگی و ویژگی‌های کیفی",
+      "role": "مهندس آزمون",
+      "owner": null,
+      "effort_hours": [
+        8,
+        18
+      ],
+      "depends_on": [
+        "T-080"
+      ],
+      "required_gates": [
+        "G4"
+      ],
+      "inputs": [
+        "04-requirements/acceptance-criteria.yaml",
+        "04-requirements/traceability.csv",
+        "11-testing/README.md"
+      ],
+      "outputs": [
+        "11-testing/test-report.md",
+        "11-testing/defects.md"
+      ],
+      "definition_of_done": [
+        "آزمون‌های واقعی جریان کامل، امنیت، بار و بازیابی، trace و G5"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-082",
+      "phase": "P-08",
+      "title": "پذیرش پایلوت و دموی استاد",
+      "role": "استاد/آزمون",
+      "owner": null,
+      "effort_hours": [
+        4,
+        8
+      ],
+      "depends_on": [
+        "T-081",
+        "T-031"
+      ],
+      "required_gates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "inputs": [
+        "04-requirements/vision-and-scope.md",
+        "11-testing/README.md"
+      ],
+      "outputs": [
+        "11-testing/acceptance-report.md"
+      ],
+      "definition_of_done": [
+        "نتیجه واقعی AC و Must، ریسک و تأیید انسانی یا عدم پذیرش؛ درخواست G6"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-090",
+      "phase": "P-09",
+      "title": "بسته استقرار و تحویل فنی",
+      "role": "مسئول عملیات",
+      "owner": null,
+      "effort_hours": [
+        6,
+        12
+      ],
+      "depends_on": [
+        "T-081"
+      ],
+      "required_gates": [
+        "G5"
+      ],
+      "inputs": [
+        "12-deployment/README.md",
+        "handbook/07-deployment-evaluation.md"
+      ],
+      "outputs": [
+        "12-deployment/runbook.md",
+        "12-deployment/release-notes.md"
+      ],
+      "definition_of_done": [
+        "استقرار آزمایشی و rollback/restore با شاهد؛ نسخه نهایی انتشار فقط بعد از G6"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    },
+    {
+      "id": "T-100",
+      "phase": "P-10",
+      "title": "ثبت داده ارزیابی در تمام تکرارها",
+      "role": "پژوهشگر",
+      "owner": null,
+      "effort_hours": [
+        4,
+        10
+      ],
+      "depends_on": [
+        "T-010"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "05-validation/evaluation-plan.md",
+        "13-evaluation/README.md"
+      ],
+      "outputs": [
+        "13-evaluation/observations.csv"
+      ],
+      "definition_of_done": [
+        "ثبت زمان و شواهد واقعی از اکنون؛ مقایسه منصفانه یا محدودیت ثبت شود"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "کار موازی مستمر؛ آغاز ثبت داده با T-020 هماهنگ شود."
+    },
+    {
+      "id": "T-101",
+      "phase": "P-10",
+      "title": "جمع‌بندی مطالعه موردی و مسیر تکامل",
+      "role": "پژوهشگر/استاد",
+      "owner": null,
+      "effort_hours": [
+        6,
+        12
+      ],
+      "depends_on": [
+        "T-082",
+        "T-090",
+        "T-100"
+      ],
+      "required_gates": [
+        "G6"
+      ],
+      "inputs": [
+        "13-evaluation/README.md",
+        "05-validation/evaluation-plan.md",
+        "history/journal.md"
+      ],
+      "outputs": [
+        "13-evaluation/final-report.md"
+      ],
+      "definition_of_done": [
+        "گزارش تجربی بدون جعل، محدودیت و درس‌آموخته، پذیرش G7 و برنامه آینده"
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": ""
+    }
+  ]
+}

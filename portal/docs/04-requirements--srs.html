@@ -1,0 +1,526 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RE-05 | مشخصات نیازمندی‌های نرم‌افزار (SRS)</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1><bdi dir="ltr">RE-05</bdi> | مشخصات نیازمندی‌های نرم‌افزار (SRS)</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (<bdi dir="ltr">2026-11-29</bdi>) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>۱. معرفی و وضعیت</h2>
+<p>سامانه مدیریت کنفرانس علمی، نسخه پیشنهادی پایلوت. مرز محصول در <bdi dir="ltr">RE-01</bdi> و زبان مشترک در <bdi dir="ltr">DA-05</bdi> تعریف شده است. منبع اصلی نیازمندی‌ها <code>requirements.yaml</code> است و این سند نمای خوانای آن است. هیچ نیازمندی تصویب یا آزمون نشده است. قواعد و مقادیر عددی سیاست‌ها اهداف پیشنهادی‌اند. در صورت اختلاف، اصلاح در منبع ساختاریافته و بازتولید سند انجام شود.</p>
+<h2>۲. زمینه و کاربران</h2>
+<p>کاربران انسانی شامل نقش‌های <bdi dir="ltr">RE-02</bdi> هستند. سامانه به شبیه‌ساز پرداخت و سرویس اعلان آزمایشی متصل می‌شود؛ ناشر خروجی کنترل‌شده دریافت می‌کند. دامنه هر منبع خصوصی کنفرانس و در موارد لازم محور است. مدیر سراسری فقط برای عملیات مدیریت سامانه طبق سیاست دسترسی دارد؛ به طور پیش‌فرض مشاهده متن خصوصی به او داده نمی‌شود.</p>
+<h2>۳. اولویت و تعداد</h2>
+<p>41 نیازمندی عملکردی و 11 نیازمندی کیفیت/قید، در مجموع 52 نیازمندی؛ Must هسته پایلوت، Should پس از هسته، Could توسعه اختیاری. تکمیل همه اسناد به معنای پیاده‌سازی همه قابلیت‌های بازار نیست. Needهای فرایندی <bdi dir="ltr">STK-012</bdi> در حاکمیت و ارزیابی پوشش می‌یابند.</p>
+<h2>۴. نیازمندی‌های عملکردی</h2>
+<h3>CON | کنفرانس و فراخوان</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-CON-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید به برگزارکننده مجاز امکان ایجاد کنفرانس پیش‌نویس با عنوان، منطقه زمانی و مالک سازمان را بدهد.</td>
+  <td><bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">BR-001</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-CON-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید انتشار فراخوان را منوط به وجود حداقل یک محور و ترتیب معتبر آغاز و پایان ارسال کند.</td>
+  <td><bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">STK-013</bdi>, <bdi dir="ltr">BR-002</bdi>, <bdi dir="ltr">BR-003</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-CON-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید پنجره ارسال، داوری، پاسخ و نسخه نهایی را بر اساس منطقه زمانی رویداد و سیاست نسخه‌دار کنترل کند.</td>
+  <td><bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-003</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-CON-004</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید عنوان، فراخوان، زمان و اطلاعات تماس منتشرشده را بدون ورود کاربر نمایش دهد.</td>
+  <td><bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">STK-013</bdi>, <bdi dir="ltr">BR-020</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>IAM | هویت و دسترسی</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-IAM-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید ورود و خروج حساب کاربری و بازیابی دسترسی با هویت تأییدشده را فراهم کند.</td>
+  <td><bdi dir="ltr">STK-011</bdi>, <bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">BR-001</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-IAM-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید به مدیر دارای مجوز امکان اعطا و لغو عضویت نقش در محدوده کنفرانس و در صورت نیاز محور را بدهد.</td>
+  <td><bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-011</bdi>, <bdi dir="ltr">BR-001</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-IAM-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید کنترل مجوز در سطح هر منبع و عملیات را مستقل از رابط کاربری اعمال کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">STK-005</bdi>, <bdi dir="ltr">STK-011</bdi>, <bdi dir="ltr">BR-001</bdi>, <bdi dir="ltr">BR-010</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>SUB | ارسال آثار</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-SUB-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید اثر را با عنوان، چکیده، محور، حداقل یک نویسنده، نویسنده مسئول و فایل معتبر در پنجره ارسال ثبت کند.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">BR-003</bdi>, <bdi dir="ltr">BR-004</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SUB-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید اصلاح اثر ثبت‌شده را در پنجره مجاز به صورت نسخه جدید با تاریخچه انجام دهد.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-003</bdi>, <bdi dir="ltr">BR-005</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SUB-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید وضعیت مجاز و نسخه‌های اثر را به نویسنده مسئول نمایش دهد بدون افشای تصمیم منتشرنشده.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">BR-001</bdi>, <bdi dir="ltr">BR-014</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SUB-004</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید امکان ثبت نتیجه غربال اولیه شامل عبور یا رد اولیه همراه دلیل را برای دبیر مجاز فراهم کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-005</bdi>, <bdi dir="ltr">BR-006</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SUB-005</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید درخواست انصراف نویسنده مسئول پیش از تصمیم را ثبت و تخصیص‌های فعال اثر را لغو کند.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-026</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>REV | تخصیص و داوری</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-REV-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید تخصیص دستی داور همان کنفرانس به اثر غربال‌شده را با کنترل یکتایی و ظرفیت ثبت کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">STK-005</bdi>, <bdi dir="ltr">BR-006</bdi>, <bdi dir="ltr">BR-007</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید پیش از ثبت تخصیص، تعارض فعال را بر اساس سیاست مصوب بررسی و در صورت وجود از تخصیص جلوگیری کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">BR-008</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید تعارض اظهار یا کشف‌شده پس از تخصیص را ثبت، تخصیص را معلق و داوری آن را از شمارش معتبر خارج کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">BR-009</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-004</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید امکان قبول یا رد دعوت فعال برای داور دعوت‌شده را فراهم کند.</td>
+  <td><bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-006</bdi>, <bdi dir="ltr">BR-007</bdi>, <bdi dir="ltr">BR-011</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-005</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید در سیاست دوسوکور هویت داور و نویسنده را در نما، API، صادرات و اعلان‌های طرف مقابل پنهان کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">BR-010</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-006</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید فرم داوری شامل معیارهای اجباری و نظر را برای دعوت پذیرفته‌شده در پنجره باز ثبت کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">BR-011</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-007</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید شمار داوری‌های معتبر و وضعیت تخصیص‌های هر اثر را برای دبیر مجاز محاسبه و نمایش دهد.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-005</bdi>, <bdi dir="ltr">BR-009</bdi>, <bdi dir="ltr">BR-011</bdi>, <bdi dir="ltr">BR-013</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-008</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید در مرحله پاسخ فعال امکان ثبت پاسخ نویسنده مسئول به نظرهای منتشرشده را بدهد.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-012</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-009</bdi></td>
+  <td>Could</td>
+  <td>سامانه باید پیشنهاد تخصیص غیرالزام‌آور را با رعایت ظرفیت و تعارض برای تأیید دبیر ایجاد کند.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">BR-006</bdi>, <bdi dir="ltr">BR-007</bdi>, <bdi dir="ltr">BR-008</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REV-010</bdi></td>
+  <td>Could</td>
+  <td>سامانه باید ثبت ترجیح داوری آثار مجاز در پنجره مشخص را برای داور ممکن کند.</td>
+  <td><bdi dir="ltr">STK-004</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-001</bdi>, <bdi dir="ltr">BR-010</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>DEC | تصمیم</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-DEC-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید ثبت تصمیم داخلی پذیرش یا رد همراه دلیل را صرفاً برای دبیر علمی مجاز پس از حداقل داوری معتبر انجام دهد.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-013</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-DEC-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید انتشار تصمیم داخلی توسط دبیر مجاز را از ثبت اولیه جدا کند و نتیجه منتشرشده را به نویسنده اعلان کند.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-014</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-DEC-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید اصلاح تصمیم منتشرشده را با ثبت علت، نسخه قبلی و اعلان تغییر توسط دبیر علمی مجاز انجام دهد.</td>
+  <td><bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">BR-014</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>PUB | انتشار</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-PUB-001</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید دریافت نسخه نهایی معتبر را فقط برای اثر پذیرفته و اعلان‌شده در پنجره نسخه نهایی ممکن کند.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-010</bdi>, <bdi dir="ltr">BR-005</bdi>, <bdi dir="ltr">BR-015</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-PUB-002</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید به دبیر مجاز خروجی آثار پذیرفته دارای نسخه نهایی و رضایت نشر همراه شناسه و متاداده ارائه کند.</td>
+  <td><bdi dir="ltr">STK-010</bdi>, <bdi dir="ltr">BR-023</bdi>, <bdi dir="ltr">BR-025</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>REG | ثبت‌نام و پرداخت</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-REG-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید ثبت‌نام فعال یکتا برای هر شرکت‌کننده و کنفرانس در پنجره ثبت‌نام ایجاد کند.</td>
+  <td><bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">STK-001</bdi>, <bdi dir="ltr">BR-016</bdi>, <bdi dir="ltr">BR-028</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REG-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید برای ثبت‌نام پولی مبلغ معتبر را محاسبه و درخواست پرداخت آزمایشی با مرجع یکتا ثبت کند.</td>
+  <td><bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">STK-007</bdi>, <bdi dir="ltr">BR-017</bdi>, <bdi dir="ltr">BR-028</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REG-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید پاسخ تأییدشده شبیه‌ساز را با مرجع و مبلغ تطبیق دهد و تنها یک پرداخت و رسید معتبر ثبت کند.</td>
+  <td><bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">STK-007</bdi>, <bdi dir="ltr">BR-017</bdi>, <bdi dir="ltr">BR-018</bdi>, <bdi dir="ltr">BR-028</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REG-004</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید لغو ثبت‌نام را طبق سیاست با حفظ تاریخچه و در صورت پرداخت موفق ثبت درخواست بررسی مالی انجام دهد.</td>
+  <td><bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">STK-007</bdi>, <bdi dir="ltr">BR-027</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-REG-005</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید گزارش تطبیق ثبت‌نام و تراکنش آزمایشی را شامل مرجع، مبلغ و وضعیت به مدیر مالی همان کنفرانس بدهد.</td>
+  <td><bdi dir="ltr">STK-007</bdi>, <bdi dir="ltr">BR-017</bdi>, <bdi dir="ltr">BR-018</bdi>, <bdi dir="ltr">BR-025</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>SCH | برنامه</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-SCH-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید ایجاد نشست در بازه معتبر با محل و زمان مشخص را با کنترل عدم تداخل محل ممکن کند.</td>
+  <td><bdi dir="ltr">STK-008</bdi>, <bdi dir="ltr">BR-019</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SCH-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید انتساب اثر پذیرفته اعلام‌شده به ارائه در نشست را با کنترل تداخل ارائه‌دهنده فراهم کند.</td>
+  <td><bdi dir="ltr">STK-008</bdi>, <bdi dir="ltr">STK-010</bdi>, <bdi dir="ltr">BR-019</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-SCH-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید انتشار نسخه معتبر برنامه و نمایش نسخه منتشرشده عمومی را ممکن کند.</td>
+  <td><bdi dir="ltr">STK-008</bdi>, <bdi dir="ltr">STK-013</bdi>, <bdi dir="ltr">BR-020</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>ATT | حضور</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-ATT-001</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید ثبت ورود برای ثبت‌نام تأییدشده را به مسئول پذیرش مجاز ارائه کند.</td>
+  <td><bdi dir="ltr">STK-009</bdi>, <bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">BR-021</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-ATT-002</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید گواهی حضور با شناسه قابل پیگیری فقط برای حضور معتبر صادر کند.</td>
+  <td><bdi dir="ltr">STK-009</bdi>, <bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">BR-022</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>NTF | اعلان</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-NTF-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید اعلان‌های تصمیم و تغییر برنامه منتشرشده را با وضعیت ارسال و امکان تلاش مجدد ثبت کند.</td>
+  <td><bdi dir="ltr">STK-002</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">STK-008</bdi>, <bdi dir="ltr">BR-014</bdi>, <bdi dir="ltr">BR-020</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>AUD | ممیزی</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-AUD-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید رخدادهای حساس را با زمان، عامل، کنفرانس، نوع عملیات و نتیجه در تاریخچه ممیزی قابل مشاهده برای نقش مجاز ثبت کند.</td>
+  <td><bdi dir="ltr">STK-011</bdi>, <bdi dir="ltr">STK-003</bdi>, <bdi dir="ltr">BR-024</bdi></td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FR-AUD-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید صادرات داده شخصی را به نقش دارای مجوز و محدوده کنفرانس محدود و عملیات را ثبت کند.</td>
+  <td><bdi dir="ltr">STK-011</bdi>, <bdi dir="ltr">BR-025</bdi>, <bdi dir="ltr">BR-001</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h3>WKS | کارگاه</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+  <th>پیوند نیاز/قاعده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FR-WKS-001</bdi></td>
+  <td>Could</td>
+  <td>سامانه باید انتخاب کارگاه دارای ظرفیت را برای شرکت‌کننده ثبت‌نام‌شده فراهم کند.</td>
+  <td><bdi dir="ltr">STK-006</bdi>, <bdi dir="ltr">STK-008</bdi>, <bdi dir="ltr">BR-016</bdi>, <bdi dir="ltr">BR-028</bdi></td>
+</tr>
+</tbody>
+</table></div>
+<h2>۵. نیازمندی‌های کیفیت و قیود</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>اولویت</th>
+  <th>گزاره الزام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">NFR-SEC-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید در آزمون منفی تمام مسیرهای خصوصی نمونه شامل UI، API، فایل و صادرات، دسترسی بین کنفرانس و افشای هویت ممنوع را مسدود کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-SEC-002</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید ارتباط شبکه غیرمحلی را با TLS و اعتبارنامه ذخیره‌شده را با سازوکار هش مناسب گذرواژه محافظت کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-SEC-003</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید بارگذاری فایل پایلوت را به PDF با حداکثر ۲۰ مگابایت و کنترل نوع محتوا محدود و فایل را فقط با مجوز ارائه کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-PER-001</bdi></td>
+  <td>Should</td>
+  <td>در محیط آزمون ثبت‌شده با ۵۰ کاربر هم‌زمان و ۱۰۰۰ اثر مصنوعی، صدک ۹۵ زمان پاسخ درخواست‌های فهرست و وضعیت نباید از ۲ ثانیه بیشتر باشد؛ خطای سرور کمتر از ۱ درصد طی ۱۰ دقیقه.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-REL-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید در آزمون ۲۰ درخواست هم‌زمان تکراری تخصیص، پرداخت یا آخرین ظرفیت، ناوردایی یکتایی و ظرفیت را حفظ کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-REL-002</bdi></td>
+  <td>Should</td>
+  <td>سامانه باید در محیط آزمایش از نسخه پشتیبان روزانه با هدف RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت قابل بازیابی باشد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-USA-001</bdi></td>
+  <td>Should</td>
+  <td>در آزمون کاربردپذیری با حداقل پنج نماینده انسانی، دست‌کم ۸۰ درصد باید سه وظیفه نقش خود را بدون کمک تسهیلگر انجام دهند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-LOC-001</bdi></td>
+  <td>Must</td>
+  <td>سامانه باید رابط فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست را برای مسیرهای اصلی و زمان محلی کنفرانس پشتیبانی کند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-ACC-001</bdi></td>
+  <td>Should</td>
+  <td>مسیرهای اصلی باید با صفحه‌کلید، برچسب فرم و پیام خطای قابل تشخیص قابل استفاده باشند؛ هدف منتخب WCAG 2.2 AA، نه ادعای انطباق کامل.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-MNT-001</bdi></td>
+  <td>Should</td>
+  <td>مخزن پروژه باید برای همه Mustهای پیاده‌شده شناسه نیازمندی، معیار پذیرش و آزمون یا روش بررسی نسخه‌پذیر داشته باشد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">NFR-PRI-001</bdi></td>
+  <td>Must</td>
+  <td>محیط پایلوت باید فقط داده مصنوعی در فایل‌ها و پایگاه و لاگ‌ها داشته باشد؛ استفاده از داده واقعی نیازمند مجوز جداگانه است.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>۶. قراردادهای داده و رابط خارجی (منطقی، نه طراحی API)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>مرز</th>
+  <th>داده ورودی</th>
+  <th>داده خروجی / رفتار</th>
+  <th>قید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>وب کاربر</td>
+  <td>حساب، نقش، فرم، فایل</td>
+  <td>وضعیت، شناسه، خطای قابل فهم</td>
+  <td>کنترل سروری، دسترسی مجاز</td>
+</tr>
+<tr>
+  <td>شبیه‌ساز پرداخت</td>
+  <td>مرجع یکتا، مبلغ، وضعیت</td>
+  <td>نتیجه تأییدشده/نامعلوم</td>
+  <td>تطبیق مبلغ و تکرار امن؛ پول واقعی ممنوع</td>
+</tr>
+<tr>
+  <td>اعلان آزمایشی</td>
+  <td>شناسه رخداد، گیرنده مجاز، قالب</td>
+  <td>وضعیت ارسال و تلاش مجدد</td>
+  <td>عدم افشای هویت و محتوای خصوصی</td>
+</tr>
+<tr>
+  <td>ناشر</td>
+  <td>درخواست خروجی مجاز</td>
+  <td>CSV متاداده و فایل‌های نهایی واجد شرایط</td>
+  <td>رضایت نشر و محدودیت داده</td>
+</tr>
+<tr>
+  <td>گزارش مدیریتی</td>
+  <td>فیلتر کنفرانس و نقش</td>
+  <td>خروجی محدود و ثبت ممیزی</td>
+  <td>رد دسترسی غیرمجاز</td>
+</tr>
+</tbody>
+</table></div>
+<h2>۷. نیازهای اطلاعاتی</h2>
+<p>موجودیت‌های <bdi dir="ltr">DA-06</bdi> مبنا هستند. شناسه پایدار، کنفرانس مالک، زمان معتبر، تاریخچه نسخه و وضعیت لازم برای منابع علمی و مالی حفظ می‌شود. مقاله و گزارش داوری خصوصی‌اند؛ زمان و متن عمومی جدا می‌شوند. مدت نگهداری و حذف واقعی <bdi dir="ltr">Q-006</bdi> باز است. قواعد اعتبار فایل و حفاظت اطلاعات در <bdi dir="ltr">NFR-SEC-003</bdi> و <bdi dir="ltr">BR-025</bdi> آمده‌اند. طراحی پایگاه داده و قالب API به مرحله طراحی موکول می‌شود.</p>
+<h2>۸. تأیید و پذیرش</h2>
+<p><bdi dir="ltr">RE-07</bdi> برای هر نیازمندی دو سناریوی مثبت و منفی/مرزی دارد. <bdi dir="ltr">RE-08</bdi> روابط را تعریف می‌کند. معیارهای کیفیت با ابزار آزمون مناسب و ثبت محیط ارزیابی می‌شوند. این سند فقط پس از مصاحبه، رفع ابهام، تصویب محدوده، بازبینی و ثبت نسخه مبنا آماده اجراست؛ <bdi dir="ltr">Q-001</bdi> تا <bdi dir="ltr">Q-010</bdi> بازند. سکوت یا عدم پاسخ به معنی تأیید نیست.</p>
+</article></main><footer><a href="../../04-requirements/srs.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

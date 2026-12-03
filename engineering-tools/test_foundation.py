@@ -1,0 +1,25 @@
+import copy,unittest
+from pathlib import Path
+from validate import load,check_records,check_graph,baseline,check_links
+from build_views import generate,state
+R=Path(__file__).resolve().parents[1]
+class FoundationChecks(unittest.TestCase):
+ def setUp(self):
+  self.p=load(R,'management/project.json');self.r=load(R,'onboarding/roles.json');self.e=load(R,'history/events.json');self.i=load(R,'management/issues.json')
+ def errors(self):return check_records(R,self.p,self.r,self.e,self.i)
+ def test_valid(self):self.assertEqual(self.errors(),[])
+ def test_cycle(self):self.assertTrue(check_graph({'a':['b'],'b':['a']},'x'))
+ def test_unknown_dependency(self):self.assertTrue(check_graph({'a':['b']},'x'))
+ def test_duplicate(self):self.p['tasks'].append(copy.deepcopy(self.p['tasks'][0]));self.assertTrue(any('duplicate' in s for s in self.errors()))
+ def test_gate_without_evidence(self):self.p['gates'][0]['status']='passed';self.assertTrue(any('lacks reviewer' in s for s in self.errors()))
+ def test_done_without_evidence(self):self.p['tasks'][2]['status']='done';self.assertTrue(any('done lacks' in s for s in self.errors()))
+ def test_missing_role_document(self):self.r[0]['reading'][0]['path']='not-present.md';self.assertTrue(any('missing path' in s for s in self.errors()))
+ def test_ready_and_blocked_roles(self):
+  ts={t['id']:t for t in self.p['tasks']};gs={g['id']:g for g in self.p['gates']}
+  # At any revision, the readiness algorithm must honor dependencies and gates.
+  a=copy.deepcopy(ts['T-020']);a['status']='planned';a['depends_on']=[];a['required_gates']=[];self.assertEqual(state(a,ts,gs),'ready')
+  a['required_gates']=['G0'];gg=copy.deepcopy(gs);gg['G0']['status']='pending';self.assertEqual(state(a,ts,gg),'waiting')
+ def test_views_match(self):
+  for p,s in generate(R).items():self.assertEqual((R/p).read_text(encoding='utf-8'),s,p)
+ def test_links(self):self.assertEqual(check_links(R)[0],[])
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "EVT-001",
+    "date": "2026-11-29",
+    "kind": "delivery",
+    "actor": "کاربر و دستیار؛ بر اساس بسته ۰٫۱",
+    "title": "تحویل پیش‌نویس تحلیل دامنه و نیازمندی‌ها",
+    "detail": "۱۵۰ فایل، ۵۲ نیازمندی و ۱۰۴ سناریو؛ کنترل ساختاری ثبت شده؛ بدون تأیید ذی‌نفع. تاریخ از خود بسته.",
+    "tasks": [
+      "T-001"
+    ],
+    "evidence": [
+      "history/v0.1-manifest.json",
+      "05-validation/structural-check.json",
+      "04-requirements/validation-report.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-002",
+    "date": "2026-12-03",
+    "kind": "planning",
+    "actor": "دستیار؛ پیشنهاد در گفتگو",
+    "title": "پیشنهاد چرخه تکرارشونده و ممیزی پیش از طراحی",
+    "detail": "پالایش، نمونه UX، تحلیل معماری، PoC و برش عمودی پیشنهاد شدند؛ ممیزی کامل انجام نشده. پیشنهاد انتقال VAL-12 به پذیرش محصول و تفسیر STK-012.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/validation-report.md",
+      "05-validation/structural-check.json"
+    ],
+    "status": "proposed"
+  },
+  {
+    "id": "EVT-003",
+    "date": "2026-12-03",
+    "kind": "authorization",
+    "actor": "کاربر؛ تأیید صریح در گفتگو",
+    "title": "تأیید ساخت زیرساخت مستقل از عامل و نقش",
+    "detail": "تأکید بر نقشه مطالعه دقیق، تاریخچه، راهبری پویا و انتقال به تیم انسانی/عامل. این مجوز ساخت زیرساخت است نه تصویب محصول.",
+    "tasks": [
+      "T-010"
+    ],
+    "evidence": [
+      "history/decisions.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-004",
+    "date": "2026-12-03",
+    "kind": "delivery",
+    "actor": "دستیار؛ تولید نسخه زیرساخت",
+    "title": "ایجاد زیرساخت ۰٫۲",
+    "detail": "افزودن مسیر ورود، رجیستری و نماهای راهبری، قالب‌ها، درگاه فارسی و کنترل‌ها. مصنوعات ۰٫۱ حفظ شده‌اند؛ پذیرش مستقل هنوز انجام نشده.",
+    "tasks": [
+      "T-010"
+    ],
+    "evidence": [
+      "history/v0.1-manifest.json",
+      "05-validation/foundation-check.json"
+    ],
+    "status": "observed"
+  }
+]

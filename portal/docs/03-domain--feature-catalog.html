@@ -1,0 +1,690 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DA-03 | کاتالوگ قابلیت‌های دامنه</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1><bdi dir="ltr">DA-03</bdi> | کاتالوگ قابلیت‌های دامنه</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (<bdi dir="ltr">2026-11-29</bdi>) | <strong>وضعیت:</strong> کاتالوگ شواهد عمومی</p>
+<p>71 قابلیت مستند و نرمال‌شده در ۲۰ حوزه. وضعیت documented فقط وجود شواهد عمومی است. YAML منبع اصلی؛ CSV نمای جدولی.</p>
+<h2>D01 | مدیریت کنفرانس</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-001</bdi></td>
+  <td>ساخت رویداد</td>
+  <td>تعریف یک کنفرانس مستقل</td>
+  <td>IN2, UC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-002</bdi></td>
+  <td>محور علمی</td>
+  <td>گروه‌بندی ارسال‌ها بر اساس موضوع</td>
+  <td>CT2, FW2, ED2, OR1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-003</bdi></td>
+  <td>پیکربندی مراحل</td>
+  <td>فعال‌سازی مراحل بر اساس زمان و سیاست</td>
+  <td>CT6, CM4, OR1, EX2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-004</bdi></td>
+  <td>ساختار سلسله‌مراتبی رویداد</td>
+  <td>دسته‌بندی نشست‌ها و کنفرانس‌ها</td>
+  <td>IN2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D02 | هویت و دسترسی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-005</bdi></td>
+  <td>حساب یکپارچه</td>
+  <td>استفاده از حساب برای ارسال و ثبت‌نام</td>
+  <td>CT5, EX1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-006</bdi></td>
+  <td>نقش‌های علمی</td>
+  <td>تفکیک داور، کمیته و دبیر</td>
+  <td>CT3, CM1, OR2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-007</bdi></td>
+  <td>محدودیت مشاهده محتوا</td>
+  <td>کنترل مشاهده بر اساس مرحله و نقش</td>
+  <td>OR1, CT3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D03 | وب‌سایت</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-008</bdi></td>
+  <td>وب‌سایت رویداد</td>
+  <td>صفحه عمومی برای معرفی و اطلاعات</td>
+  <td>FW1, UC1, HN1, YK2, CV1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-009</bdi></td>
+  <td>ویرایش صفحات</td>
+  <td>تغییر صفحات اطلاع‌رسانی</td>
+  <td>YK2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D04 | فراخوان</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-010</bdi></td>
+  <td>فراخوان آثار</td>
+  <td>اطلاع‌رسانی درخواست مقاله یا چکیده</td>
+  <td>EC3, ED2, CV2, IN2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-011</bdi></td>
+  <td>مهلت ارسال</td>
+  <td>پایان بازه دریافت آثار</td>
+  <td>FW2, OR1, CM4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D05 | ارسال آثار</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-012</bdi></td>
+  <td>ارسال چکیده</td>
+  <td>دریافت متن و مشخصات اثر</td>
+  <td>CT1, EC2, IN2, EX3, FW2, HN1, UC1, CM3, OC2, OX2, ED1, CV2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-013</bdi></td>
+  <td>ارسال فایل مقاله</td>
+  <td>دریافت فایل متن کامل</td>
+  <td>CT1, EC2, EX3, FW2, HN1, UC1, CM3, OC2, ED5</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-014</bdi></td>
+  <td>چند نویسنده</td>
+  <td>ثبت اطلاعات همکاران اثر</td>
+  <td>FW2, HN1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-015</bdi></td>
+  <td>فرم قابل تنظیم</td>
+  <td>تعریف فیلدها بر اساس نوع اثر</td>
+  <td>FW2, CM1, OC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-016</bdi></td>
+  <td>ویرایش ارسال</td>
+  <td>تغییر اطلاعات یا فایل پیش از قفل</td>
+  <td>HN1, FW4, CT5</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-017</bdi></td>
+  <td>پیگیری وضعیت</td>
+  <td>مشاهده وضعیت اثر</td>
+  <td>HN1, FW4</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-018</bdi></td>
+  <td>انصراف اثر</td>
+  <td>ثبت خروج اثر از جریان</td>
+  <td>OR1, ED5</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-019</bdi></td>
+  <td>کنترل قالب فایل</td>
+  <td>بررسی انطباق فایل با قواعد</td>
+  <td>ED4, ED5</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-020</bdi></td>
+  <td>نسخه نهایی</td>
+  <td>دریافت فایل آماده انتشار</td>
+  <td>CT5, OR1, CM3, ED4</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-021</bdi></td>
+  <td>کنترل مشابهت</td>
+  <td>بررسی شباهت متن اثر</td>
+  <td>ED5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D06 | کمیته علمی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-022</bdi></td>
+  <td>مدیریت کمیته</td>
+  <td>تعریف عضویت و مسئولیت علمی</td>
+  <td>EC2, CT3</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-023</bdi></td>
+  <td>دعوت داور</td>
+  <td>درخواست پذیرش مسئولیت علمی</td>
+  <td>CT3, CT4</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-024</bdi></td>
+  <td>سرداور</td>
+  <td>ارزیابی سطح بالاتر نظرات داوران</td>
+  <td>CT2, HN1, ED2, OR2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D07 | تخصیص داور</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-025</bdi></td>
+  <td>تخصیص دستی</td>
+  <td>انتخاب داور برای مقاله</td>
+  <td>OR2, FW3</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-026</bdi></td>
+  <td>تخصیص خودکار</td>
+  <td>محاسبه پیشنهاد تخصیص</td>
+  <td>CT1, OR2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-027</bdi></td>
+  <td>اعلام ترجیح داور</td>
+  <td>ثبت تمایل به داوری اثر</td>
+  <td>CT4, EC1, OR2, OC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-028</bdi></td>
+  <td>محدودیت بار داوری</td>
+  <td>تنظیم حداکثر تعداد مقاله</td>
+  <td>CT1, OR2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-029</bdi></td>
+  <td>امتیاز تناسب</td>
+  <td>محاسبه ارتباط مقاله با تخصص</td>
+  <td>OR3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D08 | تعارض منافع</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-030</bdi></td>
+  <td>تعارض منافع فردی</td>
+  <td>ثبت یا محاسبه تعارض افراد</td>
+  <td>CM2, OR3, CT2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-031</bdi></td>
+  <td>تعارض وابستگی</td>
+  <td>تشخیص تعارض مبتنی بر دامنه یا سازمان</td>
+  <td>CM2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-032</bdi></td>
+  <td>سیاست تعارض قابل تنظیم</td>
+  <td>انتخاب معیارهای تعارض</td>
+  <td>CT2, OR2, CM2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D09 | داوری</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-033</bdi></td>
+  <td>فرم داوری</td>
+  <td>ثبت ارزیابی با پرسش‌ها و معیارها</td>
+  <td>CT2, CM1, HN1, OC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-034</bdi></td>
+  <td>داوری الکترونیکی</td>
+  <td>دریافت ارزیابی آنلاین</td>
+  <td>CT1, EC2, IN2, EX2, FW3, CM4, HN1, YK1, UC1, OC2, OX2, ED1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-035</bdi></td>
+  <td>داوری ناشناس</td>
+  <td>پنهان‌کردن فیلد هویت در حالت منتخب</td>
+  <td>OR1, CT1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-036</bdi></td>
+  <td>داوری چندسطحی</td>
+  <td>گردش ارزیابی و سرداوری</td>
+  <td>HN1, CT2, ED2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-037</bdi></td>
+  <td>بحث کمیته</td>
+  <td>گفت‌وگو درباره نظرها پیش از تصمیم</td>
+  <td>CT1, OC1, CM4</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-038</bdi></td>
+  <td>پاسخ نویسنده</td>
+  <td>ثبت پاسخ به نظر داور</td>
+  <td>CT6, OR1, OC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-039</bdi></td>
+  <td>بازنگری داوری</td>
+  <td>بازشدن مرحله اصلاح نظر</td>
+  <td>OR1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-040</bdi></td>
+  <td>پذیرش دعوت داوری</td>
+  <td>قبول یا رد مسئولیت داوری</td>
+  <td>HN1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D10 | تصمیم علمی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-041</bdi></td>
+  <td>تصمیم علمی</td>
+  <td>ثبت پذیرش یا رد اثر</td>
+  <td>EX2, CM4, FW3, OC2, OX2, ED3, CT4, OR1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-042</bdi></td>
+  <td>اعلان نتیجه</td>
+  <td>انتشار یا ارسال نتیجه به نویسنده</td>
+  <td>CT5, FW3, OC2, CM4, ED3, OR1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-043</bdi></td>
+  <td>جداسازی زمان تصمیم و اعلان</td>
+  <td>ثبت داخلی قبل از اطلاع‌رسانی</td>
+  <td>ED3, OR1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D11 | ثبت‌نام</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-044</bdi></td>
+  <td>ثبت‌نام شرکت‌کننده</td>
+  <td>دریافت اطلاعات حضور</td>
+  <td>CT1, EC1, IN2, EX4, FW1, CV1, HN1, UC1, YK1, ED1, OX2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-045</bdi></td>
+  <td>فرم ثبت‌نام قابل تنظیم</td>
+  <td>تعیین فیلدهای ثبت‌نام</td>
+  <td>IN2, CT1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-046</bdi></td>
+  <td>تخفیف ثبت‌نام</td>
+  <td>تعریف کد یا سیاست تخفیف</td>
+  <td>CT1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D12 | مالی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-047</bdi></td>
+  <td>پرداخت آنلاین</td>
+  <td>پرداخت هزینه خدمات یا ثبت‌نام</td>
+  <td>EC1, IN2, EX1, FW1, HN1, UC1, YK1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-048</bdi></td>
+  <td>رسید پرداخت</td>
+  <td>دریافت رسید پس از ثبت تراکنش</td>
+  <td>EX1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D13 | زمان‌بندی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-049</bdi></td>
+  <td>برنامه علمی</td>
+  <td>ساخت برنامه جلسات و ارائه‌ها</td>
+  <td>CT1, EC1, IN2, EX2, OX3, FW1, ED1, CV1, WH1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-050</bdi></td>
+  <td>انتساب اثر به جلسه</td>
+  <td>قرار دادن آثار پذیرفته در نشست</td>
+  <td>OX3, ED2, IN2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-051</bdi></td>
+  <td>رزرو اتاق</td>
+  <td>مدیریت منابع فیزیکی نشست</td>
+  <td>IN2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-052</bdi></td>
+  <td>خروجی برنامه</td>
+  <td>دریافت نسخه قابل انتشار برنامه</td>
+  <td>CT1, OX3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D14 | سخنران و کارگاه</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-053</bdi></td>
+  <td>ثبت‌نام کارگاه</td>
+  <td>انتخاب کارگاه آموزشی</td>
+  <td>HN1, YK1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-054</bdi></td>
+  <td>سخنران و ارائه‌دهنده</td>
+  <td>ثبت مشخصات ارائه‌دهنده</td>
+  <td>FW2, WH1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D15 | حضور و اجرا</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-055</bdi></td>
+  <td>کارت ورود</td>
+  <td>صدور کارت یا نشان حضور</td>
+  <td>HN1, YK1, IN2, ED1, WH1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-056</bdi></td>
+  <td>پذیرش حضوری</td>
+  <td>ثبت ورود افراد در محل</td>
+  <td>CV2, WH1, HN1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-057</bdi></td>
+  <td>اسکان</td>
+  <td>ثبت درخواست خدمات اقامت</td>
+  <td>HN1, YK1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D16 | مجازی و ترکیبی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-058</bdi></td>
+  <td>پخش مجازی و ترکیبی</td>
+  <td>برگزاری رویداد حضوری و آنلاین</td>
+  <td>EX4, CV1, WH1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-059</bdi></td>
+  <td>اتصال ویدئوکنفرانس</td>
+  <td>اتصال جلسه به سرویس بیرونی</td>
+  <td>OX4, IN2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D17 | ارتباطات</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-060</bdi></td>
+  <td>پیام‌رسانی</td>
+  <td>ارتباط درون رویداد</td>
+  <td>HN1, WH2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-061</bdi></td>
+  <td>شبکه‌سازی</td>
+  <td>یافتن و تعامل با افراد</td>
+  <td>WH2</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-062</bdi></td>
+  <td>برنامه شخصی</td>
+  <td>انتخاب جلسات مورد علاقه</td>
+  <td>WH1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-063</bdi></td>
+  <td>اطلاع‌رسانی جمعی</td>
+  <td>ارسال اعلان به گروه‌ها</td>
+  <td>YK1, CM1, CT4, WH1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D18 | انتشار و گواهی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-064</bdi></td>
+  <td>کتابچه چکیده</td>
+  <td>تجمیع آثار برای انتشار</td>
+  <td>EX2, OX3, FW3</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-065</bdi></td>
+  <td>مجموعه مقالات</td>
+  <td>انتشار یا آماده‌سازی خروجی نهایی</td>
+  <td>EC1, EX4, OC1, ED1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-066</bdi></td>
+  <td>گواهی</td>
+  <td>صدور گواهی رویداد</td>
+  <td>UC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-067</bdi></td>
+  <td>حقوق انتشار</td>
+  <td>دریافت اطلاعات حقوق نشر</td>
+  <td>ED1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D19 | گزارش</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-068</bdi></td>
+  <td>گزارش نهایی</td>
+  <td>خروجی مدیریتی رویداد</td>
+  <td>UC1, OX3, FW3</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-069</bdi></td>
+  <td>صادرات داده</td>
+  <td>استخراج داده برای کاربرد بیرونی</td>
+  <td>OX3, FW3, CT1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>D20 | یکپارچگی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>قابلیت</th>
+  <th>تعریف</th>
+  <th>منشأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">FEAT-070</bdi></td>
+  <td>اتصال خدمات بیرونی</td>
+  <td>یکپارچگی پرداخت یا نشست آنلاین</td>
+  <td>IN2, OX4, UC1</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">FEAT-071</bdi></td>
+  <td>افزونه‌های محصول</td>
+  <td>فعال‌سازی قابلیت‌های مستقل</td>
+  <td>UC1, OC1</td>
+</tr>
+</tbody>
+</table></div>
+</article></main><footer><a href="../../03-domain/feature-catalog.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

@@ -1,0 +1,372 @@
+[
+  {
+    "id": "student",
+    "title": "دانشجو و پژوهشگر",
+    "goal": "درک روش علمی، ارزش و محدودیت AI",
+    "reading": [
+      {
+        "path": "00-guide/master-document.md",
+        "minutes": 20,
+        "reason": "مبانی DA/RE"
+      },
+      {
+        "path": "handbook/01-lifecycle.md",
+        "minutes": 12,
+        "reason": "چرخه و گیت"
+      },
+      {
+        "path": "LEARNING-ROADMAP.md",
+        "minutes": 10,
+        "reason": "ترتیب یادگیری"
+      },
+      {
+        "path": "05-validation/evaluation-plan.md",
+        "minutes": 8,
+        "reason": "طراحی آزمایش"
+      },
+      {
+        "path": "13-evaluation/README.md",
+        "minutes": 5,
+        "reason": "ثبت داده آینده"
+      }
+    ],
+    "exercise": "یک ردیابی و یک خطای احتمالی AI را با شاهد توضیح دهید.",
+    "first_task": "T-100",
+    "stop": "بدون داده واقعی نتیجه پژوهشی منتشر نکنید."
+  },
+  {
+    "id": "analyst",
+    "title": "تحلیلگر دامنه و نیازمندی",
+    "goal": "ممیزی و پالایش پیش‌نویس واقعی",
+    "reading": [
+      {
+        "path": "00-guide/methodology.md",
+        "minutes": 15,
+        "reason": "روش استخراج"
+      },
+      {
+        "path": "03-domain/domain-glossary.md",
+        "minutes": 10,
+        "reason": "واژه‌های مشترک"
+      },
+      {
+        "path": "03-domain/domain-processes.md",
+        "minutes": 15,
+        "reason": "گردش‌ها"
+      },
+      {
+        "path": "03-domain/business-rules.yaml",
+        "minutes": 20,
+        "reason": "قواعد"
+      },
+      {
+        "path": "04-requirements/vision-and-scope.md",
+        "minutes": 10,
+        "reason": "محدوده"
+      },
+      {
+        "path": "04-requirements/requirements.yaml",
+        "minutes": 35,
+        "reason": "FR/NFR"
+      },
+      {
+        "path": "04-requirements/acceptance-criteria.yaml",
+        "minutes": 25,
+        "reason": "پذیرش"
+      },
+      {
+        "path": "04-requirements/validation-report.md",
+        "minutes": 10,
+        "reason": "یافته‌ها"
+      },
+      {
+        "path": "handbook/02-requirements.md",
+        "minutes": 15,
+        "reason": "روش ممیزی"
+      }
+    ],
+    "exercise": "یک جدول ممیزی FR-REV-002 و AC مربوط؛ ابهام سیاست را Q کنید.",
+    "first_task": "T-020",
+    "stop": "نسبت دادن نیاز واقعی به فرد شبیه‌سازی‌شده یا تصویب خودکار ممنوع."
+  },
+  {
+    "id": "architect",
+    "title": "معمار نرم‌افزار",
+    "goal": "استخراج محرک‌ها و طراحی مبتنی بر ریسک",
+    "reading": [
+      {
+        "path": "04-requirements/vision-and-scope.md",
+        "minutes": 10,
+        "reason": "مرز محصول"
+      },
+      {
+        "path": "04-requirements/requirements.yaml",
+        "minutes": 25,
+        "reason": "ASR"
+      },
+      {
+        "path": "03-domain/domain-model.md",
+        "minutes": 12,
+        "reason": "مفاهیم"
+      },
+      {
+        "path": "02-governance/decisions.md",
+        "minutes": 10,
+        "reason": "سیاست باز"
+      },
+      {
+        "path": "handbook/04-architecture.md",
+        "minutes": 20,
+        "reason": "C4/ADR/PoC"
+      },
+      {
+        "path": "08-architecture/README.md",
+        "minutes": 5,
+        "reason": "خروجی آینده"
+      }
+    ],
+    "exercise": "یک ASR جداسازی و مقایسه گزینه‌ها با روش آزمون بنویسید.",
+    "first_task": "T-040",
+    "stop": "تصویب معماری و انتخاب فناوری پیش از G0/G2 مجاز نیست؛ تحلیل و PoC مجاز است."
+  },
+  {
+    "id": "designer",
+    "title": "طراح UI/UX",
+    "goal": "اعتبارسنجی مسیرهای نقش و نیاز",
+    "reading": [
+      {
+        "path": "04-requirements/stakeholders.md",
+        "minutes": 10,
+        "reason": "نقش‌ها"
+      },
+      {
+        "path": "04-requirements/requirements-models.md",
+        "minutes": 15,
+        "reason": "موارد کاربرد"
+      },
+      {
+        "path": "03-domain/domain-processes.md",
+        "minutes": 12,
+        "reason": "گردش‌ها"
+      },
+      {
+        "path": "04-requirements/vision-and-scope.md",
+        "minutes": 10,
+        "reason": "محدوده"
+      },
+      {
+        "path": "handbook/03-prototyping.md",
+        "minutes": 15,
+        "reason": "نمونه و بازخورد"
+      },
+      {
+        "path": "07-prototypes/README.md",
+        "minutes": 5,
+        "reason": "تحویل"
+      }
+    ],
+    "exercise": "مسیر ارسال مقاله با حالت مهلت بسته و خطای دسترسی طراحی کنید.",
+    "first_task": "T-030",
+    "stop": "نمونه دورریختنی را محصول یا تأیید کاربر تلقی نکنید."
+  },
+  {
+    "id": "developer",
+    "title": "توسعه‌دهنده و طراح تفصیلی",
+    "goal": "ادامه برش‌های مصوب با طراحی و تست",
+    "reading": [
+      {
+        "path": "04-requirements/vision-and-scope.md",
+        "minutes": 10,
+        "reason": "مرز"
+      },
+      {
+        "path": "04-requirements/requirements.yaml",
+        "minutes": 25,
+        "reason": "مشخصات"
+      },
+      {
+        "path": "03-domain/business-rules.yaml",
+        "minutes": 15,
+        "reason": "قواعد"
+      },
+      {
+        "path": "handbook/05-design-implementation.md",
+        "minutes": 20,
+        "reason": "برش و SDD"
+      },
+      {
+        "path": "handbook/06-testing.md",
+        "minutes": 15,
+        "reason": "آزمون"
+      },
+      {
+        "path": "08-architecture/README.md",
+        "minutes": 5,
+        "reason": "معماری هنوز موجود نیست"
+      },
+      {
+        "path": "10-specifications/README.md",
+        "minutes": 5,
+        "reason": "spec آینده"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "minutes": 8,
+        "reason": "شاخه و بازبینی"
+      }
+    ],
+    "exercise": "پیش از کد، spec ایجاد کنفرانس را پس از گیت طراحی کنید؛ فعلاً تمرین کاغذی.",
+    "first_task": "T-050",
+    "stop": "کد محصول تا G0/G2/G3 و مأموریت آماده ممنوع؛ تحلیل مجاز."
+  },
+  {
+    "id": "tester",
+    "title": "مهندس آزمون و امنیت",
+    "goal": "تست از نیازمندی، مستقل از کد",
+    "reading": [
+      {
+        "path": "04-requirements/acceptance-criteria.yaml",
+        "minutes": 25,
+        "reason": "سناریو"
+      },
+      {
+        "path": "04-requirements/traceability.csv",
+        "minutes": 15,
+        "reason": "پیوند"
+      },
+      {
+        "path": "04-requirements/validation-report.md",
+        "minutes": 10,
+        "reason": "ریسک"
+      },
+      {
+        "path": "handbook/06-testing.md",
+        "minutes": 20,
+        "reason": "راهبرد"
+      },
+      {
+        "path": "02-governance/quality-policy.md",
+        "minutes": 10,
+        "reason": "گیت"
+      },
+      {
+        "path": "11-testing/README.md",
+        "minutes": 5,
+        "reason": "تحویل آینده"
+      }
+    ],
+    "exercise": "دو آزمون منفی جداسازی و COI را با oracle مستقل طراحی کنید.",
+    "first_task": "T-020",
+    "stop": "آزمون اجرا نشده را passed نکنید؛ داده واقعی بدون مجوز ممنوع."
+  },
+  {
+    "id": "manager",
+    "title": "مدیر پروژه و نگه‌دارنده",
+    "goal": "کنترل پیشرفت، ریسک، ظرفیت و انتقال",
+    "reading": [
+      {
+        "path": "management/workflow.md",
+        "minutes": 12,
+        "reason": "وضعیت و تغییر"
+      },
+      {
+        "path": "ROADMAP.md",
+        "minutes": 12,
+        "reason": "مراحل"
+      },
+      {
+        "path": "management/gates.md",
+        "minutes": 10,
+        "reason": "معیار"
+      },
+      {
+        "path": "management/issues.md",
+        "minutes": 15,
+        "reason": "ریسک و موارد باز"
+      },
+      {
+        "path": "history/handover.md",
+        "minutes": 8,
+        "reason": "تحویل"
+      },
+      {
+        "path": "02-governance/operating-model.md",
+        "minutes": 10,
+        "reason": "اختیار"
+      }
+    ],
+    "exercise": "وابستگی T-042 به G0 را توضیح دهید و مالک‌ها را با تیم تعیین کنید.",
+    "first_task": "T-020",
+    "stop": "تاریخ و افراد را بدون توافق ثبت نکنید؛ گیت را بدون شاهد نبندید."
+  },
+  {
+    "id": "agent",
+    "title": "عامل هوش مصنوعی",
+    "goal": "کار محدود، مستقل از ابزار و قابل تحویل",
+    "reading": [
+      {
+        "path": "AGENTS.md",
+        "minutes": 8,
+        "reason": "قواعد الزام‌آور"
+      },
+      {
+        "path": "agents/README.md",
+        "minutes": 8,
+        "reason": "سازگاری ابزار و چندعامل"
+      },
+      {
+        "path": "02-governance/ai-policy.md",
+        "minutes": 8,
+        "reason": "محرمانگی و شواهد"
+      },
+      {
+        "path": "management/workflow.md",
+        "minutes": 8,
+        "reason": "چرخه وظیفه"
+      },
+      {
+        "path": "01-templates/foundation/context-packet.md",
+        "minutes": 5,
+        "reason": "زمینه"
+      },
+      {
+        "path": "history/handover.md",
+        "minutes": 5,
+        "reason": "آخرین نتیجه"
+      }
+    ],
+    "exercise": "شناسه مأموریت و فایل‌های مجاز، نسخه و گیت را اعلام کنید؛ سپس مسیر تخصصی نقش واقعی را نیز بخوانید.",
+    "first_task": "T-020",
+    "stop": "عامل عمومی به خودی خود مالک سیاست نیست؛ عدم دسترسی به منبع یا اختیار یعنی توقف تغییر."
+  },
+  {
+    "id": "operations",
+    "title": "مسئول عملیات و استقرار",
+    "goal": "تحویل تکرارپذیر و بازیابی",
+    "reading": [
+      {
+        "path": "04-requirements/requirements.yaml",
+        "minutes": 20,
+        "reason": "NFR و نگهداری"
+      },
+      {
+        "path": "handbook/07-deployment-evaluation.md",
+        "minutes": 15,
+        "reason": "عملیات"
+      },
+      {
+        "path": "12-deployment/README.md",
+        "minutes": 5,
+        "reason": "خروجی آینده"
+      },
+      {
+        "path": "02-governance/quality-policy.md",
+        "minutes": 8,
+        "reason": "امنیت و شواهد"
+      }
+    ],
+    "exercise": "طرح backup/restore با داده مصنوعی و معیار اندازه‌گیری پیشنهاد دهید.",
+    "first_task": "T-090",
+    "stop": "استقرار یا پرداخت واقعی بدون مجوز و گیت ممنوع."
+  }
+]

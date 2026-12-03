@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-03T08:25:09.482426+00:00",
+  "version": "0.2",
+  "tasks": 25,
+  "phases": 11,
+  "gates": 8,
+  "roles": 9,
+  "events": 4,
+  "issues": 26,
+  "local_html_links_checked": 2507,
+  "baseline_files_checked": 150,
+  "result": "PASS",
+  "errors": [],
+  "scope": "Structural governance, local links and optional original-file hashes only; not independent onboarding or product validation."
+}

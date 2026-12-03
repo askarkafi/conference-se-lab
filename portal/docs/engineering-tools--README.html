@@ -1,0 +1,52 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ابزارهای مهندسی؛ نه کد محصول</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.2</small><strong>سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1>ابزارهای مهندسی؛ نه کد محصول</h1>
+<p><strong>نسخه:</strong> 0.2 | Python 3.10+ | مسیر اجرا از ریشه مخزن</p>
+<h2>راه‌اندازی</h2>
+<p>در محیط Python مستقل (ترجیحاً venv)، وابستگی‌های کنترل و تولید نما را نصب کنید:</p>
+<pre><code class="language-powershell">python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1
+# <bdi dir="ltr">Linux/macOS</bdi>: source <bdi dir="ltr">.venv/bin/activate</bdi>
+python -m pip install -r <bdi dir="ltr">engineering-tools/requirements.txt</bdi>
+</code></pre>
+<p>برای خواندن <bdi dir="ltr">HTML/Word/PDF</bdi> نیازی به Python نیست. نصب بسته‌ها در محیط جدید ممکن است اینترنت یا cache محلی بخواهد. هیچ‌یک از اسکریپت‌های این تحویل شبکه، پرداخت یا کد محصول اجرا نمی‌کند.</p>
+<h2>گردش کار بعد از تغییر</h2>
+<pre><code class="language-text">python <bdi dir="ltr">engineering-tools/build_views.py</bdi>
+python <bdi dir="ltr">engineering-tools/validate.py</bdi>
+python <bdi dir="ltr">engineering-tools/build_views.py</bdi> --check
+python <bdi dir="ltr">engineering-tools/validate_requirements.py</bdi>
+python -m unittest discover -s engineering-tools -p 'test_*.py'
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>ابزار</th>
+  <th>کارکرد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>build_views.py</td>
+  <td>تولید تکرارپذیر وضعیت، نقشه‌ها، مسیر نقش، backlog، گیت، تاریخچه، ریسک و درگاه آفلاین. --check اختلاف نما را گزارش می‌کند.</td>
+</tr>
+<tr>
+  <td>validate.py</td>
+  <td>بررسی رجیستری‌ها، وابستگی بدون چرخه، مسیر اسناد، شرایط تغییر وضعیت، پیوند HTML؛ --baseline حفظ بیت‌به‌بیت نسخه ۰٫۱ را در این تحویل کنترل می‌کند.</td>
+</tr>
+<tr>
+  <td>validate_requirements.py</td>
+  <td>کنترل شناسه‌ها و ردیابی <bdi dir="ltr">DA/RE</bdi> با درنظرگرفتن وضعیت‌های آینده؛ کنترل ساختاری نه معنایی.</td>
+</tr>
+<tr>
+  <td>test_foundation.py</td>
+  <td>آزمون منفی خود ابزار، از جمله وابستگی نامعتبر، چرخه، تصویب بدون شاهد.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">05-validation/check_links.py</bdi></td>
+  <td>کنترل اصلی ۰٫۱؛ فرض می‌کند همه نیازمندی proposed و آزمون‌ها اجرا نشده‌اند. برای نسخه تکامل‌یافته استفاده نشود.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>به‌روزرسانی داده‌ها</h2>
+<p><code><bdi dir="ltr">management/project.json</bdi></code>، <code><bdi dir="ltr">management/issues.json</bdi></code>، <code><bdi dir="ltr">onboarding/roles.json</bdi></code> و <code><bdi dir="ltr">history/events.json</bdi></code> را به‌عنوان منبع اصلی تغییر دهید. تاریخ به‌روزرسانی metadata را اصلاح کنید. پس از بازتولید، تغییر نماها را با diff مرور کنید. در تغییر نام/حذف سند، پیوندهای مرجع را به‌روز کنید؛ اگر یک صفحه تولیدشده قدیمی گزارش شد، پس از بررسی آن را حذف کنید. <code>--baseline</code> فقط آزمون حفظ نسخه اولیه در تحویل ۰٫۲ است؛ در تغییر مجاز <bdi dir="ltr">DA/RE</bdi> طبیعی است اختلاف بدهد. manifest قبلی را بازنویسی نکنید.</p>
+<h2>حد و مرز کنترل‌ها</h2>
+<p>کنترل‌ها جایگزین بازبینی معنایی، مصاحبه، تأیید انسانی، تست محصول و اجرای واقعی روی عامل‌های گوناگون نیستند. گزارش ساختاری باید با تاریخ و نسخه ثبت شود. هیچ ارزیابی امنیت یا برتری مدل AI از این اسکریپت‌ها استنتاج نشود. فایل CI پیشنهادی GitHub Actions فقط پس از ایجاد مخزن و تنظیمات محیط عمل خواهد کرد؛ در این تحویل روی سرویس خارجی اجرا نشده.</p>
+</article></main><footer><a href="../../engineering-tools/README.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-03</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>
