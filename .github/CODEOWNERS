@@ -1,0 +1,8 @@
+# Configure after assigning real maintainers with write access.
+# No active owners until the repository owner supplies valid handles.
+# * @OWNER
+# /02-governance/ @GOVERNANCE_TEAM
+# /04-requirements/ @REQUIREMENTS_TEAM
+# /management/project.json @MAINTAINER
+# /history/ @MAINTAINER
+# /.github/ @MAINTAINER

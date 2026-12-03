@@ -62,5 +62,36 @@
       "05-validation/foundation-check.json"
     ],
     "status": "observed"
+  },
+  {
+    "id": "EVT-005",
+    "date": "2026-12-03",
+    "kind": "authorization",
+    "actor": "کاربر؛ تأیید در گفتگو",
+    "title": "تأیید آماده‌سازی مخزن GitHub",
+    "detail": "درخواست حفظ قابلیت‌ها و امکان Clone برای انسان و عامل؛ انتشار توسط مالک.",
+    "tasks": [
+      "T-011"
+    ],
+    "evidence": [
+      "publication/README.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-006",
+    "date": "2026-12-03",
+    "kind": "delivery",
+    "actor": "دستیار آماده‌ساز",
+    "title": "تحویل زیرساخت GitHub-ready ۰٫۳",
+    "detail": "ورود snapshot واقعی، قواعد و راهنمای انتشار، CI و Pages اختیاری؛ بدون push عمومی و بدون تغییر SRS.",
+    "tasks": [
+      "T-011"
+    ],
+    "evidence": [
+      "history/git-history.md",
+      "publication/verification.md"
+    ],
+    "status": "observed"
   }
 ]

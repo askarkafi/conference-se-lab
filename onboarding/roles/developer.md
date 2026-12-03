@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # مسیر نقش | توسعه‌دهنده و طراح تفصیلی
 
-**زیرساخت 0.2 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
 
 **هدف:** ادامه برش‌های مصوب با طراحی و تست
 
@@ -11,15 +11,16 @@
 | ترتیب | سند | دقیقه | چرا؟ |
 | --- | --- | --- | --- |
 | 1 | [04-requirements/vision-and-scope.md](../../04-requirements/vision-and-scope.md) | 10 | مرز |
-| 2 | [04-requirements/requirements.yaml](../../04-requirements/requirements.yaml) | 25 | مشخصات |
-| 3 | [03-domain/business-rules.yaml](../../03-domain/business-rules.yaml) | 15 | قواعد |
-| 4 | [handbook/05-design-implementation.md](../../handbook/05-design-implementation.md) | 20 | برش و SDD |
-| 5 | [handbook/06-testing.md](../../handbook/06-testing.md) | 15 | آزمون |
-| 6 | [08-architecture/README.md](../../08-architecture/README.md) | 5 | معماری هنوز موجود نیست |
-| 7 | [10-specifications/README.md](../../10-specifications/README.md) | 5 | spec آینده |
-| 8 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | 8 | شاخه و بازبینی |
+| 2 | [publication/github-setup.md](../../publication/github-setup.md) | 8 | شناخت Clone، شاخه و تحویل Git |
+| 3 | [04-requirements/requirements.yaml](../../04-requirements/requirements.yaml) | 25 | مشخصات |
+| 4 | [03-domain/business-rules.yaml](../../03-domain/business-rules.yaml) | 15 | قواعد |
+| 5 | [handbook/05-design-implementation.md](../../handbook/05-design-implementation.md) | 20 | برش و SDD |
+| 6 | [handbook/06-testing.md](../../handbook/06-testing.md) | 15 | آزمون |
+| 7 | [08-architecture/README.md](../../08-architecture/README.md) | 5 | معماری هنوز موجود نیست |
+| 8 | [10-specifications/README.md](../../10-specifications/README.md) | 5 | spec آینده |
+| 9 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | 8 | شاخه و بازبینی |
 
-**مجموع:** 103 دقیقه تقریبی + مسیر مشترک و تمرین.
+**مجموع:** 111 دقیقه تقریبی + مسیر مشترک و تمرین.
 
 ## تمرین ورود
 پیش از کد، spec ایجاد کنفرانس را پس از گیت طراحی کنید؛ فعلاً تمرین کاغذی.

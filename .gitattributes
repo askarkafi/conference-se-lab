@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf
@@ -7,3 +7,7 @@
 *.pdf binary
 *.docx binary
 *.svg text eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.bundle binary

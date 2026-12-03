@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this educational case study by its version; the named contributor group is provisional until the maintainers confirm authorship."
+title: "ConferenceSE Lab: AI-Augmented Software Engineering Case Study"
+type: software
+authors:
+  - name: "ConferenceSE Lab contributors (provisional group attribution)"
+version: "0.3.0"
+date-released: 2026-12-03
+abstract: "A Persian educational and research repository for iterative, specification-driven, AI-augmented engineering of an academic conference management system. Infrastructure release; requirements remain a draft."
+keywords:
+  - software engineering
+  - requirements engineering
+  - agentic development
+  - conference management
+  - case study

@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # مسیر نقش | عامل هوش مصنوعی
 
-**زیرساخت 0.2 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
 
 **هدف:** کار محدود، مستقل از ابزار و قابل تحویل
 
@@ -11,13 +11,14 @@
 | ترتیب | سند | دقیقه | چرا؟ |
 | --- | --- | --- | --- |
 | 1 | [AGENTS.md](../../AGENTS.md) | 8 | قواعد الزام‌آور |
-| 2 | [agents/README.md](../../agents/README.md) | 8 | سازگاری ابزار و چندعامل |
-| 3 | [02-governance/ai-policy.md](../../02-governance/ai-policy.md) | 8 | محرمانگی و شواهد |
-| 4 | [management/workflow.md](../../management/workflow.md) | 8 | چرخه وظیفه |
-| 5 | [01-templates/foundation/context-packet.md](../../01-templates/foundation/context-packet.md) | 5 | زمینه |
-| 6 | [history/handover.md](../../history/handover.md) | 5 | آخرین نتیجه |
+| 2 | [publication/github-setup.md](../../publication/github-setup.md) | 8 | شناخت Clone، شاخه و تحویل Git |
+| 3 | [agents/README.md](../../agents/README.md) | 8 | سازگاری ابزار و چندعامل |
+| 4 | [02-governance/ai-policy.md](../../02-governance/ai-policy.md) | 8 | محرمانگی و شواهد |
+| 5 | [management/workflow.md](../../management/workflow.md) | 8 | چرخه وظیفه |
+| 6 | [01-templates/foundation/context-packet.md](../../01-templates/foundation/context-packet.md) | 5 | زمینه |
+| 7 | [history/handover.md](../../history/handover.md) | 5 | آخرین نتیجه |
 
-**مجموع:** 42 دقیقه تقریبی + مسیر مشترک و تمرین.
+**مجموع:** 50 دقیقه تقریبی + مسیر مشترک و تمرین.
 
 ## تمرین ورود
 شناسه مأموریت و فایل‌های مجاز، نسخه و گیت را اعلام کنید؛ سپس مسیر تخصصی نقش واقعی را نیز بخوانید.

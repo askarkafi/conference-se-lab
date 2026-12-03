@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # مسیر نقش | مدیر پروژه و نگه‌دارنده
 
-**زیرساخت 0.2 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
 
 **هدف:** کنترل پیشرفت، ریسک، ظرفیت و انتقال
 
@@ -11,13 +11,14 @@
 | ترتیب | سند | دقیقه | چرا؟ |
 | --- | --- | --- | --- |
 | 1 | [management/workflow.md](../../management/workflow.md) | 12 | وضعیت و تغییر |
-| 2 | [ROADMAP.md](../../ROADMAP.md) | 12 | مراحل |
-| 3 | [management/gates.md](../../management/gates.md) | 10 | معیار |
-| 4 | [management/issues.md](../../management/issues.md) | 15 | ریسک و موارد باز |
-| 5 | [history/handover.md](../../history/handover.md) | 8 | تحویل |
-| 6 | [02-governance/operating-model.md](../../02-governance/operating-model.md) | 10 | اختیار |
+| 2 | [publication/github-setup.md](../../publication/github-setup.md) | 8 | شناخت Clone، شاخه و تحویل Git |
+| 3 | [ROADMAP.md](../../ROADMAP.md) | 12 | مراحل |
+| 4 | [management/gates.md](../../management/gates.md) | 10 | معیار |
+| 5 | [management/issues.md](../../management/issues.md) | 15 | ریسک و موارد باز |
+| 6 | [history/handover.md](../../history/handover.md) | 8 | تحویل |
+| 7 | [02-governance/operating-model.md](../../02-governance/operating-model.md) | 10 | اختیار |
 
-**مجموع:** 67 دقیقه تقریبی + مسیر مشترک و تمرین.
+**مجموع:** 75 دقیقه تقریبی + مسیر مشترک و تمرین.
 
 ## تمرین ورود
 وابستگی T-042 به G0 را توضیح دهید و مالک‌ها را با تیم تعیین کنید.

@@ -180,6 +180,11 @@
         "reason": "مرز"
       },
       {
+        "path": "publication/github-setup.md",
+        "minutes": 8,
+        "reason": "شناخت Clone، شاخه و تحویل Git"
+      },
+      {
         "path": "04-requirements/requirements.yaml",
         "minutes": 25,
         "reason": "مشخصات"
@@ -270,6 +275,11 @@
         "reason": "وضعیت و تغییر"
       },
       {
+        "path": "publication/github-setup.md",
+        "minutes": 8,
+        "reason": "شناخت Clone، شاخه و تحویل Git"
+      },
+      {
         "path": "ROADMAP.md",
         "minutes": 12,
         "reason": "مراحل"
@@ -308,6 +318,11 @@
         "path": "AGENTS.md",
         "minutes": 8,
         "reason": "قواعد الزام‌آور"
+      },
+      {
+        "path": "publication/github-setup.md",
+        "minutes": 8,
+        "reason": "شناخت Clone، شاخه و تحویل Git"
       },
       {
         "path": "agents/README.md",

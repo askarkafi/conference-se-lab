@@ -10,3 +10,11 @@ Thumbs.db
 # Do not store real submissions or personal data in this repository.
 private-data/
 secrets/
+
+# Local editor/agent state and generated deployments
+.idea/
+.vscode/
+.cursor/scratchpad.md
+site/
+.pytest_cache/
+*.bundle

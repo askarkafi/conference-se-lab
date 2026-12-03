@@ -1,13 +1,13 @@
 {
   "meta": {
-    "foundation_version": "0.2",
+    "foundation_version": "0.3",
     "requirements_version": "0.1",
     "updated": "2026-12-03",
-    "project": "سامانه مدیریت کنفرانس علمی",
+    "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
     "focus_task": "T-020",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
-    "approval": "تأیید کاربر برای ساخت زیرساخت؛ تصویب استاد/ذی‌نفعان ثبت نشده"
+    "approval": "تأیید کاربر برای آماده‌سازی زیرساخت و Git؛ تصویب محصول، مجوز عمومی و انتشار هنوز ثبت نشده"
   },
   "phases": [
     {
@@ -35,10 +35,11 @@
         "onboarding/START.md",
         "02-governance/operating-model.md",
         "02-governance/source-of-truth.md",
-        "handbook/01-lifecycle.md"
+        "handbook/01-lifecycle.md",
+        "publication/github-setup.md"
       ],
       "exercise": "مسیر نقش را طی کنید، بسته زمینه بسازید و کنترل‌ها را اجرا کنید.",
-      "deliverable": "زیرساخت ۰٫۲ و بازبینی ورود"
+      "deliverable": "زیرساخت ۰٫۳، تاریخچه Git و بازبینی ورود"
     },
     {
       "id": "P-02",
@@ -370,6 +371,41 @@
       "note": "تکمیل ساخت زیرساخت در این تحویل؛ پذیرش مستقل آن ثبت نشده است."
     },
     {
+      "id": "T-011",
+      "phase": "P-01",
+      "title": "آماده‌سازی Git و همکاری عمومی",
+      "role": "راهبر مهندسی",
+      "owner": null,
+      "effort_hours": null,
+      "depends_on": [
+        "T-010"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "AGENTS.md",
+        "history/v0.1-manifest.json",
+        "management/project.json"
+      ],
+      "outputs": [
+        "publication",
+        "history/git-history.md",
+        ".github/workflows/pages.yml"
+      ],
+      "definition_of_done": [
+        "حفظ snapshotها، Git و tag، راهنمای انتشار، کنترل clone و ابزارهای مهندسی؛ انتشار و تأیید مستقل خارج از این تحویل"
+      ],
+      "status": "done",
+      "actual_start": "2026-12-03",
+      "actual_end": "2026-12-03",
+      "reviewer": "کنترل تولیدکننده؛ بازبینی مستقل و انتشار در انتظار",
+      "evidence": [
+        "publication/verification.md",
+        "history/git-history.md"
+      ],
+      "event": "EVT-006",
+      "note": "زیرساخت آماده انتشار مشروط؛ مجوز، تنظیمات حساب و تأیید انتشار به مالک واگذار شده است."
+    },
+    {
       "id": "T-020",
       "phase": "P-02",
       "title": "ممیزی محتوایی مستقل بسته ۰٫۱",
@@ -380,7 +416,7 @@
         12
       ],
       "depends_on": [
-        "T-010"
+        "T-011"
       ],
       "required_gates": [],
       "inputs": [

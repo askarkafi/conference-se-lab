@@ -1,7 +1,9 @@
-از اینجا شروع کنید | Engineering Foundation 0.2
+از اینجا شروع کنید | Engineering Foundation 0.3
 ۱. فایل index.html را با مرورگر باز کنید (بدون نیاز به اینترنت یا نصب نرم‌افزار).
 ۲. README.md و PROJECT-STATUS.md را بخوانید؛ نقش خود را در onboarding/roles.md انتخاب کنید.
 ۳. برای آموزش، LEARNING-ROADMAP.md؛ برای کار واقعی، ROADMAP.md و management/backlog.md.
 ۴. اگر عامل هوشمند هستید، AGENTS.md نقطه ورود الزامی است.
 ۵. نسخه ۰٫۱ نیازمندی‌ها هنوز پیش‌نویس است. هیچ معماری، نمونه اولیه یا کد محصول تأییدشده‌ای وجود ندارد.
 ۶. اولین اقدام پیشنهادی: ممیزی محتوایی نیازمندی‌ها (T-020).
+
+۷. پس از Clone، راهنمای publication/github-setup.md و history/git-history.md را ببینید.
