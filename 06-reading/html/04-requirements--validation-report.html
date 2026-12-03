@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE-09 | گزارش اعتبارسنجی و بازبینی نیازمندی‌ها</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>RE-09 | گزارش اعتبارسنجی و بازبینی نیازمندی‌ها</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>۱. حدود بازبینی</h2>
+<p>بازبینی حاضر خودبازبینی تولیدکننده و کنترل ساختاری ماشینی است، نه بازبینی مستقل، آزمون محصول یا تأیید ذی‌نفع. محصول پیاده‌سازی نشده و مصاحبه واقعی انجام نشده است. نسخه مبنا هنوز تشکیل نشده است.</p>
+<h2>۲. نتیجه اجرای واقعی کنترل ساختاری</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>شاخص</th>
+<th>نتیجه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قابلیت‌های دامنه</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">71</td>
+</tr>
+<tr>
+<td>قواعد</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">28</td>
+</tr>
+<tr>
+<td>نیاز ذی‌نفع</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">13</td>
+</tr>
+<tr>
+<td>نیازمندی نرم‌افزار</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">52</td>
+</tr>
+<tr>
+<td>سناریوی پذیرش</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">104</td>
+</tr>
+<tr>
+<td>ردیابی</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">104</td>
+</tr>
+<tr>
+<td>نیازمندی بدون منشأ ذی‌نفع</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+</tr>
+<tr>
+<td>نیازمندی بدون دو معیار پذیرش</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+</tr>
+<tr>
+<td>شناسه‌های ارجاع‌شده نامعتبر در کنترل</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+</tr>
+<tr>
+<td>نتیجه</td>
+<td>PASS — کنترل ساختاری</td>
+</tr>
+</tbody>
+</table></div>
+<p>فایل <code>05-validation/structural-check.json</code> خروجی واقعی اجرای <code>check_links.py</code> است. این نتیجه پوشش کامل معنایی یا صحت عملکرد را ثابت نمی‌کند.</p>
+<h2>۳. یافته‌های بازبینی و اقدامات لازم</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>شناسه</th>
+<th>شدت</th>
+<th>یافته</th>
+<th>اقدام/وضعیت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-01</td>
+<td>بالا</td>
+<td>ذی‌نفع واقعی مصاحبه نشده؛ نیازها فرضیه‌اند</td>
+<td>مصاحبه و تأیید؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-02</td>
+<td>بالا</td>
+<td>سیاست تعارض و رفع تعارض هنوز مصوب نیست</td>
+<td>تصمیم دبیر و سناریوهای استثنا؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-03</td>
+<td>بالا</td>
+<td>هویت در متن PDF ممکن است خودافشا شود</td>
+<td>راهنمای ناشناس‌سازی و بررسی دستی؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-04</td>
+<td>بالا</td>
+<td>سیاست انقضای رزرو و callback دیرهنگام تعیین نشده</td>
+<td>تعیین زمان و رویه مالی؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-05</td>
+<td>بالا</td>
+<td>هدف بار و RTO/RPO بدون شواهد واقعی است</td>
+<td>تأیید مدیر سامانه؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-06</td>
+<td>متوسط</td>
+<td>نسخه و دسترسی برخی محصولات نامعلوم است</td>
+<td>دمو یا حساب آزمایشی؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-07</td>
+<td>بالا</td>
+<td>اثر تعارض کشف‌شده پس از انتشار تصمیم نیازمند سیاست است</td>
+<td>تعلیق/ارجاع و اصلاح مصوب؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-08</td>
+<td>متوسط</td>
+<td>مرز اختیارات مدیر سراسری/اعطای نقش خود نیاز به تصمیم دارد</td>
+<td>مرور امنیت و ماتریس دسترسی؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-09</td>
+<td>متوسط</td>
+<td>محدوده Should/Could نیازمند برآورد امکان‌پذیری است</td>
+<td>تأیید استاد و ظرفیت تیم؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-10</td>
+<td>متوسط</td>
+<td>هدف WCAG منتخب است نه انطباق کامل</td>
+<td>تعریف مجموعه معیار دقیق در مرحله آزمون؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-11</td>
+<td>متوسط</td>
+<td>قالب و حقوق نشر تعیین نشده</td>
+<td>پرسش از ناشر؛ باز</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">VAL-12</td>
+<td>بالا</td>
+<td>هیچ آزمون محصول اجرا نشده</td>
+<td>پیاده‌سازی و اجرای RE-07؛ باز</td>
+</tr>
+</tbody>
+</table></div>
+<h2>۴. دروازه تصویب</h2>
+<p>پیش از تغییر وضعیت به approved: مصاحبه نقش‌های کلیدی و ثبت شواهد، حل موارد با شدت بالا، تعیین محدوده Must، بازبینی امنیت و قابلیت آزمون، ثبت تصمیم‌ها، اجرای دوباره کنترل ساختاری و امضای نماینده انسانی. وضعیت: پیشنهادی؛ تصویب نشده.</p>
+<h2>۵. ریسک و تغییر</h2>
+<p>هر تغییر بر اساس شناسه و نسخه ثبت شود. اگر تغییر سیاست در حال اجرا اثر روی تصمیم یا تراکنش داشته باشد، تا تعیین رویه مجاز متوقف شود. بازبینی انسانی نباید صرفاً تکرار تأیید AI باشد.</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

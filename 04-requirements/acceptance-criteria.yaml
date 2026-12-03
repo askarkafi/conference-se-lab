@@ -1,0 +1,624 @@
+- id: AC-FR-CON-001-01
+  requirement: FR-CON-001
+  scenario_type: normal
+  scenario: برگزارکننده مجاز با داده معتبر کنفرانس مستقل ایجاد می‌کند و شناسه دریافت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-001-02
+  requirement: FR-CON-001
+  scenario_type: negative_or_boundary
+  scenario: کاربر بدون اختیار ایجاد، درخواست می‌دهد؛ هیچ کنفرانسی ساخته نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-002-01
+  requirement: FR-CON-002
+  scenario_type: normal
+  scenario: کنفرانس دارای محور و بازه معتبر از پیش‌نویس به منتشرشده می‌رود و صفحه فراخوان قابل مشاهده است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-002-02
+  requirement: FR-CON-002
+  scenario_type: negative_or_boundary
+  scenario: با پایان قبل از آغاز یا بدون محور، انتشار رد و وضعیت پیش‌نویس باقی می‌ماند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-003-01
+  requirement: FR-CON-003
+  scenario_type: normal
+  scenario: درخواست در آغاز پنجره معتبر پذیرفته و نسخه سیاست اعمال‌شده ثبت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-003-02
+  requirement: FR-CON-003
+  scenario_type: negative_or_boundary
+  scenario: در لحظه پایان پنجره درخواست جدید رد می‌شود؛ تمدید تنها با مجوز و ثبت علت اثر دارد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-004-01
+  requirement: FR-CON-004
+  scenario_type: normal
+  scenario: بازدیدکننده ناشناس صفحه منتشرشده با داده عمومی را می‌بیند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-CON-004-02
+  requirement: FR-CON-004
+  scenario_type: negative_or_boundary
+  scenario: بازدیدکننده برای رویداد پیش‌نویس یا داده خصوصی درخواست می‌دهد؛ محتوا افشا نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-001-01
+  requirement: FR-IAM-001
+  scenario_type: normal
+  scenario: حساب معتبر با اعتبارنامه صحیح وارد و پس از خروج نشست پایان می‌یابد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-001-02
+  requirement: FR-IAM-001
+  scenario_type: negative_or_boundary
+  scenario: اعتبارنامه نامعتبر یا نشست خاتمه‌یافته دسترسی به منبع خصوصی ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-002-01
+  requirement: FR-IAM-002
+  scenario_type: normal
+  scenario: مدیر کنفرانس نقش داور را در همان کنفرانس اعطا می‌کند و رویداد ممیزی ایجاد می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-002-02
+  requirement: FR-IAM-002
+  scenario_type: negative_or_boundary
+  scenario: مدیر کنفرانس A نمی‌تواند نقش کنفرانس B را تغییر دهد؛ عضویت بدون تغییر می‌ماند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-003-01
+  requirement: FR-IAM-003
+  scenario_type: normal
+  scenario: دبیر محور مجاز فهرست آثار محور خود را دریافت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-IAM-003-02
+  requirement: FR-IAM-003
+  scenario_type: negative_or_boundary
+  scenario: با تغییر مستقیم شناسه اثر به محور یا کنفرانس غیرمجاز، درخواست رد می‌شود و داده‌ای افشا نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-001-01
+  requirement: FR-SUB-001
+  scenario_type: normal
+  scenario: ارسال کامل در پنجره باز شناسه اثر و نسخه اول ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-001-02
+  requirement: FR-SUB-001
+  scenario_type: negative_or_boundary
+  scenario: با نبود نویسنده مسئول، فایل نامعتبر یا پایان مهلت، اثر ثبت‌شده جدید ایجاد نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-002-01
+  requirement: FR-SUB-002
+  scenario_type: normal
+  scenario: نویسنده مسئول فایل اصلاح‌شده را ثبت می‌کند؛ نسخه قبلی حفظ می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-002-02
+  requirement: FR-SUB-002
+  scenario_type: negative_or_boundary
+  scenario: نویسنده غیرمسئول یا درخواست خارج از پنجره نمی‌تواند نسخه را تغییر دهد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-003-01
+  requirement: FR-SUB-003
+  scenario_type: normal
+  scenario: نویسنده اثر خود را با وضعیت در داوری مشاهده می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-003-02
+  requirement: FR-SUB-003
+  scenario_type: negative_or_boundary
+  scenario: نویسنده دیگر یا درخواست نتیجه داخلی، اطلاعات ممنوع را نمی‌بیند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-004-01
+  requirement: FR-SUB-004
+  scenario_type: normal
+  scenario: دبیر محور اثر کامل را واجد تخصیص می‌کند؛ وضعیت به غربال‌شده تغییر می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-004-02
+  requirement: FR-SUB-004
+  scenario_type: negative_or_boundary
+  scenario: اثر رد اولیه یا غربال‌نشده برای تخصیص داور واجد شرایط نیست.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-005-01
+  requirement: FR-SUB-005
+  scenario_type: normal
+  scenario: انصراف اثر در داوری، وضعیت انصراف و لغو تخصیص فعال را ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SUB-005-02
+  requirement: FR-SUB-005
+  scenario_type: negative_or_boundary
+  scenario: بعد از تصمیم، انصراف مستقیم انجام نمی‌شود؛ درخواست بررسی به دبیر ارجاع می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-001-01
+  requirement: FR-REV-001
+  scenario_type: normal
+  scenario: داور واجد شرایط با ظرفیت آزاد تخصیص فعال و دعوت دریافت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-001-02
+  requirement: FR-REV-001
+  scenario_type: negative_or_boundary
+  scenario: تخصیص تکراری، ظرفیت تکمیل یا اثر نامعتبر هیچ تخصیص فعال جدیدی ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-002-01
+  requirement: FR-REV-002
+  scenario_type: normal
+  scenario: در صورت نبود تعارض و تحقق سایر قیود، تخصیص مجاز است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-002-02
+  requirement: FR-REV-002
+  scenario_type: negative_or_boundary
+  scenario: تعارض فعال حتی با ظرفیت خالی تخصیص را رد می‌کند؛ علت برای نقش مجاز قابل مشاهده است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-003-01
+  requirement: FR-REV-003
+  scenario_type: normal
+  scenario: اظهار تعارض پس از داوری، تخصیص را معلق و شمار داوری معتبر را کم می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-003-02
+  requirement: FR-REV-003
+  scenario_type: negative_or_boundary
+  scenario: بدون رفع تعارض مستند، داوری معلق دوباره معتبر نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-004-01
+  requirement: FR-REV-004
+  scenario_type: normal
+  scenario: داور دعوت را می‌پذیرد و در پنجره باز به اثر مجاز دسترسی پیدا می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-004-02
+  requirement: FR-REV-004
+  scenario_type: negative_or_boundary
+  scenario: رد دعوت ظرفیت را آزاد می‌کند و دسترسی داوری را برقرار نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-005-01
+  requirement: FR-REV-005
+  scenario_type: normal
+  scenario: داور تخصیص‌یافته نسخه ناشناس و نویسنده نظر مجاز بدون هویت داور را می‌بیند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-005-02
+  requirement: FR-REV-005
+  scenario_type: negative_or_boundary
+  scenario: درخواست مستقیم فیلد هویت یا خروجی غیرمجاز رد می‌شود؛ فایل دارای هویت خوداظهاری برای بررسی علامت می‌خورد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-006-01
+  requirement: FR-REV-006
+  scenario_type: normal
+  scenario: داور با فرم کامل داوری معتبر ثبت می‌کند و تاریخ ثبت قابل پیگیری است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-006-02
+  requirement: FR-REV-006
+  scenario_type: negative_or_boundary
+  scenario: فرم ناقص، دعوت ردشده یا پنجره بسته داوری معتبر تولید نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-007-01
+  requirement: FR-REV-007
+  scenario_type: normal
+  scenario: دو داوری کامل و غیرمعلق، شمار معتبر دو را نشان می‌دهد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-007-02
+  requirement: FR-REV-007
+  scenario_type: negative_or_boundary
+  scenario: داوری معلق یا ناقص در شمار معتبر لحاظ نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-008-01
+  requirement: FR-REV-008
+  scenario_type: normal
+  scenario: نویسنده در پنجره پاسخ فعال پاسخ مرتبط ثبت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-008-02
+  requirement: FR-REV-008
+  scenario_type: negative_or_boundary
+  scenario: در صورت غیرفعال بودن مرحله، بسته بودن پنجره یا نظر منتشرنشده، پاسخ ثبت نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-009-01
+  requirement: FR-REV-009
+  scenario_type: normal
+  scenario: پیشنهاد برای اثر و داور واجد شرایط نشان داده می‌شود؛ هنوز تخصیص فعال ایجاد نشده است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-009-02
+  requirement: FR-REV-009
+  scenario_type: negative_or_boundary
+  scenario: داور دارای تعارض در پیشنهاد مجاز نیست؛ بدون تأیید دبیر هیچ تخصیصی ثبت نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-010-01
+  requirement: FR-REV-010
+  scenario_type: normal
+  scenario: داور ترجیح خود را برای اثر مجاز ثبت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REV-010-02
+  requirement: FR-REV-010
+  scenario_type: negative_or_boundary
+  scenario: ترجیح داور موجب دور زدن کنترل تعارض، ظرفیت یا محرمانگی نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-001-01
+  requirement: FR-DEC-001
+  scenario_type: normal
+  scenario: با حداقل دو داوری معتبر و سیاست پیش‌فرض، تصمیم داخلی ثبت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-001-02
+  requirement: FR-DEC-001
+  scenario_type: negative_or_boundary
+  scenario: با یک داوری معتبر یا نقش غیرمجاز، تصمیم عادی ثبت نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-002-01
+  requirement: FR-DEC-002
+  scenario_type: normal
+  scenario: پس از انتشار، نویسنده نتیجه را مشاهده می‌کند و اعلان در صف قرار می‌گیرد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-002-02
+  requirement: FR-DEC-002
+  scenario_type: negative_or_boundary
+  scenario: قبل از انتشار نتیجه پنهان است؛ تکرار تلاش اعلان تصمیم جدید ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-003-01
+  requirement: FR-DEC-003
+  scenario_type: normal
+  scenario: تغییر مجاز نسخه جدید، تاریخچه و اعلان تغییر ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-DEC-003-02
+  requirement: FR-DEC-003
+  scenario_type: negative_or_boundary
+  scenario: بدون علت یا نقش مجاز، تصمیم منتشرشده بدون تغییر می‌ماند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-PUB-001-01
+  requirement: FR-PUB-001
+  scenario_type: normal
+  scenario: نویسنده اثر پذیرفته فایل معتبر را ثبت می‌کند و تاریخچه حفظ می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-PUB-001-02
+  requirement: FR-PUB-001
+  scenario_type: negative_or_boundary
+  scenario: اثر ردشده یا پذیرش منتشرنشده نمی‌تواند نسخه نهایی ارسال کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-PUB-002-01
+  requirement: FR-PUB-002
+  scenario_type: normal
+  scenario: اثر واجد شرایط در فهرست صادرات و فایل خروجی درج می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-PUB-002-02
+  requirement: FR-PUB-002
+  scenario_type: negative_or_boundary
+  scenario: اثر فاقد رضایت یا نسخه نهایی از خروجی حذف و علت برای دبیر گزارش می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-001-01
+  requirement: FR-REG-001
+  scenario_type: normal
+  scenario: ثبت‌نام رایگان معتبر با ظرفیت آزاد تأیید می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-001-02
+  requirement: FR-REG-001
+  scenario_type: negative_or_boundary
+  scenario: ثبت‌نام فعال دوم یا ظرفیت تکمیل ثبت‌نام تأییدشده جدید ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-002-01
+  requirement: FR-REG-002
+  scenario_type: normal
+  scenario: ثبت‌نام پولی معتبر با ظرفیت قابل رزرو به حالت انتظار پرداخت می‌رود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-002-02
+  requirement: FR-REG-002
+  scenario_type: negative_or_boundary
+  scenario: تغییر مبلغ توسط مشتری یا رزرو ظرفیت نامعتبر موجب تأیید ثبت‌نام نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-003-01
+  requirement: FR-REG-003
+  scenario_type: normal
+  scenario: پاسخ موفق معتبر ثبت‌نام را تأیید و یک رسید ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-003-02
+  requirement: FR-REG-003
+  scenario_type: negative_or_boundary
+  scenario: پاسخ تکراری رسید جدید نمی‌سازد؛ مبلغ نادرست یا پاسخ نامعتبر تأیید ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-004-01
+  requirement: FR-REG-004
+  scenario_type: normal
+  scenario: لغو مجاز وضعیت لغوشده و برای پرداخت موفق درخواست بررسی ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-004-02
+  requirement: FR-REG-004
+  scenario_type: negative_or_boundary
+  scenario: لغو ثبت‌نام نباید تراکنش ثبت‌شده را حذف یا بازپرداخت خودکار ایجاد کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-005-01
+  requirement: FR-REG-005
+  scenario_type: normal
+  scenario: مدیر مالی مجموع پرداخت موفق را بدون دوباره‌شماری دریافت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-REG-005-02
+  requirement: FR-REG-005
+  scenario_type: negative_or_boundary
+  scenario: نقش غیرمالی یا مدیر مالی کنفرانس دیگر گزارش خصوصی را دریافت نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-001-01
+  requirement: FR-SCH-001
+  scenario_type: normal
+  scenario: دو نشست با پایان اول برابر آغاز دوم در یک محل پذیرفته می‌شوند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-001-02
+  requirement: FR-SCH-001
+  scenario_type: negative_or_boundary
+  scenario: دو نشست هم‌پوشان در یک محل ثبت نمی‌شوند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-002-01
+  requirement: FR-SCH-002
+  scenario_type: normal
+  scenario: اثر پذیرفته و ارائه‌دهنده آزاد به نشست تخصیص می‌یابند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-002-02
+  requirement: FR-SCH-002
+  scenario_type: negative_or_boundary
+  scenario: ارائه‌دهنده دارای ارائه هم‌زمان یا اثر ردشده به نشست تخصیص نمی‌یابد.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-003-01
+  requirement: FR-SCH-003
+  scenario_type: normal
+  scenario: با انتشار برنامه معتبر، بازدیدکننده نسخه عمومی را دریافت می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-SCH-003-02
+  requirement: FR-SCH-003
+  scenario_type: negative_or_boundary
+  scenario: پیش‌نویس و تغییر منتشرنشده در صفحه عمومی ظاهر نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-ATT-001-01
+  requirement: FR-ATT-001
+  scenario_type: normal
+  scenario: ورود ثبت‌نام تأییدشده ثبت و شناسه حضور نمایش داده می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-ATT-001-02
+  requirement: FR-ATT-001
+  scenario_type: negative_or_boundary
+  scenario: ورود تکراری همان رکورد را نشان می‌دهد؛ ثبت‌نام نامعتبر ورود ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-ATT-002-01
+  requirement: FR-ATT-002
+  scenario_type: normal
+  scenario: حضور معتبر یک گواهی قابل بازیابی ایجاد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-ATT-002-02
+  requirement: FR-ATT-002
+  scenario_type: negative_or_boundary
+  scenario: بدون حضور معتبر یا با درخواست تکراری، گواهی نامعتبر یا تکراری تولید نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-NTF-001-01
+  requirement: FR-NTF-001
+  scenario_type: normal
+  scenario: اعلان آزمایشی برای مخاطب مجاز ایجاد و وضعیت تحویل یا شکست ثبت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-NTF-001-02
+  requirement: FR-NTF-001
+  scenario_type: negative_or_boundary
+  scenario: خطای سرویس اعلان تصمیم را برنمی‌گرداند و پیام تکراری منطقی ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-AUD-001-01
+  requirement: FR-AUD-001
+  scenario_type: normal
+  scenario: تغییر نقش یا تصمیم یک رخداد با شناسه و زمان تولید می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-AUD-001-02
+  requirement: FR-AUD-001
+  scenario_type: negative_or_boundary
+  scenario: کاربر عادی امکان تغییر یا حذف رخداد ممیزی ندارد؛ متن مقاله و اسرار در رخداد ثبت نمی‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-AUD-002-01
+  requirement: FR-AUD-002
+  scenario_type: normal
+  scenario: صادرات مجاز داده محدود به کنفرانس جاری و فیلدهای مجاز است.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-AUD-002-02
+  requirement: FR-AUD-002
+  scenario_type: negative_or_boundary
+  scenario: صادرات غیرمجاز یا فیلدهای ممنوع رد یا حذف می‌شود و رویداد مربوط ثبت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-WKS-001-01
+  requirement: FR-WKS-001
+  scenario_type: normal
+  scenario: شرکت‌کننده واجد شرایط یک جایگاه کارگاه آزاد رزرو می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-FR-WKS-001-02
+  requirement: FR-WKS-001
+  scenario_type: negative_or_boundary
+  scenario: انتخاب تکراری یا کارگاه پر، رزرو اضافه ایجاد نمی‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-001-01
+  requirement: NFR-SEC-001
+  scenario_type: normal
+  scenario: تمام آزمون‌های منفی تعریف‌شده در ماتریس دسترسی بدون افشای داده پاس می‌شوند.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-001-02
+  requirement: NFR-SEC-001
+  scenario_type: negative_or_boundary
+  scenario: هر پاسخ دارای داده ممنوع شکست معیار است، حتی اگر UI آن را نمایش ندهد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-002-01
+  requirement: NFR-SEC-002
+  scenario_type: normal
+  scenario: بازبینی پیکربندی استقرار آزمایشی TLS و هش گذرواژه را نشان می‌دهد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-002-02
+  requirement: NFR-SEC-002
+  scenario_type: negative_or_boundary
+  scenario: وجود گذرواژه متنی یا ارسال اعتبارنامه روی HTTP غیرمحلی شکست معیار است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-003-01
+  requirement: NFR-SEC-003
+  scenario_type: normal
+  scenario: PDF مجاز در حد اندازه و با مجوز ثبت و دریافت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-SEC-003-02
+  requirement: NFR-SEC-003
+  scenario_type: negative_or_boundary
+  scenario: فایل غیر PDF، بزرگ‌تر از حد یا دریافت بدون مجوز رد می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-PER-001-01
+  requirement: NFR-PER-001
+  scenario_type: normal
+  scenario: آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-PER-001-02
+  requirement: NFR-PER-001
+  scenario_type: negative_or_boundary
+  scenario: عبور از هر آستانه یا نبود ثبت محیط به معنی عدم احراز معیار است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-REL-001-01
+  requirement: NFR-REL-001
+  scenario_type: normal
+  scenario: در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-REL-001-02
+  requirement: NFR-REL-001
+  scenario_type: negative_or_boundary
+  scenario: هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-REL-002-01
+  requirement: NFR-REL-002
+  scenario_type: normal
+  scenario: بازیابی داده مصنوعی و زمان‌سنجی در محیط ثبت‌شده به هر دو هدف می‌رسد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-REL-002-02
+  requirement: NFR-REL-002
+  scenario_type: negative_or_boundary
+  scenario: عدم امکان بازیابی داده یا عبور از یکی از اهداف، عدم احراز است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-USA-001-01
+  requirement: NFR-USA-001
+  scenario_type: normal
+  scenario: ثبت مشاهده و نتیجه هر وظیفه نشان می‌دهد حداقل ۸۰ درصد کل وظایف موفق بوده‌اند.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-USA-001-02
+  requirement: NFR-USA-001
+  scenario_type: negative_or_boundary
+  scenario: بدون مشارکت انسانی یا با موفقیت کمتر از آستانه، معیار احراز نشده است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-LOC-001-01
+  requirement: NFR-LOC-001
+  scenario_type: normal
+  scenario: در هر دو زبان، ارسال، ثبت‌نام و مشاهده برنامه بدون بریدگی و با زمان صحیح قابل انجام است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-LOC-001-02
+  requirement: NFR-LOC-001
+  scenario_type: negative_or_boundary
+  scenario: چیدمان معکوس غلط، زمان نادرست یا متن ترجمه‌نشده در مسیرهای منتخب شکست معیار است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-ACC-001-01
+  requirement: NFR-ACC-001
+  scenario_type: normal
+  scenario: آزمون دستی صفحه‌کلید و بررسی برچسب‌ها در فرم‌های منتخب انجام و موارد تعریف‌شده پاس می‌شوند.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-ACC-001-02
+  requirement: NFR-ACC-001
+  scenario_type: negative_or_boundary
+  scenario: تله تمرکز یا فیلد بدون نام قابل دسترس موجب شکست معیار است.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-MNT-001-01
+  requirement: NFR-MNT-001
+  scenario_type: normal
+  scenario: بررسی مخزن برای همه Mustهای پیاده‌شده پیوند معتبر و نتیجه آزمون/بازبینی دارد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-MNT-001-02
+  requirement: NFR-MNT-001
+  scenario_type: negative_or_boundary
+  scenario: نیازمندی پیاده‌شده بدون پیوند معتبر یا ادعای پاس بدون نتیجه ثبت‌شده معیار را رد می‌کند.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-PRI-001-01
+  requirement: NFR-PRI-001
+  scenario_type: normal
+  scenario: بازبینی مجموعه داده و لاگ‌های نمونه فقط داده ساختگی و بدون اسرار را نشان می‌دهد.
+  status: not_executed
+  test_case_id: null
+- id: AC-NFR-PRI-001-02
+  requirement: NFR-PRI-001
+  scenario_type: negative_or_boundary
+  scenario: کشف داده شخصی واقعی یا اعتبارنامه محرمانه بدون مجوز، شکست و توقف انتشار است.
+  status: not_executed
+  test_case_id: null

@@ -1,0 +1,91 @@
+- id: STK-001
+  stakeholder: برگزارکننده
+  need: ایجاد و مدیریت مستقل چند کنفرانس بدون اختلاط داده
+  rationale: کاهش کار دستی و خطای پیکربندی
+  success_indicator: انتشار رویداد با سیاست و مهلت معتبر
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-002
+  stakeholder: نویسنده مسئول
+  need: ارسال، اصلاح و پیگیری شفاف اثر
+  rationale: کاهش ابهام و مراجعات
+  success_indicator: ارسال شناسه‌دار، وضعیت مجاز و نتیجه اعلان‌شده
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-003
+  stakeholder: دبیر علمی
+  need: داوری منصفانه و قابل حسابرسی
+  rationale: جلوگیری از جانبداری و تصمیم فاقد شاهد
+  success_indicator: تخصیص فاقد تعارض، محرمانگی، حداقل داوری معتبر
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-004
+  stakeholder: داور
+  need: دسترسی فقط به آثار مجاز و مدیریت حجم کار
+  rationale: کاهش فشار و حفاظت محرمانگی
+  success_indicator: داوری ثبت‌شده در زمان مجاز و محدودیت ظرفیت
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-005
+  stakeholder: دبیر محور
+  need: پایش پیشرفت آثار محور و رفع کمبود داوری
+  rationale: هماهنگی علمی بدون دسترسی اضافه
+  success_indicator: فهرست تخصیص و وضعیت در محدوده محور
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-006
+  stakeholder: شرکت‌کننده
+  need: ثبت‌نام و پرداخت شفاف
+  rationale: اطمینان از حضور و مبلغ
+  success_indicator: ثبت‌نام یکتا و رسید معتبر
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-007
+  stakeholder: مدیر مالی
+  need: تطبیق پرداخت‌ها و مدیریت استثنا
+  rationale: جلوگیری از شمارش و دریافت مضاعف
+  success_indicator: گزارش وضعیت و شناسه مرجع تراکنش
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-008
+  stakeholder: برگزارکننده
+  need: برنامه علمی قابل اتکا و بدون تداخل
+  rationale: کاهش اختلال اجرایی
+  success_indicator: برنامه منتشرشده و کنترل هم‌پوشانی
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-009
+  stakeholder: مسئول پذیرش
+  need: ثبت حضور و گواهی قابل اعتماد
+  rationale: جلوگیری از گواهی اشتباه
+  success_indicator: ورود یکتا و گواهی واجد شرایط
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-010
+  stakeholder: ناشر/دبیر علمی
+  need: دریافت آثار نهایی واجد شرایط
+  rationale: انتشار فقط آثار مجاز
+  success_indicator: صادرات کنترل‌شده با رضایت نشر
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-011
+  stakeholder: مدیر سامانه
+  need: پایداری، محرمانگی و ممیزی عملیات
+  rationale: حفاظت داده و قابلیت پیگیری
+  success_indicator: کنترل دسترسی، ثبت رخداد و بازیابی
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-012
+  stakeholder: استاد و تیم پروژه
+  need: فرایند مهندسی قابل تکرار و قابل ارزیابی
+  rationale: هدف آموزشی پایلوت
+  success_indicator: اسناد قابل ردیابی و ارزیابی روش AI
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed
+- id: STK-013
+  stakeholder: بازدیدکننده
+  need: دسترسی به اطلاعات عمومی قابل فهم
+  rationale: کاهش سردرگمی
+  success_indicator: فراخوان، برنامه و اطلاعات رویداد در وب عمومی
+  origin: فرضیه تحلیلی از شرح پروژه و تحلیل دامنه؛ بدون مصاحبه
+  status: proposed

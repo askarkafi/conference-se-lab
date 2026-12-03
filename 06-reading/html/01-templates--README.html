@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>راهنمای قالب‌های استاندارد</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>راهنمای قالب‌های استاندارد</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> راهنما</p>
+<p>قالب مستقل ۱۷ مصنوع DA و RE در این پوشه است. بخش‌های خالی عمدی هستند؛ نمونه‌های تکمیل‌شده در 03-domain و 04-requirements قرار دارند. برای مصنوعات داده‌ای، ساختار واقعی YAML و CSV در مطالعه موردی به عنوان نمونه ماشینی استفاده شود.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>کد</th>
+<th>مصنوع</th>
+<th>معیار اصلی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-01</td>
+<td>گزارش تحقیقات دامنه</td>
+<td>منشأ هر یافته و حدود بررسی روشن باشد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-02</td>
+<td>تحلیل محصول مرجع</td>
+<td>هر قابلیت دارای منبع و وضعیت شواهد؛ نه رتبه‌بندی ساختگی</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-03</td>
+<td>کاتالوگ قابلیت‌های دامنه</td>
+<td>بدون تکرار معنایی؛ قابلیت با نیازمندی اشتباه نشود</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-04</td>
+<td>ماتریس تطبیقی امکانات</td>
+<td>نامشخص از عدم پشتیبانی تفکیک شود</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-05</td>
+<td>واژه‌نامه دامنه</td>
+<td>یک معنا برای هر اصطلاح، واژه‌های متعارض حل شوند</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-06</td>
+<td>مدل مفهومی دامنه</td>
+<td>بدون جزئیات DB؛ کاردینالیتی و فرضیات توضیح داده شوند</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-07</td>
+<td>کاتالوگ فرایندها</td>
+<td>سناریوی خطا و بازگشت وجود داشته باشد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DA-08</td>
+<td>کاتالوگ قواعد کسب‌وکار</td>
+<td>قاعده مشاهده‌شده با سیاست پیشنهادی اشتباه نشود</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-01</td>
+<td>چشم‌انداز و محدوده</td>
+<td>مرز محصول و پایلوت روشن باشد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-02</td>
+<td>تحلیل ذی‌نفعان</td>
+<td>تفکیک نقش، شخص واقعی و فرضیه</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-03</td>
+<td>سوابق استخراج نیازمندی</td>
+<td>مصاحبه ساختگی ممنوع؛ موارد باز ثبت شوند</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-04</td>
+<td>مشخصات نیاز ذی‌نفعان</td>
+<td>نیاز مستقل از راه‌حل، منشأ روشن</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-05</td>
+<td>مشخصات نیازمندی نرم‌افزار SRS</td>
+<td>اتمی، قابل آزمون، بدون تعارض، نسخه‌پذیر</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-06</td>
+<td>مدل‌های نیازمندی</td>
+<td>رفتار و مرزها با SRS هم‌راستا</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-07</td>
+<td>معیارهای پذیرش و سناریوها</td>
+<td>نتیجه قابل مشاهده؛ هیچ آزمون اجراشده ادعا نشود</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-08</td>
+<td>ماتریس ردیابی</td>
+<td>تمام پیوندها معتبر و شکاف‌های آینده مشخص</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RE-09</td>
+<td>گزارش اعتبارسنجی</td>
+<td>بررسی ساختاری از تأیید ذی‌نفع متمایز</td>
+</tr>
+</tbody>
+</table></div>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

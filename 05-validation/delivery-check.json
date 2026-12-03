@@ -1,0 +1,19 @@
+{
+  "word_volumes": 6,
+  "pdf_volumes": 6,
+  "pdf_pages": {
+    "01-guide": 9,
+    "02-templates": 19,
+    "03-governance": 4,
+    "04-domain": 37,
+    "05-requirements": 25,
+    "06-evaluation": 2
+  },
+  "total_pdf_pages": 96,
+  "html_documents": 58,
+  "local_html_links": "PASS",
+  "matrix_evidence_consistency": "PASS",
+  "traceability_check": "PASS",
+  "rendered_page_text_bounds": "PASS",
+  "note_fa": "رندر در LibreOffice انجام شد؛ چیدمان در نسخه‌های دیگر Word ممکن است اندکی متفاوت باشد. این کنترل‌ها معادل تأیید انسانی نیازمندی یا آزمون محصول نیستند."
+}

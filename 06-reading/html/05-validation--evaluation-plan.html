@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طرح ارزیابی نقش هوش مصنوعی در مطالعه موردی</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>طرح ارزیابی نقش هوش مصنوعی در مطالعه موردی</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>سؤال‌های پژوهش پیشنهادی</h2>
+<p>RQ1: AI چه اثری بر زمان استخراج قابلیت‌های مستند دارد؟ RQ2: چه میزان صحت و پوشش به نسبت خط مبنای انسانی دارد؟ RQ3: چه خطاهای معنایی و ردیابی ایجاد می‌کند؟</p>
+<h2>طراحی آزمایش</h2>
+<p>یک زیرمجموعه ثابت از دو محصول (ConfTool و CMT یا Indico) با صفحات ثابت و شناسه شواهد انتخاب شود. دو مسیر: تحلیل دستی و تحلیل با AI. معیار مرجع مستقل با بازبینی حداقل دو نفر و حل اختلاف ساخته شود. ترتیب انجام تصادفی/متوازن شود تا اثر یادگیری کم شود؛ اگر تیم کوچک است مطالعه اکتشافی و محدودیت نمونه گزارش شود. زمان تحقیق، تولید و بازبینی جدا ثبت شود. ابزار، مدل، نسخه منابع، دستور و اصلاحات ثبت شوند؛ محرمانگی رعایت شود.</p>
+<h2>معیارها</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>معیار</th>
+<th>تعریف عملیاتی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دقت</td>
+<td>TP/(TP+FP)؛ ادعای قابلیت صحیح در برابر ادعای غلط</td>
+</tr>
+<tr>
+<td>بازخوانی</td>
+<td>TP/(TP+FN)؛ نسبت قابلیت‌های مرجع کشف‌شده</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">F1</td>
+<td>میانگین هارمونیک دقت و بازخوانی؛ اگر مخرج صفر، N/A</td>
+</tr>
+<tr>
+<td>ادعای بدون پشتوانه</td>
+<td>ادعای بدون شاهد معتبر / کل ادعاهای بررسی‌شده</td>
+</tr>
+<tr>
+<td>زمان کل</td>
+<td>زمان تحقیق + تولید + بازبینی + اصلاح</td>
+</tr>
+<tr>
+<td>نرخ اصلاح</td>
+<td>موارد نیازمند اصلاح معنایی / موارد بازبینی‌شده</td>
+</tr>
+<tr>
+<td>پوشش ردیابی</td>
+<td>نیازمندی دارای منشأ و پذیرش / کل نیازمندی‌ها</td>
+</tr>
+<tr>
+<td>توافق داوران</td>
+<td>درصد توافق و در صورت مناسب بودن Cohen’s kappa</td>
+</tr>
+</tbody>
+</table></div>
+<h2>وضعیت و محدودیت</h2>
+<p>هنوز آزمایش مقایسه‌ای یا زمان‌سنجی انجام نشده؛ هیچ عدد عملکرد AI گزارش نمی‌شود. کنترل ماشینی بسته فقط اعتبار شناسه و پیوند را نشان می‌دهد. برای این پروژه تک‌موردی نمی‌توان نتیجه را به تمام پروژه‌ها تعمیم داد. فایل <code>evaluation-log.csv</code> قالب گردآوری داده واقعی است.</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

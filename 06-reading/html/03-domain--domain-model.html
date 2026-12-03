@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DA-06 | مدل مفهومی دامنه</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>DA-06 | مدل مفهومی دامنه</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>دید مفهومی</h2>
+<p>این مدل تصمیم پیشنهادی برای پایلوت است، نه مدل داده استخراج‌شده از کد محصولات. نوع داده و معماری هنوز تعیین نشده. هر ارتباط از سمت چپ به راست خوانده می‌شود؛ در مواردی که سمت چپ ۰..۱ است، موجودیت سمت راست می‌تواند بدون سمت چپ وجود داشته باشد.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>مفهوم A</th>
+<th>مفهوم B</th>
+<th>چندگانگی A → B</th>
+<th>معنا و قید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Organization</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>مالک کنفرانس؛ یک کنفرانس یک مالک</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Track</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 1..*</td>
+<td>هر اثر یک محور در پایلوت</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RoleMembership</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>نقش‌های محدود به رویداد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Person</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RoleMembership</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>یک نفر چند نقش</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Track</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>اثر متعلق به محور</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Authorship</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 1..*</td>
+<td>حداقل یک نویسنده</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Person</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Authorship</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>نویسنده ممکن است حساب نداشته باشد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">SubmissionVersion</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 1..*</td>
+<td>پس از ثبت اولیه؛ نسخه‌ها غیرقابل جایگزینی در تاریخچه</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Assignment</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>تخصیص به عضو داور</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">RoleMembership</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Assignment</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>داور همان کنفرانس</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Assignment</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Review</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..1</td>
+<td>یک ارزیابی جاری؛ تاریخچه اصلاح جدا</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conflict</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>تعارض نسبت به فرد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Person</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conflict</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>موضوع تعارض</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Decision</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>فقط یک تصمیم جاری؛ تاریخچه حفظ</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Session</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>بازه و محل</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Session</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Presentation</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>زمان ارائه درون نشست</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submission</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Presentation</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0..1 → 0..*</td>
+<td>ارائه مدعو بدون اثر ممکن؛ هر ارائه حداکثر یک اثر</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Registration</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>ثبت حضور بالقوه</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Person</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Registration</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>حداکثر یک ثبت‌نام فعال در هر کنفرانس</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Registration</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Payment</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>امکان تلاش مجدد</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Registration</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">CheckIn</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..1</td>
+<td>ثبت ورود اصلی</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Registration</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Certificate</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>صدور مجدد با تاریخچه</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Policy</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 1..*</td>
+<td>نسخه سیاست</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Conference</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">AuditEvent</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">1 → 0..*</td>
+<td>ممیزی رویداد</td>
+</tr>
+</tbody>
+</table></div>
+<h2>ناوردایی‌ها</h2>
+<p>هر اثر دقیقاً به یک کنفرانس از طریق محور تعلق دارد. عضویت نقش و تخصیص نباید از مرز رویداد عبور کند. هر تخصیص فعال برای زوج اثر/داور یکتاست. تعارض فعال تخصیص جدید را منع می‌کند و تعارض کشف‌شده پس از تخصیص نیازمند تعلیق و بررسی است. هر تصمیم جاری فقط یکی است؛ تاریخچه حفظ می‌شود. پرداخت موفق با شناسه مرجع یکتا ثبت می‌شود. جلسه و ارائه باید در بازه معتبر باشند. گواهی از حضور یا سیاست مصوب مشتق می‌شود.</p>
+<h2>نمایش مدل</h2>
+<p>فایل <code>domain-model.mmd</code> نمای اصلی روابط را در Mermaid ارائه می‌دهد. قیود پیچیده در جدول و DA-08 معتبرند؛ دیاگرام جایگزین آن‌ها نیست.</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

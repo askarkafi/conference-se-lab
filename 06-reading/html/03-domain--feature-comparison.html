@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DA-04 | راهنمای ماتریس تطبیقی</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>DA-04 | راهنمای ماتریس تطبیقی</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> ماتریس پژوهشی اولیه</p>
+<p>ماتریس CSV شامل 71 ردیف قابلیت و 15 ستون محصول است. D = مستند، U = نامشخص، N = عدم پشتیبانی صریح. برای هر D یا N، evidence.csv منبع را ارائه می‌کند. تعداد D فقط شاخص پوشش شواهد این بررسی است؛ نه رتبه‌بندی یا امتیاز جامعیت محصول. به دلیل تفاوت نسخه و عمق منابع، از مجموع ستون‌ها برای انتخاب «بهترین» استفاده نشود.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>محصول</th>
+<th dir="ltr" style="text-align:right;unicode-bidi:isolate">D</th>
+<th dir="ltr" style="text-align:right;unicode-bidi:isolate">N</th>
+<th dir="ltr" style="text-align:right;unicode-bidi:isolate">U</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">ConfTool Pro</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">32</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">39</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">EasyChair</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">10</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">61</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Indico</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">14</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">57</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">OpenReview</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">21</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">50</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Ex Ordo</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">13</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">58</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Microsoft CMT</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">16</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">2</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">53</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Oxford Abstracts</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">12</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">59</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Fourwaves</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">20</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">51</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">EDAS</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">20</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">51</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">OpenConf</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">12</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">59</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Cvent</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">7</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">64</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Whova</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">9</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">62</td>
+</tr>
+<tr>
+<td>همایش‌نگار</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">18</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">53</td>
+</tr>
+<tr>
+<td>یکتاوب</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">9</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">62</td>
+</tr>
+<tr>
+<td>یوکانف</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">11</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">0</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">60</td>
+</tr>
+</tbody>
+</table></div>
+<p>برای افزودن محصول، ابتدا پروفایل DA-02 و شواهد را اضافه کنید، سپس ماتریس را بازتولید کنید. U نیازمند بررسی بیشتر است، نه لزوماً فقدان قابلیت. CMT تنها دو عدم پشتیبانی صریح مرتبط با حوزه مالی/اسکان دارد [CM1].</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE-08 | راهنمای ماتریس ردیابی</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>RE-08 | راهنمای ماتریس ردیابی</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<p>ماتریس <code>traceability.csv</code> شامل 104 ردیف، یک ردیف برای هر رابطه نیازمندی و معیار پذیرش است. ستون‌های طراحی، کد و آزمون عمداً خالی‌اند؛ مرحله بعد آن‌ها را تکمیل می‌کند. نیازهای فرایندی به محصول تحمیل نمی‌شوند: STK-012 به سند مادر، حاکمیت و گزارش ارزیابی پیوند دارد. قابلیت‌های دامنه ممکن است به نیازمندی تبدیل نشده باشند؛ پوشش صددرصد بازار هدف نیست. نیازهای فاقد نمونه بازار (امنیت یا کیفیت) می‌توانند بدون FEAT و با منشأ ذی‌نفع/قاعده ثبت شوند.</p>
+<h2>نمونه مسیر ردیابی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>نوع</th>
+<th>شناسه</th>
+<th>معنا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نیاز</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">STK-003</td>
+<td>داوری منصفانه</td>
+</tr>
+<tr>
+<td>قابلیت</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FEAT-030</td>
+<td>مدیریت تعارض</td>
+</tr>
+<tr>
+<td>قاعده</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">BR-008</td>
+<td>منع تخصیص دارای تعارض فعال</td>
+</tr>
+<tr>
+<td>نیازمندی</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-REV-002</td>
+<td>کنترل پیش از تخصیص</td>
+</tr>
+<tr>
+<td>پذیرش</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">AC-FR-REV-002-02</td>
+<td>عدم ایجاد تخصیص در صورت تعارض</td>
+</tr>
+<tr>
+<td>طراحی/کد/تست</td>
+<td>هنوز ایجاد نشده</td>
+<td>ارتباط در آینده ثبت می‌شود</td>
+</tr>
+</tbody>
+</table></div>
+<h2>مدیریت تغییر</h2>
+<p>تغییر BR-008، نیازمندی‌های دارای پیوند، معیارهای پذیرش، مدل حالت تخصیص و دسترسی را در معرض اثر قرار می‌دهد. جست‌وجوی ماشینی فقط نامزدهای اثر را نشان می‌دهد؛ مهندس باید آثار معنایی خارج از پیوندها را نیز بررسی کند.</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

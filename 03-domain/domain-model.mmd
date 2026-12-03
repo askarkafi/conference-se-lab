@@ -1,0 +1,25 @@
+erDiagram
+    ORGANIZATION ||--o{ CONFERENCE : relates
+    CONFERENCE ||--|{ TRACK : relates
+    CONFERENCE ||--o{ ROLEMEMBERSHIP : relates
+    PERSON ||--o{ ROLEMEMBERSHIP : relates
+    TRACK ||--o{ SUBMISSION : relates
+    SUBMISSION ||--|{ AUTHORSHIP : relates
+    PERSON ||--o{ AUTHORSHIP : relates
+    SUBMISSION ||--|{ SUBMISSIONVERSION : relates
+    SUBMISSION ||--o{ ASSIGNMENT : relates
+    ROLEMEMBERSHIP ||--o{ ASSIGNMENT : relates
+    ASSIGNMENT ||--o| REVIEW : relates
+    SUBMISSION ||--o{ CONFLICT : relates
+    PERSON ||--o{ CONFLICT : relates
+    SUBMISSION ||--o{ DECISION : relates
+    CONFERENCE ||--o{ SESSION : relates
+    SESSION ||--o{ PRESENTATION : relates
+    SUBMISSION o|--o{ PRESENTATION : relates
+    CONFERENCE ||--o{ REGISTRATION : relates
+    PERSON ||--o{ REGISTRATION : relates
+    REGISTRATION ||--o{ PAYMENT : relates
+    REGISTRATION ||--o| CHECKIN : relates
+    REGISTRATION ||--o{ CERTIFICATE : relates
+    CONFERENCE ||--|{ POLICY : relates
+    CONFERENCE ||--o{ AUDITEVENT : relates

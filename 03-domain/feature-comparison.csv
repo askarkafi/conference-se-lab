@@ -1,0 +1,72 @@
+﻿شناسه,حوزه,قابلیت,CT,EC,IN,OR,EX,CM,OX,FW,ED,OC,CV,WH,HN,YK,UC
+FEAT-001,D01,ساخت رویداد,U,U,D,U,U,U,U,U,U,U,U,U,U,U,D
+FEAT-002,D01,محور علمی,D,U,U,D,U,U,U,D,D,U,U,U,U,U,U
+FEAT-003,D01,پیکربندی مراحل,D,U,U,D,D,D,U,U,U,U,U,U,U,U,U
+FEAT-004,D01,ساختار سلسله‌مراتبی رویداد,U,U,D,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-005,D02,حساب یکپارچه,D,U,U,U,D,U,U,U,U,U,U,U,U,U,U
+FEAT-006,D02,نقش‌های علمی,D,U,U,D,U,D,U,U,U,U,U,U,U,U,U
+FEAT-007,D02,محدودیت مشاهده محتوا,D,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-008,D03,وب‌سایت رویداد,U,U,U,U,U,U,U,D,U,U,D,U,D,D,D
+FEAT-009,D03,ویرایش صفحات,U,U,U,U,U,U,U,U,U,U,U,U,U,D,U
+FEAT-010,D04,فراخوان آثار,U,D,D,U,U,U,U,U,D,U,D,U,U,U,U
+FEAT-011,D04,مهلت ارسال,U,U,U,D,U,D,U,D,U,U,U,U,U,U,U
+FEAT-012,D05,ارسال چکیده,D,D,D,U,D,D,D,D,D,D,D,U,D,U,D
+FEAT-013,D05,ارسال فایل مقاله,D,D,U,U,D,D,U,D,D,D,U,U,D,U,D
+FEAT-014,D05,چند نویسنده,U,U,U,U,U,U,U,D,U,U,U,U,D,U,U
+FEAT-015,D05,فرم قابل تنظیم,U,U,U,U,U,D,U,D,U,D,U,U,U,U,U
+FEAT-016,D05,ویرایش ارسال,D,U,U,U,U,U,U,D,U,U,U,U,D,U,U
+FEAT-017,D05,پیگیری وضعیت,U,U,U,U,U,U,U,D,U,U,U,U,D,U,U
+FEAT-018,D05,انصراف اثر,U,U,U,D,U,U,U,U,D,U,U,U,U,U,U
+FEAT-019,D05,کنترل قالب فایل,U,U,U,U,U,U,U,U,D,U,U,U,U,U,U
+FEAT-020,D05,نسخه نهایی,D,U,U,D,U,D,U,U,D,U,U,U,U,U,U
+FEAT-021,D05,کنترل مشابهت,U,U,U,U,U,U,U,U,D,U,U,U,U,U,U
+FEAT-022,D06,مدیریت کمیته,D,D,U,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-023,D06,دعوت داور,D,U,U,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-024,D06,سرداور,D,U,U,D,U,U,U,U,D,U,U,U,D,U,U
+FEAT-025,D07,تخصیص دستی,U,U,U,D,U,U,U,D,U,U,U,U,U,U,U
+FEAT-026,D07,تخصیص خودکار,D,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-027,D07,اعلام ترجیح داور,D,D,U,D,U,U,U,U,U,D,U,U,U,U,U
+FEAT-028,D07,محدودیت بار داوری,D,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-029,D07,امتیاز تناسب,U,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-030,D08,تعارض منافع فردی,D,U,U,D,U,D,U,U,U,U,U,U,U,U,U
+FEAT-031,D08,تعارض وابستگی,U,U,U,U,U,D,U,U,U,U,U,U,U,U,U
+FEAT-032,D08,سیاست تعارض قابل تنظیم,D,U,U,D,U,D,U,U,U,U,U,U,U,U,U
+FEAT-033,D09,فرم داوری,D,U,U,U,U,D,U,U,U,D,U,U,D,U,U
+FEAT-034,D09,داوری الکترونیکی,D,D,D,U,D,D,D,D,D,D,U,U,D,D,D
+FEAT-035,D09,داوری ناشناس,D,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-036,D09,داوری چندسطحی,D,U,U,U,U,U,U,U,D,U,U,U,D,U,U
+FEAT-037,D09,بحث کمیته,D,U,U,U,U,D,U,U,U,D,U,U,U,U,U
+FEAT-038,D09,پاسخ نویسنده,D,U,U,D,U,U,U,U,U,D,U,U,U,U,U
+FEAT-039,D09,بازنگری داوری,U,U,U,D,U,U,U,U,U,U,U,U,U,U,U
+FEAT-040,D09,پذیرش دعوت داوری,U,U,U,U,U,U,U,U,U,U,U,U,D,U,U
+FEAT-041,D10,تصمیم علمی,D,U,U,D,D,D,D,D,D,D,U,U,U,U,U
+FEAT-042,D10,اعلان نتیجه,D,U,U,D,U,D,U,D,D,D,U,U,U,U,U
+FEAT-043,D10,جداسازی زمان تصمیم و اعلان,U,U,U,D,U,U,U,U,D,U,U,U,U,U,U
+FEAT-044,D11,ثبت‌نام شرکت‌کننده,D,D,D,U,D,U,D,D,D,U,D,U,D,D,D
+FEAT-045,D11,فرم ثبت‌نام قابل تنظیم,D,U,D,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-046,D11,تخفیف ثبت‌نام,D,U,U,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-047,D12,پرداخت آنلاین,U,D,D,U,D,N,U,D,U,U,U,U,D,D,D
+FEAT-048,D12,رسید پرداخت,U,U,U,U,D,U,U,U,U,U,U,U,U,U,U
+FEAT-049,D13,برنامه علمی,D,D,D,U,D,U,D,D,D,U,D,D,U,U,U
+FEAT-050,D13,انتساب اثر به جلسه,U,U,D,U,U,U,D,U,D,U,U,U,U,U,U
+FEAT-051,D13,رزرو اتاق,U,U,D,U,U,U,U,U,U,U,U,U,U,U,U
+FEAT-052,D13,خروجی برنامه,D,U,U,U,U,U,D,U,U,U,U,U,U,U,U
+FEAT-053,D14,ثبت‌نام کارگاه,U,U,U,U,U,U,U,U,U,U,U,U,D,D,U
+FEAT-054,D14,سخنران و ارائه‌دهنده,U,U,U,U,U,U,U,D,U,U,U,D,U,U,U
+FEAT-055,D15,کارت ورود,U,U,D,U,U,U,U,U,D,U,U,D,D,D,U
+FEAT-056,D15,پذیرش حضوری,U,U,U,U,U,U,U,U,U,U,D,D,D,U,U
+FEAT-057,D15,اسکان,U,U,U,U,U,N,U,U,U,U,U,U,D,D,U
+FEAT-058,D16,پخش مجازی و ترکیبی,U,U,U,U,D,U,U,U,U,U,D,D,U,U,U
+FEAT-059,D16,اتصال ویدئوکنفرانس,U,U,D,U,U,U,D,U,U,U,U,U,U,U,U
+FEAT-060,D17,پیام‌رسانی,U,U,U,U,U,U,U,U,U,U,U,D,D,U,U
+FEAT-061,D17,شبکه‌سازی,U,U,U,U,U,U,U,U,U,U,U,D,U,U,U
+FEAT-062,D17,برنامه شخصی,U,U,U,U,U,U,U,U,U,U,U,D,U,U,U
+FEAT-063,D17,اطلاع‌رسانی جمعی,D,U,U,U,U,D,U,U,U,U,U,D,U,D,U
+FEAT-064,D18,کتابچه چکیده,U,U,U,U,D,U,D,D,U,U,U,U,U,U,U
+FEAT-065,D18,مجموعه مقالات,U,D,U,U,D,U,U,U,D,D,U,U,U,U,U
+FEAT-066,D18,گواهی,U,U,U,U,U,U,U,U,U,U,U,U,U,U,D
+FEAT-067,D18,حقوق انتشار,U,U,U,U,U,U,U,U,D,U,U,U,U,U,U
+FEAT-068,D19,گزارش نهایی,U,U,U,U,U,U,D,D,U,U,U,U,U,U,D
+FEAT-069,D19,صادرات داده,D,U,U,U,U,U,D,D,U,U,U,U,U,U,U
+FEAT-070,D20,اتصال خدمات بیرونی,U,U,D,U,U,U,D,U,U,U,U,U,U,U,D
+FEAT-071,D20,افزونه‌های محصول,U,U,U,U,U,U,U,U,U,D,U,U,U,U,D

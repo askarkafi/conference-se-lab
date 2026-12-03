@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE-06 | مدل‌های نیازمندی و موارد کاربرد</title><style>*{box-sizing:border-box}html{direction:rtl}body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9;color:#192c3c;background:#eef2f5;margin:0}main{max-width:1100px;margin:24px auto;padding:38px 46px;background:#fff;box-shadow:0 2px 12px #132b4412}header{border-bottom:3px solid #247b7a;display:flex;justify-content:space-between;color:#52687a;font-size:12px;padding-bottom:10px;margin-bottom:20px}h1{font-size:27px;line-height:1.6;color:#173b51;margin:18px 0}h2{font-size:21px;color:#173b51;border-bottom:1px solid #d5e2e7;padding-bottom:5px;margin-top:30px}h3{font-size:17px;color:#247b7a;margin-top:24px}p{margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;table-layout:auto;direction:rtl}th,td{text-align:right;vertical-align:top;padding:7px 9px;border:1px solid #cedce3;overflow-wrap:anywhere}th{background:#173b51;color:#fff}tbody tr:nth-child(even){background:#f2f7f8}a{color:#176d72;text-decoration:none}a:hover{text-decoration:underline}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px;background:#f1f5f6}pre{padding:12px;text-align:left;white-space:pre-wrap}ul,ol{padding-right:27px}small{color:#52687a}footer{border-top:1px solid #cedce3;margin-top:35px;padding-top:10px;font-size:12px;color:#52687a}.nav{display:flex;justify-content:space-between}.meta{color:#52687a}.tablewrap{overflow-x:auto}.index a{display:block;padding:4px 0}.latin{direction:ltr;unicode-bidi:isolate;display:inline}.diagram img{width:100%;height:auto}.doc-start{break-before:page}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0;max-width:none;box-shadow:none}header,.nav{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}a{color:#176d72}table{font-size:9pt}@page{size:A4;margin:18mm}}</style></head><body><main><header><span>مطالعه موردی مهندسی نرم‌افزار</span><span>نسخه ۰٫۱ | ۱۴۰۵/۰۹/۰۸</span></header><nav class="nav"><a href="../index.html">فهرست اسناد</a><small>نسخه خواندنی فارسی</small></nav><h1>RE-06 | مدل‌های نیازمندی و موارد کاربرد</h1>
+<p><strong>نسخه:</strong> 0.1 | <strong>تاریخ:</strong> ۱۴۰۵/۰۹/۰۸ (2026-11-29) | <strong>وضعیت:</strong> پیش‌نویس آموزشی — نیازمند بازبینی انسانی</p>
+<h2>۱. زمینه سامانه</h2>
+<p>سامانه مرز کنترل دسترسی، داده، گردش علمی و حضور است. شبیه‌ساز پرداخت و اعلان و ناشر بیرون مرز هستند. نقش‌ها در جدول ذی‌نفعان آمده‌اند. نمودارهای متنی ضمیمه، طرح پیشنهادی‌اند.</p>
+<h2>۲. موارد کاربرد</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>شناسه</th>
+<th>مورد کاربرد</th>
+<th>بازیگر اصلی</th>
+<th>پیش‌شرط</th>
+<th>خروجی و مسیر خطا</th>
+<th>پیوند</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-01</td>
+<td>انتشار کنفرانس</td>
+<td>برگزارکننده</td>
+<td>نقش مجاز؛ پیش‌نویس</td>
+<td>فراخوان عمومی؛ رد داده یا مهلت نامعتبر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-CON-001..004</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-02</td>
+<td>ارسال و اصلاح اثر</td>
+<td>نویسنده مسئول</td>
+<td>فراخوان باز</td>
+<td>شناسه/نسخه؛ رد فایل یا مهلت</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-SUB-001..003</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-03</td>
+<td>غربال و انصراف</td>
+<td>دبیر محور/نویسنده</td>
+<td>اثر ثبت‌شده</td>
+<td>غربال یا رد/انصراف؛ پس از تصمیم ارجاع</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-SUB-004..005</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-04</td>
+<td>تخصیص داور</td>
+<td>دبیر علمی</td>
+<td>اثر غربال‌شده</td>
+<td>دعوت؛ رد تعارض یا ظرفیت</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-REV-001..004</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-05</td>
+<td>ثبت داوری</td>
+<td>داور</td>
+<td>دعوت پذیرفته‌شده</td>
+<td>داوری معتبر؛ رد فرم ناقص و مهلت بسته</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-REV-005..007</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-06</td>
+<td>پاسخ نویسنده</td>
+<td>نویسنده</td>
+<td>مرحله فعال</td>
+<td>پاسخ ثبت‌شده؛ منع نظر خصوصی</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-REV-008</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-07</td>
+<td>تصمیم و اعلان</td>
+<td>دبیر علمی</td>
+<td>شمار داوری معتبر کافی</td>
+<td>تصمیم منتشرشده؛ منع تصمیم ناقص</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-DEC-001..003, FR-NTF-001</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-08</td>
+<td>ثبت نسخه نهایی و صادرات</td>
+<td>نویسنده/دبیر</td>
+<td>پذیرش اعلان‌شده</td>
+<td>خروجی واجد شرایط؛ حذف اثر فاقد رضایت</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-PUB-001..002</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-09</td>
+<td>ثبت‌نام و پرداخت</td>
+<td>شرکت‌کننده/مالی</td>
+<td>پنجره باز</td>
+<td>ثبت‌نام تأییدشده یا ناموفق؛ تکرار امن</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-REG-001..005</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-10</td>
+<td>تنظیم برنامه</td>
+<td>برگزارکننده</td>
+<td>نشست و ارائه معتبر</td>
+<td>انتشار؛ منع تداخل</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-SCH-001..003</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-11</td>
+<td>ثبت حضور و گواهی</td>
+<td>مسئول پذیرش</td>
+<td>ثبت‌نام تأییدشده</td>
+<td>حضور/گواهی یکتا؛ رد ثبت‌نام نامعتبر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-ATT-001..002</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UC-12</td>
+<td>مدیریت نقش و ممیزی</td>
+<td>مدیر مجاز</td>
+<td>دسترسی محدوده</td>
+<td>تغییر ثبت‌شده؛ منع بین کنفرانس</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FR-IAM-001..003, FR-AUD-001..002</td>
+</tr>
+</tbody>
+</table></div>
+<h2>۳. مشخصات تفصیلی موارد کاربرد حساس</h2>
+<h3>UC-04 | تخصیص داور</h3>
+<p>محرک: دبیر مجاز گزینه تخصیص را انتخاب می‌کند. جریان: (۱) انتخاب اثر غربال‌شده؛ (۲) انتخاب داور عضو همان کنفرانس؛ (۳) کنترل نقش، ظرفیت، یکتایی و تعارض بر مبنای سیاست جاری؛ (۴) ثبت اتمی تخصیص و رخداد؛ (۵) ارسال دعوت. جایگزین: تعارض فعال یا ظرفیت پر → هیچ تخصیصی ثبت نشود؛ رد دعوت → آزادسازی ظرفیت؛ تعارض دیرهنگام → تعلیق و حذف از شمار معتبر. پس‌شرط: تخصیص معتبر یا وضعیت بدون تغییر با علت مجاز. ارجاع: BR-006..009 و ACهای FR-REV-001..004.</p>
+<h3>UC-07 | تصمیم و اعلان</h3>
+<p>محرک: دبیر علمی آماده تصمیم است. جریان: کنترل نقش و تعداد داوری معتبر، ثبت تصمیم داخلی و دلیل، بازبینی، انتشار و صف اعلان. جایگزین: کمبود داوری → منع تصمیم عادی؛ خطای اعلان → تلاش مجدد، تصمیم منتشرشده ثابت؛ اصلاح بعد از انتشار → نسخه جدید و اعلان. پیش از انتشار نتیجه در نما و صادرات نویسنده پنهان است. ارجاع: BR-013..014، FR-DEC-001..003.</p>
+<h3>UC-09 | ثبت‌نام و پرداخت</h3>
+<p>محرک: انتخاب نوع حضور. جریان: کنترل پنجره، ظرفیت و یکتایی؛ رایگان → تأیید اتمی؛ پولی → رزرو مدت‌دار پیشنهادی، درخواست آزمایشی، تطبیق مرجع و مبلغ، تأیید و رسید یکتا. جایگزین: پاسخ تکراری → همان نتیجه، نامعتبر → بدون تأیید، انقضای رزرو → بررسی مالی برای پرداخت دیرهنگام؛ لغو → تاریخچه حفظ می‌شود. ارجاع: BR-016..018 و BR-027..028. زمان رزرو و سیاست پرداخت دیرهنگام هنوز باز است.</p>
+<h2>۴. مدل حالت اثر (پیشنهادی)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>حالت مبدأ</th>
+<th>رخداد</th>
+<th>شرط</th>
+<th>حالت مقصد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Draft</td>
+<td>ثبت</td>
+<td>پنجره و داده معتبر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submitted</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submitted</td>
+<td>غربال عبور</td>
+<td>دبیر مجاز</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Screened</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submitted</td>
+<td>رد اولیه</td>
+<td>دلیل ثبت‌شده</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DeskRejected</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Screened</td>
+<td>تخصیص پذیرفته‌شده</td>
+<td>قواعد تخصیص</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UnderReview</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">UnderReview</td>
+<td>ثبت تصمیم داخلی</td>
+<td>حداقل داوری معتبر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DecisionPending</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DecisionPending</td>
+<td>انتشار پذیرش</td>
+<td>دبیر علمی</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Accepted</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">DecisionPending</td>
+<td>انتشار رد</td>
+<td>دبیر علمی</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Rejected</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Accepted</td>
+<td>نسخه نهایی</td>
+<td>پنجره معتبر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FinalSubmitted</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">FinalSubmitted</td>
+<td>صادرات نشر</td>
+<td>رضایت نشر</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Archived</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Submitted/Screened/UnderReview</td>
+<td>انصراف</td>
+<td>نویسنده مسئول؛ قبل از تصمیم</td>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Withdrawn</td>
+</tr>
+<tr>
+<td dir="ltr" style="text-align:right;unicode-bidi:isolate">Accepted/Rejected</td>
+<td>اصلاح تصمیم</td>
+<td>دلیل و نسخه جدید</td>
+<td>Accepted یا Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>تصمیم داخلی یک رکورد مستقل است؛ تصمیم اصلاح‌شده پس از دریافت نسخه نهایی یا انتشار باید با سیاست استثنا بررسی شود و در پایلوت تغییر مستقیم در Archived مجاز نیست. وضعیت دعوت/تخصیص و داوری مستقل است؛ تعلیق تعارض، اعتبار داوری را کم می‌کند بدون تغییر خودکار تصمیم منتشرشده. وضعیت ثبت‌نام مستقل از اثر است: Pending → Confirmed/Failed/Cancelled؛ پاسخ دیرهنگام بررسی دستی؛ ثبت‌نام رایگان مستقیم Confirmed. وضعیت نشست: Draft → Published با نسخه‌بندی.</p>
+<h2>۵. ماتریس مجوز منتخب (قاعده پیش‌فرض منع)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>عملیات</th>
+<th>مجوز</th>
+<th>محدوده و قید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ایجاد کنفرانس</td>
+<td>برگزارکننده دارای اختیار سازمان</td>
+<td>سازمان مالک</td>
+</tr>
+<tr>
+<td>اعطا و لغو نقش</td>
+<td>مدیر کنفرانس</td>
+<td>همان کنفرانس؛ تغییر نقش خود نیازمند سیاست</td>
+</tr>
+<tr>
+<td>مشاهده اثر کامل و هویت</td>
+<td>دبیر علمی مجاز، نویسنده مسئول</td>
+<td>اثر خود/کنفرانس؛ داور فقط نسخه ناشناس</td>
+</tr>
+<tr>
+<td>غربال</td>
+<td>دبیر محور، دبیر علمی</td>
+<td>محور یا کنفرانس مجاز</td>
+</tr>
+<tr>
+<td>تخصیص</td>
+<td>دبیر علمی/محور مجاز</td>
+<td>محور مربوط؛ تعارض و ظرفیت</td>
+</tr>
+<tr>
+<td>ثبت داوری</td>
+<td>داور دعوت‌پذیرفته</td>
+<td>اثر تخصیص‌یافته؛ پنجره باز</td>
+</tr>
+<tr>
+<td>تصمیم/انتشار</td>
+<td>دبیر علمی</td>
+<td>کنفرانس؛ حداقل داوری</td>
+</tr>
+<tr>
+<td>گزارش مالی</td>
+<td>مدیر مالی</td>
+<td>کنفرانس؛ حداقل داده لازم</td>
+</tr>
+<tr>
+<td>برنامه و حضور</td>
+<td>برگزارکننده/پذیرش</td>
+<td>فقط وظیفه تعیین‌شده</td>
+</tr>
+<tr>
+<td>ممیزی/صادرات</td>
+<td>نقش مصوب</td>
+<td>کنفرانس و هدف مجاز</td>
+</tr>
+<tr>
+<td>داده عمومی</td>
+<td>همه</td>
+<td>فقط نسخه منتشرشده</td>
+</tr>
+</tbody>
+</table></div>
+<h2>۶. نمودارها</h2>
+<p><code>system-context.mmd</code> و <code>submission-state.mmd</code> نسخه متنی مدل‌ها هستند. برای نیازمندی‌های اصلی UCهای منتخب ارائه شد؛ مدل فنی و پوشش موارد کاربرد تکمیلی در تکرار بعد از تصویب کامل می‌شود.</p>
+<footer>سامانه مدیریت کنفرانس علمی | پیش‌نویس آموزشی و قابل بازبینی</footer></main></body></html>

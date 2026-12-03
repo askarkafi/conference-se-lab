@@ -1,0 +1,794 @@
+- id: FEAT-001
+  area: D01
+  name: ساخت رویداد
+  definition: تعریف یک کنفرانس مستقل
+  actor: برگزارکننده
+  sources:
+  - IN2
+  - UC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-002
+  area: D01
+  name: محور علمی
+  definition: گروه‌بندی ارسال‌ها بر اساس موضوع
+  actor: دبیر علمی
+  sources:
+  - CT2
+  - FW2
+  - ED2
+  - OR1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-003
+  area: D01
+  name: پیکربندی مراحل
+  definition: فعال‌سازی مراحل بر اساس زمان و سیاست
+  actor: دبیر علمی
+  sources:
+  - CT6
+  - CM4
+  - OR1
+  - EX2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-004
+  area: D01
+  name: ساختار سلسله‌مراتبی رویداد
+  definition: دسته‌بندی نشست‌ها و کنفرانس‌ها
+  actor: برگزارکننده
+  sources:
+  - IN2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-005
+  area: D02
+  name: حساب یکپارچه
+  definition: استفاده از حساب برای ارسال و ثبت‌نام
+  actor: نویسنده
+  sources:
+  - CT5
+  - EX1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-006
+  area: D02
+  name: نقش‌های علمی
+  definition: تفکیک داور، کمیته و دبیر
+  actor: دبیر علمی
+  sources:
+  - CT3
+  - CM1
+  - OR2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-007
+  area: D02
+  name: محدودیت مشاهده محتوا
+  definition: کنترل مشاهده بر اساس مرحله و نقش
+  actor: دبیر علمی
+  sources:
+  - OR1
+  - CT3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-008
+  area: D03
+  name: وب‌سایت رویداد
+  definition: صفحه عمومی برای معرفی و اطلاعات
+  actor: بازدیدکننده
+  sources:
+  - FW1
+  - UC1
+  - HN1
+  - YK2
+  - CV1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-009
+  area: D03
+  name: ویرایش صفحات
+  definition: تغییر صفحات اطلاع‌رسانی
+  actor: برگزارکننده
+  sources:
+  - YK2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-010
+  area: D04
+  name: فراخوان آثار
+  definition: اطلاع‌رسانی درخواست مقاله یا چکیده
+  actor: نویسنده
+  sources:
+  - EC3
+  - ED2
+  - CV2
+  - IN2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-011
+  area: D04
+  name: مهلت ارسال
+  definition: پایان بازه دریافت آثار
+  actor: نویسنده
+  sources:
+  - FW2
+  - OR1
+  - CM4
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-012
+  area: D05
+  name: ارسال چکیده
+  definition: دریافت متن و مشخصات اثر
+  actor: نویسنده
+  sources:
+  - CT1
+  - EC2
+  - IN2
+  - EX3
+  - FW2
+  - HN1
+  - UC1
+  - CM3
+  - OC2
+  - OX2
+  - ED1
+  - CV2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-013
+  area: D05
+  name: ارسال فایل مقاله
+  definition: دریافت فایل متن کامل
+  actor: نویسنده
+  sources:
+  - CT1
+  - EC2
+  - EX3
+  - FW2
+  - HN1
+  - UC1
+  - CM3
+  - OC2
+  - ED5
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-014
+  area: D05
+  name: چند نویسنده
+  definition: ثبت اطلاعات همکاران اثر
+  actor: نویسنده
+  sources:
+  - FW2
+  - HN1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-015
+  area: D05
+  name: فرم قابل تنظیم
+  definition: تعریف فیلدها بر اساس نوع اثر
+  actor: دبیر علمی
+  sources:
+  - FW2
+  - CM1
+  - OC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-016
+  area: D05
+  name: ویرایش ارسال
+  definition: تغییر اطلاعات یا فایل پیش از قفل
+  actor: نویسنده
+  sources:
+  - HN1
+  - FW4
+  - CT5
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-017
+  area: D05
+  name: پیگیری وضعیت
+  definition: مشاهده وضعیت اثر
+  actor: نویسنده
+  sources:
+  - HN1
+  - FW4
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-018
+  area: D05
+  name: انصراف اثر
+  definition: ثبت خروج اثر از جریان
+  actor: نویسنده
+  sources:
+  - OR1
+  - ED5
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-019
+  area: D05
+  name: کنترل قالب فایل
+  definition: بررسی انطباق فایل با قواعد
+  actor: دبیر علمی
+  sources:
+  - ED4
+  - ED5
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-020
+  area: D05
+  name: نسخه نهایی
+  definition: دریافت فایل آماده انتشار
+  actor: نویسنده
+  sources:
+  - CT5
+  - OR1
+  - CM3
+  - ED4
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-021
+  area: D05
+  name: کنترل مشابهت
+  definition: بررسی شباهت متن اثر
+  actor: دبیر علمی
+  sources:
+  - ED5
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-022
+  area: D06
+  name: مدیریت کمیته
+  definition: تعریف عضویت و مسئولیت علمی
+  actor: دبیر علمی
+  sources:
+  - EC2
+  - CT3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-023
+  area: D06
+  name: دعوت داور
+  definition: درخواست پذیرش مسئولیت علمی
+  actor: دبیر علمی
+  sources:
+  - CT3
+  - CT4
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-024
+  area: D06
+  name: سرداور
+  definition: ارزیابی سطح بالاتر نظرات داوران
+  actor: دبیر علمی
+  sources:
+  - CT2
+  - HN1
+  - ED2
+  - OR2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-025
+  area: D07
+  name: تخصیص دستی
+  definition: انتخاب داور برای مقاله
+  actor: دبیر علمی
+  sources:
+  - OR2
+  - FW3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-026
+  area: D07
+  name: تخصیص خودکار
+  definition: محاسبه پیشنهاد تخصیص
+  actor: دبیر علمی
+  sources:
+  - CT1
+  - OR2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-027
+  area: D07
+  name: اعلام ترجیح داور
+  definition: ثبت تمایل به داوری اثر
+  actor: داور
+  sources:
+  - CT4
+  - EC1
+  - OR2
+  - OC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-028
+  area: D07
+  name: محدودیت بار داوری
+  definition: تنظیم حداکثر تعداد مقاله
+  actor: دبیر علمی
+  sources:
+  - CT1
+  - OR2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-029
+  area: D07
+  name: امتیاز تناسب
+  definition: محاسبه ارتباط مقاله با تخصص
+  actor: دبیر علمی
+  sources:
+  - OR3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-030
+  area: D08
+  name: تعارض منافع فردی
+  definition: ثبت یا محاسبه تعارض افراد
+  actor: دبیر علمی
+  sources:
+  - CM2
+  - OR3
+  - CT2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-031
+  area: D08
+  name: تعارض وابستگی
+  definition: تشخیص تعارض مبتنی بر دامنه یا سازمان
+  actor: دبیر علمی
+  sources:
+  - CM2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-032
+  area: D08
+  name: سیاست تعارض قابل تنظیم
+  definition: انتخاب معیارهای تعارض
+  actor: دبیر علمی
+  sources:
+  - CT2
+  - OR2
+  - CM2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-033
+  area: D09
+  name: فرم داوری
+  definition: ثبت ارزیابی با پرسش‌ها و معیارها
+  actor: داور
+  sources:
+  - CT2
+  - CM1
+  - HN1
+  - OC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-034
+  area: D09
+  name: داوری الکترونیکی
+  definition: دریافت ارزیابی آنلاین
+  actor: داور
+  sources:
+  - CT1
+  - EC2
+  - IN2
+  - EX2
+  - FW3
+  - CM4
+  - HN1
+  - YK1
+  - UC1
+  - OC2
+  - OX2
+  - ED1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-035
+  area: D09
+  name: داوری ناشناس
+  definition: پنهان‌کردن فیلد هویت در حالت منتخب
+  actor: دبیر علمی
+  sources:
+  - OR1
+  - CT1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-036
+  area: D09
+  name: داوری چندسطحی
+  definition: گردش ارزیابی و سرداوری
+  actor: دبیر علمی
+  sources:
+  - HN1
+  - CT2
+  - ED2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-037
+  area: D09
+  name: بحث کمیته
+  definition: گفت‌وگو درباره نظرها پیش از تصمیم
+  actor: کمیته
+  sources:
+  - CT1
+  - OC1
+  - CM4
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-038
+  area: D09
+  name: پاسخ نویسنده
+  definition: ثبت پاسخ به نظر داور
+  actor: نویسنده
+  sources:
+  - CT6
+  - OR1
+  - OC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-039
+  area: D09
+  name: بازنگری داوری
+  definition: بازشدن مرحله اصلاح نظر
+  actor: داور
+  sources:
+  - OR1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-040
+  area: D09
+  name: پذیرش دعوت داوری
+  definition: قبول یا رد مسئولیت داوری
+  actor: داور
+  sources:
+  - HN1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-041
+  area: D10
+  name: تصمیم علمی
+  definition: ثبت پذیرش یا رد اثر
+  actor: دبیر علمی
+  sources:
+  - EX2
+  - CM4
+  - FW3
+  - OC2
+  - OX2
+  - ED3
+  - CT4
+  - OR1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-042
+  area: D10
+  name: اعلان نتیجه
+  definition: انتشار یا ارسال نتیجه به نویسنده
+  actor: نویسنده
+  sources:
+  - CT5
+  - FW3
+  - OC2
+  - CM4
+  - ED3
+  - OR1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-043
+  area: D10
+  name: جداسازی زمان تصمیم و اعلان
+  definition: ثبت داخلی قبل از اطلاع‌رسانی
+  actor: دبیر علمی
+  sources:
+  - ED3
+  - OR1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-044
+  area: D11
+  name: ثبت‌نام شرکت‌کننده
+  definition: دریافت اطلاعات حضور
+  actor: شرکت‌کننده
+  sources:
+  - CT1
+  - EC1
+  - IN2
+  - EX4
+  - FW1
+  - CV1
+  - HN1
+  - UC1
+  - YK1
+  - ED1
+  - OX2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-045
+  area: D11
+  name: فرم ثبت‌نام قابل تنظیم
+  definition: تعیین فیلدهای ثبت‌نام
+  actor: برگزارکننده
+  sources:
+  - IN2
+  - CT1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-046
+  area: D11
+  name: تخفیف ثبت‌نام
+  definition: تعریف کد یا سیاست تخفیف
+  actor: امور مالی
+  sources:
+  - CT1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-047
+  area: D12
+  name: پرداخت آنلاین
+  definition: پرداخت هزینه خدمات یا ثبت‌نام
+  actor: شرکت‌کننده
+  sources:
+  - EC1
+  - IN2
+  - EX1
+  - FW1
+  - HN1
+  - UC1
+  - YK1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-048
+  area: D12
+  name: رسید پرداخت
+  definition: دریافت رسید پس از ثبت تراکنش
+  actor: شرکت‌کننده
+  sources:
+  - EX1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-049
+  area: D13
+  name: برنامه علمی
+  definition: ساخت برنامه جلسات و ارائه‌ها
+  actor: برگزارکننده
+  sources:
+  - CT1
+  - EC1
+  - IN2
+  - EX2
+  - OX3
+  - FW1
+  - ED1
+  - CV1
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-050
+  area: D13
+  name: انتساب اثر به جلسه
+  definition: قرار دادن آثار پذیرفته در نشست
+  actor: برگزارکننده
+  sources:
+  - OX3
+  - ED2
+  - IN2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-051
+  area: D13
+  name: رزرو اتاق
+  definition: مدیریت منابع فیزیکی نشست
+  actor: برگزارکننده
+  sources:
+  - IN2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-052
+  area: D13
+  name: خروجی برنامه
+  definition: دریافت نسخه قابل انتشار برنامه
+  actor: برگزارکننده
+  sources:
+  - CT1
+  - OX3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-053
+  area: D14
+  name: ثبت‌نام کارگاه
+  definition: انتخاب کارگاه آموزشی
+  actor: شرکت‌کننده
+  sources:
+  - HN1
+  - YK1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-054
+  area: D14
+  name: سخنران و ارائه‌دهنده
+  definition: ثبت مشخصات ارائه‌دهنده
+  actor: برگزارکننده
+  sources:
+  - FW2
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-055
+  area: D15
+  name: کارت ورود
+  definition: صدور کارت یا نشان حضور
+  actor: شرکت‌کننده
+  sources:
+  - HN1
+  - YK1
+  - IN2
+  - ED1
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-056
+  area: D15
+  name: پذیرش حضوری
+  definition: ثبت ورود افراد در محل
+  actor: برگزارکننده
+  sources:
+  - CV2
+  - WH1
+  - HN1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-057
+  area: D15
+  name: اسکان
+  definition: ثبت درخواست خدمات اقامت
+  actor: شرکت‌کننده
+  sources:
+  - HN1
+  - YK1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-058
+  area: D16
+  name: پخش مجازی و ترکیبی
+  definition: برگزاری رویداد حضوری و آنلاین
+  actor: شرکت‌کننده
+  sources:
+  - EX4
+  - CV1
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-059
+  area: D16
+  name: اتصال ویدئوکنفرانس
+  definition: اتصال جلسه به سرویس بیرونی
+  actor: برگزارکننده
+  sources:
+  - OX4
+  - IN2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-060
+  area: D17
+  name: پیام‌رسانی
+  definition: ارتباط درون رویداد
+  actor: شرکت‌کننده
+  sources:
+  - HN1
+  - WH2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-061
+  area: D17
+  name: شبکه‌سازی
+  definition: یافتن و تعامل با افراد
+  actor: شرکت‌کننده
+  sources:
+  - WH2
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-062
+  area: D17
+  name: برنامه شخصی
+  definition: انتخاب جلسات مورد علاقه
+  actor: شرکت‌کننده
+  sources:
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-063
+  area: D17
+  name: اطلاع‌رسانی جمعی
+  definition: ارسال اعلان به گروه‌ها
+  actor: برگزارکننده
+  sources:
+  - YK1
+  - CM1
+  - CT4
+  - WH1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-064
+  area: D18
+  name: کتابچه چکیده
+  definition: تجمیع آثار برای انتشار
+  actor: برگزارکننده
+  sources:
+  - EX2
+  - OX3
+  - FW3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-065
+  area: D18
+  name: مجموعه مقالات
+  definition: انتشار یا آماده‌سازی خروجی نهایی
+  actor: ناشر
+  sources:
+  - EC1
+  - EX4
+  - OC1
+  - ED1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-066
+  area: D18
+  name: گواهی
+  definition: صدور گواهی رویداد
+  actor: شرکت‌کننده
+  sources:
+  - UC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-067
+  area: D18
+  name: حقوق انتشار
+  definition: دریافت اطلاعات حقوق نشر
+  actor: ناشر
+  sources:
+  - ED1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-068
+  area: D19
+  name: گزارش نهایی
+  definition: خروجی مدیریتی رویداد
+  actor: برگزارکننده
+  sources:
+  - UC1
+  - OX3
+  - FW3
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-069
+  area: D19
+  name: صادرات داده
+  definition: استخراج داده برای کاربرد بیرونی
+  actor: برگزارکننده
+  sources:
+  - OX3
+  - FW3
+  - CT1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-070
+  area: D20
+  name: اتصال خدمات بیرونی
+  definition: یکپارچگی پرداخت یا نشست آنلاین
+  actor: برگزارکننده
+  sources:
+  - IN2
+  - OX4
+  - UC1
+  status: documented
+  role_basis: domain interpretation
+- id: FEAT-071
+  area: D20
+  name: افزونه‌های محصول
+  definition: فعال‌سازی قابلیت‌های مستقل
+  actor: برگزارکننده
+  sources:
+  - UC1
+  - OC1
+  status: documented
+  role_basis: domain interpretation

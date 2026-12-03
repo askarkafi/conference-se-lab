@@ -1,0 +1,27 @@
+digraph G { rankdir=LR; graph [bgcolor="white",pad="0.18",nodesep="0.25",ranksep="0.40",fontname="DejaVu Sans"]; node [shape=box,style="rounded,filled",fillcolor="#EAF4F5",color="#608B91",fontname="DejaVu Sans",fontsize=10,margin="0.12,0.08"]; edge [color="#607D8B",fontname="DejaVu Sans",fontsize=8,arrowsize=0.65];
+"مفهوم A" -> "مفهوم B" [label="چندگانگی A → B"];
+"Organization" -> "Conference" [label="1 → 0..*"];
+"Conference" -> "Track" [label="1 → 1..*"];
+"Conference" -> "RoleMembership" [label="1 → 0..*"];
+"Person" -> "RoleMembership" [label="1 → 0..*"];
+"Track" -> "Submission" [label="1 → 0..*"];
+"Submission" -> "Authorship" [label="1 → 1..*"];
+"Person" -> "Authorship" [label="1 → 0..*"];
+"Submission" -> "SubmissionVersion" [label="1 → 1..*"];
+"Submission" -> "Assignment" [label="1 → 0..*"];
+"RoleMembership" -> "Assignment" [label="1 → 0..*"];
+"Assignment" -> "Review" [label="1 → 0..1"];
+"Submission" -> "Conflict" [label="1 → 0..*"];
+"Person" -> "Conflict" [label="1 → 0..*"];
+"Submission" -> "Decision" [label="1 → 0..*"];
+"Conference" -> "Session" [label="1 → 0..*"];
+"Session" -> "Presentation" [label="1 → 0..*"];
+"Submission" -> "Presentation" [label="0..1 → 0..*"];
+"Conference" -> "Registration" [label="1 → 0..*"];
+"Person" -> "Registration" [label="1 → 0..*"];
+"Registration" -> "Payment" [label="1 → 0..*"];
+"Registration" -> "CheckIn" [label="1 → 0..1"];
+"Registration" -> "Certificate" [label="1 → 0..*"];
+"Conference" -> "Policy" [label="1 → 1..*"];
+"Conference" -> "AuditEvent" [label="1 → 0..*"];
+}

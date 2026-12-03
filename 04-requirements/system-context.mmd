@@ -1,0 +1,9 @@
+flowchart LR
+  A[Author] --> CMS[Conference Management System]
+  R[Reviewer] --> CMS
+  C[Chair / Organizer] --> CMS
+  P[Participant / Reception] --> CMS
+  F[Finance / Admin] --> CMS
+  CMS <--> PAY[Payment simulator]
+  CMS --> N[Notification sandbox]
+  CMS --> PUB[Publisher export]

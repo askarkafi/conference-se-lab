@@ -1,0 +1,22 @@
+{
+  "features": 71,
+  "rules": 28,
+  "stakeholder_needs": 13,
+  "requirements": 52,
+  "functional": 41,
+  "quality": 11,
+  "acceptance_scenarios": 104,
+  "traceability_rows": 104,
+  "evidence_rows": 226,
+  "comparison_rows": 71,
+  "priority_counts": {
+    "Must": 39,
+    "Should": 10,
+    "Could": 3
+  },
+  "rules_without_direct_requirement": [],
+  "stakeholder_needs_without_product_requirement": [
+    "STK-012"
+  ],
+  "result": "PASS — structural checks only"
+}
