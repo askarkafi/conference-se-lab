@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
-import argparse, hashlib,json,sys,datetime
+import argparse, hashlib,json,sys,datetime,re
 ROOT=Path(__file__).resolve().parents[1]
 def load(root,p):return json.loads((root/p).read_text(encoding='utf-8'))
 class Links(HTMLParser):
@@ -58,10 +58,23 @@ def check_records(root,p,roles,events,issues):
   if g['status']=='passed':need(all(gs.get(a,{}).get('status')=='passed' for a in g['requires']),f'{id}: prerequisite gate not passed')
  for id,x in ps.items():paths(x['reading'],id+' reading');need(any(t['phase']==id for t in ts.values()),f'{id}: no tasks')
  for id,r in rs.items():paths([x['path'] for x in r['reading']],id+' reading');need(r['first_task'] in ts,f'{id}: unknown first task');need(bool(r['exercise'] and r['stop']),f'{id}: exercise/stop missing')
+ chronology={event['id']:position for position,event in enumerate(sorted(events,key=lambda row:row['date']))}
  for id,e in es.items():
   paths(e['evidence'],id);need(set(e['tasks'])<=ts.keys(),f'{id}: unknown task');need(e['status'] in ('observed','proposed'),f'{id}: invalid event status')
   try:datetime.date.fromisoformat(e['date'][:10])
   except ValueError:errors.append(f'{id}: invalid event date')
+  for relation,targets in e.get('relations',{}).items():
+   need(relation in ('after','parallel','revisits'),f'{id}: unknown event relation {relation}')
+   for target in targets:
+    need(target in chronology and target!=id,f'{id}: invalid related event {target}')
+    if target in chronology and relation in ('after','revisits'):
+     need(chronology[target]<chronology[id],f'{id}: related event is not earlier {target}')
+  if image:=e.get('illustration'):
+   paths([image['path']],id+' illustration');need(bool(image['caption']),f'{id}: illustration lacks caption')
+  for commit in e.get('commits',[]):
+   need(bool(re.fullmatch(r'[0-9a-f]{40}',commit['sha']) and commit['label']),f'{id}: invalid Git reference')
+   if commit.get('url'):
+    url=urlsplit(commit['url']);need(url.scheme=='https' and url.netloc and url.path.endswith('/commit/'+commit['sha']),f'{id}: invalid Git commit link')
  for id,i in it.items():
   paths([i['source']],id);need(i['task'] in ts,f'{id}: unknown task');need(i['status'] in ('open','in_review','resolved','accepted','deferred'),f'{id}: invalid issue status')
   if i['gate'].startswith('G'):need(i['gate'] in gs,f'{id}: invalid gate')

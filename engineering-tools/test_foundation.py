@@ -17,6 +17,10 @@ class FoundationChecks(unittest.TestCase):
   task.update(status='done', evidence=[])
   self.assertTrue(any('T-020: done lacks' in error for error in self.errors()))
  def test_missing_role_document(self):self.r[0]['reading'][0]['path']='not-present.md';self.assertTrue(any('missing path' in s for s in self.errors()))
+ def test_event_cannot_revisit_later_event(self):
+  earlier,later=sorted(self.e,key=lambda event:event['date'])[:2]
+  earlier['relations']={'revisits':[later['id']]}
+  self.assertIn(f"{earlier['id']}: related event is not earlier {later['id']}",self.errors())
  def test_ready_and_blocked_roles(self):
   ts={t['id']:t for t in self.p['tasks']};gs={g['id']:g for g in self.p['gates']}
   # At any revision, the readiness algorithm must honor dependencies and gates.

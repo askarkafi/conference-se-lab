@@ -1284,31 +1284,39 @@
       "phase": "P-10",
       "title": "تدوین درس عملی از ممیزی نیازمندی تا نمونه تعاملی",
       "role": "نویسنده آموزشی / مسئول پژوهش",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": null,
       "depends_on": [
-        "T-031"
+        "T-020"
       ],
       "required_gates": [],
       "inputs": [
         "04-requirements/audit-closeout-review.md",
         "07-prototypes/ux/README.md",
         "13-evaluation/observations.csv",
-        "handbook/03-prototyping.md"
+        "handbook/03-prototyping.md",
+        "history/events.json",
+        "history/decisions.md",
+        "history/git-history.md"
       ],
       "outputs": [
-        "handbook/08-audit-to-prototype-case.md"
+        "handbook/08-audit-to-prototype-case.md",
+        "portal/case-timeline.html"
       ],
       "definition_of_done": [
-        "تدوین یک تمرین پیوند یافته تا نیازمندی، سناریو، نمونه و مشاهده واقعی با پاسخ نمونه و محدودیت داده."
+        "درگاه زمان‌محور از رجیستری رخداد و برنامه تولید شود و دانسته آغازین، مبانی، نقش‌ها، تصمیم و پیشنهاد، کار موازی و بازگشت، تصاویر و شواهد نسخه‌دار و تمرین را همراه هر تکرار نشان دهد.",
+        "مرور آموزشی نسخه بعد با بازخورد واقعی T-031 و شاهد T-100 تکمیل و با یک خواننده تازه ارزیابی شود."
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "درس عملی پس از ثبت شواهد مرور نمونه برنامه‌ریزی شده است."
+      "evidence": [
+        "handbook/08-audit-to-prototype-case.md",
+        "history/handovers/HO-004-first-prototype.md"
+      ],
+      "event": "EVT-020",
+      "note": "فصل و درگاه هم‌زمان با رخدادهای واقعی گسترش می‌یابند. نتیجه مرور T-031 پس از ثبت به درس افزوده می‌شود."
     }
   ]
 }

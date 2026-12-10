@@ -137,3 +137,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 پیش‌نویس سناریوهای کیفی و مقایسه سه ساختار تهیه شد. اولویت نهایی، اعداد محیط و شواهد PoC هنوز در بررسی‌اند.
 
 **کار:** T-040 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)
+
+## EVT-020 | 2026-12-10 | آغاز مسیر مطالعه موردی هم‌زمان با مهندسی
+**نوع:** start | **فاعل:** کاربر در نقش تعیین‌کننده هدف و Codex در نقش تدوین‌گر | **وضعیت:** observed
+
+به درخواست کاربر، درگاه زمان‌محور و فصل آموزشی از منابع موجود ساخته شدند. نمونه‌ها، اصلاحات و فعالیت‌های موازی در همین تکرار به رخدادها پیوند خوردند.
+
+**کار:** T-102 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/events.json](events.json)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
