@@ -95,3 +95,38 @@
 کاربر اعلام کرد بازبینی مستقل d1ce84b پوشش ۱۸۴ رکورد، مسیر ۴۳ مسئله و چهار کنترل خودکار را تأیید کرد. پس از اصلاح شاهد AUD-002، ارجاع تفکیک شدت AUD-016 و تثبیت مسیرهای پیگیری، تکمیل ممیزی ثبت شد. ۴۳ مسئله برای تعیین تکلیف باقی مانده‌اند.
 
 **کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [management/issues.json](../management/issues.json)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)
+
+## EVT-014 | 2026-12-10 | آغاز نخستین نمونه تعاملی ارسال اثر
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+نمونه دورریختنی نقش نویسنده با سه حالت مصنوعی آماده مرور انسانی است. کار روی مسیرهای بعد و بازخورد ادامه دارد.
+
+**کار:** T-030 | **شواهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-015 | 2026-12-10 | آغاز اخذ تصمیم‌های سیاستی ذی‌نفعان
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.
+
+**کار:** T-021 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-016 | 2026-12-10 | آغاز ثبت مشاهدات واقعی همکاری انسان و عامل
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+مشاهدات مستند بازبینی و اصلاح شواهد ثبت شدند. زمان و هزینه اندازه‌گیری‌نشده خالی‌اند.
+
+**کار:** T-100 | **شواهد:** [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-017 | 2026-12-10 | ثبت تطبیق گیت‌های سند مادر و توسعه محتوای آموزشی
+**نوع:** planning | **فاعل:** Codex | **وضعیت:** observed
+
+T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برای تدوین درس عملی از ممیزی و نمونه ثبت شدند.
+
+**کار:** T-012، T-102 | **شواهد:** [00-guide/master-document.md](../00-guide/master-document.md)، [management/project.json](../management/project.json)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-018 | 2026-12-10 | رضایت کاربر از سه حالت نسخه اول نمونه ارسال
+**نوع:** review | **فاعل:** کاربر در نقش مرورکننده نمونه | **وضعیت:** observed
+
+کاربر گزارش کرد شخصاً نمونه را در سه سناریوی ارائه‌شده آزمایش کرده و عملکرد را در همان محدوده رضایت‌بخش دیده است. مرور مسیرهای اصلی ادامه دارد.
+
+**کار:** T-030، T-100 | **شواهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

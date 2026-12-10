@@ -5,7 +5,7 @@
     "updated": "2026-12-10",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
-    "focus_task": "T-020",
+    "focus_task": "T-030",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "تأیید کاربر برای آماده‌سازی زیرساخت و Git؛ تصویب محصول، مجوز عمومی و انتشار هنوز ثبت نشده"
   },
@@ -406,6 +406,36 @@
       "note": "زیرساخت آماده انتشار مشروط؛ مجوز، تنظیمات حساب و تأیید انتشار به مالک واگذار شده است."
     },
     {
+      "id": "T-012",
+      "phase": "P-01",
+      "title": "تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری",
+      "role": "راهبری مهندسی / بازبین مستندات",
+      "owner": null,
+      "effort_hours": null,
+      "depends_on": [
+        "T-011"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "00-guide/master-document.md",
+        "management/project.json",
+        "02-governance/source-of-truth.md"
+      ],
+      "outputs": [
+        "00-guide/gate-crosswalk.md"
+      ],
+      "definition_of_done": [
+        "هر گیت G0 تا G6 در سند مادر به مرحله یا گیت جاری با دلیل و مرجع تطبیق داده شود. مورد بدون معادل صریح مشخص و نتیجه توسط بازبین مستندات تأیید شود."
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "بخش ۴ سند مادر ۰٫۱ شماره مراحل و گیت‌ها را با معنای متفاوت به‌کار می‌برد. راهنمای تطبیق نسخه‌دار تهیه شود و شناسه گیت‌های جاری و snapshot تاریخی حفظ شوند."
+    },
+    {
       "id": "T-020",
       "phase": "P-02",
       "title": "ممیزی محتوایی مستقل بسته ۰٫۱",
@@ -451,7 +481,7 @@
       "phase": "P-02",
       "title": "جلسه ذی‌نفع و تعیین تصمیم‌های مسدودکننده",
       "role": "تحلیلگر/استاد",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         4,
         10
@@ -472,13 +502,16 @@
       "definition_of_done": [
         "ثبت پاسخ واقعی یا فرضیه صریح مورد قبول مالک؛ تعیین Qهای کلیدی، داده مصنوعی و محدوده"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "04-requirements/elicitation-records/T-021-decision-brief.md",
+        "history/handovers/HO-004-first-prototype.md"
+      ],
+      "event": "EVT-015",
+      "note": "بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است."
     },
     {
       "id": "T-022",
@@ -513,14 +546,14 @@
       "reviewer": null,
       "evidence": [],
       "event": null,
-      "note": ""
+      "note": "بسته ورودی و تحلیل اثر در T-021 آماده است. آغاز رسمی پس از تکمیل اخذ تصمیم‌های T-021 ثبت می‌شود."
     },
     {
       "id": "T-030",
       "phase": "P-03",
       "title": "نمونه UX کم‌هزینه و مرور سناریو",
       "role": "طراح UI/UX",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         6,
         14
@@ -540,13 +573,17 @@
       "definition_of_done": [
         "نمونه دورریختنی با داده مصنوعی و برچسب فرضیات؛ مرور مسیرهای اصلی و سناریوهای منفی"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "موازی با پالایش؛ مجوز کد محصول نیست."
+      "evidence": [
+        "07-prototypes/ux/index.html",
+        "07-prototypes/ux/README.md",
+        "history/handovers/HO-004-first-prototype.md"
+      ],
+      "event": "EVT-014",
+      "note": "کاربر هر سه حالت نمونه نویسنده را آزمود و عملکرد را در همان محدوده رضایت‌بخش دانست. مرور مسیرهای اصلی ادامه دارد و سناریوی بعدی دعوت و دسترسی داور پیشنهاد شده است."
     },
     {
       "id": "T-031",
@@ -1171,7 +1208,7 @@
       "phase": "P-10",
       "title": "ثبت داده ارزیابی در تمام تکرارها",
       "role": "پژوهشگر",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         4,
         10
@@ -1190,13 +1227,16 @@
       "definition_of_done": [
         "ثبت زمان و شواهد واقعی از اکنون؛ مقایسه منصفانه یا محدودیت ثبت شود"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "کار موازی مستمر؛ آغاز ثبت داده با T-020 هماهنگ شود."
+      "evidence": [
+        "13-evaluation/observations.csv",
+        "history/handovers/HO-004-first-prototype.md"
+      ],
+      "event": "EVT-016",
+      "note": "مشاهدات مستند بازبینی و اصلاح شواهد ثبت شدند. زمان و هزینه اندازه‌گیری‌نشده خالی‌اند."
     },
     {
       "id": "T-101",
@@ -1234,6 +1274,37 @@
       "evidence": [],
       "event": null,
       "note": ""
+    },
+    {
+      "id": "T-102",
+      "phase": "P-10",
+      "title": "تدوین درس عملی از ممیزی نیازمندی تا نمونه تعاملی",
+      "role": "نویسنده آموزشی / مسئول پژوهش",
+      "owner": null,
+      "effort_hours": null,
+      "depends_on": [
+        "T-031"
+      ],
+      "required_gates": [],
+      "inputs": [
+        "04-requirements/audit-closeout-review.md",
+        "07-prototypes/ux/README.md",
+        "13-evaluation/observations.csv",
+        "handbook/03-prototyping.md"
+      ],
+      "outputs": [
+        "handbook/08-audit-to-prototype-case.md"
+      ],
+      "definition_of_done": [
+        "تدوین یک تمرین پیوند یافته تا نیازمندی، سناریو، نمونه و مشاهده واقعی با پاسخ نمونه و محدودیت داده."
+      ],
+      "status": "planned",
+      "actual_start": null,
+      "actual_end": null,
+      "reviewer": null,
+      "evidence": [],
+      "event": null,
+      "note": "درس عملی پس از ثبت شواهد مرور نمونه برنامه‌ریزی شده است."
     }
   ]
 }

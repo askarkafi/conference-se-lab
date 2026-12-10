@@ -212,5 +212,90 @@
       "history/handovers/HO-003-T-020.md"
     ],
     "status": "observed"
+  },
+  {
+    "id": "EVT-014",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز نخستین نمونه تعاملی ارسال اثر",
+    "detail": "نمونه دورریختنی نقش نویسنده با سه حالت مصنوعی آماده مرور انسانی است. کار روی مسیرهای بعد و بازخورد ادامه دارد.",
+    "tasks": [
+      "T-030"
+    ],
+    "evidence": [
+      "07-prototypes/ux/index.html",
+      "07-prototypes/ux/README.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-015",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز اخذ تصمیم‌های سیاستی ذی‌نفعان",
+    "detail": "بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.",
+    "tasks": [
+      "T-021"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-016",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز ثبت مشاهدات واقعی همکاری انسان و عامل",
+    "detail": "مشاهدات مستند بازبینی و اصلاح شواهد ثبت شدند. زمان و هزینه اندازه‌گیری‌نشده خالی‌اند.",
+    "tasks": [
+      "T-100"
+    ],
+    "evidence": [
+      "13-evaluation/observations.csv",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-017",
+    "date": "2026-12-10",
+    "kind": "planning",
+    "actor": "Codex",
+    "title": "ثبت تطبیق گیت‌های سند مادر و توسعه محتوای آموزشی",
+    "detail": "T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برای تدوین درس عملی از ممیزی و نمونه ثبت شدند.",
+    "tasks": [
+      "T-012",
+      "T-102"
+    ],
+    "evidence": [
+      "00-guide/master-document.md",
+      "management/project.json",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-018",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش مرورکننده نمونه",
+    "title": "رضایت کاربر از سه حالت نسخه اول نمونه ارسال",
+    "detail": "کاربر گزارش کرد شخصاً نمونه را در سه سناریوی ارائه‌شده آزمایش کرده و عملکرد را در همان محدوده رضایت‌بخش دیده است. مرور مسیرهای اصلی ادامه دارد.",
+    "tasks": [
+      "T-030",
+      "T-100"
+    ],
+    "evidence": [
+      "07-prototypes/ux/index.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "status": "observed"
   }
 ]
