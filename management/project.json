@@ -433,17 +433,18 @@
       "definition_of_done": [
         "بازبینی تک‌تک ۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ AC با شناسه، شدت، شاهد و پیشنهاد؛ عدم ادعای تصویب؛ اصلاح پیشنهادی VAL-12 و STK-012"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-10",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-10",
+      "reviewer": "کاربر، تأیید نهایی بر پایه بازبینی مستقل گزارش‌شده",
       "evidence": [
         "04-requirements/audit-report.md",
+        "04-requirements/audit-closeout-review.md",
         "management/issues.json",
         "history/handovers/HO-003-T-020.md"
       ],
-      "event": "EVT-008",
-      "note": "ممیزی ۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ سناریو تحویل بازبینی شد. تعیین بازبین مستقل به عهده کاربر است."
+      "event": "EVT-013",
+      "note": "کاربر پس از بازبینی مستقل گزارش‌شده نسخه d1ce84b و اعمال اصلاح‌های محدود، تکمیل ممیزی و مسیر پیگیری ۴۳ مسئله را تأیید کرد. مسائل حل‌نشده بازند."
     },
     {
       "id": "T-021",

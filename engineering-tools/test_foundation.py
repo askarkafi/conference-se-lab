@@ -12,7 +12,10 @@ class FoundationChecks(unittest.TestCase):
  def test_unknown_dependency(self):self.assertTrue(check_graph({'a':['b']},'x'))
  def test_duplicate(self):self.p['tasks'].append(copy.deepcopy(self.p['tasks'][0]));self.assertTrue(any('duplicate' in s for s in self.errors()))
  def test_gate_without_evidence(self):self.p['gates'][0]['status']='passed';self.assertTrue(any('lacks reviewer' in s for s in self.errors()))
- def test_done_without_evidence(self):next(t for t in self.p['tasks'] if t['id']=='T-020')['status']='done';self.assertTrue(any('done lacks' in s for s in self.errors()))
+ def test_done_without_evidence(self):
+  task=next(t for t in self.p['tasks'] if t['id']=='T-020')
+  task.update(status='done', evidence=[])
+  self.assertTrue(any('T-020: done lacks' in error for error in self.errors()))
  def test_missing_role_document(self):self.r[0]['reading'][0]['path']='not-present.md';self.assertTrue(any('missing path' in s for s in self.errors()))
  def test_ready_and_blocked_roles(self):
   ts={t['id']:t for t in self.p['tasks']};gs={g['id']:g for g in self.p['gates']}

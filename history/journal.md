@@ -88,3 +88,10 @@
 برای ۲۹ یافته AUD و VAL مثال، شاهد، پیامد و پیشنهاد ثبت شد. مسیر پیگیری، مالک، مقصد و معیار تعیین تکلیف ۴۳ مسئله بررسی شدند. آمادگی T-020 و پیش‌نیاز آغاز T-030 برای تصمیم کاربر مستند شدند.
 
 **کار:** T-020 | **شواهد:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [management/project.json](../management/project.json)
+
+## EVT-013 | 2026-12-10 | تأیید انسانی و تکمیل رسمی T-020
+**نوع:** review | **فاعل:** کاربر در مقام تأییدکننده تکمیل ممیزی | **وضعیت:** observed
+
+کاربر اعلام کرد بازبینی مستقل d1ce84b پوشش ۱۸۴ رکورد، مسیر ۴۳ مسئله و چهار کنترل خودکار را تأیید کرد. پس از اصلاح شاهد AUD-002، ارجاع تفکیک شدت AUD-016 و تثبیت مسیرهای پیگیری، تکمیل ممیزی ثبت شد. ۴۳ مسئله برای تعیین تکلیف باقی مانده‌اند.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [management/issues.json](../management/issues.json)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)

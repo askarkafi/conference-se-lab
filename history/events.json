@@ -194,5 +194,23 @@
       "management/project.json"
     ],
     "status": "observed"
+  },
+  {
+    "id": "EVT-013",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در مقام تأییدکننده تکمیل ممیزی",
+    "title": "تأیید انسانی و تکمیل رسمی T-020",
+    "detail": "کاربر اعلام کرد بازبینی مستقل d1ce84b پوشش ۱۸۴ رکورد، مسیر ۴۳ مسئله و چهار کنترل خودکار را تأیید کرد. پس از اصلاح شاهد AUD-002، ارجاع تفکیک شدت AUD-016 و تثبیت مسیرهای پیگیری، تکمیل ممیزی ثبت شد. ۴۳ مسئله برای تعیین تکلیف باقی مانده‌اند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-report.md",
+      "04-requirements/audit-closeout-review.md",
+      "management/issues.json",
+      "history/handovers/HO-003-T-020.md"
+    ],
+    "status": "observed"
   }
 ]
