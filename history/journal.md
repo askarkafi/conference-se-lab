@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-10**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -46,3 +46,31 @@
 ورود snapshot واقعی، قواعد و راهنمای انتشار، CI و Pages اختیاری؛ بدون push عمومی و بدون تغییر SRS.
 
 **کار:** T-011 | **شواهد:** [history/git-history.md](git-history.md)، [publication/verification.md](../publication/verification.md)
+
+## EVT-007 | 2026-12-10 | واگذاری ممیزی T-020 به Codex
+**نوع:** authorization | **فاعل:** کاربر | **وضعیت:** observed
+
+کاربر ممیزی T-020 و نصب وابستگی محلی را واگذار کرد و تعیین بازبین مستقل را بر عهده گرفت. مبنای کار af78bf603b8e2f1c12ed6afe9f93d57facaca4e8 است.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)
+
+## EVT-008 | 2026-12-10 | تحویل ممیزی محتوایی برای بازبینی مستقل
+**نوع:** delivery | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ سناریو بررسی و ۱۷ یافته تازه ثبت شد. پیشنهادهای VAL-12 و STK-012 و کنترل‌های محلی در تحویل مستند شده‌اند. وظیفه در بازبینی است و تعیین بازبین با کاربر است.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [management/issues.json](../management/issues.json)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)
+
+## EVT-009 | 2026-12-10 | تأیید ناسازگاری معیار کاربردپذیری در AUD-016
+**نوع:** review | **فاعل:** کاربر در نقش بازبین بخش کاربردپذیری | **وضعیت:** observed
+
+کاربر بر پایه مثال پنج کاربر و سه وظیفه، ناسازگاری معیار پذیرش با NFR-USA-001 و پیشنهاد همسوسازی را تأیید کرد. انتخاب سنجه نهایی به مالک نیازمندی ارجاع شد. این بازبینی مربوط به بخش کاربردپذیری AUD-016 است.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [management/issues.json](../management/issues.json)
+
+## EVT-010 | 2026-12-10 | تأیید اختلاف اعتبار داوری میان ثبت و انتشار تصمیم
+**نوع:** review | **فاعل:** کاربر در نقش بازبین | **وضعیت:** observed
+
+کاربر یافته را تأیید کرد و کنترل دوباره در انتشار، توقف در صورت کمبود و حفظ تصمیم داخلی را پیشنهاد داد. پیشنهاد و سناریوی پذیرش برای تصویب دبیر علمی ذیل VAL-07 و Q-003 ثبت شدند.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [04-requirements/requirements-models.md](../04-requirements/requirements-models.md)، [02-governance/decisions.md](../02-governance/decisions.md)

@@ -2,7 +2,7 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.1",
-    "updated": "2026-12-03",
+    "updated": "2026-12-10",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
     "focus_task": "T-020",
@@ -410,7 +410,7 @@
       "phase": "P-02",
       "title": "ممیزی محتوایی مستقل بسته ۰٫۱",
       "role": "تحلیلگر/بازبین",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         6,
         12
@@ -433,13 +433,17 @@
       "definition_of_done": [
         "بازبینی تک‌تک ۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ AC با شناسه، شدت، شاهد و پیشنهاد؛ عدم ادعای تصویب؛ اصلاح پیشنهادی VAL-12 و STK-012"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "اقدام بعدی مشخص؛ خروجی هنوز ایجاد نشده."
+      "evidence": [
+        "04-requirements/audit-report.md",
+        "management/issues.json",
+        "history/handovers/HO-003-T-020.md"
+      ],
+      "event": "EVT-008",
+      "note": "ممیزی ۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ سناریو تحویل بازبینی شد. تعیین بازبین مستقل به عهده کاربر است."
     },
     {
       "id": "T-021",
