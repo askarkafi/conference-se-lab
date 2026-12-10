@@ -160,5 +160,39 @@
       "02-governance/decisions.md"
     ],
     "status": "observed"
+  },
+  {
+    "id": "EVT-011",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین",
+    "title": "تأیید یافته‌های ناشناس‌سازی و سازگاری پرداخت در ممیزی",
+    "detail": "کاربر AUD-008 و AUD-010 را تأیید کرد. سناریوهای تکمیلی در تحویل ثبت شدند. Q-008 و Q-004 برای تصویب سیاست بازند و جمع‌بندی بازبینی و پیش‌نیازهای T-030 ثبت شدند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "history/handovers/HO-003-T-020.md",
+      "management/issues.json"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-012",
+    "date": "2026-12-10",
+    "kind": "delivery",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "تحویل جمع‌بندی T-020 برای تصمیم نهایی بازبین",
+    "detail": "برای ۲۹ یافته AUD و VAL مثال، شاهد، پیامد و پیشنهاد ثبت شد. مسیر پیگیری، مالک، مقصد و معیار تعیین تکلیف ۴۳ مسئله بررسی شدند. آمادگی T-020 و پیش‌نیاز آغاز T-030 برای تصمیم کاربر مستند شدند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-closeout-review.md",
+      "history/handovers/HO-003-T-020.md",
+      "management/issues.json",
+      "management/project.json"
+    ],
+    "status": "observed"
   }
 ]

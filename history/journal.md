@@ -74,3 +74,17 @@
 کاربر یافته را تأیید کرد و کنترل دوباره در انتشار، توقف در صورت کمبود و حفظ تصمیم داخلی را پیشنهاد داد. پیشنهاد و سناریوی پذیرش برای تصویب دبیر علمی ذیل VAL-07 و Q-003 ثبت شدند.
 
 **کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [04-requirements/requirements-models.md](../04-requirements/requirements-models.md)، [02-governance/decisions.md](../02-governance/decisions.md)
+
+## EVT-011 | 2026-12-10 | تأیید یافته‌های ناشناس‌سازی و سازگاری پرداخت در ممیزی
+**نوع:** review | **فاعل:** کاربر در نقش بازبین | **وضعیت:** observed
+
+کاربر AUD-008 و AUD-010 را تأیید کرد. سناریوهای تکمیلی در تحویل ثبت شدند. Q-008 و Q-004 برای تصویب سیاست بازند و جمع‌بندی بازبینی و پیش‌نیازهای T-030 ثبت شدند.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)
+
+## EVT-012 | 2026-12-10 | تحویل جمع‌بندی T-020 برای تصمیم نهایی بازبین
+**نوع:** delivery | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+برای ۲۹ یافته AUD و VAL مثال، شاهد، پیامد و پیشنهاد ثبت شد. مسیر پیگیری، مالک، مقصد و معیار تعیین تکلیف ۴۳ مسئله بررسی شدند. آمادگی T-020 و پیش‌نیاز آغاز T-030 برای تصمیم کاربر مستند شدند.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [management/project.json](../management/project.json)
