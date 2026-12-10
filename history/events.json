@@ -297,5 +297,21 @@
       "13-evaluation/observations.csv"
     ],
     "status": "observed"
+  },
+  {
+    "id": "EVT-019",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex در نقش تحلیلگر معماری",
+    "title": "آغاز مطالعه محرک‌ها و گزینه‌های معماری",
+    "detail": "پیش‌نویس سناریوهای کیفی و مقایسه سه ساختار تهیه شد. اولویت نهایی، اعداد محیط و شواهد PoC هنوز در بررسی‌اند.",
+    "tasks": [
+      "T-040"
+    ],
+    "evidence": [
+      "08-architecture/drivers.md",
+      "08-architecture/options.md"
+    ],
+    "status": "observed"
   }
 ]

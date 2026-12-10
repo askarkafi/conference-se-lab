@@ -130,3 +130,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر گزارش کرد شخصاً نمونه را در سه سناریوی ارائه‌شده آزمایش کرده و عملکرد را در همان محدوده رضایت‌بخش دیده است. مرور مسیرهای اصلی ادامه دارد.
 
 **کار:** T-030، T-100 | **شواهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-019 | 2026-12-10 | آغاز مطالعه محرک‌ها و گزینه‌های معماری
+**نوع:** start | **فاعل:** Codex در نقش تحلیلگر معماری | **وضعیت:** observed
+
+پیش‌نویس سناریوهای کیفی و مقایسه سه ساختار تهیه شد. اولویت نهایی، اعداد محیط و شواهد PoC هنوز در بررسی‌اند.
+
+**کار:** T-040 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)

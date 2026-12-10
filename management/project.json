@@ -623,7 +623,7 @@
       "phase": "P-04",
       "title": "محرک‌های معماری و تحلیل گزینه‌ها",
       "role": "معمار",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         6,
         12
@@ -644,13 +644,17 @@
       "definition_of_done": [
         "ASR و سناریو کیفی، حداقل دو گزینه و trade-off، فرضیات و ریسک‌ها؛ بدون تصویب زودهنگام"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "08-architecture/drivers.md",
+        "08-architecture/options.md",
+        "history/handovers/HO-004-first-prototype.md"
+      ],
+      "event": "EVT-019",
+      "note": "پیش‌نویس محرک‌ها و سه گزینه ساختاری آماده مرور است. وزن معیارها، شواهد PoC و تصمیم معماری همچنان بازند."
     },
     {
       "id": "T-041",
