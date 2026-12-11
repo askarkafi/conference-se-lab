@@ -475,5 +475,42 @@
       "CONTRIBUTING.md"
     ],
     "status": "observed"
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-023",
+    "kind": "review",
+    "actor": "عامل پیاده‌ساز و عامل بازبین طراحی در Codex",
+    "title": "پیاده‌سازی و اجرای فنی مسیر دعوت داور",
+    "study_context": "در نسخه 789a87f نمونه نویسنده آفلاین بود و کاربر سه حالت آن را آزموده بود. مسیر داور هنوز نمونه نداشت و سیاست Q-008 باز بود.",
+    "detail": "دعوت فعال، رد، انقضا و مهلت بسته با اثر کاملاً ساختگی بررسی شدند. بازبین ابتدا نبود نام کنفرانس را گزارش کرد. نام اضافه شد و بازبینی مستقل Edge در سه عرض گذشت. تمرین خواننده مقایسه دعوت پذیرفته‌شده در مهلت باز و بسته است. مرور انسانی مسیر داور باز است.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/reviewer.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-018"
+      ],
+      "revisits": [
+        "EVT-014"
+      ],
+      "parallel": [
+        "EVT-015",
+        "EVT-019",
+        "EVT-020"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/reviewer-accepted-desktop.png",
+      "caption": "اجرای واقعی نمونه مصنوعی در Edge پس از پذیرش دعوت"
+    }
   }
 ]
