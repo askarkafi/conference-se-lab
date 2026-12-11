@@ -159,6 +159,20 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/vision-and-scope.md](../04-requirements/vision-and-scope.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-023 | 2026-12-11 | پیاده‌سازی و اجرای فنی مسیر دعوت داور
+**نوع:** review | **فاعل:** عامل پیاده‌ساز و عامل بازبین طراحی در Codex | **وضعیت:** observed
+
+دعوت فعال، رد، انقضا و مهلت بسته با اثر کاملاً ساختگی بررسی شدند. بازبین ابتدا نبود نام کنفرانس را گزارش کرد. نام اضافه شد و بازبینی مستقل Edge در سه عرض گذشت. تمرین خواننده مقایسه دعوت پذیرفته‌شده در مهلت باز و بسته است. مرور انسانی مسیر داور باز است.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-024 | 2026-12-11 | مقایسه رومیزی جداسازی داده دو کنفرانس
+**نوع:** review | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
+
+نمای کاربر، API، فایل، صادرات و تغییر عضویت با دو کنفرانس ساختگی روی کاغذ مرور شدند. مثال کنترل مثبت و معیار رد مشترک اضافه شدند. مطالعه تفاوت مرز مجوز و هزینه تهیه شاهد را برای سه گزینه نشان داد. تمرین خواننده ردیابی محدوده صادرات در یکی از گزینه‌هاست. بازبینی انسانی و PoC در انتظارند.
+
+**کار:** T-040، T-100، T-102 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-025 | 2026-12-11 | نظر انسانی درباره داده ساختگی و ترتیب ارزیابی
 **نوع:** review | **فاعل:** کاربر و Codex در نقش تحلیلگر | **وضعیت:** observed
 
@@ -166,9 +180,37 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-026 | 2026-12-11 | طراحی مقایسه تغییر اعتبار داوری و انتشار تکراری
+**نوع:** review | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
+
+سه گزینه با چهار حالت مشترک انتشار مقایسه شدند. در برنامه PoC، نسخه شمارش و ترتیب رقابت ثبت می‌شوند و اعلان منطقی از تلاش تحویل جداست. تمرین خواننده مقایسه تعارض قبل و بعد از انتشار است. اجرای PoC، نتیجه فنی و انتخاب فناوری باقی‌اند.
+
+**کار:** T-040، T-100، T-102 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-027 | 2026-12-11 | آماده‌سازی گفت‌وگوی سیاست داوری، هویت و انتشار
 **نوع:** planning | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
 
 برای سه پرسش، گزینه‌ها، پیامدها و شاهد پیشنهادی ثبت شدند. مثالِ نام در اعلان، فرق ناشناس‌سازی در یک کانال و اجرای سیاست در تمام کانال‌ها را نشان می‌دهد. سیاست‌ها در انتظار صاحب اختیارند.
 
 **کار:** T-021، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-028 | 2026-12-11 | طراحی اجرای مقایسه‌ای برای PoC معماری
+**نوع:** planning | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
+
+متغیر مستقل، داده ثابت، نقاط توقف رقابت، معیار رد و شکل شاهد برای T-041 مشخص شدند. اجرای PoC، نتیجه فنی، معماری و فناوری همچنان بازند.
+
+**کار:** T-040، T-100 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-030 | 2026-12-11 | ادغام بازبینی‌شده طرح ارزیابی و کنترل انتشار
+**نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
+
+کاربر انجام بازبینی مستقل و تأیید ادغام 74f54dd را اعلام کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و سه صفحه زنده با کامیت ادغام تطبیق داشتند. شاخه ادغام‌شده حذف شد. کد نمونه داور برای بازبینی انسانی ارائه می‌شود و تصویب سیاست‌ها و گیت‌ها در انتظار است.
+
+**کار:** T-021، T-030 | **شواهد:** [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)
+
+## EVT-031 | 2026-12-11 | مرور انسانی نمونه داور و انتشار نسخه بازبینی‌شده
+**نوع:** review | **فاعل:** کاربر در نقش بازبین انسانی نمونه و Codex | **وضعیت:** observed
+
+کاربر گزارش کرد نمونه داور را شخصاً آزموده و عملکرد را در محدوده سناریوهای ارائه‌شده رضایت‌بخش دانسته است. کاربر ادغام همان نسخه را تأیید کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و شاخه ادغام‌شده پس از کنترل حذف شد. امنیت محصول، Q-008 و تکمیل T-030 همچنان به شواهد و اختیار مربوطه نیاز دارند.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دعوت داوری | نمونه تعاملی کنفرانس</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e9;
+      --surface: #fffcf5;
+      --ink: #1d2925;
+      --muted: #4c6057;
+      --line: #c9cfc1;
+      --teal: #145346;
+      --teal-dark: #0c4036;
+      --teal-pale: #e2eee4;
+      --warn: #763420;
+      --warn-pale: #f9e9df;
+      font: 16px/1.65 Tahoma, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input { font: inherit; }
+    button, .choice { cursor: pointer; }
+    :focus-visible { outline: 3px solid #9a5a29; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p, dl, fieldset { margin: 0; }
+    .wrap { width: min(1112px, calc(100% - 64px)); margin-inline: auto; }
+
+    .masthead { background: var(--ink); color: var(--surface); }
+    .masthead .wrap {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 20px;
+      padding-block: 10px;
+    }
+    .masthead p { font-weight: bold; }
+    .masthead a { color: #d3e2d9; font-size: .88rem; padding-block: 6px; text-underline-offset: 3px; }
+
+    main { padding-block: 34px 44px; }
+    .intro { padding-block-end: 22px; border-block-end: 1px solid var(--line); }
+    .intro h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-block-end: 9px; }
+    .intro p { color: var(--muted); font-size: .94rem; }
+
+    .scenario { border: 0; padding: 8px 0 0; margin-block: 22px 24px; min-inline-size: 0; }
+    .scenario legend { padding: 0; font-size: .88rem; font-weight: bold; }
+    .choices, .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: .87rem;
+    }
+    .choice:has(input:checked) { color: var(--teal-dark); background: var(--teal-pale); border-color: var(--teal); }
+    .choice input { margin: 0; accent-color: var(--teal); }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .39fr); gap: 22px; align-items: start; }
+    .panel, .rail { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+    .panel { padding: clamp(16px, 4vw, 28px); }
+    .panel h2, .rail h2 { font-size: 1.17rem; margin-block-end: 12px; }
+    .rail { border-block-start: 4px solid var(--teal); padding: 17px; }
+    .rail dl > div + div { border-block-start: 1px solid var(--line); margin-block-start: 10px; padding-block-start: 9px; }
+    .rail dt { color: var(--muted); font-size: .8rem; }
+    .rail dd { margin: 1px 0 0; font-size: .9rem; font-weight: bold; }
+    .rail dd[data-closed="true"] { color: var(--warn); }
+
+    .notice { padding: 10px 13px; border-inline-start: 4px solid var(--teal); border-radius: 5px; background: var(--teal-pale); color: var(--teal-dark); }
+    .notice[data-tone="blocked"] { border-inline-start-color: var(--warn); background: var(--warn-pale); color: var(--warn); }
+    .notice strong { display: block; font-size: .97rem; }
+    .notice p { margin-block-start: 3px; font-size: .87rem; }
+    .controls { margin-block-start: 16px; }
+    button { border: 1px solid var(--teal); border-radius: 6px; padding: 8px 14px; min-height: 44px; font-weight: bold; font-size: .88rem; }
+    .primary { background: var(--teal); color: white; }
+    .primary:hover { background: var(--teal-dark); }
+    .secondary { color: var(--teal-dark); background: transparent; border-color: var(--line); }
+    .secondary:hover { background: var(--teal-pale); }
+    .reset { margin-block-start: 12px; }
+
+    .paper { margin-block-start: 20px; border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+    .paper h3 { font-size: clamp(1.13rem, 3vw, 1.45rem); line-height: 1.5; }
+    .paper p { margin-block-start: 8px; max-inline-size: 66ch; }
+    .paper .meta { color: var(--muted); font-size: .82rem; }
+    .scope { margin-block-start: 22px; color: var(--muted); font-size: .84rem; max-inline-size: 86ch; }
+
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 32px); }
+      .masthead .wrap { min-height: 65px; }
+      main { padding-block: 24px; }
+      .scenario { margin-block-end: 17px; }
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>آزمایشگاه مهندسی نرم‌افزار</p>
+      <a href="index.html">مسیر ارسال اثر</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>دعوت داوری</h1>
+      <p>به دعوت پاسخ بده. با پذیرش دعوت فعال در مهلت داوری، نسخه ناشناس اثر را می‌بینی.</p>
+    </div>
+
+    <fieldset class="scenario" id="scenario">
+      <legend>انتخاب وضعیت برای آزمایش</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="scenario" value="open" checked>دعوت فعال</label>
+        <label class="choice"><input type="radio" name="scenario" value="expired">دعوت منقضی</label>
+        <label class="choice"><input type="radio" name="scenario" value="closed">دعوت پذیرفته، مهلت بسته</label>
+      </div>
+    </fieldset>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="invitation-heading">
+        <h2 id="invitation-heading" tabindex="-1">پاسخ به دعوت</h2>
+        <div class="notice" id="notice" role="status" aria-atomic="true">
+          <strong id="status-title">در انتظار پاسخ</strong>
+          <p id="status-detail">نسخه ناشناس پس از پذیرش دعوت در دسترس قرار می‌گیرد.</p>
+        </div>
+        <div class="controls" id="actions" hidden>
+          <button type="button" class="primary" id="accept">پذیرش دعوت</button>
+          <button type="button" class="secondary" id="decline">رد دعوت</button>
+        </div>
+        <article class="paper" id="paper" aria-labelledby="paper-title" hidden>
+          <p class="meta">نسخه ناشناس · کد نمونه <bdi id="paper-id"></bdi></p>
+          <h3 id="paper-title" tabindex="-1"></h3>
+          <p id="paper-text"></p>
+        </article>
+        <button type="button" class="secondary reset" id="reset" hidden>بازنشانی وضعیت نمونه</button>
+      </section>
+
+      <aside class="rail" aria-labelledby="context-heading">
+        <h2 id="context-heading">وضعیت داوری</h2>
+        <dl>
+          <div>
+            <dt>کنفرانس دعوت</dt>
+            <dd>کنفرانس نمونه مهندسی نرم‌افزار</dd>
+          </div>
+          <div>
+            <dt>مهلت داوری</dt>
+            <dd id="window-status">باز</dd>
+          </div>
+          <div>
+            <dt>دسترسی به اثر</dt>
+            <dd id="access-status">در انتظار پذیرش دعوت</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+    <p class="scope">نمونه آفلاین با داده ساختگی. وضعیت‌ها شبیه‌سازی می‌شوند. فرض موقت این مسیر، داوری دوسوکور است. تعیین نقش‌هایی که هویت را می‌بینند به تصمیم Q-008 وابسته است.</p>
+    <noscript><p class="scope">برای آزمایش دعوت در همین صفحه، جاوااسکریپت مرورگر را فعال کن.</p></noscript>
+  </main>
+
+  <script>
+    const submission = {
+      id: 'DEMO-17',
+      title: 'اثر بازبینی همتا بر کشف خطاهای نیازمندی',
+      text: 'این مطالعه ساختگی دو روش بازبینی نیازمندی را روی یک نمونه آموزشی مقایسه می‌کند. در روش اول، افراد متن را مستقل می‌خوانند. در روش دوم، با یک سیاهه مشترک سراغ ابهام و ناسازگاری می‌روند. طرح پیشنهادی، تعداد خطاهای معتبر و زمان بازبینی را در هر روش ثبت می‌کند.'
+    };
+
+    const scenarios = {
+      open: { invitation: 'pending', windowOpen: true },
+      expired: { invitation: 'expired', windowOpen: true },
+      closed: { invitation: 'accepted', windowOpen: false }
+    };
+
+    const messages = {
+      pending: ['در انتظار پاسخ', 'نسخه ناشناس پس از پذیرش دعوت در دسترس قرار می‌گیرد.'],
+      accepted: ['دعوت پذیرفته شد', 'نسخه ناشناس این اثر برای مطالعه آماده است.'],
+      declined: ['دعوت رد شد', 'دسترسی به اثر فعال نشد.'],
+      expired: ['مهلت پاسخ به دعوت گذشته است', 'پذیرش دعوت و مشاهده اثر در این وضعیت ممکن نیست.'],
+      closed: ['مهلت داوری بسته است', 'دعوت قبلاً پذیرفته شده اما اکنون نسخه اثر در دسترس نیست.']
+    };
+
+    const scenario = document.getElementById('scenario');
+    const invitationHeading = document.getElementById('invitation-heading');
+    const notice = document.getElementById('notice');
+    const statusTitle = document.getElementById('status-title');
+    const statusDetail = document.getElementById('status-detail');
+    const actions = document.getElementById('actions');
+    const accept = document.getElementById('accept');
+    const decline = document.getElementById('decline');
+    const reset = document.getElementById('reset');
+    const paper = document.getElementById('paper');
+    const paperId = document.getElementById('paper-id');
+    const paperTitle = document.getElementById('paper-title');
+    const paperText = document.getElementById('paper-text');
+    const windowStatus = document.getElementById('window-status');
+    const accessStatus = document.getElementById('access-status');
+    let activeScenario = scenarios.open;
+    let invitation = activeScenario.invitation;
+
+    function render() {
+      const { windowOpen } = activeScenario;
+      const canRespond = invitation === 'pending';
+      const canView = invitation === 'accepted' && windowOpen;
+      const messageKey = windowOpen ? invitation : 'closed';
+      const [title, detail] = messages[messageKey];
+
+      notice.dataset.tone = canRespond || canView ? 'normal' : 'blocked';
+      statusTitle.textContent = title;
+      statusDetail.textContent = detail;
+      actions.hidden = !canRespond;
+      reset.hidden = invitation === activeScenario.invitation;
+
+      windowStatus.textContent = windowOpen ? 'باز' : 'بسته';
+      windowStatus.dataset.closed = String(!windowOpen);
+      accessStatus.textContent = canRespond ? 'در انتظار پذیرش دعوت' : canView ? 'نسخه ناشناس در دسترس است' : 'بسته';
+
+      paperId.textContent = canView ? submission.id : '';
+      paperTitle.textContent = canView ? submission.title : '';
+      paperText.textContent = canView ? submission.text : '';
+      paper.hidden = !canView;
+    }
+
+    function respond(nextInvitation) {
+      if (invitation !== 'pending') return;
+      invitation = nextInvitation;
+      render();
+      (paper.hidden ? invitationHeading : paperTitle).focus();
+    }
+
+    scenario.addEventListener('change', (event) => {
+      activeScenario = scenarios[event.target.value];
+      invitation = activeScenario.invitation;
+      render();
+    });
+    accept.addEventListener('click', () => respond('accepted'));
+    decline.addEventListener('click', () => respond('declined'));
+    reset.addEventListener('click', () => {
+      invitation = activeScenario.invitation;
+      render();
+      accept.focus();
+    });
+    render();
+  </script>
+</body>
+</html>
