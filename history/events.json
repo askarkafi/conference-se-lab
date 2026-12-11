@@ -547,5 +547,43 @@
         "label": "مطالعه اولیه جداسازی دو کنفرانس"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-028",
+    "kind": "planning",
+    "actor": "Codex در نقش معمار",
+    "title": "طراحی اجرای مقایسه‌ای برای PoC معماری",
+    "study_context": "در نسخه a5d3678 سه ساختار با دو سناریو روی کاغذ مقایسه شده بودند. سنجه‌های ثبت، ورودی ثابت و کنترل مثبت برای اجرای مقایسه‌ای لازم بودند.",
+    "detail": "متغیر مستقل، داده ثابت، نقاط توقف رقابت، معیار رد و شکل شاهد برای T-041 مشخص شدند. اجرای PoC، نتیجه فنی، معماری و فناوری همچنان بازند.",
+    "tasks": [
+      "T-040",
+      "T-100"
+    ],
+    "evidence": [
+      "08-architecture/options.md",
+      "08-architecture/drivers.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-026"
+      ],
+      "revisits": [
+        "EVT-019"
+      ],
+      "parallel": [
+        "EVT-018",
+        "EVT-020"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "a5d36787e53b409b1b12cee13a3494910dec5993",
+        "label": "مطالعه سازگاری مبنای پروتکل",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/a5d36787e53b409b1b12cee13a3494910dec5993"
+      }
+    ]
   }
 ]

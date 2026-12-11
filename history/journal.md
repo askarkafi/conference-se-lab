@@ -165,3 +165,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 سه گزینه با چهار حالت مشترک انتشار مقایسه شدند. در برنامه PoC، نسخه شمارش و ترتیب رقابت ثبت می‌شوند و اعلان منطقی از تلاش تحویل جداست. تمرین خواننده مقایسه تعارض قبل و بعد از انتشار است. اجرای PoC، نتیجه فنی و انتخاب فناوری باقی‌اند.
 
 **کار:** T-040، T-100، T-102 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-028 | 2026-12-11 | طراحی اجرای مقایسه‌ای برای PoC معماری
+**نوع:** planning | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
+
+متغیر مستقل، داده ثابت، نقاط توقف رقابت، معیار رد و شکل شاهد برای T-041 مشخص شدند. اجرای PoC، نتیجه فنی، معماری و فناوری همچنان بازند.
+
+**کار:** T-040، T-100 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
