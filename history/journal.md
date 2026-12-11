@@ -194,6 +194,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-040، T-100 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-029 | 2026-12-11 | درس چهار مفهوم از دعوت داور تا انتشار نتیجه
+**نوع:** review | **فاعل:** Codex در نقش نویسنده آموزشی | **وضعیت:** observed
+
+چهار مفهوم با مثال و شاهد آموزش داده شدند. خط زمانی تفاوت اصلاح رابطِ مشاهده‌شده و آزمون فنیِ برنامه‌ریزی‌شده را حفظ می‌کند. تمرین خواننده دو ترتیب تعارض و انتشار همراه با تکرار است.
+
+**کار:** T-102، T-100 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-030 | 2026-12-11 | ادغام بازبینی‌شده طرح ارزیابی و کنترل انتشار
 **نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
 
