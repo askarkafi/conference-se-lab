@@ -165,3 +165,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر از گزینه الف و ج حمایت کرد و گردش ایجاد کنفرانس تا اعلام نتیجه را در اولویت گذاشت. تحلیلگر معیار و شاهد جدا برای UX، نقطه عطف اجرایی و پذیرش کامل پیشنهاد کرد. تمرین خواننده مقایسه شاهد اعلان در سه مرحله است. تصویب رسمی و اجرای این برنامه در انتظارند.
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-027 | 2026-12-11 | آماده‌سازی گفت‌وگوی سیاست داوری، هویت و انتشار
+**نوع:** planning | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+برای سه پرسش، گزینه‌ها، پیامدها و شاهد پیشنهادی ثبت شدند. مثالِ نام در اعلان، فرق ناشناس‌سازی در یک کانال و اجرای سیاست در تمام کانال‌ها را نشان می‌دهد. سیاست‌ها در انتظار صاحب اختیارند.
+
+**کار:** T-021، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

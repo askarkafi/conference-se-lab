@@ -136,7 +136,7 @@
 
 **شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [history/decisions.md](../history/decisions.md)
 
-موافقت کاربر با Q-001: الف و Q-010: ج در EVT-025 ثبت شد. معیارهای پیشنهادی UX، نقطه عطف اجرایی علمی و ارزیابی کامل آماده بازبینی‌اند. تصویب استاد و تصمیم‌های سایر مالکان بازند.
+پرسش‌ها و گزینه‌های Q-002، Q-008 و Q-003 برای گفت‌وگو با دبیر علمی آماده‌اند. تصویب رسمی Q-001 و Q-010 و تصمیم‌های سایر مالکان بازند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
 **مرحله:** P-02 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 6–12 نفرساعت
