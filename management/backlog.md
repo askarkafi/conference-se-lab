@@ -134,9 +134,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-015
 
-**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [history/decisions.md](../history/decisions.md)
 
-بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.
+موافقت کاربر با Q-001: الف و Q-010: ج در EVT-025 ثبت شد. معیارهای پیشنهادی UX، نقطه عطف اجرایی علمی و ارزیابی کامل آماده بازبینی‌اند. تصویب استاد و تصمیم‌های سایر مالکان بازند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
 **مرحله:** P-02 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 6–12 نفرساعت
@@ -168,9 +168,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-014
 
-**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)
 
-کاربر هر سه حالت نمونه نویسنده را آزمود و عملکرد را در همان محدوده رضایت‌بخش دانست. مرور مسیرهای اصلی ادامه دارد و سناریوی بعدی دعوت و دسترسی داور پیشنهاد شده است.
+کاربر رضایت خود را از نمونه داور در محدوده سناریوهای ارائه‌شده گزارش کرد. مرور گردش کامل علمی ادامه دارد. Q-008 و آزمون امنیت محصول بازند.
 
 ## T-031 | بازبینی نمونه و ثبت بازخورد
 **مرحله:** P-03 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 3–6 نفرساعت
@@ -204,7 +204,7 @@
 
 **شاهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
 
-پیش‌نویس محرک‌ها و سه گزینه ساختاری آماده مرور است. وزن معیارها، شواهد PoC و تصمیم معماری همچنان بازند.
+پروتکل مقایسه T-041 با داده ثابت، ورودی کنترل، زمان‌بندی و معیار رد آماده بازبینی است. T-040 و Q-003 در جریان‌اند. اجرای فنی پس از احراز پیش‌نیاز ثبت می‌شود.
 
 ## T-041 | PoC ریسک‌های معماری و امنیت
 **مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار/آزمون | **فرد:** تخصیص‌نیافته | **برآورد:** 8–18 نفرساعت
