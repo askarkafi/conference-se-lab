@@ -187,6 +187,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-040، T-100، T-102 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-027 | 2026-12-11 | آماده‌سازی گفت‌وگوی سیاست داوری، هویت و انتشار
+**نوع:** planning | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+برای سه پرسش، گزینه‌ها، پیامدها و شاهد پیشنهادی ثبت شدند. مثالِ نام در اعلان، فرق ناشناس‌سازی در یک کانال و اجرای سیاست در تمام کانال‌ها را نشان می‌دهد. سیاست‌ها در انتظار صاحب اختیارند.
+
+**کار:** T-021، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-028 | 2026-12-11 | طراحی اجرای مقایسه‌ای برای PoC معماری
 **نوع:** planning | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
 
@@ -207,3 +214,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر گزارش کرد نمونه داور را شخصاً آزموده و عملکرد را در محدوده سناریوهای ارائه‌شده رضایت‌بخش دانسته است. کاربر ادغام همان نسخه را تأیید کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و شاخه ادغام‌شده پس از کنترل حذف شد. امنیت محصول، Q-008 و تکمیل T-030 همچنان به شواهد و اختیار مربوطه نیاز دارند.
 
 **کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-035 | 2026-12-11 | روشن‌کردن محدوده تصمیم استثنایی در Q-003
+**نوع:** review | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+در بازبینی PR شماره ۵ روشن شد که گزینه تصمیم استثنایی باید با قید محدوده پیش‌نویس BR-013 ارائه شود. متن بسته روشن می‌کند که ورود این گزینه به پایلوت نیازمند تصویب تغییر دامنه است. Q-003 همچنان باز است.
+
+**کار:** T-021 | **شواهد:** [03-domain/business-rules.yaml](../03-domain/business-rules.yaml)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)

@@ -658,6 +658,44 @@
   {
     "date": "2026-12-11",
     "status": "observed",
+    "id": "EVT-027",
+    "kind": "planning",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "آماده‌سازی گفت‌وگوی سیاست داوری، هویت و انتشار",
+    "study_context": "در نسخه 74f54dd اولویت گردش علمی و فهرست پرسش‌های باز ثبت شده بود. دبیر علمی هنوز به Q-002 و Q-008 و Q-003 پاسخ نداده بود.",
+    "detail": "برای سه پرسش، گزینه‌ها، پیامدها و شاهد پیشنهادی ثبت شدند. مثالِ نام در اعلان، فرق ناشناس‌سازی در یک کانال و اجرای سیاست در تمام کانال‌ها را نشان می‌دهد. سیاست‌ها در انتظار صاحب اختیارند.",
+    "tasks": [
+      "T-021",
+      "T-100"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/audit-closeout-review.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-025"
+      ],
+      "revisits": [
+        "EVT-013"
+      ],
+      "parallel": [
+        "EVT-018",
+        "EVT-019"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "74f54dd6f25839c39c2bb7ac838343f14d74d253",
+        "label": "طرح ارزیابی مبنا",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/74f54dd6f25839c39c2bb7ac838343f14d74d253"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
     "id": "EVT-028",
     "kind": "planning",
     "actor": "Codex در نقش معمار",
@@ -772,6 +810,35 @@
         "sha": "c0dd4603dd4994d9d7d63f5b44a4be284a4d950f",
         "label": "کامیت ادغام نمونه داور",
         "url": "https://github.com/askarkafi/conference-se-lab/commit/c0dd4603dd4994d9d7d63f5b44a4be284a4d950f"
+      }
+    ]
+  },
+  {
+    "id": "EVT-035",
+    "date": "2026-12-11",
+    "kind": "review",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "روشن‌کردن محدوده تصمیم استثنایی در Q-003",
+    "detail": "در بازبینی PR شماره ۵ روشن شد که گزینه تصمیم استثنایی باید با قید محدوده پیش‌نویس BR-013 ارائه شود. متن بسته روشن می‌کند که ورود این گزینه به پایلوت نیازمند تصویب تغییر دامنه است. Q-003 همچنان باز است.",
+    "tasks": [
+      "T-021"
+    ],
+    "evidence": [
+      "03-domain/business-rules.yaml",
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-027"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "4fae57d1e8a620b8648bf8084df0b85f2e581167",
+        "label": "نسخه پیش از اصلاح دامنه استثنا",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/4fae57d1e8a620b8648bf8084df0b85f2e581167"
       }
     ]
   }
