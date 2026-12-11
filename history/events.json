@@ -475,5 +475,48 @@
       "CONTRIBUTING.md"
     ],
     "status": "observed"
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-029",
+    "kind": "review",
+    "actor": "Codex در نقش نویسنده آموزشی",
+    "title": "درس چهار مفهوم از دعوت داور تا انتشار نتیجه",
+    "study_context": "در نسخه 789a87f فصل زمان‌محور وجود داشت. شواهد بازبینی مرورگر نمونه داور و مقایسه رومیزی معماری در دو نسخه بازبینی جداگانه ثبت شده بود.",
+    "detail": "چهار مفهوم با مثال و شاهد آموزش داده شدند. خط زمانی تفاوت اصلاح رابطِ مشاهده‌شده و آزمون فنیِ برنامه‌ریزی‌شده را حفظ می‌کند. تمرین خواننده دو ترتیب تعارض و انتشار همراه با تکرار است.",
+    "tasks": [
+      "T-102",
+      "T-100"
+    ],
+    "evidence": [
+      "handbook/08-audit-to-prototype-case.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-020"
+      ],
+      "revisits": [
+        "EVT-013",
+        "EVT-019"
+      ],
+      "parallel": [
+        "EVT-018",
+        "EVT-015"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "90f8f519edc055fb9dac375776f7d7260a4ebfeb",
+        "label": "نمونه داور و مرور فنی ثبت‌شده",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/90f8f519edc055fb9dac375776f7d7260a4ebfeb"
+      },
+      {
+        "sha": "a5d36787e53b409b1b12cee13a3494910dec5993",
+        "label": "مقایسه رومیزی دو سناریو",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/a5d36787e53b409b1b12cee13a3494910dec5993"
+      }
+    ]
   }
 ]
