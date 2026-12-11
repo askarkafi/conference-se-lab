@@ -158,3 +158,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 برای هر پرسش سه گزینه و اثر آن‌ها ثبت شد. پیشنهاد تحلیلگر داده مصنوعی در گام فعلی و ارزیابی مرحله‌ای پایلوت است. تمرین خواننده این است که دو حالت «داوطلب با اثر ساختگی» و «کاربر با اثر واقعی» را از نظر تعهد نگهداری مقایسه کند. استاد مالک تصمیم است.
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/vision-and-scope.md](../04-requirements/vision-and-scope.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-025 | 2026-12-11 | نظر انسانی درباره داده ساختگی و ترتیب ارزیابی
+**نوع:** review | **فاعل:** کاربر و Codex در نقش تحلیلگر | **وضعیت:** observed
+
+کاربر از گزینه الف و ج حمایت کرد و گردش ایجاد کنفرانس تا اعلام نتیجه را در اولویت گذاشت. تحلیلگر معیار و شاهد جدا برای UX، نقطه عطف اجرایی و پذیرش کامل پیشنهاد کرد. تمرین خواننده مقایسه شاهد اعلان در سه مرحله است. تصویب رسمی و اجرای این برنامه در انتظارند.
+
+**کار:** T-021، T-100، T-102 | **شواهد:** [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

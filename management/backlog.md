@@ -134,9 +134,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-015
 
-**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [history/decisions.md](../history/decisions.md)
 
-پیشنهادهای Q-001 و Q-010 با مقایسه گزینه‌ها و مرز ارزیابی آماده‌اند. پاسخ استاد و سایر تصمیم‌های لازم برای T-021 و T-022 بازند.
+موافقت کاربر با Q-001: الف و Q-010: ج در EVT-025 ثبت شد. معیارهای پیشنهادی UX، نقطه عطف اجرایی علمی و ارزیابی کامل آماده بازبینی‌اند. تصویب استاد و تصمیم‌های سایر مالکان بازند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
 **مرحله:** P-02 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 6–12 نفرساعت
