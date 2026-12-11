@@ -811,5 +811,37 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/b89b5a52afbf084f3448fc4e5b7876b134533848"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-033",
+    "kind": "review",
+    "actor": "Codex در نقش معمار و آزمون‌گر",
+    "title": "اجرای اولیه مقایسه سه ساختار با داده ساختگی",
+    "study_context": "در نسخه fec4525 تکمیل T-040 و تأیید پروتکل ثبت شده بود. یکپارچه ماژولار فرضیه آغازین و سیاست‌های Q-003 و Q-008 باز بودند.",
+    "detail": "با Python و ورودی ثابت، ۷۵ اجرای نهایی جداسازی، مجوز، محرمانگی، سازگاری و تکرار گذشتند. شکست محیط محدود ویندوز و اجرای مجدد فرایند واقعی ثبت شدند. آزمون دو ترتیب کنترل‌شده و مشاهده ترتیب رقابت به نتایج پیوند دارند. نتیجه برای بازبینی T-041 آماده است.",
+    "tasks": [
+      "T-041",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "08-architecture/poc-report.md",
+      "07-prototypes/technical/t041_experiment.py",
+      "07-prototypes/technical/t041-results.json"
+    ],
+    "relations": {
+      "after": [
+        "EVT-032"
+      ],
+      "revisits": [
+        "EVT-024",
+        "EVT-028"
+      ],
+      "parallel": [
+        "EVT-031"
+      ]
+    }
   }
 ]

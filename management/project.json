@@ -663,7 +663,7 @@
       "phase": "P-04",
       "title": "PoC ریسک‌های معماری و امنیت",
       "role": "معمار/آزمون",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         18
@@ -683,13 +683,17 @@
       "definition_of_done": [
         "آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-11",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "08-architecture/poc-report.md",
+        "07-prototypes/technical/t041_experiment.py",
+        "07-prototypes/technical/t041-results.json"
+      ],
+      "event": "EVT-033",
+      "note": "آزمایش اولیه سه ساختار روی داده مشترک اجرا شد. خروجی خام و محدودیت‌ها ثبت شدند. بازبینی T-041 و انتخاب معماری و فناوری همچنان بازند."
     },
     {
       "id": "T-042",

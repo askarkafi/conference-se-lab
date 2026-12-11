@@ -1,0 +1,58 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش اجرای آزمایش معماری | T-041</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.3</small><strong>ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1>گزارش اجرای آزمایش معماری | <bdi dir="ltr">T-041</bdi></h1>
+<p><strong>نسخه ورودی</strong> <code>fec4525</code> · <strong>تاریخ</strong> <bdi dir="ltr">2026-12-11</bdi> · <strong>محیط</strong> Windows، Python 3.14.6 و داده کاملاً ساختگی · <strong>وضعیت</strong> اجرای اولیه برای بازبینی</p>
+<p>پس از ثبت تکمیل <bdi dir="ltr">T-040</bdi>، سه ساختار با یک مجموعه قواعد، داده، زبان، حافظه و آزمون اجرا شدند. در ساختار لایه‌ای، لایه کاربرد منبع داده را در همان فرایند فراخواند. در یکپارچه ماژولار، همان داده پشت قرارداد ماژول داوری قرار گرفت. در گزینه دوفرایندی، همان قرارداد از Pipe محلی عبور کرد و درخواست و پاسخ واقعی بین دو فرایند ردوبدل شد. هماهنگ‌کننده انتشار در هر سه حالت یکسان بود. <a href="08-architecture--options.html">پروتکل مقایسه</a></p>
+<pre><code class="language-powershell">python <bdi dir="ltr">07-prototypes/technical/t041_experiment.py</bdi> --iterations 5
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>سناریو</th>
+  <th style="text-align:right">لایه‌ای</th>
+  <th style="text-align:right">ماژولار</th>
+  <th style="text-align:right">دوفرایندی</th>
+  <th>شاهد رفتاری</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>جداسازی داده و لغو مجوز</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td>کنترل مثبت هر دو کنفرانس، منع خواندن و تغییر خارج از محدوده، منع پس از لغو و ثبت رد</td>
+</tr>
+<tr>
+  <td>محرمانگی نویسنده و داور</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td>پاسخ کامل دو نقش در پنج کانال از نظر نشانگر هویت بررسی شد. نمونه فایل دارای نشانگر متوقف شد. پاسخ معیوب مصنوعی حساسیت آشکارساز را کنترل کرد.</td>
+</tr>
+<tr>
+  <td>افت اعتبار پیش از انتشار</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td>نتیجه پنهان، تصمیم داخلی حفظ و شمار اعلان صفر ماند.</td>
+</tr>
+<tr>
+  <td>انتشار، تکرار و خطای تحویل</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td>تصمیم یک بار منتشر شد، یک اعلان منطقی و دو تلاش تحویل ثبت شدند و خطا نتیجه را برنگرداند.</td>
+</tr>
+<tr>
+  <td>دو درخواست هم‌زمان</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td style="text-align:right">۵ از ۵</td>
+  <td>در هر ۱۵ رقابت مشاهده‌شده، افت اعتبار پیش از انتشار اثر کرد. ترتیب معکوس جداگانه با ورودی کنترل‌شده اجرا شد.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../07-prototypes/technical/t041_experiment.py">کد قابل اجرا</a> · <a href="../../07-prototypes/technical/t041-results.json">خروجی خام اجرای نهایی</a> · <a href="../../04-requirements/acceptance-criteria.yaml">نیازمندی و سناریوهای پیشنهادی</a></p>
+<p><strong>شکست و تکرار.</strong> اجرای اولیه در محیط محدود Windows هنگام راه‌اندازی Pipe خطای <code>WinError 5</code> داد. اجرای مجاز در همان میزبان با فرایند واقعی موفق شد. در اجرای نهایی زمان آماده‌شدن فرایند از زمان اجرای سناریو جدا شد. برای مثال، میانه سناریوی جداسازی برای لایه‌ای، ماژولار و دوفرایندی به‌ترتیب ۰٫۱۰۹، ۰٫۰۴۸ و ۴٫۵۷۸ میلی‌ثانیه بود و میانه آماده‌شدن گزینه دوفرایندی برای همان سناریو ۳۴۵٫۱۸۸ میلی‌ثانیه بود. این اندازه‌ها برای همین اجرای کوچک و مسیر ارتباط محلی‌اند.</p>
+<p><strong>پیچیدگی و محدودیت.</strong> گزینه لایه‌ای یک فراخوانی مستقیم دارد. ماژولار قرارداد درون‌فرایندی و مالکیت داده را قابل مشاهده می‌کند و فرایند دوم لازم ندارد. گزینه دوفرایندی راه‌اندازی، زمان‌سنجی، انتظار پاسخ و بستن فرایند را هم به پیاده‌سازی اضافه می‌کند. محیط آزمایش یک میزبان، داده حافظه‌ای، قفل مشترک هماهنگ‌کننده، و کانال‌های مصنوعی است. رفتار شبکه یا پایگاه داده، بار واقعی، امنیت فایل PDF و متادیتا، انعطاف‌پذیری در چند هماهنگ‌کننده و کارایی محصول هنوز شاهد اجرایی ندارند. برای اعمال سیاست هویت یا تصمیم منتشرشده، <bdi dir="ltr">Q-008</bdi> و <bdi dir="ltr">Q-003</bdi> بازند.</p>
+<p>یکپارچه ماژولار فرضیه اولیه مطلوب است. در این اجرا قرارداد ماژولی قابل آزمون بود و هزینه فرایند دوم را نداشت. نتیجه فعلی برای بازبینی <bdi dir="ltr">T-041</bdi> ارائه می‌شود و تصویب معماری، فناوری و G2 به شواهد و اختیار بعدی وابسته‌اند.</p>
+</article></main><footer><a href="../../08-architecture/poc-report.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-11</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

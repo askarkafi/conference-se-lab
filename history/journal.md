@@ -214,3 +214,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر بازبینی مستقل PR شماره ۴ و تأیید ادغام و پروتکل را گزارش کرد. مطالعه با پوشش ASR، سناریوها، گزینه‌ها، ریسک‌ها و فرضیات تکمیل شد. CI و Pages روی b89b5a5 گذشتند و شاخه ادغام‌شده حذف شد. یکپارچه ماژولار فرضیه مقایسه است و تصویب معماری، فناوری و G2 بازند.
 
 **کار:** T-040، T-100 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-033 | 2026-12-11 | اجرای اولیه مقایسه سه ساختار با داده ساختگی
+**نوع:** review | **فاعل:** Codex در نقش معمار و آزمون‌گر | **وضعیت:** observed
+
+با Python و ورودی ثابت، ۷۵ اجرای نهایی جداسازی، مجوز، محرمانگی، سازگاری و تکرار گذشتند. شکست محیط محدود ویندوز و اجرای مجدد فرایند واقعی ثبت شدند. آزمون دو ترتیب کنترل‌شده و مشاهده ترتیب رقابت به نتایج پیوند دارند. نتیجه برای بازبینی T-041 آماده است.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
