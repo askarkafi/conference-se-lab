@@ -207,3 +207,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر گزارش کرد نمونه داور را شخصاً آزموده و عملکرد را در محدوده سناریوهای ارائه‌شده رضایت‌بخش دانسته است. کاربر ادغام همان نسخه را تأیید کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و شاخه ادغام‌شده پس از کنترل حذف شد. امنیت محصول، Q-008 و تکمیل T-030 همچنان به شواهد و اختیار مربوطه نیاز دارند.
 
 **کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-034 | 2026-12-11 | اجرای مرورگر گردش یکپارچه علمی
+**نوع:** review | **فاعل:** عامل پیاده‌ساز و عامل بازبین طراحی در Codex | **وضعیت:** observed
+
+هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

@@ -774,5 +774,41 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/c0dd4603dd4994d9d7d63f5b44a4be284a4d950f"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-034",
+    "kind": "review",
+    "actor": "عامل پیاده‌ساز و عامل بازبین طراحی در Codex",
+    "title": "اجرای مرورگر گردش یکپارچه علمی",
+    "study_context": "در نسخه b89b5a5 نمونه‌های جداگانه نویسنده و داور وجود داشتند و نظر کاربر درباره نمونه داور ثبت شده بود. مسیر یکپارچه مورد نیاز ارزیابی هنوز ساخته نشده بود.",
+    "detail": "هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/scientific-flow.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-031"
+      ],
+      "revisits": [
+        "EVT-018",
+        "EVT-025"
+      ],
+      "parallel": [
+        "EVT-028"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/scientific-flow-desktop.png",
+      "caption": "اجرای واقعی پایان مسیر علمی ساختگی در Edge"
+    }
   }
 ]

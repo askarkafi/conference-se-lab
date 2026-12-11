@@ -168,9 +168,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-014
 
-**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)
+**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)، [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
 
-کاربر رضایت خود را از نمونه داور در محدوده سناریوهای ارائه‌شده گزارش کرد. مرور گردش کامل علمی ادامه دارد. Q-008 و آزمون امنیت محصول بازند.
+گردش یکپارچه UC-01 تا UC-07 با داده ساختگی پیاده و در مرورگر آزموده شد. مرور انسانی نسخه یکپارچه، تصمیم Q-008 و اعتبارسنجی UX هنوز بازند.
 
 ## T-031 | بازبینی نمونه و ثبت بازخورد
 **مرحله:** P-03 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 3–6 نفرساعت

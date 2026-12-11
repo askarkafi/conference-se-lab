@@ -580,12 +580,13 @@
       "reviewer": null,
       "evidence": [
         "07-prototypes/ux/index.html",
+        "07-prototypes/ux/reviewer.html",
+        "07-prototypes/ux/scientific-flow.html",
         "07-prototypes/ux/README.md",
-        "history/handovers/HO-004-first-prototype.md",
-        "07-prototypes/ux/reviewer.html"
+        "history/handovers/HO-004-first-prototype.md"
       ],
       "event": "EVT-014",
-      "note": "کاربر رضایت خود را از نمونه داور در محدوده سناریوهای ارائه‌شده گزارش کرد. مرور گردش کامل علمی ادامه دارد. Q-008 و آزمون امنیت محصول بازند."
+      "note": "گردش یکپارچه UC-01 تا UC-07 با داده ساختگی پیاده و در مرورگر آزموده شد. مرور انسانی نسخه یکپارچه، تصمیم Q-008 و اعتبارسنجی UX هنوز بازند."
     },
     {
       "id": "T-031",

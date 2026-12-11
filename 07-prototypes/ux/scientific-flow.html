@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>گردش علمی | آزمایشگاه مهندسی نرم‌افزار</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e9;
+      --surface: #fffcf5;
+      --ink: #1d2925;
+      --muted: #465a51;
+      --line: #c9cfc1;
+      --teal: #145346;
+      --teal-dark: #0c4036;
+      --teal-pale: #e2eee4;
+      --warn: #763420;
+      --warn-pale: #f9e9df;
+      font: 16px/1.7 Tahoma, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    h1, h2, p, dl, ol, blockquote { margin: 0; }
+    button, input, textarea { font: inherit; }
+    a { color: var(--teal-dark); text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #995021; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1112px, calc(100% - 64px)); margin-inline: auto; }
+    .masthead { background: var(--ink); color: var(--surface); }
+    .masthead .wrap {
+      display: flex;
+      min-height: 72px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .45rem 1.5rem;
+      padding-block: .6rem;
+    }
+    .masthead p { font-weight: bold; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+    .masthead a { color: #d7e5d9; font-size: .86rem; padding-block: .3rem; }
+    main { padding-block: clamp(1.35rem, 4vw, 2.5rem) 2.5rem; }
+    .intro { padding-block-end: 1.2rem; border-block-end: 1px solid var(--line); }
+    .intro h1 { font-size: clamp(2.05rem, 5vw, 3.2rem); line-height: 1.22; }
+    .intro p { color: var(--muted); margin-block-start: .55rem; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(210px, .39fr);
+      align-items: start;
+      gap: clamp(.85rem, 2.5vw, 1.55rem);
+      margin-block-start: 1.25rem;
+    }
+    .panel, .rail { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+    .panel { padding: clamp(1rem, 4vw, 1.85rem); }
+    .panel h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.4; }
+    .role { color: var(--teal-dark); font-size: .84rem; font-weight: bold; margin-block-end: .28rem; }
+    .description { color: var(--muted); max-inline-size: 65ch; margin-block-start: .55rem; }
+    .details { margin-block-start: 1.15rem; }
+    .details dt { color: var(--muted); font-size: .78rem; }
+    .details dd { margin: .15rem 0 0; font-size: .9rem; font-weight: bold; }
+    .details > div {
+      display: grid;
+      grid-template-columns: minmax(82px, .3fr) minmax(0, 1fr);
+      align-items: baseline;
+      gap: .5rem;
+      padding-block: .5rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .excerpt, .feedback { border-inline-start: 4px solid var(--teal); border-radius: 4px; background: var(--teal-pale); }
+    .excerpt { padding: .72rem .85rem; margin-block-start: .9rem; font-size: .91rem; }
+    .feedback { padding: .55rem .85rem; margin-block-start: .9rem; color: var(--teal-dark); font-size: .88rem; }
+    .feedback:empty { padding: 0; margin: 0; border: 0; }
+    .feedback[data-blocked="true"] { border-color: var(--warn); background: var(--warn-pale); color: var(--warn); }
+    .field { margin-block-start: .95rem; }
+    .field label { display: block; font-size: .87rem; font-weight: bold; margin-block-end: .3rem; }
+    textarea {
+      display: block;
+      inline-size: 100%;
+      min-block-size: 5rem;
+      resize: vertical;
+      border: 1px solid #83998a;
+      border-radius: 5px;
+      padding: .55rem .7rem;
+      color: var(--ink);
+      background: #fffefa;
+    }
+    .fault {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      margin-block-start: .8rem;
+      color: var(--muted);
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .fault input { accent-color: var(--teal); inline-size: 1.15rem; block-size: 1.15rem; flex: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1rem; }
+    button {
+      min-height: 44px;
+      padding: .5rem .85rem;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      color: #fff;
+      background: var(--teal);
+      font-size: .87rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: var(--teal-dark); }
+    button.secondary { color: var(--teal-dark); background: var(--surface); border-color: #83998a; }
+    button.secondary:hover { background: var(--teal-pale); }
+    .rail { border-block-start: 4px solid var(--teal); padding: 1rem; }
+    .rail h2 { font-size: .98rem; }
+    .route { list-style: none; padding: 0; margin-block: .55rem .9rem; }
+    .route li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: .35rem;
+      padding: .32rem .4rem;
+      border-block-end: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .route li:last-child { border-block-end: 0; }
+    .route li[aria-current="step"] { background: var(--teal-pale); color: var(--teal-dark); border-radius: 4px; font-weight: bold; }
+    .route li[data-done="true"] { color: var(--teal-dark); }
+    .rail .secondary { width: 100%; }
+    .scope { margin-block-start: 1.2rem; color: var(--muted); font-size: .82rem; max-inline-size: 90ch; }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 32px); }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .masthead .wrap { min-height: 60px; }
+    }
+    @media (max-width: 380px) {
+      .details > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>آزمایشگاه مهندسی نرم‌افزار</p>
+      <nav aria-label="نمونه‌های مستقل">
+        <a href="index.html">نمونه ارسال اثر</a>
+        <a href="reviewer.html">نمونه دعوت داور</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>گردش علمی</h1>
+      <p>از ساخت کنفرانس تا اعلام نتیجه، مسیر یک اثر ساختگی را از دید نقش‌های مختلف دنبال کنید.</p>
+    </header>
+    <noscript><p>برای اجرای این نمونه در مرورگر، جاوااسکریپت باید فعال باشد.</p></noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="stage-title">
+        <p class="role" id="role">برگزارکننده</p>
+        <h2 tabindex="-1" id="stage-title">ایجاد کنفرانس</h2>
+        <p class="description" id="description">کنفرانس را برای آزمایش گردش علمی آماده کنید.</p>
+        <dl class="details" id="details"></dl>
+        <blockquote class="excerpt" id="excerpt" hidden></blockquote>
+        <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
+        <form id="action-form">
+          <div class="field" id="field" hidden>
+            <label id="entry-label" for="entry">متن نمونه</label>
+            <textarea id="entry" rows="3"></textarea>
+          </div>
+          <label class="fault" id="fault-control" hidden>
+            <input id="fault" type="checkbox">
+            <span id="fault-label"></span>
+          </label>
+          <div class="actions">
+            <button type="submit" id="primary">ایجاد پیش‌نویس</button>
+            <button type="button" class="secondary" id="secondary" hidden></button>
+          </div>
+        </form>
+      </section>
+      <aside class="rail" aria-labelledby="route-title">
+        <h2 id="route-title">مسیر این اثر</h2>
+        <ol class="route" id="route"></ol>
+        <button type="button" class="secondary" id="reset">شروع دوباره از ابتدا</button>
+      </aside>
+    </div>
+    <p class="scope">نمونه آفلاین با داده ساختگی است. در فرم‌ها فقط متن ساختگی وارد کنید. مهلت‌ها، داوری دوسوکور و حداقل دو داوری معتبر، فرض‌های این نمونه‌اند.</p>
+  </main>
+  <script>
+    const milestones = [
+      "ایجاد و انتشار کنفرانس", "ارسال اثر", "غربال اثر", "تخصیص و دعوت", "ثبت داوری",
+      "پاسخ نویسنده", "انتشار و مشاهده نتیجه",
+    ];
+    const conference = "کنفرانس نمونه مهندسی نرم‌افزار";
+    const paperCode = "DEMO-17";
+    const anonymousExcerpt = "چکیده ناشناس اثر درباره بازتولیدپذیری نتایج پژوهش است. نمونه روش جمع‌آوری داده و حدود اعتبار نتیجه را توضیح می‌دهد.";
+    const sampleReview = "روش گردآوری داده روشن است. پیشنهاد می‌کنم محدودیت حجم نمونه صریح‌تر نوشته شود.";
+
+    const stages = {
+      create: {
+        step: 0, role: "برگزارکننده", title: "ایجاد کنفرانس",
+        description: "پیش‌نویس کنفرانس را بسازید تا بعد بتوانید فراخوان آن را منتشر کنید.",
+        state: "کنفرانس هنوز ایجاد نشده", action: "ایجاد پیش‌نویس", next: "conference",
+        success: "پیش‌نویس کنفرانس ذخیره شد.",
+      },
+      conference: {
+        step: 0, role: "برگزارکننده", title: "انتشار کنفرانس",
+        description: "با انتشار فراخوان، نویسنده می‌تواند اثر خود را ارسال کند.",
+        state: "پیش‌نویس کنفرانس", action: "انتشار فراخوان", next: "submit",
+        fault: ["شبیه‌سازی مهلت نامعتبر کنفرانس", "ترتیب مهلت‌ها معتبر نیست. فراخوان همچنان پیش‌نویس است."],
+        success: "فراخوان منتشر شد و ارسال اثر آغاز شد.",
+      },
+      submit: {
+        step: 1, role: "نویسنده", title: "ارسال اثر",
+        description: "اثر آماده‌ ارسال است. داده‌های این نمونه از پیش ساختگی‌اند و فایلی بارگذاری نمی‌شود.",
+        state: "فراخوان باز", action: "ثبت اثر ساختگی", next: "screen",
+        fault: ["شبیه‌سازی فایل نامعتبر", "فایل نامعتبر است. اثر ارسال نشد و برای تلاش دوباره آماده است."],
+        success: "اثر ثبت شد و برای غربال به دبیر محور ارجاع شد.",
+      },
+      screen: {
+        step: 2, role: "دبیر محور", title: "غربال اثر",
+        description: "هماهنگی موضوع اثر با محور کنفرانس را بررسی کنید. اثر پس از تأیید برای تخصیص داور آماده می‌شود.",
+        state: "اثر ثبت‌شده، منتظر غربال", action: "تأیید غربال", next: "assign",
+        fault: ["شبیه‌سازی موضوع خارج از محور", "غربال تأیید نشد. اثر به مرحله تخصیص وارد نشد."],
+        success: "غربال تأیید شد و دبیر علمی می‌تواند داور تخصیص دهد.",
+      },
+      assign: {
+        step: 3, role: "دبیر علمی", title: "تخصیص داور",
+        description: "دعوت را برای داور آزمایشی بفرستید. در صورت تعارض، دعوت ایجاد نمی‌شود.",
+        state: "اثر آماده تخصیص", action: "ارسال دعوت", next: "invite",
+        fault: ["شبیه‌سازی تعارض منافع", "تعارض منافع شناسایی شد. دعوتی ثبت نشد."],
+        success: "دعوت فعال برای داور آزمایشی ثبت شد.",
+      },
+      invite: {
+        step: 3, role: "داور", title: "پاسخ به دعوت",
+        description: "دعوت فعال را بپذیرید تا در مهلت باز، چکیده ناشناس اثر را ببینید.",
+        state: "دعوت در انتظار پاسخ", action: "پذیرش دعوت", next: "review", secondary: "رد دعوت",
+        fault: ["شبیه‌سازی دعوت منقضی", "مهلت دعوت گذشته است. دسترسی به اثر برقرار نشد."],
+        success: "دعوت پذیرفته شد. نسخه ناشناس برای مرور آماده است.",
+      },
+      declined: {
+        step: 3, role: "داور", title: "دعوت رد شد",
+        description: "اثر از این دعوت در دسترس نیست. برای ادامه نمونه می‌توانید به تخصیص برگردید و دعوت دیگری بسازید.",
+        state: "دعوت ردشده", action: "بازگشت به تخصیص", next: "assign",
+        success: "امکان ساخت دعوت آزمایشی دیگری فراهم شد.",
+      },
+      review: {
+        step: 4, role: "داور", title: "ثبت داوری",
+        description: "چکیده ناشناس را بخوانید، نظر قابل‌اشتراک با نویسنده را کامل کنید و داوری را ثبت کنید.",
+        state: "دعوت پذیرفته‌شده، مهلت باز", action: "ثبت داوری", next: "respond",
+        excerpt: anonymousExcerpt, field: ["نظر عمومی داور", sampleReview],
+        fault: ["شبیه‌سازی داوری ناقص", "داوری ناقص است. نظر ثبت نشد و نسخه ناشناس برای تکمیل در دسترس است."],
+        success: "داوری کامل ثبت شد. متن عمومی بدون هویت داور برای پاسخ نویسنده آماده است.",
+      },
+      respond: {
+        step: 5, role: "نویسنده", title: "پاسخ نویسنده",
+        description: "نظر عمومیِ ناشناس را بخوانید و در پنجره پاسخ، توضیح خود را ثبت کنید.",
+        state: "مهلت پاسخ باز", action: "ثبت پاسخ", next: "decision", publicReview: true,
+        field: ["پاسخ به نظر داور", "بخش محدودیت حجم نمونه را در نسخه بعد روشن‌تر می‌کنم."],
+        fault: ["شبیه‌سازی مهلت بسته پاسخ", "مهلت پاسخ بسته است. پاسخی ثبت نشد."],
+        success: "پاسخ نویسنده ثبت شد و پرونده برای تصمیم داخلی آماده است.",
+      },
+      decision: {
+        step: 6, role: "دبیر علمی", title: "ثبت تصمیم داخلی",
+        description: "یک داوری معتبر آزمایشی از قبل وجود دارد. داوری این مسیر، شمار معتبر را به حد نمونه می‌رساند.",
+        state: "پرونده آماده بررسی دبیر", action: "ثبت تصمیم داخلی", next: "publish", validCount: true, shows: "response",
+        field: ["دلیل داخلی تصمیم پیشنهادی پذیرش", "روش پژوهش روشن است و نویسنده به نظر داور پاسخ داده است."],
+        success: "تصمیم داخلی ثبت شد. انتشار همچنان در انتظار اقدام دبیر علمی است.",
+      },
+      publish: {
+        step: 6, role: "دبیر علمی", title: "انتشار تصمیم",
+        description: "این اقدام جداگانه است. شمار داوری‌های معتبر دوباره کنترل می‌شود و بعد نویسنده می‌تواند نتیجه را ببیند.",
+        state: "تصمیم داخلی، منتظر انتشار", action: "انتشار نتیجه", next: "result", validCount: true, shows: "reason",
+        secondary: "دید نویسنده پیش از انتشار",
+        fault: ["شبیه‌سازی کاهش شمار داوری معتبر به یک", "داوری معتبر کمتر از حد نمونه است. تصمیم داخلی باقی ماند و اعلانی ایجاد نشد."],
+        success: "نتیجه منتشر شد و یک اعلان آزمایشی برای نویسنده ایجاد شد.",
+      },
+      preview: {
+        step: 6, role: "نویسنده", title: "دید نویسنده پیش از انتشار",
+        description: "نتیجه و اعلان در دسترس نیستند. پس از انتشار، گزارش نتیجه در همین مسیر دیده می‌شود.",
+        state: "نتیجه در انتظار اعلام", action: "بازگشت به نقش دبیر علمی", next: "publish",
+        success: "نتیجه هنوز منتشر نشده است.",
+      },
+      result: {
+        step: 6, role: "نویسنده", title: "نتیجه اثر اعلام شد",
+        description: "نتیجه قابل مشاهده است و اعلان آزمایشی دریافت شد.",
+        state: "تصمیم منتشرشده", excerpt: "نتیجه اثر: پذیرفته شد.", finished: true,
+      },
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const route = byId("route");
+    const form = byId("action-form");
+    const entry = byId("entry");
+    const fault = byId("fault");
+    const feedback = byId("feedback");
+    let active = "create";
+    let responses = {};
+    let reducedReviewCount = false;
+
+    function renderDetails(stage) {
+      const details = [["کنفرانس", conference], ["وضعیت", stage.state]];
+      if (stage.step > 1 && active !== "invite" && active !== "declined") details.push(["شناسه اثر", paperCode]);
+      if (stage.validCount) details.push(["داوری معتبر", active === "publish" && fault.checked ? "۱ از حد آزمایشی ۲" : "۲ از حد آزمایشی ۲"]);
+      if (stage.finished) details.push(["اعلان آزمایشی", "۱ اعلان برای نویسنده"]);
+      byId("details").replaceChildren(...details.map(([label, text]) => {
+        const row = document.createElement("div");
+        const name = document.createElement("dt");
+        const value = document.createElement("dd");
+        name.textContent = label;
+        value.textContent = text;
+        row.append(name, value);
+        return row;
+      }));
+    }
+
+    function render({ focus = false } = {}) {
+      const stage = stages[active];
+      byId("role").textContent = stage.role;
+      byId("stage-title").textContent = stage.title;
+      byId("description").textContent = stage.description;
+      byId("primary").textContent = stage.action ?? "";
+      byId("secondary").textContent = stage.secondary ?? "";
+      byId("secondary").hidden = !stage.secondary;
+      form.hidden = Boolean(stage.finished);
+      const excerpt = stage.publicReview ? responses.review : responses[stage.shows] ?? stage.excerpt;
+      byId("excerpt").textContent = excerpt ?? "";
+      byId("excerpt").hidden = !excerpt;
+      byId("field").hidden = !stage.field;
+      entry.value = stage.field?.[1] ?? "";
+      if (stage.field) byId("entry-label").textContent = stage.field[0];
+      byId("fault-control").hidden = !stage.fault;
+      byId("fault-label").textContent = stage.fault?.[0] ?? "";
+      fault.checked = active === "publish" && reducedReviewCount;
+      renderDetails(stage);
+
+      route.replaceChildren(...milestones.map((text, index) => {
+        const milestone = document.createElement("li");
+        const number = document.createElement("span");
+        const title = document.createElement("span");
+        number.textContent = new Intl.NumberFormat("fa").format(index + 1);
+        title.textContent = text;
+        if (index === stage.step && !stage.finished) milestone.setAttribute("aria-current", "step");
+        if (index < stage.step || stage.finished) {
+          milestone.dataset.done = "true";
+          title.textContent += " · انجام شد";
+        }
+        milestone.append(number, title);
+        return milestone;
+      }));
+      if (focus) byId("stage-title").focus();
+    }
+
+    function notify(text, blocked = false) {
+      feedback.dataset.blocked = String(blocked);
+      feedback.textContent = text;
+    }
+
+    function move(next, text) {
+      active = next;
+      render({ focus: true });
+      notify(text);
+    }
+
+    fault.addEventListener("change", () => {
+      if (active === "publish") reducedReviewCount = fault.checked;
+      renderDetails(stages[active]);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const stage = stages[active];
+      if (!stage.next) return;
+      if (stage.fault && fault.checked) {
+        notify(stage.fault[1] + " حالت آزمایشی را بردارید و دوباره تلاش کنید.", true);
+        return;
+      }
+      if (stage.field && !entry.value.trim()) {
+        notify("این بخش خالی است. متن را تکمیل و دوباره ثبت کنید.", true);
+        entry.focus();
+        return;
+      }
+      if (active === "review") responses.review = entry.value.trim();
+      if (active === "respond") responses.response = entry.value.trim();
+      if (active === "decision") responses.reason = entry.value.trim();
+      move(stage.next, stage.success);
+    });
+
+    byId("secondary").addEventListener("click", () => {
+      if (active === "invite") move("declined", "پاسخ رد ثبت شد و نسخه اثر باز نشد.");
+      if (active === "publish") move("preview", "اعلانی برای این اثر وجود ندارد.");
+    });
+
+    byId("reset").addEventListener("click", () => {
+      responses = {};
+      reducedReviewCount = false;
+      move("create", "نمونه از ابتدا آماده است.");
+    });
+
+    render();
+  </script>
+</body>
+</html>
