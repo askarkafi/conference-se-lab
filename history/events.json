@@ -479,6 +479,75 @@
   {
     "date": "2026-12-11",
     "status": "observed",
+    "id": "EVT-022",
+    "kind": "planning",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "آماده‌سازی گزینه‌های داده و محدوده پایلوت",
+    "study_context": "در نسخه 789a87f دامنه Must و پرسش‌های Q-001 و Q-010 پیشنهاد شده بودند. نمونه نویسنده سه حالت را پوشش می‌داد و پاسخ استاد در مورد داده و پایلوت هنوز ثبت نشده بود.",
+    "detail": "برای هر پرسش سه گزینه و اثر آن‌ها ثبت شد. پیشنهاد تحلیلگر داده مصنوعی در گام فعلی و ارزیابی مرحله‌ای پایلوت است. تمرین خواننده این است که دو حالت «داوطلب با اثر ساختگی» و «کاربر با اثر واقعی» را از نظر تعهد نگهداری مقایسه کند. استاد مالک تصمیم است.",
+    "tasks": [
+      "T-021",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/vision-and-scope.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-015"
+      ],
+      "revisits": [
+        "EVT-013"
+      ],
+      "parallel": [
+        "EVT-014",
+        "EVT-019"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-023",
+    "kind": "review",
+    "actor": "عامل پیاده‌ساز و عامل بازبین طراحی در Codex",
+    "title": "پیاده‌سازی و اجرای فنی مسیر دعوت داور",
+    "study_context": "در نسخه 789a87f نمونه نویسنده آفلاین بود و کاربر سه حالت آن را آزموده بود. مسیر داور هنوز نمونه نداشت و سیاست Q-008 باز بود.",
+    "detail": "دعوت فعال، رد، انقضا و مهلت بسته با اثر کاملاً ساختگی بررسی شدند. بازبین ابتدا نبود نام کنفرانس را گزارش کرد. نام اضافه شد و بازبینی مستقل Edge در سه عرض گذشت. تمرین خواننده مقایسه دعوت پذیرفته‌شده در مهلت باز و بسته است. مرور انسانی مسیر داور باز است.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/reviewer.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-018"
+      ],
+      "revisits": [
+        "EVT-014"
+      ],
+      "parallel": [
+        "EVT-015",
+        "EVT-019",
+        "EVT-020"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/reviewer-accepted-desktop.png",
+      "caption": "اجرای واقعی نمونه مصنوعی در Edge پس از پذیرش دعوت"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
     "id": "EVT-024",
     "kind": "review",
     "actor": "Codex در نقش معمار",
@@ -508,6 +577,44 @@
         "EVT-020"
       ]
     }
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-025",
+    "kind": "review",
+    "actor": "کاربر و Codex در نقش تحلیلگر",
+    "title": "نظر انسانی درباره داده ساختگی و ترتیب ارزیابی",
+    "study_context": "در نسخه f3f27c3 سه گزینه برای هر پرسش و اثر آن‌ها ثبت شده بود. Q-001 و Q-010 نیازمند تصویب استاد بودند.",
+    "detail": "کاربر از گزینه الف و ج حمایت کرد و گردش ایجاد کنفرانس تا اعلام نتیجه را در اولویت گذاشت. تحلیلگر معیار و شاهد جدا برای UX، نقطه عطف اجرایی و پذیرش کامل پیشنهاد کرد. تمرین خواننده مقایسه شاهد اعلان در سه مرحله است. تصویب رسمی و اجرای این برنامه در انتظارند.",
+    "tasks": [
+      "T-021",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "history/decisions.md",
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-022"
+      ],
+      "revisits": [
+        "EVT-013"
+      ],
+      "parallel": [
+        "EVT-018",
+        "EVT-019"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "f3f27c3e4a615b7dc32a406fed86fe227c7076d8",
+        "label": "بسته گزینه‌های مبنای نظر کاربر"
+      }
+    ]
   },
   {
     "date": "2026-12-11",
@@ -583,6 +690,88 @@
         "sha": "a5d36787e53b409b1b12cee13a3494910dec5993",
         "label": "مطالعه سازگاری مبنای پروتکل",
         "url": "https://github.com/askarkafi/conference-se-lab/commit/a5d36787e53b409b1b12cee13a3494910dec5993"
+      }
+    ]
+  },
+  {
+    "id": "EVT-030",
+    "date": "2026-12-11",
+    "kind": "review",
+    "actor": "کاربر، بازبین مستقل گزارش‌شده و Codex",
+    "title": "ادغام بازبینی‌شده طرح ارزیابی و کنترل انتشار",
+    "study_context": "در نسخه 789a87f نمونه نویسنده روی main بود و دو شاخه جدا طرح ارزیابی و نمونه داور را پیش می‌بردند.",
+    "detail": "کاربر انجام بازبینی مستقل و تأیید ادغام 74f54dd را اعلام کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و سه صفحه زنده با کامیت ادغام تطبیق داشتند. شاخه ادغام‌شده حذف شد. کد نمونه داور برای بازبینی انسانی ارائه می‌شود و تصویب سیاست‌ها و گیت‌ها در انتظار است.",
+    "tasks": [
+      "T-021",
+      "T-030"
+    ],
+    "evidence": [
+      "publication/verification.md",
+      "history/handovers/HO-004-first-prototype.md",
+      "04-requirements/elicitation-records/T-021-decision-brief.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-021",
+        "EVT-025"
+      ],
+      "parallel": [
+        "EVT-023"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "8ae1ddedab6278f8f361e797ebe92a86ea1b6d9f",
+        "label": "کامیت ادغام نسخه بازبینی‌شده",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/8ae1ddedab6278f8f361e797ebe92a86ea1b6d9f"
+      },
+      {
+        "sha": "90f8f519edc055fb9dac375776f7d7260a4ebfeb",
+        "label": "نمونه داور پیش از تطبیق",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/90f8f519edc055fb9dac375776f7d7260a4ebfeb"
+      }
+    ]
+  },
+  {
+    "id": "EVT-031",
+    "date": "2026-12-11",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین انسانی نمونه و Codex",
+    "title": "مرور انسانی نمونه داور و انتشار نسخه بازبینی‌شده",
+    "study_context": "در نسخه 99ae0d6 نتیجه کنترل فنی چهار حالت داور در مرورگر ثبت شده بود. Q-008 و مرور گسترده گردش علمی باز بودند.",
+    "detail": "کاربر گزارش کرد نمونه داور را شخصاً آزموده و عملکرد را در محدوده سناریوهای ارائه‌شده رضایت‌بخش دانسته است. کاربر ادغام همان نسخه را تأیید کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و شاخه ادغام‌شده پس از کنترل حذف شد. امنیت محصول، Q-008 و تکمیل T-030 همچنان به شواهد و اختیار مربوطه نیاز دارند.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv",
+      "publication/verification.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-023",
+        "EVT-030"
+      ],
+      "parallel": [
+        "EVT-028"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "99ae0d68ed230f7518dee51ae03196b1524abc8e",
+        "label": "نسخه نمونه داور هنگام تأیید",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/99ae0d68ed230f7518dee51ae03196b1524abc8e"
+      },
+      {
+        "sha": "c0dd4603dd4994d9d7d63f5b44a4be284a4d950f",
+        "label": "کامیت ادغام نمونه داور",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/c0dd4603dd4994d9d7d63f5b44a4be284a4d950f"
       }
     ]
   }
