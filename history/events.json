@@ -812,5 +812,34 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/c0dd4603dd4994d9d7d63f5b44a4be284a4d950f"
       }
     ]
+  },
+  {
+    "id": "EVT-035",
+    "date": "2026-12-11",
+    "kind": "review",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "روشن‌کردن محدوده تصمیم استثنایی در Q-003",
+    "detail": "در بازبینی PR شماره ۵ روشن شد که گزینه تصمیم استثنایی باید با قید محدوده پیش‌نویس BR-013 ارائه شود. متن بسته روشن می‌کند که ورود این گزینه به پایلوت نیازمند تصویب تغییر دامنه است. Q-003 همچنان باز است.",
+    "tasks": [
+      "T-021"
+    ],
+    "evidence": [
+      "03-domain/business-rules.yaml",
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-027"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "4fae57d1e8a620b8648bf8084df0b85f2e581167",
+        "label": "نسخه پیش از اصلاح دامنه استثنا",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/4fae57d1e8a620b8648bf8084df0b85f2e581167"
+      }
+    ]
   }
 ]
