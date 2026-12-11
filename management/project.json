@@ -646,17 +646,17 @@
       "definition_of_done": [
         "ASR و سناریو کیفی، حداقل دو گزینه و trade-off، فرضیات و ریسک‌ها؛ بدون تصویب زودهنگام"
       ],
-      "status": "in_progress",
+      "status": "done",
       "actual_start": "2026-12-10",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-11",
+      "reviewer": "کاربر پس از بازبینی مستقل گزارش‌شده PR شماره ۴",
       "evidence": [
         "08-architecture/drivers.md",
         "08-architecture/options.md",
         "history/handovers/HO-004-first-prototype.md"
       ],
-      "event": "EVT-019",
-      "note": "پروتکل مقایسه T-041 با داده ثابت، ورودی کنترل، زمان‌بندی و معیار رد آماده بازبینی است. T-040 و Q-003 در جریان‌اند. اجرای فنی پس از احراز پیش‌نیاز ثبت می‌شود."
+      "event": "EVT-032",
+      "note": "پنج محرک کیفیت، سه گزینه، دو سناریوی مشترک و پروتکل T-041 بازبینی و تأیید شدند. تصویب معماری، فناوری و G2 همچنان بازند."
     },
     {
       "id": "T-041",

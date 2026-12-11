@@ -207,3 +207,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر گزارش کرد نمونه داور را شخصاً آزموده و عملکرد را در محدوده سناریوهای ارائه‌شده رضایت‌بخش دانسته است. کاربر ادغام همان نسخه را تأیید کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و شاخه ادغام‌شده پس از کنترل حذف شد. امنیت محصول، Q-008 و تکمیل T-030 همچنان به شواهد و اختیار مربوطه نیاز دارند.
 
 **کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-032 | 2026-12-11 | تکمیل مطالعه معماری و تأیید پروتکل آزمایش
+**نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
+
+کاربر بازبینی مستقل PR شماره ۴ و تأیید ادغام و پروتکل را گزارش کرد. مطالعه با پوشش ASR، سناریوها، گزینه‌ها، ریسک‌ها و فرضیات تکمیل شد. CI و Pages روی b89b5a5 گذشتند و شاخه ادغام‌شده حذف شد. یکپارچه ماژولار فرضیه مقایسه است و تصویب معماری، فناوری و G2 بازند.
+
+**کار:** T-040، T-100 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)

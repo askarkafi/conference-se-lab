@@ -774,5 +774,42 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/c0dd4603dd4994d9d7d63f5b44a4be284a4d950f"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-032",
+    "kind": "review",
+    "actor": "کاربر، بازبین مستقل گزارش‌شده و Codex",
+    "title": "تکمیل مطالعه معماری و تأیید پروتکل آزمایش",
+    "study_context": "در نسخه 038e59a پنج محرک کیفیت، مقایسه سه ساختار، دو سناریوی مشترک و طرح تکرار آزمون مشخص بودند.",
+    "detail": "کاربر بازبینی مستقل PR شماره ۴ و تأیید ادغام و پروتکل را گزارش کرد. مطالعه با پوشش ASR، سناریوها، گزینه‌ها، ریسک‌ها و فرضیات تکمیل شد. CI و Pages روی b89b5a5 گذشتند و شاخه ادغام‌شده حذف شد. یکپارچه ماژولار فرضیه مقایسه است و تصویب معماری، فناوری و G2 بازند.",
+    "tasks": [
+      "T-040",
+      "T-100"
+    ],
+    "evidence": [
+      "08-architecture/drivers.md",
+      "08-architecture/options.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-028",
+        "EVT-031"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "038e59a27ddb3921f0184c26c6df552c52d4477b",
+        "label": "نسخه مستقلاً بازبینی‌شده",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/038e59a27ddb3921f0184c26c6df552c52d4477b"
+      },
+      {
+        "sha": "b89b5a52afbf084f3448fc4e5b7876b134533848",
+        "label": "کامیت ادغام مطالعه",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/b89b5a52afbf084f3448fc4e5b7876b134533848"
+      }
+    ]
   }
 ]
