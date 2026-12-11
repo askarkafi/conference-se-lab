@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # فهرست کارهای مهندسی و معیار تکمیل
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-10**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-11**
 
 منبع: project.json. «آماده» فقط حاصل وابستگی و گیت است، نه انتصاب فرد یا اجازه تغییر. مسیر خروجی برنامه‌ریزی‌شده ممکن است هنوز وجود نداشته باشد.
 
@@ -134,9 +134,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-015
 
-**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [history/decisions.md](../history/decisions.md)
 
-بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.
+موافقت کاربر با Q-001: الف و Q-010: ج در EVT-025 ثبت شد. معیارهای پیشنهادی UX، نقطه عطف اجرایی علمی و ارزیابی کامل آماده بازبینی‌اند. تصویب استاد و تصمیم‌های سایر مالکان بازند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
 **مرحله:** P-02 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 6–12 نفرساعت
