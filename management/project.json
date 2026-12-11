@@ -581,10 +581,11 @@
       "evidence": [
         "07-prototypes/ux/index.html",
         "07-prototypes/ux/README.md",
-        "history/handovers/HO-004-first-prototype.md"
+        "history/handovers/HO-004-first-prototype.md",
+        "07-prototypes/ux/reviewer.html"
       ],
       "event": "EVT-014",
-      "note": "کاربر هر سه حالت نمونه نویسنده را آزمود و عملکرد را در همان محدوده رضایت‌بخش دانست. مرور مسیرهای اصلی ادامه دارد و سناریوی بعدی دعوت و دسترسی داور پیشنهاد شده است."
+      "note": "نمونه مستقل دعوت داور و دیدن اثر ناشناس به نمونه نویسنده افزوده شد. بازبینی فنی چهار حالت داور در Edge گذشت. مرور انسانی مسیر داور و تصمیم Q-008 بازند."
     },
     {
       "id": "T-031",

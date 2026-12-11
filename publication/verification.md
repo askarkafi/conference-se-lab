@@ -18,3 +18,8 @@
 
 ## محدودیت و اقدام مالک
 آزمون‌ها در Linux محلی اجرا شدند؛ ماتریس CI برای Windows/Linux آماده است ولی اجرای واقعی Windows و GitHub هنوز ثبت نشده. گیت‌های محصول همچنان pending هستند. بازبینی حقوق نشر، داده‌های شناسایی‌کننده و محتوای فایل‌های دودویی، انتساب پژوهشی، مجوز، حساب و مالکیت، و اجرای مستقل عامل/انسان باید جداگانه تکمیل شوند. هیچ حساب واقعی یا URL انتشار زنده تعریف نشده است. منبع نسخه‌های قدیمی tagها هستند و تغییرات آنها ممنوع است.
+
+## پیگیری انتشار و نگهداری Actions | 2026-12-11
+
+- پس از ادغام [PR شماره ۲](https://github.com/askarkafi/conference-se-lab/pull/2)، کنترل‌های لینوکس و ویندوز و انتشار Pages روی `8ae1dde` موفق بودند. HTTP 200 و تطابق SHA-256 صفحه اصلی، خط زمانی و نمای بسته تصمیم با همان کامیت تأیید شد. [CI](https://github.com/askarkafi/conference-se-lab/actions/runs/48775678968) · [انتشار Pages](https://github.com/askarkafi/conference-se-lab/actions/runs/48775678960)
+- **نگهداری باز، غیرمسدودکننده.** GitHub Actions گزارش کرد که اکشن‌های دارای هدف Node.js 20 در این اجرا با Node.js 24 اجرا شدند. در CI، `actions/checkout@v4` و `actions/setup-python@v5` دیده شدند. در Pages، `actions/configure-pages@v5`، `actions/upload-artifact@v4` در زنجیره ساخت و `actions/deploy-pages@v4` نیز گزارش شدند. مسئول پیگیری پیشنهادی نگه‌دارنده CI/Pages است. معیار رفع، به‌روزرسانی اکشن‌های وابسته در تغییر جداگانه، موفقیت CI روی دو سیستم‌عامل، انتشار آزمایشی موفق و نبود این هشدار در اجراهای تازه است. [هشدار CI](https://github.com/askarkafi/conference-se-lab/actions/runs/48775678968/job/149950814747) · [هشدار ساخت Pages](https://github.com/askarkafi/conference-se-lab/actions/runs/48775678960/job/149950815138) · [هشدار انتشار](https://github.com/askarkafi/conference-se-lab/actions/runs/48775678960/job/149951057853)

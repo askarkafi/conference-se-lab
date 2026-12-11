@@ -168,9 +168,9 @@
 
 **تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-014
 
-**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)
 
-کاربر هر سه حالت نمونه نویسنده را آزمود و عملکرد را در همان محدوده رضایت‌بخش دانست. مرور مسیرهای اصلی ادامه دارد و سناریوی بعدی دعوت و دسترسی داور پیشنهاد شده است.
+نمونه مستقل دعوت داور و دیدن اثر ناشناس به نمونه نویسنده افزوده شد. بازبینی فنی چهار حالت داور در Edge گذشت. مرور انسانی مسیر داور و تصمیم Q-008 بازند.
 
 ## T-031 | بازبینی نمونه و ثبت بازخورد
 **مرحله:** P-03 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** 3–6 نفرساعت

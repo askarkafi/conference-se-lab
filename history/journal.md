@@ -159,9 +159,23 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/vision-and-scope.md](../04-requirements/vision-and-scope.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-023 | 2026-12-11 | پیاده‌سازی و اجرای فنی مسیر دعوت داور
+**نوع:** review | **فاعل:** عامل پیاده‌ساز و عامل بازبین طراحی در Codex | **وضعیت:** observed
+
+دعوت فعال، رد، انقضا و مهلت بسته با اثر کاملاً ساختگی بررسی شدند. بازبین ابتدا نبود نام کنفرانس را گزارش کرد. نام اضافه شد و بازبینی مستقل Edge در سه عرض گذشت. تمرین خواننده مقایسه دعوت پذیرفته‌شده در مهلت باز و بسته است. مرور انسانی مسیر داور باز است.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/reviewer.html](../07-prototypes/ux/reviewer.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-025 | 2026-12-11 | نظر انسانی درباره داده ساختگی و ترتیب ارزیابی
 **نوع:** review | **فاعل:** کاربر و Codex در نقش تحلیلگر | **وضعیت:** observed
 
 کاربر از گزینه الف و ج حمایت کرد و گردش ایجاد کنفرانس تا اعلام نتیجه را در اولویت گذاشت. تحلیلگر معیار و شاهد جدا برای UX، نقطه عطف اجرایی و پذیرش کامل پیشنهاد کرد. تمرین خواننده مقایسه شاهد اعلان در سه مرحله است. تصویب رسمی و اجرای این برنامه در انتظارند.
 
 **کار:** T-021، T-100، T-102 | **شواهد:** [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-030 | 2026-12-11 | ادغام بازبینی‌شده طرح ارزیابی و کنترل انتشار
+**نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
+
+کاربر انجام بازبینی مستقل و تأیید ادغام 74f54dd را اعلام کرد. تاریخچه حفظ شد، CI و Pages موفق شدند و سه صفحه زنده با کامیت ادغام تطبیق داشتند. شاخه ادغام‌شده حذف شد. کد نمونه داور برای بازبینی انسانی ارائه می‌شود و تصویب سیاست‌ها و گیت‌ها در انتظار است.
+
+**کار:** T-021، T-030 | **شواهد:** [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)
