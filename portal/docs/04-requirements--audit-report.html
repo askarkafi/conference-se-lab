@@ -1,0 +1,1614 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش ممیزی محتوایی نیازمندی‌ها | T-020</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.3</small><strong>ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1>گزارش ممیزی محتوایی نیازمندی‌ها | <bdi dir="ltr">T-020</bdi></h1>
+<p><strong>تاریخ:</strong> <bdi dir="ltr">2026-12-10</bdi> | <strong>وضعیت:</strong> پیش‌نویس آماده بازبینی مستقل | <strong>تهیه‌کننده:</strong> Codex در نقش تحلیلگر</p>
+<h2>بسته زمینه مأموریت</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>فیلد</th>
+  <th>مقدار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>وظیفه و هدف</td>
+  <td><bdi dir="ltr">T-020</bdi> / <bdi dir="ltr">P-02</bdi>. ممیزی معنایی و قابلیت آزمون پیش‌نویس نیازمندی ۰٫۱ برای ورودی G0.</td>
+</tr>
+<tr>
+  <td>اختیار و بازبین</td>
+  <td>کاربر در این نشست <bdi dir="ltr">T-020</bdi> را به Codex واگذار کرد. تعیین و معرفی بازبین مستقل به عهده کاربر است.</td>
+</tr>
+<tr>
+  <td>مبنا</td>
+  <td>زیرساخت ۰٫۳، نیازمندی ۰٫۱، <code>af78bf603b8e2f1c12ed6afe9f93d57facaca4e8</code> با درخت کاری تمیز در آغاز. شاخه <code><bdi dir="ltr">codex/T-020-requirements-audit</bdi></code>.</td>
+</tr>
+<tr>
+  <td>پیش‌نیاز و گیت</td>
+  <td><bdi dir="ltr">T-011</bdi> تحویل شده است. گیت ورودی ندارد. نتایج پیشنهادی برای G0 و آزمون‌های آینده به کار می‌روند.</td>
+</tr>
+<tr>
+  <td>مسیر مطالعه</td>
+  <td>دستور کار AGENTS، README، وضعیت و نقشه‌های راه، راهبری، مرجع حقیقت، سیاست AI و کیفیت، تاریخچه، مسیر عامل و تحلیلگر، کتابچه ممیزی و قالب‌های زمینه، ممیزی و تحویل.</td>
+</tr>
+<tr>
+  <td>منابع تحلیل</td>
+  <td>YAML نیازمندی، قواعد، سناریوها، ذی‌نفع و کاتالوگ قابلیت، CSV ردیابی، مدل حالت و <bdi dir="ltr">RE-06</bdi>، فرایندهای <bdi dir="ltr">DA-07</bdi>، <bdi dir="ltr">RE-09</bdi> و <bdi dir="ltr">DEC/Q.</bdi></td>
+</tr>
+<tr>
+  <td>فایل‌های مجاز</td>
+  <td>همین گزارش، <code><bdi dir="ltr">management/issues.json</bdi></code>، <code><bdi dir="ltr">management/project.json</bdi></code>، <code><bdi dir="ltr">history/events.json</bdi></code>، <code><bdi dir="ltr">history/handover.md</bdi></code> و سوابق تحویل. نماهای MD و HTML با مولد مخزن به‌روز می‌شوند.</td>
+</tr>
+<tr>
+  <td>حدود اختیار</td>
+  <td>ویرایش منابع ۰٫۱، تصمیم سیاست محصول، پیاده‌سازی، تصویب گیت، انتشار و ادغام خارج از دامنه‌اند.</td>
+</tr>
+<tr>
+  <td>ابزار و محدودیت</td>
+  <td>Git، Python 3.14.6، PyYAML 6.0.3 و Mistune 3.2.1 در محیط محلی. شواهد صرفاً از اسناد نسخه‌دار و کنترل‌های محلی هستند.</td>
+</tr>
+<tr>
+  <td>روش و معیار</td>
+  <td>هر <bdi dir="ltr">FR/NFR</bdi>، BR و AC از نظر منشأ، سازگاری و آزمون‌پذیری بررسی شود. یافته، شاهد، شدت و پیشنهاد برای ۱۸۴ شناسه ثبت شود. مسائل مشترک در رجیستری به مالک نقش و گیت پیشنهادی وصل شوند.</td>
+</tr>
+<tr>
+  <td>شرایط توقف</td>
+  <td>نبود منبع، تضاد مالکیت یا نیاز به تصمیم انسانی درباره سیاست به‌عنوان مانع قلم مربوط ثبت می‌شود. تکمیل رسمی <bdi dir="ltr">T-020</bdi> به نظر بازبین مجاز وابسته است.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>جمع‌بندی ممیزی</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>مجموعه</th>
+  <th>بررسی‌شده</th>
+  <th>منبع معتبر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>نیازمندی</td>
+  <td>۵۲ از ۵۲، شامل ۴۱ FR و ۱۱ NFR</td>
+  <td><a href="../../04-requirements/requirements.yaml">YAML نیازمندی‌ها</a></td>
+</tr>
+<tr>
+  <td>قاعده کسب‌وکار</td>
+  <td>۲۸ از ۲۸</td>
+  <td><a href="../../03-domain/business-rules.yaml">YAML قواعد</a></td>
+</tr>
+<tr>
+  <td>سناریوی پذیرش</td>
+  <td>۱۰۴ از ۱۰۴، شامل ۵۲ عادی و ۵۲ منفی یا مرزی</td>
+  <td><a href="../../04-requirements/acceptance-criteria.yaml">YAML پذیرش</a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>منشأ ۱۳ نیاز ذی‌نفع در YAML فرضیه تحلیلی است. پیوندهای ردیابی ساختاری از این فرضیه‌ها به نیازمندی و پذیرش برقرارند. <code><bdi dir="ltr">VAL-01</bdi></code> برای تأیید نیازها و <code><bdi dir="ltr">Q-010</bdi></code> برای محدوده پایلوت باز هستند. <a href="../../04-requirements/stakeholder-requirements.yaml">نیازهای ذی‌نفع</a> · <a href="04-requirements--elicitation.html">برنامه استخراج</a> · <a href="../../04-requirements/traceability.csv">ماتریس ردیابی</a></li>
+<li>در مسیر علمی، تعریف تعارض و رفع آن به <code><bdi dir="ltr">Q-002</bdi></code> وابسته است. دسترسی به هویت در کانال‌های مختلف به <code><bdi dir="ltr">Q-008</bdi></code> وابسته است. اعتبار داوری ثبت‌شده پس از بسته‌شدن پنجره و اثر تعلیق بر تصمیم داخلی یا منتشرشده نیاز به تصریح دارند. <a href="04-requirements--requirements-models.html">مدل و موارد کاربرد</a> · <a href="../../04-requirements/submission-state.mmd">مدل حالت</a> · <a href="02-governance--decisions.html">پرسش‌ها</a></li>
+<li>در ثبت‌نام، مرز انقضای رزرو، نتیجه شبیه‌ساز و تأیید ظرفیت به تصمیم <code><bdi dir="ltr">Q-004</bdi></code> وابسته‌اند. در کیفیت، اختلاف مخرج سنجه <code><bdi dir="ltr">NFR-USA-001</bdi></code> با سناریوی آن می‌تواند نتیجه ارزیابی را عوض کند. برای نمونه مصنوعی با پنج نفر و سه وظیفه، ۱۲ موفقیت از ۱۵ وظیفه می‌تواند میان هر پنج نفر توزیع شود و در عین حال فقط دو نفر هر سه وظیفه را موفق انجام دهند. <a href="03-domain--domain-processes.html">فرایندهای دامنه</a> · <a href="management--issues.html">رجیستری یافته‌ها</a></li>
+<li><code><bdi dir="ltr">VAL-12</bdi></code> باز است و رجیستری فعلی آن را به <code>G6</code> وصل کرده است. عبارت <bdi dir="ltr">RE-09</bdi> درباره رفع همه یافته‌های بالا پیش از تصویب می‌تواند آزمون محصول را به شرط <code>G0</code> تبدیل کند. پیشنهاد <code><bdi dir="ltr">T-022</bdi></code> این است که معیارهای <code>G0</code> در گزارش اعتبارسنجی نیازمندی صریح شوند. شواهد اجرای آزمون محصول مبتنی بر <bdi dir="ltr">RE-07</bdi> باید برای <code>G6</code> ثبت شوند. <a href="04-requirements--validation-report.html"><bdi dir="ltr">RE-09</bdi></a> · <a href="management--gates.html">گیت‌ها</a> · <a href="history--decisions.html">سابقه <bdi dir="ltr">GOV-D05</bdi></a></li>
+<li><code><bdi dir="ltr">STK-012</bdi></code> نیاز فرایندی تیم و استاد است. <bdi dir="ltr">RE-08</bdi> از قبل پیوند مفهومی آن را به سند مادر، حاکمیت و ارزیابی توضیح داده و CSV محصول برای آن ردیف ندارد. پیشنهاد <code><bdi dir="ltr">AUD-017</bdi></code> ثبت پیوند قابل پیگیری با مالک، نسخه و شاهد تکرار در مسیر <code><bdi dir="ltr">T-100</bdi></code> است. در <code><bdi dir="ltr">T-022</bdi></code> منشأ و طبقه‌بندی <code><bdi dir="ltr">NFR-MNT-001</bdi></code> نیز بازبینی شود. <a href="04-requirements--traceability.html"><bdi dir="ltr">RE-08</bdi></a> · <a href="05-validation--evaluation-plan.html">طرح ارزیابی</a></li>
+</ul>
+<h2>خواندن رکوردها</h2>
+<p>ستون «شاهد» متن همان قلم را به نقل از YAML و شماره سطر آن در کامیت مبنا می‌آورد. ستون «منشأ یا پیوند» برای نیازمندی STK، BR و در صورت وجود FEAT، برای قاعده منشأ و استثنا، و برای AC شناسه نیازمندی و نوع سناریو را ثبت می‌کند. یافته‌ها و اصلاح‌ها پیشنهاد تحلیلی‌اند. شناسه مسئله به مالک، وضعیت و گیت پیشنهادی در رجیستری وصل است. شدت سطر، شدت مسئله مشترک را نشان می‌دهد. سناریوهای پذیرش در مبنا <code>not_executed</code> هستند و تأیید ذی‌نفع یا بازبین هنوز ثبت نشده است.</p>
+<h2>نیازمندی‌های عملکردی و کیفیت</h2>
+<p><a href="../../04-requirements/requirements.yaml">منبع سطرها</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>شاهد در YAML</th>
+  <th>منشأ یا پیوند</th>
+  <th>مسئله و شدت</th>
+  <th>یافته</th>
+  <th>پیشنهاد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><bdi dir="ltr">FR-CON-001</bdi></code></td>
+  <td>سطر 1. سامانه باید به برگزارکننده مجاز امکان ایجاد کنفرانس پیش‌نویس با عنوان، منطقه زمانی و مالک سازمان را بدهد.</td>
+  <td>Must، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">FEAT-001</bdi></td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td><bdi dir="ltr">BR-001</bdi> دامنه کنفرانس را می‌گوید ولی اختیار ایجاد در سازمان هنوز فقط در ماتریس <bdi dir="ltr">RE-06</bdi> آمده است</td>
+  <td>اختیار ایجاد برای سازمان مقصد و تخصیص مالک در حالت پیش‌نویس مشخص شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-CON-002</bdi></code></td>
+  <td>سطر 19. سامانه باید انتشار فراخوان را منوط به وجود حداقل یک محور و ترتیب معتبر آغاز و پایان ارسال کند.</td>
+  <td>Must، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">STK-013</bdi>، <bdi dir="ltr">BR-002</bdi>، <bdi dir="ltr">BR-003</bdi>، <bdi dir="ltr">FEAT-002</bdi>، <bdi dir="ltr">FEAT-010</bdi>، <bdi dir="ltr">FEAT-011</bdi></td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td><code><bdi dir="ltr">BR-002</bdi></code> صراحتاً محور معتبر را شرط انتشار می‌داند. <code><bdi dir="ltr">FR-CON-002</bdi></code> وجود حداقل یک محور را ذکر می‌کند و معیارهای پذیرش معنای اعتبار و تعلق محور به همان کنفرانس را روشن نمی‌کنند</td>
+  <td>شرط موجود <code><bdi dir="ltr">BR-002</bdi></code> را در نیازمندی و سناریوهای پذیرش صریح کنید. رد انتشار با محور نامعتبر یا متعلق به کنفرانس دیگر را بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-CON-003</bdi></code></td>
+  <td>سطر 41. سامانه باید پنجره ارسال، داوری، پاسخ و نسخه نهایی را بر اساس منطقه زمانی رویداد و سیاست نسخه‌دار کنترل کند.</td>
+  <td>Must، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-003</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-003</bdi></td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>قاعده کلی پایان پنجره در <bdi dir="ltr">BR-003</bdi> هست ولی رخداد ملاک برای درخواست در حال پردازش معلوم نیست</td>
+  <td>زمان مرجع هر عملیات و نسخه سیاست هنگام ثبت تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-CON-004</bdi></code></td>
+  <td>سطر 62. سامانه باید عنوان، فراخوان، زمان و اطلاعات تماس منتشرشده را بدون ورود کاربر نمایش دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">STK-013</bdi>، <bdi dir="ltr">BR-020</bdi>، <bdi dir="ltr">FEAT-008</bdi>، <bdi dir="ltr">FEAT-009</bdi></td>
+  <td><code><bdi dir="ltr">AUD-003</bdi></code>، متوسط</td>
+  <td><bdi dir="ltr">BR-020</bdi> درباره برنامه است و فهرست داده عمومی فراخوان را تعریف نمی‌کند</td>
+  <td>برای فراخوان قاعده انتشار و فهرست فیلد عمومی مشخص شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-IAM-001</bdi></code></td>
+  <td>سطر 82. سامانه باید ورود و خروج حساب کاربری و بازیابی دسترسی با هویت تأییدشده را فراهم کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">FEAT-005</bdi></td>
+  <td><code><bdi dir="ltr">AUD-004</bdi></code>، بالا</td>
+  <td>هر دو AC ورود و خروج را پوشش می‌دهند و بازیابی هویت تأییدشده سناریو ندارد</td>
+  <td>برای بازیابی مجاز و امن معیار مشاهده‌پذیر مستقل اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-IAM-002</bdi></code></td>
+  <td>سطر 101. سامانه باید به مدیر دارای مجوز امکان اعطا و لغو عضویت نقش در محدوده کنفرانس و در صورت نیاز محور را بدهد.</td>
+  <td>Must، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-006</bdi>، <bdi dir="ltr">FEAT-007</bdi></td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>اعطا و لغو در متن آمده ولی دامنه محور، اعطای نقش به خود و اثر لغو بر نشست تعریف نشده</td>
+  <td>ماتریس تفویض و زمان مؤثر لغو با مالک امنیت بررسی شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-IAM-003</bdi></code></td>
+  <td>سطر 125. سامانه باید کنترل مجوز در سطح هر منبع و عملیات را مستقل از رابط کاربری اعمال کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">STK-005</bdi>، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-010</bdi>، <bdi dir="ltr">FEAT-007</bdi></td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>ماتریس <bdi dir="ltr">RE-06</bdi> منتخب است و عبارت «هر منبع و عملیات» به فهرست کامل متکی است</td>
+  <td>ماتریس نقش × عملیات × منبع × محدوده را برای خواندن و تغییر استخراج کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SUB-001</bdi></code></td>
+  <td>سطر 149. سامانه باید اثر را با عنوان، چکیده، محور، حداقل یک نویسنده، نویسنده مسئول و فایل معتبر در پنجره ارسال ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">BR-003</bdi>، <bdi dir="ltr">BR-004</bdi>، <bdi dir="ltr">FEAT-012</bdi>، <bdi dir="ltr">FEAT-013</bdi>، <bdi dir="ltr">FEAT-014</bdi></td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>متن داده معتبر را می‌خواهد اما <bdi dir="ltr">BR-004</bdi> نسبت نویسنده مسئول به فهرست نویسندگان را بیان نمی‌کند</td>
+  <td>عضویت نویسنده مسئول در همان اثر و نتیجه رد اتمی روشن شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SUB-002</bdi></code></td>
+  <td>سطر 170. سامانه باید اصلاح اثر ثبت‌شده را در پنجره مجاز به صورت نسخه جدید با تاریخچه انجام دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-003</bdi>، <bdi dir="ltr">BR-005</bdi>، <bdi dir="ltr">FEAT-016</bdi></td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>پنجره مجاز و تاریخچه مشخص‌اند ولی اثر بارگذاری نیمه‌کاره بر نسخه جاری باز است</td>
+  <td>ناوردایی یک نسخه جاری و عدم تغییر تاریخچه در شکست ثبت شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SUB-003</bdi></code></td>
+  <td>سطر 190. سامانه باید وضعیت مجاز و نسخه‌های اثر را به نویسنده مسئول نمایش دهد بدون افشای تصمیم منتشرنشده.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-014</bdi>، <bdi dir="ltr">FEAT-017</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>«وضعیت مجاز» به نگاشت وضعیت داخلی به نمای نویسنده ارجاع ندارد</td>
+  <td>نقشه نمایش DecisionPending و فهرست فیلد نسخه‌ها تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SUB-004</bdi></code></td>
+  <td>سطر 208. سامانه باید امکان ثبت نتیجه غربال اولیه شامل عبور یا رد اولیه همراه دلیل را برای دبیر مجاز فراهم کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-005</bdi>، <bdi dir="ltr">BR-006</bdi>، <bdi dir="ltr">FEAT-013</bdi></td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td><bdi dir="ltr">BR-006</bdi> صلاحیت تخصیص را بیان می‌کند و ACها ثبت دلیل رد را نمی‌سنجند</td>
+  <td>مسیر ثبت رد اولیه و دلیل قابل مشاهده برای نقش مجاز را جدا ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SUB-005</bdi></code></td>
+  <td>سطر 227. سامانه باید درخواست انصراف نویسنده مسئول پیش از تصمیم را ثبت و تخصیص‌های فعال اثر را لغو کند.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-026</bdi>، <bdi dir="ltr">FEAT-018</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>قبل از تصمیم می‌تواند قبل از ثبت داخلی یا قبل از انتشار تعبیر شود</td>
+  <td>مطابق <bdi dir="ltr">RE-06</bdi> مرز DecisionPending را با دبیر تثبیت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-001</bdi></code></td>
+  <td>سطر 246. سامانه باید تخصیص دستی داور همان کنفرانس به اثر غربال‌شده را با کنترل یکتایی و ظرفیت ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">STK-005</bdi>، <bdi dir="ltr">BR-006</bdi>، <bdi dir="ltr">BR-007</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-025</bdi>، <bdi dir="ltr">FEAT-028</bdi></td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>مرحله ایجاد تخصیص، ارسال دعوت و آغاز وضعیت UnderReview سه رخداد جدا هستند</td>
+  <td>ظرفیت و وضعیت هر مرحله و اثر شکست اعلان تعریف شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-002</bdi></code></td>
+  <td>سطر 270. سامانه باید پیش از ثبت تخصیص، تعارض فعال را بر اساس سیاست مصوب بررسی و در صورت وجود از تخصیص جلوگیری کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">BR-008</bdi>، <bdi dir="ltr">FEAT-030</bdi>، <bdi dir="ltr">FEAT-031</bdi>، <bdi dir="ltr">FEAT-032</bdi></td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>بررسی تعارض به سیاست مصوب ارجاع دارد ولی تعریف تعارض و اختیار رفع هنوز در <bdi dir="ltr">Q-002</bdi> باز است</td>
+  <td>با دبیر علمی نسخه سیاست، داده تشخیص و نقش مجاز مشاهده علت را مستند کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-003</bdi></code></td>
+  <td>سطر 292. سامانه باید تعارض اظهار یا کشف‌شده پس از تخصیص را ثبت، تخصیص را معلق و داوری آن را از شمارش معتبر خارج کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">BR-009</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-030</bdi></td>
+  <td><code><bdi dir="ltr">VAL-07</bdi></code>، بالا</td>
+  <td>تعلیق و کاهش شمار تعریف شده‌اند ولی وضعیت تصمیم داخلی یا منتشرشده بعد از کشف تعارض نیازمند تصمیم است</td>
+  <td>برای پیش و پس از انتشار مسیر توقف، ارجاع، ممیزی و اصلاح تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-004</bdi></code></td>
+  <td>سطر 313. سامانه باید امکان قبول یا رد دعوت فعال برای داور دعوت‌شده را فراهم کند.</td>
+  <td>Must، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-006</bdi>، <bdi dir="ltr">BR-007</bdi>، <bdi dir="ltr">BR-011</bdi>، <bdi dir="ltr">FEAT-040</bdi>، <bdi dir="ltr">FEAT-023</bdi></td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>دعوت فعال تعریف زمانی ندارد و متن اثر پاسخ پس از لغو یا تعلیق را روشن نمی‌کند</td>
+  <td>حالت‌های دعوت و پاسخ تکراری یا منقضی را در کنار ظرفیت تثبیت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-005</bdi></code></td>
+  <td>سطر 335. سامانه باید در سیاست دوسوکور هویت داور و نویسنده را در نما، API، صادرات و اعلان‌های طرف مقابل پنهان کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">BR-010</bdi>، <bdi dir="ltr">FEAT-035</bdi>، <bdi dir="ltr">FEAT-007</bdi></td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>UI و API و صادرات و اعلان نام برده شده‌اند، ولی دامنه فایل و نقش مشاهده هویت به <bdi dir="ltr">Q-008</bdi> وابسته است</td>
+  <td>ماتریس کانال‌ها را با کنترل فایل و مجوز دبیر کامل کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-006</bdi></code></td>
+  <td>سطر 356. سامانه باید فرم داوری شامل معیارهای اجباری و نظر را برای دعوت پذیرفته‌شده در پنجره باز ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">BR-011</bdi>، <bdi dir="ltr">FEAT-033</bdi>، <bdi dir="ltr">FEAT-034</bdi></td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>عبارت «داوری معتبر» می‌تواند اعتبار ثبت در پنجره و اعتبار شمارش پس از بسته‌شدن را خلط کند</td>
+  <td>شرط پذیرش ثبت را از اعتبار برای شمارش با <bdi dir="ltr">BR-011</bdi> متمایز کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-007</bdi></code></td>
+  <td>سطر 376. سامانه باید شمار داوری‌های معتبر و وضعیت تخصیص‌های هر اثر را برای دبیر مجاز محاسبه و نمایش دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-005</bdi>، <bdi dir="ltr">BR-009</bdi>، <bdi dir="ltr">BR-011</bdi>، <bdi dir="ltr">BR-013</bdi>، <bdi dir="ltr">FEAT-034</bdi>، <bdi dir="ltr">FEAT-041</bdi></td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>سناریوی شمارش، دو داوری کامل غیرمعلق را کافی می‌گیرد و وضعیت دعوت و زمان ثبت را صریح نمی‌کند</td>
+  <td>تعریف مشترک شمارش و آزمون پس از بسته‌شدن پنجره اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-008</bdi></code></td>
+  <td>سطر 398. سامانه باید در مرحله پاسخ فعال امکان ثبت پاسخ نویسنده مسئول به نظرهای منتشرشده را بدهد.</td>
+  <td>Should، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-012</bdi>، <bdi dir="ltr">FEAT-038</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>«نویسنده مسئول» صریح است ولی وابستگی به انتشار گزینشی نظر و مالکیت همان اثر در ACها روشن نیست</td>
+  <td>پاسخ به نظر خصوصی و نظر اثر دیگر را از مسیر عادی جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-009</bdi></code></td>
+  <td>سطر 417. سامانه باید پیشنهاد تخصیص غیرالزام‌آور را با رعایت ظرفیت و تعارض برای تأیید دبیر ایجاد کند.</td>
+  <td>Could، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">BR-006</bdi>، <bdi dir="ltr">BR-007</bdi>، <bdi dir="ltr">BR-008</bdi>، <bdi dir="ltr">FEAT-026</bdi>، <bdi dir="ltr">FEAT-029</bdi></td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>تعارض و ظرفیت در زمان پیشنهاد بررسی می‌شوند ولی ممکن است پیش از تأیید عوض شوند</td>
+  <td>در تأیید نهایی شرایط جاری دوباره سنجیده شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REV-010</bdi></code></td>
+  <td>سطر 439. سامانه باید ثبت ترجیح داوری آثار مجاز در پنجره مشخص را برای داور ممکن کند.</td>
+  <td>Could، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-010</bdi>، <bdi dir="ltr">FEAT-027</bdi></td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>مشاهده آثار مجاز برای ترجیح پیش از تخصیص با دامنه فایل در داوری یکسان تعریف نشده</td>
+  <td>فیلدهای مجاز در مرحله ترجیح و انتهای پنجره روشن شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-DEC-001</bdi></code></td>
+  <td>سطر 459. سامانه باید ثبت تصمیم داخلی پذیرش یا رد همراه دلیل را صرفاً برای دبیر علمی مجاز پس از حداقل داوری معتبر انجام دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-013</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-041</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>آستانه مصوب در متن هست و عدد دو تنها پیش‌فرض <bdi dir="ltr">DEC-003</bdi> است</td>
+  <td>آستانه سفارشی و نقش مجاز در محیط مصنوعی بررسی شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-DEC-002</bdi></code></td>
+  <td>سطر 478. سامانه باید انتشار تصمیم داخلی توسط دبیر مجاز را از ثبت اولیه جدا کند و نتیجه منتشرشده را به نویسنده اعلان کند.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-014</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-042</bdi>، <bdi dir="ltr">FEAT-043</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>انتشار جدا از ثبت است و <bdi dir="ltr">FR-NTF-001</bdi> تلاش مجدد دارد، اما موفقیت انتشار با خطای صف روشن نیست</td>
+  <td>اثر شکست اعلان، قابل مشاهده بودن تصمیم و ثبت رخداد را همسو کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-DEC-003</bdi></code></td>
+  <td>سطر 500. سامانه باید اصلاح تصمیم منتشرشده را با ثبت علت، نسخه قبلی و اعلان تغییر توسط دبیر علمی مجاز انجام دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">BR-014</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-041</bdi></td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td><bdi dir="ltr">RE-06</bdi> اصلاح پس از نسخه نهایی و آرشیو را به استثناها موکول می‌کند</td>
+  <td>دامنه حالت‌های مجاز، اثر بر نسخه نهایی و برنامه و منع تغییر مستقیم آرشیو صریح شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-PUB-001</bdi></code></td>
+  <td>سطر 520. سامانه باید دریافت نسخه نهایی معتبر را فقط برای اثر پذیرفته و اعلان‌شده در پنجره نسخه نهایی ممکن کند.</td>
+  <td>Should، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-010</bdi>، <bdi dir="ltr">BR-005</bdi>، <bdi dir="ltr">BR-015</bdi>، <bdi dir="ltr">FEAT-020</bdi>، <bdi dir="ltr">FEAT-019</bdi></td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>دریافت «معتبر» و پنجره جدا به <bdi dir="ltr">BR-005</bdi> وابسته‌اند ولی نقش مجاز و اثر اصلاح تصمیم نیاز به تصریح دارند</td>
+  <td>نویسنده مسئول، مرز پنجره و رفتار پس از اصلاح پذیرش را تثبیت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-PUB-002</bdi></code></td>
+  <td>سطر 541. سامانه باید به دبیر مجاز خروجی آثار پذیرفته دارای نسخه نهایی و رضایت نشر همراه شناسه و متاداده ارائه کند.</td>
+  <td>Should، <bdi dir="ltr">STK-010</bdi>، <bdi dir="ltr">BR-023</bdi>، <bdi dir="ltr">BR-025</bdi>، <bdi dir="ltr">FEAT-065</bdi>، <bdi dir="ltr">FEAT-067</bdi>، <bdi dir="ltr">FEAT-069</bdi></td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>FR خروجی و رضایت را ذکر می‌کند و <bdi dir="ltr">Q-007</bdi> درباره قالب و ناشر باز است</td>
+  <td>نسخه رضایت، مجموعه فیلد مجاز و سازگاری تصمیم و اثر صادراتی را تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REG-001</bdi></code></td>
+  <td>سطر 562. سامانه باید ثبت‌نام فعال یکتا برای هر شرکت‌کننده و کنفرانس در پنجره ثبت‌نام ایجاد کند.</td>
+  <td>Must، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">STK-001</bdi>، <bdi dir="ltr">BR-016</bdi>، <bdi dir="ltr">BR-028</bdi>، <bdi dir="ltr">FEAT-044</bdi></td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>یکتایی فعال از <bdi dir="ltr">BR-016</bdi> می‌آید ولی معلوم نیست رکورد در انتظار پرداخت مانع ثبت دوم است یا خیر</td>
+  <td>حالت‌های فعال و اثر انقضا را با مالی و اجرایی تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REG-002</bdi></code></td>
+  <td>سطر 582. سامانه باید برای ثبت‌نام پولی مبلغ معتبر را محاسبه و درخواست پرداخت آزمایشی با مرجع یکتا ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">STK-007</bdi>، <bdi dir="ltr">BR-017</bdi>، <bdi dir="ltr">BR-028</bdi>، <bdi dir="ltr">FEAT-047</bdi></td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>حالت انتظار در AC مثبت هست ولی مرجع یکتا و مبلغ معتبر در همان AC مشاهده نمی‌شوند</td>
+  <td>انتظار پرداخت را همراه مبلغ تعیین‌شده و مرجع متناظر بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REG-003</bdi></code></td>
+  <td>سطر 602. سامانه باید پاسخ تأییدشده شبیه‌ساز را با مرجع و مبلغ تطبیق دهد و تنها یک پرداخت و رسید معتبر ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">STK-007</bdi>، <bdi dir="ltr">BR-017</bdi>، <bdi dir="ltr">BR-018</bdi>، <bdi dir="ltr">BR-028</bdi>، <bdi dir="ltr">FEAT-047</bdi>، <bdi dir="ltr">FEAT-048</bdi></td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>تأیید بر مرجع و مبلغ متکی است ولی رابطه آن با ظرفیت پس از انقضا به <bdi dir="ltr">VAL-04</bdi> وابسته است</td>
+  <td>نتیجه پرداخت معتبر دیرهنگام و حفظ یکتایی رسید و تأیید را در مدل مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REG-004</bdi></code></td>
+  <td>سطر 624. سامانه باید لغو ثبت‌نام را طبق سیاست با حفظ تاریخچه و در صورت پرداخت موفق ثبت درخواست بررسی مالی انجام دهد.</td>
+  <td>Must، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">STK-007</bdi>، <bdi dir="ltr">BR-027</bdi>، <bdi dir="ltr">FEAT-044</bdi></td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>درخواست مالی پس از لغو پرداخت موفق روشن است ولی لغو هم‌زمان با نتیجه پرداخت پوشش ندارد</td>
+  <td>حالت نهایی، تاریخچه و شمار درخواست بررسی را برای رقابت تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-REG-005</bdi></code></td>
+  <td>سطر 644. سامانه باید گزارش تطبیق ثبت‌نام و تراکنش آزمایشی را شامل مرجع، مبلغ و وضعیت به مدیر مالی همان کنفرانس بدهد.</td>
+  <td>Must، <bdi dir="ltr">STK-007</bdi>، <bdi dir="ltr">BR-017</bdi>، <bdi dir="ltr">BR-018</bdi>، <bdi dir="ltr">BR-025</bdi>، <bdi dir="ltr">FEAT-068</bdi>، <bdi dir="ltr">FEAT-069</bdi></td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>متن مرجع، مبلغ و وضعیت را می‌طلبد و AC مثبت فقط مجموع را می‌سنجد</td>
+  <td>ردیف، جمع و وضعیت‌های پرداخت دیرهنگام را با داده مصنوعی مقایسه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SCH-001</bdi></code></td>
+  <td>سطر 665. سامانه باید ایجاد نشست در بازه معتبر با محل و زمان مشخص را با کنترل عدم تداخل محل ممکن کند.</td>
+  <td>Must، <bdi dir="ltr">STK-008</bdi>، <bdi dir="ltr">BR-019</bdi>، <bdi dir="ltr">FEAT-049</bdi>، <bdi dir="ltr">FEAT-051</bdi></td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td><bdi dir="ltr">BR-019</bdi> مرز مجاور را حل کرده ولی اثر ویرایش یا رقابت ایجاد نشست هنوز پوشش ندارد</td>
+  <td>قید عدم هم‌پوشانی در ایجاد و تغییر با یک نتیجه معتبر سنجیده شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SCH-002</bdi></code></td>
+  <td>سطر 683. سامانه باید انتساب اثر پذیرفته اعلام‌شده به ارائه در نشست را با کنترل تداخل ارائه‌دهنده فراهم کند.</td>
+  <td>Must، <bdi dir="ltr">STK-008</bdi>، <bdi dir="ltr">STK-010</bdi>، <bdi dir="ltr">BR-019</bdi>، <bdi dir="ltr">FEAT-050</bdi>، <bdi dir="ltr">FEAT-054</bdi></td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>FR پذیرش اعلام‌شده می‌خواهد و AC مثبت از پذیرش صرف می‌گوید</td>
+  <td>اعلام را به داده اولیه مثبت و پذیرش داخلی را به حالت رد اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-SCH-003</bdi></code></td>
+  <td>سطر 703. سامانه باید انتشار نسخه معتبر برنامه و نمایش نسخه منتشرشده عمومی را ممکن کند.</td>
+  <td>Must، <bdi dir="ltr">STK-008</bdi>، <bdi dir="ltr">STK-013</bdi>، <bdi dir="ltr">BR-020</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-049</bdi>، <bdi dir="ltr">FEAT-052</bdi></td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>برنامه عمومی باید نسخه منتشرشده باشد ولی <bdi dir="ltr">FR-SCH-003</bdi> معیار اعتبار کل نسخه را فهرست نمی‌کند</td>
+  <td>اعتبار روابط و رفتار نسخه عمومی در انتشار ناموفق را تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-ATT-001</bdi></code></td>
+  <td>سطر 724. سامانه باید ثبت ورود برای ثبت‌نام تأییدشده را به مسئول پذیرش مجاز ارائه کند.</td>
+  <td>Should، <bdi dir="ltr">STK-009</bdi>، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">BR-021</bdi>، <bdi dir="ltr">FEAT-056</bdi>، <bdi dir="ltr">FEAT-055</bdi></td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>ثبت‌نام تأییدشده روشن است ولی حالت لغو پس از حضور و دامنه اختیار پذیرش سناریو ندارند</td>
+  <td>برداشت از ثبت‌نام معتبر و تاریخچه حضور با <bdi dir="ltr">Q-009</bdi> تطبیق یابد</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-ATT-002</bdi></code></td>
+  <td>سطر 744. سامانه باید گواهی حضور با شناسه قابل پیگیری فقط برای حضور معتبر صادر کند.</td>
+  <td>Should، <bdi dir="ltr">STK-009</bdi>، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">BR-022</bdi>، <bdi dir="ltr">BR-024</bdi>، <bdi dir="ltr">FEAT-066</bdi></td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>گواهی یکتا در ACها تلویحی است و سیاست ابطال یا صدور مجدد مبهم است</td>
+  <td>مالک اجرایی رابطه حضور، شناسه و ابطال را در محدوده پایلوت تعیین کند</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-NTF-001</bdi></code></td>
+  <td>سطر 764. سامانه باید اعلان‌های تصمیم و تغییر برنامه منتشرشده را با وضعیت ارسال و امکان تلاش مجدد ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">STK-008</bdi>، <bdi dir="ltr">BR-014</bdi>، <bdi dir="ltr">BR-020</bdi>، <bdi dir="ltr">FEAT-063</bdi></td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>FR برای تصمیم و برنامه وضعیت و تلاش مجدد می‌خواهد ولی کلید پیام منطقی و مخاطب تغییر برنامه نامشخص‌اند</td>
+  <td>پیوند رویداد/نسخه و مخاطب و مشاهده وضعیت شکست و تلاش مجدد تعریف شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-AUD-001</bdi></code></td>
+  <td>سطر 786. سامانه باید رخدادهای حساس را با زمان، عامل، کنفرانس، نوع عملیات و نتیجه در تاریخچه ممیزی قابل مشاهده برای نقش مجاز ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-024</bdi></td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>فیلدهای لازم در FR هست ولی AC فقط شناسه و زمان دو نمونه را می‌سنجد</td>
+  <td>فهرست رخدادهای حساس و فیلدهای لازم را به نمونه‌های AC گسترش دهید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-AUD-002</bdi></code></td>
+  <td>سطر 805. سامانه باید صادرات داده شخصی را به نقش دارای مجوز و محدوده کنفرانس محدود و عملیات را ثبت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-025</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">FEAT-069</bdi></td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>FR دامنه کنفرانس و ثبت را می‌گوید ولی <bdi dir="ltr">BR-025</bdi> هدف مجاز را نیز شرط می‌داند</td>
+  <td>هدف، فهرست فیلد و رفتار رد را در معیار صادرات تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">FR-WKS-001</bdi></code></td>
+  <td>سطر 823. سامانه باید انتخاب کارگاه دارای ظرفیت را برای شرکت‌کننده ثبت‌نام‌شده فراهم کند.</td>
+  <td>Could، <bdi dir="ltr">STK-006</bdi>، <bdi dir="ltr">STK-008</bdi>، <bdi dir="ltr">BR-016</bdi>، <bdi dir="ltr">BR-028</bdi>، <bdi dir="ltr">FEAT-053</bdi></td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td><bdi dir="ltr">BR-016</bdi> درباره ثبت‌نام رویداد است و <bdi dir="ltr">BR-028</bdi> نوع ظرفیت کارگاه را جدا نمی‌کند</td>
+  <td>پیش‌شرط ثبت‌نام معتبر و ظرفیت اختصاصی کارگاه را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-SEC-001</bdi></code></td>
+  <td>سطر 843. سامانه باید در آزمون منفی تمام مسیرهای خصوصی نمونه شامل UI، API، فایل و صادرات، دسترسی بین کنفرانس و افشای هویت ممنوع را مسدود کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-010</bdi>، <bdi dir="ltr">BR-025</bdi></td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>انتخاب مسیرهای خصوصی نمونه بدون فهرست مرجع ممکن است آزمون کامل‌بودن را دور بزند</td>
+  <td>نمونه مصوب برای هر کانال، نقش و محدوده با حالت هم‌نقش در کنفرانس دیگر ثبت شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-SEC-002</bdi></code></td>
+  <td>سطر 864. سامانه باید ارتباط شبکه غیرمحلی را با TLS و اعتبارنامه ذخیره‌شده را با سازوکار هش مناسب گذرواژه محافظت کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-001</bdi>، <bdi dir="ltr">BR-025</bdi></td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>«مناسب» و «غیرمحلی» سنجه بازبینی را مبهم می‌کنند</td>
+  <td>خط مبنای پیکربندی و دامنه کانال غیرمحلی با مالک فنی تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-SEC-003</bdi></code></td>
+  <td>سطر 882. سامانه باید بارگذاری فایل پایلوت را به PDF با حداکثر ۲۰ مگابایت و کنترل نوع محتوا محدود و فایل را فقط با مجوز ارائه کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-003</bdi>، <bdi dir="ltr">BR-005</bdi>، <bdi dir="ltr">BR-010</bdi>، <bdi dir="ltr">BR-025</bdi>، <bdi dir="ltr">FEAT-019</bdi></td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>حد ۲۰ مگابایت روشن ظاهری است ولی واحد و نحوه تشخیص محتوای PDF تعریف نشده</td>
+  <td>مرز دقیق بایت، PDF نامعتبر و دسترسی فایل مستقیم در معیار بیاید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-PER-001</bdi></code></td>
+  <td>سطر 904. در محیط آزمون ثبت‌شده با ۵۰ کاربر هم‌زمان و ۱۰۰۰ اثر مصنوعی، صدک ۹۵ زمان پاسخ درخواست‌های فهرست و وضعیت نباید از ۲ ثانیه بیشتر باشد؛ خطای سرور کمتر از ۱ درصد طی ۱۰ دقیقه.</td>
+  <td>Should، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-001</bdi></td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td>بار و آستانه داده‌اند ولی ترکیب درخواست، زمان گرم‌شدن و نحوه شمارش خطا تعریف نشده</td>
+  <td>پروفایل بار و روش اندازه‌گیری با <bdi dir="ltr">Q-005</bdi> تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-REL-001</bdi></code></td>
+  <td>سطر 922. سامانه باید در آزمون ۲۰ درخواست هم‌زمان تکراری تخصیص، پرداخت یا آخرین ظرفیت، ناوردایی یکتایی و ظرفیت را حفظ کند.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">STK-007</bdi>، <bdi dir="ltr">BR-007</bdi>، <bdi dir="ltr">BR-018</bdi>، <bdi dir="ltr">BR-028</bdi></td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>سه ناوردایی مستقل در یک NFR هستند و شکل بار تکراری با رقابت ظرفیت یکسان نیست</td>
+  <td>برای هر عملیات ورودی هم‌زمان و نتیجه مجاز مستقل مشخص شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-REL-002</bdi></code></td>
+  <td>سطر 943. سامانه باید در محیط آزمایش از نسخه پشتیبان روزانه با هدف RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت قابل بازیابی باشد.</td>
+  <td>Should، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-024</bdi></td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td><bdi dir="ltr">RTO/RPO</bdi> عدد دارند ولی مبدأ زمان و دامنه داده و محیط بازیابی تعریف نشده</td>
+  <td>مبدأ وقفه و آخرین داده سازگار بازگشته با مالک عملیات تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-USA-001</bdi></code></td>
+  <td>سطر 960. در آزمون کاربردپذیری با حداقل پنج نماینده انسانی، دست‌کم ۸۰ درصد باید سه وظیفه نقش خود را بدون کمک تسهیلگر انجام دهند.</td>
+  <td>Should، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-004</bdi>، <bdi dir="ltr">STK-006</bdi></td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>FR کیفی موفقیت ۸۰٪ افراد در سه وظیفه را می‌خواهد و <bdi dir="ltr">AC-01</bdi> موفقیت ۸۰٪ کل وظایف را می‌سنجد</td>
+  <td>مخرج را با مالک اعتبارسنجی یکسان و سه وظیفه هر نقش را از قبل تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-LOC-001</bdi></code></td>
+  <td>سطر 980. سامانه باید رابط فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست را برای مسیرهای اصلی و زمان محلی کنفرانس پشتیبانی کند.</td>
+  <td>Must، <bdi dir="ltr">STK-013</bdi>، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-006</bdi></td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>«مسیرهای اصلی» با سه مسیر منتخب <bdi dir="ltr">AC-01</bdi> لزوماً منطبق نیست و ناحیه زمانی در فصل تغییر ساعت پوشش ندارد</td>
+  <td>فهرست مسیرها و تاریخ‌های مرزی برای هر دو زبان تعریف شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-ACC-001</bdi></code></td>
+  <td>سطر 1000. مسیرهای اصلی باید با صفحه‌کلید، برچسب فرم و پیام خطای قابل تشخیص قابل استفاده باشند؛ هدف منتخب WCAG 2.2 AA، نه ادعای انطباق کامل.</td>
+  <td>Should، <bdi dir="ltr">STK-013</bdi>، <bdi dir="ltr">STK-002</bdi>، <bdi dir="ltr">STK-006</bdi></td>
+  <td><code><bdi dir="ltr">VAL-10</bdi></code>، متوسط</td>
+  <td>ارجاع به معیارهای منتخب بدون فهرست شناسه معیار یا فرم‌ها ارزیابی قطعی نمی‌دهد</td>
+  <td>معیارهای انتخاب‌شده و مسیرها در طرح آزمون ثبت شوند</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-MNT-001</bdi></code></td>
+  <td>سطر 1020. مخزن پروژه باید برای همه Mustهای پیاده‌شده شناسه نیازمندی، معیار پذیرش و آزمون یا روش بررسی نسخه‌پذیر داشته باشد.</td>
+  <td>Should، <bdi dir="ltr">STK-011</bdi></td>
+  <td><code><bdi dir="ltr">AUD-017</bdi></code>، متوسط</td>
+  <td>این قلم کنترل مخزن است و <bdi dir="ltr">STK-011</bdi> درباره سامانه است. <bdi dir="ltr">STK-012</bdi> منشأ فرایندی نزدیک‌تری دارد</td>
+  <td>طبقه‌بندی کنترل مهندسی و رابطه آن با شواهد <bdi dir="ltr">T-100</bdi> را بازبینی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">NFR-PRI-001</bdi></code></td>
+  <td>سطر 1036. محیط پایلوت باید فقط داده مصنوعی در فایل‌ها و پایگاه و لاگ‌ها داشته باشد؛ استفاده از داده واقعی نیازمند مجوز جداگانه است.</td>
+  <td>Must، <bdi dir="ltr">STK-011</bdi>، <bdi dir="ltr">BR-025</bdi></td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>شرط مصنوعی بودن نسخه پایلوت تعریف شده ولی مرز فایل، DB، لاگ و شواهد صادرات را باید عملیاتی کرد</td>
+  <td>فهرست محل‌های داده و رویه توقف و ارجاع به <bdi dir="ltr">Q-001</bdi> را تدوین کنید</td>
+</tr>
+</tbody>
+</table></div>
+<h2>قواعد کسب‌وکار</h2>
+<p><a href="../../03-domain/business-rules.yaml">منبع سطرها</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>شاهد در YAML</th>
+  <th>منشأ یا پیوند</th>
+  <th>مسئله و شدت</th>
+  <th>یافته</th>
+  <th>پیشنهاد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><bdi dir="ltr">BR-001</bdi></code></td>
+  <td>سطر 1. هر رکورد متعلق به یک کنفرانس است؛ دسترسی بین کنفرانس‌ها منع می‌شود.</td>
+  <td><bdi dir="ltr">DEC-001</bdi>. استثنا: استثنا ندارد</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>«هر رکورد» با حساب کاربری یا سازمان سراسری سازگار نیست اگر آن‌ها مستقل از کنفرانس باشند</td>
+  <td>انواع رکورد سراسری و وابسته و دامنه عضویت را در مدل دامنه مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-002</bdi></code></td>
+  <td>سطر 8. فراخوان فقط با محور معتبر و بازه زمانی سازگار منتشر می‌شود.</td>
+  <td><bdi dir="ltr">DP-01</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>قاعده هر دو شرط محور معتبر و بازه سازگار را دارد. <code><bdi dir="ltr">FR-CON-002</bdi></code> وجود محور و ترتیب آغاز و پایان ارسال را بیان می‌کند</td>
+  <td>معیار اعتبار محور و دامنه سازگاری بازه را در نیازمندی و آزمون انتشار با قاعده همسو کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-003</bdi></code></td>
+  <td>سطر 15. مهلت بر اساس زمان سرور و منطقه زمانی کنفرانس است؛ در لحظه پایان، پنجره بسته است.</td>
+  <td><bdi dir="ltr">DP-02</bdi>. استثنا: تمدید رسمی با نسخه سیاست</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>پایان انحصاری است ولی نحوه اعمال تمدید به تراکنش در جریان صریح نیست</td>
+  <td>زمان سرور و نسخه ملاک را برای رخدادهای هم‌زمان تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-004</bdi></code></td>
+  <td>سطر 22. هر اثر ثبت‌شده یک نویسنده مسئول و حداقل یک نویسنده دارد.</td>
+  <td><bdi dir="ltr">DP-02</bdi>. استثنا: اثر مدعو مستقل از ارسال تعریف می‌شود</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>تعداد نویسنده روشن است ولی عضویت نویسنده مسئول در همان فهرست صریح نیست</td>
+  <td>نقش مسئول را به مجموعه نویسندگان اثر مقید کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-005</bdi></code></td>
+  <td>سطر 29. نسخه‌های ثبت‌شده در تاریخچه حفظ می‌شوند؛ ویرایش فقط در پنجره مجاز.</td>
+  <td><bdi dir="ltr">DP-02</bdi>. استثنا: نسخه نهایی پنجره جدا دارد</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>تاریخچه و پنجره جدا مشخص‌اند ولی معیار حفظ نسخه در شکست یا تعارض باز است</td>
+  <td>ناوردایی نسخه پایدار و دامنه ویرایش فراداده را تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-006</bdi></code></td>
+  <td>سطر 36. فقط اثر غربال‌شده و فعال به داور همان کنفرانس تخصیص می‌یابد.</td>
+  <td><bdi dir="ltr">DP-03</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>داور همان کنفرانس الزامی است ولی دامنه محور و معنای «فعال» در خود قاعده نیامده</td>
+  <td>حالت اثر و مجوز محور را با <bdi dir="ltr">UC-04</bdi> تطبیق دهید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-007</bdi></code></td>
+  <td>سطر 43. تخصیص فعال برای زوج اثر/داور یکتا و در حد ظرفیت تعیین‌شده است.</td>
+  <td><bdi dir="ltr">DP-03</bdi>. استثنا: تغییر ظرفیت با ثبت دلیل</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>ظرفیت به «فعال» وابسته است ولی دعوت منتظر، رد و تعلیق روشن نشده‌اند</td>
+  <td>وضعیت‌های مصرف و آزادسازی ظرفیت را تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-008</bdi></code></td>
+  <td>سطر 50. تعارض فعال منع تخصیص قطعی دارد؛ تشخیص اولیه بر اساس اظهار و وابستگی طبق سیاست مصوب.</td>
+  <td><bdi dir="ltr">DEC-002</bdi>، <bdi dir="ltr">Q-002</bdi>. استثنا: رفع تعارض تنها با تصمیم مستند پیش از تخصیص</td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>رفع مستند شرط است ولی مرجع تصمیم، مدت اعتبار و موارد قابل رفع به <bdi dir="ltr">Q-002</bdi> وابسته‌اند</td>
+  <td>سیاست تعارض و ثبت نسخه تصمیم با مالک علمی تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-009</bdi></code></td>
+  <td>سطر 58. تعارض کشف‌شده بعد از تخصیص آن را معلق و داوری را از شمارش معتبر خارج می‌کند.</td>
+  <td><bdi dir="ltr">DP-03</bdi>. استثنا: بازگشت فقط پس از رفع تعارض مستند</td>
+  <td><code><bdi dir="ltr">VAL-07</bdi></code>، بالا</td>
+  <td>بازگشت پس از رفع ممکن است ولی مشخص نیست داوری قبلی دوباره معتبر می‌شود یا باید تکرار شود</td>
+  <td>معیار بازاعتبارسنجی و وضعیت تصمیم‌های متاثر تصویب شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-010</bdi></code></td>
+  <td>سطر 65. در داوری دوسوکور، نویسنده و داور به هویت طرف مقابل از مسیر سامانه دسترسی ندارند.</td>
+  <td><bdi dir="ltr">DEC-002</bdi>، <bdi dir="ltr">Q-008</bdi>. استثنا: دبیر علمی مجاز؛ فایل خوداظهاری ناشناس لازم</td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>استثنای دبیر مجاز به نقش و هدف دقیق نیاز دارد و فایل خوداظهاری وعده ناشناس‌سازی قطعی نمی‌دهد</td>
+  <td>مسیر دسترسی و رویه بررسی فایل را با <bdi dir="ltr">Q-008</bdi> مستند کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-011</bdi></code></td>
+  <td>سطر 73. داوری معتبر نیازمند دعوت پذیرفته‌شده، پنجره باز و فرم کامل است.</td>
+  <td><bdi dir="ltr">DP-04</bdi>. استثنا: بازگشایی رسمی پنجره</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>«پنجره باز» شرط ثبت است ولی تفسیر لفظی می‌تواند داوری‌ها را پس از اتمام داوری نامعتبر کند</td>
+  <td>اظهار زمان ثبت در پنجره و اعتبار جاری را جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-012</bdi></code></td>
+  <td>سطر 80. پاسخ نویسنده فقط در پنجره پاسخ و به نظرهای منتشرشده مجاز است.</td>
+  <td><bdi dir="ltr">DP-04</bdi>. استثنا: اگر مرحله غیرفعال، پاسخ ممنوع</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>نظر منتشرشده شرط است و تفکیک دیدگاه خصوصی/قابل انتشار و رفتار پس از پس‌گرفتن نظر بیان نشده</td>
+  <td>قید تعلق نظر به اثر و تصمیم درباره پس‌گرفتن را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-013</bdi></code></td>
+  <td>سطر 87. تصمیم عادی فقط با حداقل تعداد داوری معتبر مصوب ثبت می‌شود؛ پیش‌فرض دو.</td>
+  <td><bdi dir="ltr">DEC-003</bdi>، <bdi dir="ltr">Q-003</bdi>. استثنا: در پایلوت تصمیم استثنایی خارج از محدوده</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>قاعده تصمیم استثنایی را خارج از پایلوت می‌داند و <bdi dir="ltr">Q-003</bdi> برای مجوز استثنا باز است</td>
+  <td>پیش‌فرض قابل تنظیم و تصمیم صریح درباره دامنه استثنا ثبت شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-014</bdi></code></td>
+  <td>سطر 95. تصمیم داخلی تا زمان انتشار برای نویسنده پنهان است؛ تغییر بعد از انتشار با ثبت نسخه و اعلان.</td>
+  <td><bdi dir="ltr">DP-05</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>پنهان بودن تصمیم داخلی روشن است ولی حالت انتشار برنامه و خروجی هم باید همین قید را رعایت کنند</td>
+  <td>ماتریس سازگاری تصمیم و کانال انتشار تکمیل شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-015</bdi></code></td>
+  <td>سطر 102. فقط اثر پذیرفته و اعلان‌شده می‌تواند نسخه نهایی ارسال کند.</td>
+  <td><bdi dir="ltr">DP-05</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>زمان اعلان می‌تواند به انتشار داخلی یا تحویل پیام تعبیر شود</td>
+  <td>اصطلاح را با DecisionPending و نتیجه <bdi dir="ltr">FR-DEC-002</bdi> تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-016</bdi></code></td>
+  <td>سطر 109. یک شخص در هر کنفرانس حداکثر یک ثبت‌نام فعال دارد.</td>
+  <td><bdi dir="ltr">DP-06</bdi>. استثنا: لغو و ثبت دوباره طبق سیاست</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>فعال بودن ثبت‌نام در حالت انتظار رزرو تعریف ندارد</td>
+  <td>جدول وضعیت و یکتایی و اجازه ثبت دوباره مشخص شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-017</bdi></code></td>
+  <td>سطر 116. ثبت‌نام پولی پس از تأیید مبلغ و شناسه مرجع پرداخت معتبر تأیید می‌شود؛ رایگان بدون تراکنش.</td>
+  <td><bdi dir="ltr">DEC-004</bdi>، <bdi dir="ltr">Q-004</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>پرداخت معتبر شرط است ولی وضعیت دارای مبلغ درست و ظرفیت منقضی باید جدا تعیین شود</td>
+  <td>تطبیق مرجع و مبلغ را از تأیید ظرفیت و رویه مالی جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-018</bdi></code></td>
+  <td>سطر 124. پیام تکراری پرداخت با شناسه یکسان نباید ثبت یا رسید مضاعف ایجاد کند.</td>
+  <td><bdi dir="ltr">DP-06</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>پیام با شناسه یکسان پوشش دارد ولی تعارض محتوای مرجع یکسان و محدوده یکتایی روشن نیست</td>
+  <td>پاسخ تکراری معتبر و پاسخ ناسازگار را در مدل تفکیک کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-019</bdi></code></td>
+  <td>سطر 131. محل و ارائه‌دهنده در بازه‌های هم‌پوشان رزرو نمی‌شوند؛ پایان یک بازه برابر آغاز بعدی مجاز است.</td>
+  <td><bdi dir="ltr">DP-07</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>رابطه بازه مجاور روشن است ولی مرز روز، منطقه زمانی و تغییر نشست مشخص نشده‌اند</td>
+  <td>قاعده مقایسه زمان و کنترل ویرایش نشست را تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-020</bdi></code></td>
+  <td>سطر 138. تنها برنامه منتشرشده برای عموم قابل مشاهده است.</td>
+  <td><bdi dir="ltr">DP-07</bdi>. استثنا: نسخه پیش‌نمایش فقط مدیر</td>
+  <td><code><bdi dir="ltr">AUD-003</bdi></code>، متوسط</td>
+  <td>شرح قاعده درباره برنامه است اما <bdi dir="ltr">FR-CON-004</bdi> به آن تکیه دارد</td>
+  <td>قواعد نمای عمومی فراخوان و برنامه را با ردیابی مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-021</bdi></code></td>
+  <td>سطر 145. ثبت ورود فقط برای ثبت‌نام تأییدشده؛ ورود تکراری همان رکورد را نمایش می‌دهد.</td>
+  <td><bdi dir="ltr">DP-08</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>رکورد تکراری حفظ می‌شود ولی تکلیف ثبت ورود برای ثبت‌نام لغوشده پس از ورود معلوم نیست</td>
+  <td>اثر لغو بر اعتبار حضور و گزارش را تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-022</bdi></code></td>
+  <td>سطر 152. گواهی حضور تنها برای ثبت ورود معتبر صادر می‌شود.</td>
+  <td><bdi dir="ltr">DP-08</bdi>، <bdi dir="ltr">Q-009</bdi>. استثنا: نوع‌های دیگر گواهی خارج از پایلوت</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>تکیه بر ثبت ورود معتبر درست است ولی رابطه <bdi dir="ltr">Q-009</bdi> با ابطال و صدور دوباره روشن نیست</td>
+  <td>شرایط اعتبار و چرخه گواهی را از سیاست اجرایی بگیرید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-023</bdi></code></td>
+  <td>سطر 160. خروجی انتشار فقط اثر پذیرفته، نسخه نهایی و رضایت نشر را شامل می‌شود.</td>
+  <td><bdi dir="ltr">DP-09</bdi>، <bdi dir="ltr">Q-007</bdi>. استثنا: ندارد</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>شرط پذیرش، نسخه و رضایت صریح است ولی اعلام تصمیم و اعتبار فعلی رضایت در متن نیست</td>
+  <td>زمان سنجش رضایت و اتکا به تصمیم منتشرشده تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-024</bdi></code></td>
+  <td>سطر 168. عملیات حساس شامل تغییر نقش، سیاست، تخصیص، تصمیم، پرداخت و گواهی ممیزی می‌شود.</td>
+  <td><bdi dir="ltr">DP-10</bdi>. استثنا: عدم ثبت متن مقاله یا اسرار در لاگ</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>فهرست رخدادهای حساس روشن است ولی ثبت نتیجه رد و اختیار تغییر/نگهداری به‌قدر کافی تعریف نشده</td>
+  <td>ماتریس عملیات، نتیجه و فیلدهای مجاز ممیزی تدوین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-025</bdi></code></td>
+  <td>سطر 175. داده شخصی فقط با نقش و هدف مجاز صادر می‌شود؛ مدت نگهداری نیازمند تصویب است.</td>
+  <td><bdi dir="ltr">Q-006</bdi>. استثنا: در پایلوت فقط داده مصنوعی</td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>نقش و هدف تصریح شده ولی مدت نگهداری و مرز حذف به <bdi dir="ltr">Q-006</bdi> وابسته‌اند</td>
+  <td>مالک داده چرخه عمر و قواعد صادرات و لاگ را تعیین کند</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-026</bdi></code></td>
+  <td>سطر 182. انصراف پیش از تصمیم، اثر را از جریان علمی خارج و تخصیص‌های فعال را لغو می‌کند.</td>
+  <td><bdi dir="ltr">DP-02</bdi>. استثنا: بعد از تصمیم، درخواست تغییر به دبیر ارجاع شود</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>ارجاع پس از تصمیم ذکر شده ولی نسبت به مرحله DecisionPending نامشخص است</td>
+  <td>مبدأ دقیق منع انصراف و رفتار درخواست ارجاع‌شده را معین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-027</bdi></code></td>
+  <td>سطر 189. لغو ثبت‌نام بدون حذف تاریخچه است؛ بازپرداخت خودکار خارج از پایلوت.</td>
+  <td><bdi dir="ltr">Q-004</bdi>. استثنا: ثبت درخواست بررسی مالی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>بررسی مالی مشخص است ولی پنجره لغو و رقابت با پرداخت موفق حل نشده</td>
+  <td>گذارهای لغو و پرداخت را با مالی و اجرایی تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">BR-028</bdi></code></td>
+  <td>سطر 196. ظرفیت ثبت‌نام در زمان تأیید کنترل می‌شود؛ ثبت‌نام رایگان اتمی و رزرو پرداخت مدت‌دار پیشنهادی است.</td>
+  <td><bdi dir="ltr">DP-06</bdi>، <bdi dir="ltr">Q-004</bdi>. استثنا: مدت رزرو نیازمند تصویب</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>قید ظرفیت لحظه تأیید با رزرو مدت‌دار پیشنهاد شده ولی مدت، مالک رزرو و پاسخ دیرهنگام بازند</td>
+  <td>رفتار انقضا، آزادسازی، تأیید و بررسی دستی تصویب شود</td>
+</tr>
+</tbody>
+</table></div>
+<h2>سناریوهای پذیرش</h2>
+<p><a href="../../04-requirements/acceptance-criteria.yaml">منبع سطرها</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>شاهد در YAML</th>
+  <th>منشأ یا پیوند</th>
+  <th>مسئله و شدت</th>
+  <th>یافته</th>
+  <th>پیشنهاد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-001-01</bdi></code></td>
+  <td>سطر 1. برگزارکننده مجاز با داده معتبر کنفرانس مستقل ایجاد می‌کند و شناسه دریافت می‌کند.</td>
+  <td><bdi dir="ltr">FR-CON-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>شناسه به تنهایی تعلق به سازمان مقصد را ثابت نمی‌کند</td>
+  <td>مالک و جداسازی داده کنفرانس تازه را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-001-02</bdi></code></td>
+  <td>سطر 7. کاربر بدون اختیار ایجاد، درخواست می‌دهد؛ هیچ کنفرانسی ساخته نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-CON-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>«بدون اختیار» عام است و مدیر سازمان دیگر را متمایز نمی‌کند</td>
+  <td>حساب دارای اختیار فقط در سازمان دیگر و عدم ایجاد رکورد را بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-002-01</bdi></code></td>
+  <td>سطر 13. کنفرانس دارای محور و بازه معتبر از پیش‌نویس به منتشرشده می‌رود و صفحه فراخوان قابل مشاهده است.</td>
+  <td><bdi dir="ltr">FR-CON-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>انتشار و مشاهده روشن‌اند ولی تعلق محور اثبات نمی‌شود</td>
+  <td>محور فعال همان کنفرانس را در داده اولیه ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-002-02</bdi></code></td>
+  <td>سطر 19. با پایان قبل از آغاز یا بدون محور، انتشار رد و وضعیت پیش‌نویس باقی می‌ماند.</td>
+  <td><bdi dir="ltr">FR-CON-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>پایان برابر آغاز در مثال منفی نیامده</td>
+  <td>مرز تساوی و وضعیت پایدار پیش‌نویس را جدا بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-003-01</bdi></code></td>
+  <td>سطر 25. درخواست در آغاز پنجره معتبر پذیرفته و نسخه سیاست اعمال‌شده ثبت می‌شود.</td>
+  <td><bdi dir="ltr">FR-CON-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>آغاز پنجره آزمون خوبی است ولی زمان و نسخه مرجع داده ندارند</td>
+  <td>زمان سرور و نسخه ثابت سیاست را در پیش‌شرط بنویسید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-003-02</bdi></code></td>
+  <td>سطر 31. در لحظه پایان پنجره درخواست جدید رد می‌شود؛ تمدید تنها با مجوز و ثبت علت اثر دارد.</td>
+  <td><bdi dir="ltr">FR-CON-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-002</bdi></code>، بالا</td>
+  <td>رد در پایان و تمدید مجاز دو رویداد متفاوت‌اند</td>
+  <td>برای درخواست در مرز، تمدید بدون اختیار و تمدید نسخه‌دار نتیجه جدا دهید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-004-01</bdi></code></td>
+  <td>سطر 37. بازدیدکننده ناشناس صفحه منتشرشده با داده عمومی را می‌بیند.</td>
+  <td><bdi dir="ltr">FR-CON-004</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-003</bdi></code>، متوسط</td>
+  <td>صفحه منتشرشده تعریف دارد ولی فهرست داده عمومی ندارد</td>
+  <td>عنوان، متن فراخوان، زمان و تماس منتشرشده را صریحاً بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-CON-004-02</bdi></code></td>
+  <td>سطر 43. بازدیدکننده برای رویداد پیش‌نویس یا داده خصوصی درخواست می‌دهد؛ محتوا افشا نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-CON-004</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-003</bdi></code>، متوسط</td>
+  <td>«محتوا افشا نمی‌شود» دامنه فهرست و ارجاع مستقیم را روشن نمی‌کند</td>
+  <td>پیش‌نویس و فیلد خصوصی را در هر دو نما بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-001-01</bdi></code></td>
+  <td>سطر 49. حساب معتبر با اعتبارنامه صحیح وارد و پس از خروج نشست پایان می‌یابد.</td>
+  <td><bdi dir="ltr">FR-IAM-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-004</bdi></code>، بالا</td>
+  <td>ورود و پایان نشست را می‌سنجد و بازیابی موفق پوشش ندارد</td>
+  <td>سناریوی موفق بازیابی با هویت تأییدشده اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-001-02</bdi></code></td>
+  <td>سطر 55. اعتبارنامه نامعتبر یا نشست خاتمه‌یافته دسترسی به منبع خصوصی ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-IAM-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-004</bdi></code>، بالا</td>
+  <td>اعتبارنامه و نشست را می‌سنجد ولی بازیابی نامعتبر یا منقضی را نمی‌سنجد</td>
+  <td>رد فرایند بازیابی نامعتبر و عدم تغییر حساب را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-002-01</bdi></code></td>
+  <td>سطر 61. مدیر کنفرانس نقش داور را در همان کنفرانس اعطا می‌کند و رویداد ممیزی ایجاد می‌شود.</td>
+  <td><bdi dir="ltr">FR-IAM-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>اعطای داور پوشش دارد ولی لغو عضویت محوری پوشش ندارد</td>
+  <td>لغو در یک محور و اثر بر دسترسی‌های همان محور آزمون شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-002-02</bdi></code></td>
+  <td>سطر 67. مدیر کنفرانس A نمی‌تواند نقش کنفرانس B را تغییر دهد؛ عضویت بدون تغییر می‌ماند.</td>
+  <td><bdi dir="ltr">FR-IAM-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>جداسازی کنفرانس بررسی می‌شود ولی تغییر نقش خود و محور مجاور باز است</td>
+  <td>پس از تصمیم مالک، دو حالت رد را جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-003-01</bdi></code></td>
+  <td>سطر 73. دبیر محور مجاز فهرست آثار محور خود را دریافت می‌کند.</td>
+  <td><bdi dir="ltr">FR-IAM-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>فهرست محور شاهد مفیدی است ولی خواندن مستقیم و تغییر شیء را نمی‌سنجد</td>
+  <td>منبع و عملیات مجاز مشخص را از ماتریس <bdi dir="ltr">RE-06</bdi> انتخاب کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-IAM-003-02</bdi></code></td>
+  <td>سطر 79. با تغییر مستقیم شناسه اثر به محور یا کنفرانس غیرمجاز، درخواست رد می‌شود و داده‌ای افشا نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-IAM-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>رد خواندن روشن است ولی حالت تغییر داده و عدم تغییر رکورد مطرح نیست</td>
+  <td>برای عملیات تغییر غیرمجاز، عدم تغییر و محرمانگی را بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-001-01</bdi></code></td>
+  <td>سطر 85. ارسال کامل در پنجره باز شناسه اثر و نسخه اول ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-SUB-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>نسخه اول observable است ولی فهرست فراداده و عضویت نویسنده مسئول معلوم نیست</td>
+  <td>داده اولیه و رابطه نسخه و اثر را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-001-02</bdi></code></td>
+  <td>سطر 91. با نبود نویسنده مسئول، فایل نامعتبر یا پایان مهلت، اثر ثبت‌شده جدید ایجاد نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-SUB-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>«اثر ثبت‌شده جدید» ممکن است فایل یا پیش‌نویس رهاشده را پنهان کند</td>
+  <td>وضعیت اثر، نسخه و فایل را پس از رد با انتظار نگهداری مصوب مقایسه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-002-01</bdi></code></td>
+  <td>سطر 97. نویسنده مسئول فایل اصلاح‌شده را ثبت می‌کند؛ نسخه قبلی حفظ می‌شود.</td>
+  <td><bdi dir="ltr">FR-SUB-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>فقط اصلاح فایل بررسی شده و تاریخچه فراداده روشن نیست</td>
+  <td>محتوای تغییر، نسخه قبلی و نسخه جاری را مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-002-02</bdi></code></td>
+  <td>سطر 103. نویسنده غیرمسئول یا درخواست خارج از پنجره نمی‌تواند نسخه را تغییر دهد.</td>
+  <td><bdi dir="ltr">FR-SUB-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>رد روشن است ولی زمان پایان مشترک و حفظ اشاره‌گر جاری معیار ندارد</td>
+  <td>مرز دقیق و عدم تغییر تاریخچه را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-003-01</bdi></code></td>
+  <td>سطر 109. نویسنده اثر خود را با وضعیت در داوری مشاهده می‌کند.</td>
+  <td><bdi dir="ltr">FR-SUB-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>فقط UnderReview آمده و نمایش نسخه‌ها و تصمیم داخلی جدا نشده</td>
+  <td>نسخه جاری و نمای مجاز در DecisionPending را با نتیجه مستقل بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-003-02</bdi></code></td>
+  <td>سطر 115. نویسنده دیگر یا درخواست نتیجه داخلی، اطلاعات ممنوع را نمی‌بیند.</td>
+  <td><bdi dir="ltr">FR-SUB-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>دسترسی اثر دیگری و نتیجه داخلی دو شرط متمایزند</td>
+  <td>برای هر شرط، داده ممنوع و نتیجه مورد انتظار را ذکر کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-004-01</bdi></code></td>
+  <td>سطر 121. دبیر محور اثر کامل را واجد تخصیص می‌کند؛ وضعیت به غربال‌شده تغییر می‌کند.</td>
+  <td><bdi dir="ltr">FR-SUB-004</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>عبور غربال را می‌سنجد ولی رد اولیه همراه دلیل را نمی‌سنجد</td>
+  <td>سناریوی رد معتبر با دلیل و گذار DeskRejected اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-004-02</bdi></code></td>
+  <td>سطر 127. اثر رد اولیه یا غربال‌نشده برای تخصیص داور واجد شرایط نیست.</td>
+  <td><bdi dir="ltr">FR-SUB-004</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-005</bdi></code>، بالا</td>
+  <td>غربال‌نشده از تخصیص منع می‌شود ولی ثبت غربال بدون اختیار یا رد بی‌دلیل پوشش ندارد</td>
+  <td>مسیر منفی خود عملیات غربال را با حفظ Submitted مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-005-01</bdi></code></td>
+  <td>سطر 133. انصراف اثر در داوری، وضعیت انصراف و لغو تخصیص فعال را ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-SUB-005</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>انصراف در داوری واضح است ولی اثر بر شمار معتبر و دعوت معلق بیان نشده</td>
+  <td>وضعیت اثر و مجموعه تخصیص‌ها و دسترسی داور را بعد از انصراف بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SUB-005-02</bdi></code></td>
+  <td>سطر 139. بعد از تصمیم، انصراف مستقیم انجام نمی‌شود؛ درخواست بررسی به دبیر ارجاع می‌شود.</td>
+  <td><bdi dir="ltr">FR-SUB-005</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>«بعد از تصمیم» برای مرحله داخلی مبهم است</td>
+  <td>برای DecisionPending و نتیجه منتشرشده انتظار مستقل مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-001-01</bdi></code></td>
+  <td>سطر 145. داور واجد شرایط با ظرفیت آزاد تخصیص فعال و دعوت دریافت می‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>«تخصیص فعال و دعوت» با دعوت‌پذیرفته اشتباه می‌شود</td>
+  <td>حالت بلافاصله پس از ثبت تخصیص و پیش از پاسخ را نام ببرید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-001-02</bdi></code></td>
+  <td>سطر 151. تخصیص تکراری، ظرفیت تکمیل یا اثر نامعتبر هیچ تخصیص فعال جدیدی ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>تکرار و ظرفیت پوشش دارند ولی داور خارج از کنفرانس صریح نیست</td>
+  <td>داده دو کنفرانس و عدم ایجاد دعوت یا تخصیص را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-002-01</bdi></code></td>
+  <td>سطر 157. در صورت نبود تعارض و تحقق سایر قیود، تخصیص مجاز است.</td>
+  <td><bdi dir="ltr">FR-REV-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>«سایر قیود» بدون نسخه سیاست یا نتیجه ذخیره قائم به تفسیر است</td>
+  <td>قید ورودی و مشاهده تخصیص برای نمونه بدون تعارض روشن شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-002-02</bdi></code></td>
+  <td>سطر 163. تعارض فعال حتی با ظرفیت خالی تخصیص را رد می‌کند؛ علت برای نقش مجاز قابل مشاهده است.</td>
+  <td><bdi dir="ltr">FR-REV-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>علت قابل مشاهده است ولی نقش دریافت‌کننده و سطح جزئیات معلوم نیست</td>
+  <td>نقش مجاز، محتوای علت و عدم ایجاد تخصیص را با <bdi dir="ltr">Q-008</bdi> قید کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-003-01</bdi></code></td>
+  <td>سطر 169. اظهار تعارض پس از داوری، تخصیص را معلق و شمار داوری معتبر را کم می‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-07</bdi></code>، بالا</td>
+  <td>تنها حالت پس از داوری را می‌سنجد و وضعیت دسترسی و تصمیم منتشرشده را مشاهده نمی‌کند</td>
+  <td>تعلیق و شمار و دسترسی را پس از تصمیم داخلی و انتشار جدا بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-003-02</bdi></code></td>
+  <td>سطر 175. بدون رفع تعارض مستند، داوری معلق دوباره معتبر نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REV-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-07</bdi></code>، بالا</td>
+  <td>منع بدون رفع مستند روشن است ولی نتیجه پس از رفع مستند نامعلوم است</td>
+  <td>پس از تصمیم انسانی، وضعیت اعتبار داوری پیشین و تخصیص را مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-004-01</bdi></code></td>
+  <td>سطر 181. داور دعوت را می‌پذیرد و در پنجره باز به اثر مجاز دسترسی پیدا می‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-004</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>ورود به اثر پس از پذیرش روشن است ولی دعوت منقضی در AC مثبت تعریف نشده</td>
+  <td>حالت دعوت، هویت داور و مرز زمانی را داده اولیه قرار دهید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-004-02</bdi></code></td>
+  <td>سطر 187. رد دعوت ظرفیت را آزاد می‌کند و دسترسی داوری را برقرار نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-004</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>رد دعوت یک مسیر مجاز است و پاسخ غیرمجاز یا تکراری پوشش ندارد</td>
+  <td>رد موفق را از درخواست تکراری، داور دیگر و دعوت لغوشده جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-005-01</bdi></code></td>
+  <td>سطر 193. داور تخصیص‌یافته نسخه ناشناس و نویسنده نظر مجاز بدون هویت داور را می‌بیند.</td>
+  <td><bdi dir="ltr">FR-REV-005</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>نمای ناشناس پوشش دارد و اعلان و صادرات مجاز در سناریو نیستند</td>
+  <td>کنترل فیلدهای قابل مشاهده در تمام کانال‌های مندرج در FR انجام شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-005-02</bdi></code></td>
+  <td>سطر 199. درخواست مستقیم فیلد هویت یا خروجی غیرمجاز رد می‌شود؛ فایل دارای هویت خوداظهاری برای بررسی علامت می‌خورد.</td>
+  <td><bdi dir="ltr">FR-REV-005</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>علامت‌گذاری فایل خودافشاگر در AC آمده ولی روش تشخیص یا نقش بررسی در FR نیست</td>
+  <td>تشخیص خودکار را مفروض نگیرید و رویه گزارش و بررسی مجاز را تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-006-01</bdi></code></td>
+  <td>سطر 205. داور با فرم کامل داوری معتبر ثبت می‌کند و تاریخ ثبت قابل پیگیری است.</td>
+  <td><bdi dir="ltr">FR-REV-006</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>فرم کامل به تنهایی شرط دعوت پذیرفته و پنجره باز را ثابت نمی‌کند</td>
+  <td>هر دو را در پیش‌شرط و اعتبار پس از ثبت در نتیجه مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-006-02</bdi></code></td>
+  <td>سطر 211. فرم ناقص، دعوت ردشده یا پنجره بسته داوری معتبر تولید نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-006</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>«داوری معتبر تولید نمی‌کند» درباره حفظ پیش‌نویس و عدم تغییر داوری قبلی ساکت است</td>
+  <td>نتیجه قابل مشاهده هر نوع رد و اثر بر شمار را تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-007-01</bdi></code></td>
+  <td>سطر 217. دو داوری کامل و غیرمعلق، شمار معتبر دو را نشان می‌دهد.</td>
+  <td><bdi dir="ltr">FR-REV-007</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>دو داوری کامل غیرمعلق ممکن است شرایط <bdi dir="ltr">BR-011</bdi> را نقض کنند</td>
+  <td>دعوت پذیرفته و زمان ثبت معتبر را به داده مثال اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-007-02</bdi></code></td>
+  <td>سطر 223. داوری معلق یا ناقص در شمار معتبر لحاظ نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REV-007</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-007</bdi></code>، بالا</td>
+  <td>معلق و ناقص پوشش دارند ولی اثر بسته‌شدن پنجره بر شمار باز است</td>
+  <td>شمار داوری معتبر قبلی پس از پایان پنجره سنجیده شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-008-01</bdi></code></td>
+  <td>سطر 229. نویسنده در پنجره پاسخ فعال پاسخ مرتبط ثبت می‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-008</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>«نویسنده» دقیق‌تر از «نویسنده مسئول» تعریف نشده</td>
+  <td>مالک اثر و نظر منتشرشده همان اثر را پیش‌شرط کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-008-02</bdi></code></td>
+  <td>سطر 235. در صورت غیرفعال بودن مرحله، بسته بودن پنجره یا نظر منتشرنشده، پاسخ ثبت نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REV-008</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>سه علت رد روشن‌اند ولی نویسنده غیرمسئول و نظر اثر دیگر غایب‌اند</td>
+  <td>دو حالت مجوز و تعلق را با عدم ثبت پاسخ اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-009-01</bdi></code></td>
+  <td>سطر 241. پیشنهاد برای اثر و داور واجد شرایط نشان داده می‌شود؛ هنوز تخصیص فعال ایجاد نشده است.</td>
+  <td><bdi dir="ltr">FR-REV-009</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>پیشنهاد بدون تخصیص پوشش دارد ولی ظرفیت باقیمانده در خروجی نمی‌آید</td>
+  <td>اعتبار ظرفیت و سیاست تعارض در همان نسخه ورودی مشاهده شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-009-02</bdi></code></td>
+  <td>سطر 247. داور دارای تعارض در پیشنهاد مجاز نیست؛ بدون تأیید دبیر هیچ تخصیصی ثبت نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REV-009</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-02</bdi></code>، بالا</td>
+  <td>تعارض هنگام پیشنهاد دیده می‌شود ولی تعارض ایجادشده پس از پیشنهاد پوشش ندارد</td>
+  <td>تغییر وضعیت قبل از تأیید و عدم ثبت تخصیص را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-010-01</bdi></code></td>
+  <td>سطر 253. داور ترجیح خود را برای اثر مجاز ثبت می‌کند.</td>
+  <td><bdi dir="ltr">FR-REV-010</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>ثبت ترجیح مثبت است ولی باز بودن پنجره در متن AC نیامده</td>
+  <td>نوع اثر مجاز و زمان ثبت را مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REV-010-02</bdi></code></td>
+  <td>سطر 259. ترجیح داور موجب دور زدن کنترل تعارض، ظرفیت یا محرمانگی نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REV-010</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-008</bdi></code>، بالا</td>
+  <td>عبارت «دور زدن» نتیجه آزمون‌پذیر دقیقی ندارد</td>
+  <td>حفظ شمار تخصیص و رد مشاهده فیلد محرمانه پس از ثبت ترجیح را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-001-01</bdi></code></td>
+  <td>سطر 265. با حداقل دو داوری معتبر و سیاست پیش‌فرض، تصمیم داخلی ثبت می‌شود.</td>
+  <td><bdi dir="ltr">FR-DEC-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>عدد دو تنها برای پیش‌فرض قابل استفاده است</td>
+  <td>یک نمونه آستانه متفاوت همراه نقش مجاز اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-001-02</bdi></code></td>
+  <td>سطر 271. با یک داوری معتبر یا نقش غیرمجاز، تصمیم عادی ثبت نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-DEC-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>در آستانه سفارشی یا پس از تعلیق داوری آزمون پیش‌بینی نشده</td>
+  <td>مرز یک کمتر از آستانه جاری و داوری نامعتبر را جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-002-01</bdi></code></td>
+  <td>سطر 277. پس از انتشار، نویسنده نتیجه را مشاهده می‌کند و اعلان در صف قرار می‌گیرد.</td>
+  <td><bdi dir="ltr">FR-DEC-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>صف و نمایش مثبت‌اند ولی اعلان باید به همان نسخه تصمیم و مخاطب پیوند یابد</td>
+  <td>شناسه نسخه، مخاطب و وضعیت ارسال را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-002-02</bdi></code></td>
+  <td>سطر 283. قبل از انتشار نتیجه پنهان است؛ تکرار تلاش اعلان تصمیم جدید ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-DEC-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>پنهان بودن قبل از انتشار و تکرار اعلان در یک AC آمده‌اند</td>
+  <td>دو سناریو مستقل و شمار اعلان منطقی را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-003-01</bdi></code></td>
+  <td>سطر 289. تغییر مجاز نسخه جدید، تاریخچه و اعلان تغییر ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-DEC-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>تصمیم اصلاح‌شده با نسخه و اعلان همراه است ولی اثر بعد از نسخه نهایی باز است</td>
+  <td>سناریوی اصلاح را با حالت مبدأ مصوب و اثر ثبت‌شده بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-DEC-003-02</bdi></code></td>
+  <td>سطر 295. بدون علت یا نقش مجاز، تصمیم منتشرشده بدون تغییر می‌ماند.</td>
+  <td><bdi dir="ltr">FR-DEC-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-006</bdi></code>، بالا</td>
+  <td>نبود دلیل و نبود نقش پوشش دارند ولی Archived در مدل منع مستقیم دارد</td>
+  <td>اصلاح مستقیم اثر آرشیوشده را نیز مردود تعریف کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-PUB-001-01</bdi></code></td>
+  <td>سطر 301. نویسنده اثر پذیرفته فایل معتبر را ثبت می‌کند و تاریخچه حفظ می‌شود.</td>
+  <td><bdi dir="ltr">FR-PUB-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>«اثر پذیرفته» می‌تواند داخلی باشد و پنجره در AC نیامده</td>
+  <td>پذیرش منتشرشده، نقش مسئول و زمان معتبر را پیش‌شرط کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-PUB-001-02</bdi></code></td>
+  <td>سطر 307. اثر ردشده یا پذیرش منتشرنشده نمی‌تواند نسخه نهایی ارسال کند.</td>
+  <td><bdi dir="ltr">FR-PUB-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>رد و پذیرش منتشرنشده پوشش دارند ولی نقش و پایان پنجره غایب‌اند</td>
+  <td>نمونه رد کاربر غیرمسئول و مرز پایان بدون نسخه تازه اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-PUB-002-01</bdi></code></td>
+  <td>سطر 313. اثر واجد شرایط در فهرست صادرات و فایل خروجی درج می‌شود.</td>
+  <td><bdi dir="ltr">FR-PUB-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>«واجد شرایط» شرایط را به داده اولیه منتقل نمی‌کند</td>
+  <td>تصمیم جاری، فایل معتبر و رضایت فعال را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-PUB-002-02</bdi></code></td>
+  <td>سطر 319. اثر فاقد رضایت یا نسخه نهایی از خروجی حذف و علت برای دبیر گزارش می‌شود.</td>
+  <td><bdi dir="ltr">FR-PUB-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-009</bdi></code>، متوسط</td>
+  <td>عدم رضایت و نبود فایل پوشش دارند ولی اثر ردشده در فهرست منفی نیامده</td>
+  <td>ردشده و رضایت لغوشده را با علت قابل مشاهده اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-001-01</bdi></code></td>
+  <td>سطر 325. ثبت‌نام رایگان معتبر با ظرفیت آزاد تأیید می‌شود.</td>
+  <td><bdi dir="ltr">FR-REG-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>تأیید رایگان پوشش دارد ولی یکتایی و عدم ایجاد تراکنش دیده نمی‌شود</td>
+  <td>رکورد یکتا، کسر ظرفیت مجاز و نبود تراکنش را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-001-02</bdi></code></td>
+  <td>سطر 331. ثبت‌نام فعال دوم یا ظرفیت تکمیل ثبت‌نام تأییدشده جدید ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>نبود تأیید اضافی می‌تواند با ایجاد انتظار اضافه همراه باشد</td>
+  <td>ناوردایی ثبت فعال و رزرو را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-002-01</bdi></code></td>
+  <td>سطر 337. ثبت‌نام پولی معتبر با ظرفیت قابل رزرو به حالت انتظار پرداخت می‌رود.</td>
+  <td><bdi dir="ltr">FR-REG-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>Pending مشاهده می‌شود ولی مبلغ، مرجع و رزرو مستقل دیده نمی‌شوند</td>
+  <td>مبلغ معتبر و مرجع متناظر و وضعیت رزرو را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-002-02</bdi></code></td>
+  <td>سطر 343. تغییر مبلغ توسط مشتری یا رزرو ظرفیت نامعتبر موجب تأیید ثبت‌نام نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-REG-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>«تأیید نشدن» برای FR ایجاد درخواست پرداخت کافی نیست</td>
+  <td>نبود درخواست یا رزرو نامعتبر را مطابق سیاست بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-003-01</bdi></code></td>
+  <td>سطر 349. پاسخ موفق معتبر ثبت‌نام را تأیید و یک رسید ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>رسید یکتا روشن است ولی تطبیق مرجع و مبلغ و رزرو معتبر پیش‌شرط صریح نیست</td>
+  <td>هر سه قید را ثبت و نتیجه مالی و ظرفیت را بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-003-02</bdi></code></td>
+  <td>سطر 355. پاسخ تکراری رسید جدید نمی‌سازد؛ مبلغ نادرست یا پاسخ نامعتبر تأیید ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>تکرار و نامعتبر پوشش دارند ولی تأیید دیرهنگام بعد از انقضا را نمی‌سنجند</td>
+  <td>پس از تصمیم <bdi dir="ltr">VAL-04</bdi>، نتیجه رکورد و رسید در این مرز اضافه شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-004-01</bdi></code></td>
+  <td>سطر 361. لغو مجاز وضعیت لغوشده و برای پرداخت موفق درخواست بررسی ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-004</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>درخواست مالی ثبت می‌شود ولی تکرار درخواست و رقابت با پاسخ پرداخت پوشش ندارند</td>
+  <td>یکتایی درخواست بررسی و تاریخچه را در دو ترتیب رویداد بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-004-02</bdi></code></td>
+  <td>سطر 367. لغو ثبت‌نام نباید تراکنش ثبت‌شده را حذف یا بازپرداخت خودکار ایجاد کند.</td>
+  <td><bdi dir="ltr">FR-REG-004</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-04</bdi></code>، بالا</td>
+  <td>حفظ تاریخچه صریح است ولی رد لغو خارج از پنجره سنجیده نشده</td>
+  <td>عدم تغییر ثبت‌نام و تراکنش بعد از مهلت را بیفزایید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-005-01</bdi></code></td>
+  <td>سطر 373. مدیر مالی مجموع پرداخت موفق را بدون دوباره‌شماری دریافت می‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-005</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>مجموع موفق به تنهایی جزئیات مرجع، مبلغ و وضعیت را نمی‌سنجد</td>
+  <td>جمع را با ردیف‌های شامل وضعیت انتظار و لغو تطبیق دهید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-REG-005-02</bdi></code></td>
+  <td>سطر 379. نقش غیرمالی یا مدیر مالی کنفرانس دیگر گزارش خصوصی را دریافت نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-REG-005</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>نقش نامجاز پوشش دارد ولی محدوده فیلدهای گزارش مالی مشخص نیست</td>
+  <td>عدم نمایش فیلدهای خارج از هدف را به مشاهده اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-001-01</bdi></code></td>
+  <td>سطر 385. دو نشست با پایان اول برابر آغاز دوم در یک محل پذیرفته می‌شوند.</td>
+  <td><bdi dir="ltr">FR-SCH-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>بازه مجاور درست پوشش دارد ولی زمان محلی و بازه معتبر باید داده مشخص داشته باشند</td>
+  <td>شروع و پایان دقیق و محل واحد را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-001-02</bdi></code></td>
+  <td>سطر 391. دو نشست هم‌پوشان در یک محل ثبت نمی‌شوند.</td>
+  <td><bdi dir="ltr">FR-SCH-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>هم‌پوشانی محل پوشش دارد ولی تداخل در ویرایش یا رقابت دیده نمی‌شود</td>
+  <td>عدم تغییر نشست قبلی در تلاش نامعتبر را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-002-01</bdi></code></td>
+  <td>سطر 397. اثر پذیرفته و ارائه‌دهنده آزاد به نشست تخصیص می‌یابند.</td>
+  <td><bdi dir="ltr">FR-SCH-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>پذیرش منتشرشده در پیش‌شرط نیامده</td>
+  <td>پذیرش اعلان‌شده و تعلق نشست به کنفرانس را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-002-02</bdi></code></td>
+  <td>سطر 403. ارائه‌دهنده دارای ارائه هم‌زمان یا اثر ردشده به نشست تخصیص نمی‌یابد.</td>
+  <td><bdi dir="ltr">FR-SCH-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>رد اثر ردشده روشن است ولی تصمیم داخلی پذیرش دیده نمی‌شود</td>
+  <td>پذیرش منتشرنشده و ارائه هم‌زمان در نشست دیگر را جدا بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-003-01</bdi></code></td>
+  <td>سطر 409. با انتشار برنامه معتبر، بازدیدکننده نسخه عمومی را دریافت می‌کند.</td>
+  <td><bdi dir="ltr">FR-SCH-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>«برنامه معتبر» حد انتشار نسخه را پنهان می‌کند</td>
+  <td>نسخه و قیود محل و ارائه‌دهنده را در داده مبنا مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-SCH-003-02</bdi></code></td>
+  <td>سطر 415. پیش‌نویس و تغییر منتشرنشده در صفحه عمومی ظاهر نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-SCH-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-011</bdi></code>، بالا</td>
+  <td>پیش‌نویس مخفی است ولی قطع انتشار جدید نباید نسخه عمومی را خراب کند</td>
+  <td>آخرین نسخه عمومی معتبر را بعد از رد نشر مقایسه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-ATT-001-01</bdi></code></td>
+  <td>سطر 421. ورود ثبت‌نام تأییدشده ثبت و شناسه حضور نمایش داده می‌شود.</td>
+  <td><bdi dir="ltr">FR-ATT-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>شناسه حضور دیده می‌شود ولی مجوز و تعلق به همان کنفرانس پیش‌شرط نیست</td>
+  <td>مسئول مجاز و ثبت‌نام همان رویداد را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-ATT-001-02</bdi></code></td>
+  <td>سطر 427. ورود تکراری همان رکورد را نشان می‌دهد؛ ثبت‌نام نامعتبر ورود ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-ATT-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>تکرار و نامعتبر پوشش دارند ولی حالت لغو بر اعتبار رکورد باز است</td>
+  <td>حالت لغوشده را با سیاست اجرایی و حفظ تاریخچه بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-ATT-002-01</bdi></code></td>
+  <td>سطر 433. حضور معتبر یک گواهی قابل بازیابی ایجاد می‌کند.</td>
+  <td><bdi dir="ltr">FR-ATT-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>قابل بازیابی بودن به نقش و شناسه گواهی مقید نشده</td>
+  <td>شناسه پایدار و بازیابی فقط در دامنه مجاز را بسنجید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-ATT-002-02</bdi></code></td>
+  <td>سطر 439. بدون حضور معتبر یا با درخواست تکراری، گواهی نامعتبر یا تکراری تولید نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-ATT-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>«گواهی نامعتبر» برای فقدان حضور نتیجه روشنی ندارد</td>
+  <td>عدم ایجاد گواهی و بازگرداندن شناسه قبلی برای تکرار را جدا کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-NTF-001-01</bdi></code></td>
+  <td>سطر 445. اعلان آزمایشی برای مخاطب مجاز ایجاد و وضعیت تحویل یا شکست ثبت می‌شود.</td>
+  <td><bdi dir="ltr">FR-NTF-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>«اعلان آزمایشی» نوع تصمیم و تغییر برنامه را مستقل نمی‌سنجد</td>
+  <td>برای هر محرک پیام و نسخه و مخاطب را مشاهده کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-NTF-001-02</bdi></code></td>
+  <td>سطر 451. خطای سرویس اعلان تصمیم را برنمی‌گرداند و پیام تکراری منطقی ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-NTF-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>مصونیت تصمیم واضح است ولی تغییر برنامه و وضعیت تلاش مجدد پوشش ندارند</td>
+  <td>در شکست و تلاش مجدد، نسخه و شمار پیام و وضعیت را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-AUD-001-01</bdi></code></td>
+  <td>سطر 457. تغییر نقش یا تصمیم یک رخداد با شناسه و زمان تولید می‌کند.</td>
+  <td><bdi dir="ltr">FR-AUD-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>شناسه و زمان دو نمونه برای فیلدهای عامل، کنفرانس، نوع و نتیجه کافی نیست</td>
+  <td>فیلدهای <bdi dir="ltr">FR-AUD-001</bdi> و نمونه‌های پرداخت و تغییر سیاست افزوده شوند</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-AUD-001-02</bdi></code></td>
+  <td>سطر 463. کاربر عادی امکان تغییر یا حذف رخداد ممیزی ندارد؛ متن مقاله و اسرار در رخداد ثبت نمی‌شود.</td>
+  <td><bdi dir="ltr">FR-AUD-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-013</bdi></code>، بالا</td>
+  <td>کاربر عادی و عدم ذخیره اسرار سنجیده می‌شوند ولی نقش دارای دسترسی خواندن و صادرات روشن نیست</td>
+  <td>خواندن مجاز و منع تغییر همان نقش و فهرست داده‌های ممنوع را مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-AUD-002-01</bdi></code></td>
+  <td>سطر 469. صادرات مجاز داده محدود به کنفرانس جاری و فیلدهای مجاز است.</td>
+  <td><bdi dir="ltr">FR-AUD-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>محدوده و فیلد بررسی می‌شوند ولی هدف و رخداد متناظر AC مثبت نیامده</td>
+  <td>هدف مجاز و نتیجه ثبت رخداد را مشاهده کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-AUD-002-02</bdi></code></td>
+  <td>سطر 475. صادرات غیرمجاز یا فیلدهای ممنوع رد یا حذف می‌شود و رویداد مربوط ثبت می‌شود.</td>
+  <td><bdi dir="ltr">FR-AUD-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>«رد یا حذف» دو دلالت دارد و معیار پیش‌بینی‌پذیر نمی‌دهد</td>
+  <td>رد درخواست نامجاز و رفتار فیلد ممنوع در درخواست مجاز را جدا تعیین کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-WKS-001-01</bdi></code></td>
+  <td>سطر 481. شرکت‌کننده واجد شرایط یک جایگاه کارگاه آزاد رزرو می‌کند.</td>
+  <td><bdi dir="ltr">FR-WKS-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>«واجد شرایط» وضعیت ثبت‌نام و تعلق کارگاه را روشن نمی‌کند</td>
+  <td>ثبت‌نام معتبر همان کنفرانس و ظرفیت جاری را صریح کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-FR-WKS-001-02</bdi></code></td>
+  <td>سطر 487. انتخاب تکراری یا کارگاه پر، رزرو اضافه ایجاد نمی‌کند.</td>
+  <td><bdi dir="ltr">FR-WKS-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-012</bdi></code>، متوسط</td>
+  <td>تکرار و ظرفیت پر پوشش دارند ولی کارگاه کنفرانس دیگر غایب است</td>
+  <td>جداسازی کارگاه و عدم ایجاد رزرو را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-001-01</bdi></code></td>
+  <td>سطر 493. تمام آزمون‌های منفی تعریف‌شده در ماتریس دسترسی بدون افشای داده پاس می‌شوند.</td>
+  <td><bdi dir="ltr">NFR-SEC-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>«تمام آزمون‌های تعریف‌شده» به دامنه ماتریس وابسته است</td>
+  <td>حداقل موارد UI، API، فایل و صادرات را در ماتریس ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-001-02</bdi></code></td>
+  <td>سطر 499. هر پاسخ دارای داده ممنوع شکست معیار است، حتی اگر UI آن را نمایش ندهد.</td>
+  <td><bdi dir="ltr">NFR-SEC-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-001</bdi></code>، بالا</td>
+  <td>افشای داده نتیجه شکست است ولی اثر عملیات تغییر غیرمجاز را نمی‌سنجد</td>
+  <td>برای درخواست نوشتن، عدم تغییر داده و عدم افشا را بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-002-01</bdi></code></td>
+  <td>سطر 505. بازبینی پیکربندی استقرار آزمایشی TLS و هش گذرواژه را نشان می‌دهد.</td>
+  <td><bdi dir="ltr">NFR-SEC-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>مشاهده واژه TLS و هش پیکربندی امن را تضمین نمی‌کند</td>
+  <td>نسخه پیکربندی، مرز اتصال و معیار محافظت ذخیره‌سازی را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-002-02</bdi></code></td>
+  <td>سطر 511. وجود گذرواژه متنی یا ارسال اعتبارنامه روی HTTP غیرمحلی شکست معیار است.</td>
+  <td><bdi dir="ltr">NFR-SEC-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>فقط گذرواژه متنی و ارسال اعتبارنامه مثال دارد ولی FR درباره کل ارتباط غیرمحلی است</td>
+  <td>دامنه پوشش داده و معیار شکست کانال‌های غیرمحلی روشن شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-003-01</bdi></code></td>
+  <td>سطر 517. PDF مجاز در حد اندازه و با مجوز ثبت و دریافت می‌شود.</td>
+  <td><bdi dir="ltr">NFR-SEC-003</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>«در حد اندازه» حد دقیق را نمی‌سنجد</td>
+  <td>داده دقیقاً در مرز و مشاهده دسترسی مجاز به نسخه را مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-SEC-003-02</bdi></code></td>
+  <td>سطر 523. فایل غیر PDF، بزرگ‌تر از حد یا دریافت بدون مجوز رد می‌شود.</td>
+  <td><bdi dir="ltr">NFR-SEC-003</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-015</bdi></code>، بالا</td>
+  <td>فایل غیر PDF و بزرگ پوشش دارند ولی محتوای ناسازگار و یک بایت اضافه صریح نیستند</td>
+  <td>هر مرز را با داده مصنوعی و عدم ثبت فایل نامعتبر بررسی کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-PER-001-01</bdi></code></td>
+  <td>سطر 529. آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.</td>
+  <td><bdi dir="ltr">NFR-PER-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td>اهداف آمده ولی الگوی درخواست و روش محاسبه درصد خطا تعریف نشده</td>
+  <td>توزیع درخواست و شیوه اندازه‌گیری p95 و خطای سرور ثبت شوند</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-PER-001-02</bdi></code></td>
+  <td>سطر 535. عبور از هر آستانه یا نبود ثبت محیط به معنی عدم احراز معیار است.</td>
+  <td><bdi dir="ltr">NFR-PER-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td>عبور از آستانه رد می‌شود ولی خطای دقیقاً یک درصد و p95 دقیقاً دو ثانیه متفاوت‌اند</td>
+  <td>مرزهای کمتر از و حداکثر را جدا مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-REL-001-01</bdi></code></td>
+  <td>سطر 541. در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.</td>
+  <td><bdi dir="ltr">NFR-REL-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>تعداد مجاز و رسید سنجیده می‌شوند ولی اندازه هر دسته ۲۰ و شرایط شروع مشخص نیست</td>
+  <td>سه بار کاری مستقل و انتظار تعداد برای هر دسته ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-REL-001-02</bdi></code></td>
+  <td>سطر 547. هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.</td>
+  <td><bdi dir="ltr">NFR-REL-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-010</bdi></code>، بالا</td>
+  <td>سناریوی منفی ناوردایی را بررسی می‌کند اما کم‌ثبت ناشی از خطا ممکن است موفق تلقی شود</td>
+  <td>موفقیت مورد انتظار، وضعیت خطا و عدم کاهش نادرست ظرفیت را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-REL-002-01</bdi></code></td>
+  <td>سطر 553. بازیابی داده مصنوعی و زمان‌سنجی در محیط ثبت‌شده به هر دو هدف می‌رسد.</td>
+  <td><bdi dir="ltr">NFR-REL-002</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td>اندازه‌گیری دو هدف وعده داده شده اما دامنه داده سازگار بازگشته تعریف نشده</td>
+  <td>نقطه بازیابی پایدار، جامعیت داده و مبدأ زمان را ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-REL-002-02</bdi></code></td>
+  <td>سطر 559. عدم امکان بازیابی داده یا عبور از یکی از اهداف، عدم احراز است.</td>
+  <td><bdi dir="ltr">NFR-REL-002</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-05</bdi></code>، بالا</td>
+  <td>شکست زمانی روشن است ولی بازیابی ناقص ممکن است قابل بازیابی تلقی شود</td>
+  <td>عدم سازگاری و اختلاف داده در دامنه تعریف‌شده معیار شکست شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-USA-001-01</bdi></code></td>
+  <td>سطر 565. ثبت مشاهده و نتیجه هر وظیفه نشان می‌دهد حداقل ۸۰ درصد کل وظایف موفق بوده‌اند.</td>
+  <td><bdi dir="ltr">NFR-USA-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>مخرج کل وظایف با مخرج نفرها در NFR متفاوت است</td>
+  <td>مشاهده موفقیت سه وظیفه هر نفر و شمار افراد موفق ثبت شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-USA-001-02</bdi></code></td>
+  <td>سطر 571. بدون مشارکت انسانی یا با موفقیت کمتر از آستانه، معیار احراز نشده است.</td>
+  <td><bdi dir="ltr">NFR-USA-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>«بدون مشارکت» نمونه کم‌تر از پنج نفر را پوشش نمی‌دهد</td>
+  <td>حالت کمبود نمونه و موفقیت با کمک را جدا مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-LOC-001-01</bdi></code></td>
+  <td>سطر 577. در هر دو زبان، ارسال، ثبت‌نام و مشاهده برنامه بدون بریدگی و با زمان صحیح قابل انجام است.</td>
+  <td><bdi dir="ltr">NFR-LOC-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>سه مسیر نام دارند ولی دامنه نقش و نمونه زمان محلی روشن نیست</td>
+  <td>زبان، مسیر، نقش و زمان مرزی را در داده آزمون ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-LOC-001-02</bdi></code></td>
+  <td>سطر 583. چیدمان معکوس غلط، زمان نادرست یا متن ترجمه‌نشده در مسیرهای منتخب شکست معیار است.</td>
+  <td><bdi dir="ltr">NFR-LOC-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-016</bdi></code>، بالا</td>
+  <td>بریدگی و ترجمه ناقص قابل مشاهده‌اند ولی دستگاه و عرض مرجع ندارند</td>
+  <td>عرض‌های مرجع و خطای زمان محلی را با داده مشخص ثبت کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-ACC-001-01</bdi></code></td>
+  <td>سطر 589. آزمون دستی صفحه‌کلید و بررسی برچسب‌ها در فرم‌های منتخب انجام و موارد تعریف‌شده پاس می‌شوند.</td>
+  <td><bdi dir="ltr">NFR-ACC-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">VAL-10</bdi></code>، متوسط</td>
+  <td>«موارد تعریف‌شده» و فرم منتخب فهرست قابل رجوع ندارند</td>
+  <td>معیار منتخب و انتظار مشاهده‌پذیر هر مسیر درج شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-ACC-001-02</bdi></code></td>
+  <td>سطر 595. تله تمرکز یا فیلد بدون نام قابل دسترس موجب شکست معیار است.</td>
+  <td><bdi dir="ltr">NFR-ACC-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">VAL-10</bdi></code>، متوسط</td>
+  <td>تله تمرکز و نام فیلد پوشش دارند ولی پیام خطای قابل تشخیص در FR کیفی مغفول است</td>
+  <td>سناریوی نمایش و اعلام خطای فرم با صفحه‌کلید را اضافه کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-MNT-001-01</bdi></code></td>
+  <td>سطر 601. بررسی مخزن برای همه Mustهای پیاده‌شده پیوند معتبر و نتیجه آزمون/بازبینی دارد.</td>
+  <td><bdi dir="ltr">NFR-MNT-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-017</bdi></code>، متوسط</td>
+  <td>بررسی همه Mustهای پیاده‌شده با مجموعه تهی می‌تواند گمراه‌کننده باشد</td>
+  <td>شمار قلم بررسی‌شده و وضعیت اجرا را به شواهد هر تکرار وصل کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-MNT-001-02</bdi></code></td>
+  <td>سطر 607. نیازمندی پیاده‌شده بدون پیوند معتبر یا ادعای پاس بدون نتیجه ثبت‌شده معیار را رد می‌کند.</td>
+  <td><bdi dir="ltr">NFR-MNT-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-017</bdi></code>، متوسط</td>
+  <td>پاس بدون شاهد رد می‌شود ولی نوع شاهد و نسخه پیوند روشن نیست</td>
+  <td>مرجع نسخه، روش بررسی و نتیجه واقعی برای هر Must تعیین شود</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-PRI-001-01</bdi></code></td>
+  <td>سطر 613. بازبینی مجموعه داده و لاگ‌های نمونه فقط داده ساختگی و بدون اسرار را نشان می‌دهد.</td>
+  <td><bdi dir="ltr">NFR-PRI-001</bdi>، عادی</td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>«لاگ‌های نمونه» ممکن است مخزن‌ها و صادرات را از پوشش خارج کنند</td>
+  <td>فهرست داده، فایل، DB، لاگ و شواهد صادرشده را با حدود نمونه مشخص کنید</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">AC-NFR-PRI-001-02</bdi></code></td>
+  <td>سطر 619. کشف داده شخصی واقعی یا اعتبارنامه محرمانه بدون مجوز، شکست و توقف انتشار است.</td>
+  <td><bdi dir="ltr">NFR-PRI-001</bdi>، منفی یا مرزی</td>
+  <td><code><bdi dir="ltr">AUD-014</bdi></code>، بالا</td>
+  <td>عبارت «بدون مجوز» ممکن است مجوز داده واقعی را با امکان ثبت اسرار خلط کند</td>
+  <td>قاعده داده شخصی و واکنش به اسرار را مستقل و مطابق راهبری تصریح کنید</td>
+</tr>
+</tbody>
+</table></div>
+</article></main><footer><a href="../../04-requirements/audit-report.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-10</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

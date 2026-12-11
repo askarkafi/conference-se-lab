@@ -14,7 +14,19 @@
       "05-validation/structural-check.json",
       "04-requirements/validation-report.md"
     ],
-    "status": "observed"
+    "status": "observed",
+    "study_context": "تعریف مسئله پایلوت و شناخت اولیه دامنه، قبل از نسخه مبنای مصوب.",
+    "commits": [
+      {
+        "sha": "4acc8224e198fb3e3feb2a957daf6d6f2d9ca078",
+        "label": "واردسازی بازسازی‌شده بسته ۰٫۱",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/4acc8224e198fb3e3feb2a957daf6d6f2d9ca078"
+      }
+    ],
+    "illustration": {
+      "path": "06-reading/diagrams/domain-model.svg",
+      "caption": "مدل دامنه همراه بسته خواندنی ۰٫۱"
+    }
   },
   {
     "id": "EVT-002",
@@ -30,7 +42,12 @@
       "04-requirements/validation-report.md",
       "05-validation/structural-check.json"
     ],
-    "status": "proposed"
+    "status": "proposed",
+    "relations": {
+      "after": [
+        "EVT-001"
+      ]
+    }
   },
   {
     "id": "EVT-003",
@@ -61,7 +78,20 @@
       "history/v0.1-manifest.json",
       "05-validation/foundation-check.json"
     ],
-    "status": "observed"
+    "status": "observed",
+    "study_context": "بسته ۰٫۱ موجود بود و همکار بعدی به مسیر ورود، شماری از نماها و قواعد تصمیم نیاز داشت.",
+    "relations": {
+      "after": [
+        "EVT-003"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d473a945d1adf6d223ffc7d07cb1a846e0424a6d",
+        "label": "واردسازی بازسازی‌شده زیرساخت ۰٫۲",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d473a945d1adf6d223ffc7d07cb1a846e0424a6d"
+      }
+    ]
   },
   {
     "id": "EVT-005",
@@ -91,6 +121,358 @@
     "evidence": [
       "history/git-history.md",
       "publication/verification.md"
+    ],
+    "status": "observed",
+    "commits": [
+      {
+        "sha": "af78bf603b8e2f1c12ed6afe9f93d57facaca4e8",
+        "label": "نسخه آماده Clone ۰٫۳",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/af78bf603b8e2f1c12ed6afe9f93d57facaca4e8"
+      }
+    ]
+  },
+  {
+    "id": "EVT-007",
+    "date": "2026-12-10",
+    "kind": "authorization",
+    "actor": "کاربر",
+    "title": "واگذاری ممیزی T-020 به Codex",
+    "detail": "کاربر ممیزی T-020 و نصب وابستگی محلی را واگذار کرد و تعیین بازبین مستقل را بر عهده گرفت. مبنای کار af78bf603b8e2f1c12ed6afe9f93d57facaca4e8 است.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-report.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-008",
+    "date": "2026-12-10",
+    "kind": "delivery",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "تحویل ممیزی محتوایی برای بازبینی مستقل",
+    "detail": "۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ سناریو بررسی و ۱۷ یافته تازه ثبت شد. پیشنهادهای VAL-12 و STK-012 و کنترل‌های محلی در تحویل مستند شده‌اند. وظیفه در بازبینی است و تعیین بازبین با کاربر است.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-report.md",
+      "management/issues.json",
+      "history/handovers/HO-003-T-020.md"
+    ],
+    "status": "observed",
+    "study_context": "نیازمندی، قواعد و سناریوهای پذیرش در نسخه ۰٫۱ وجود داشتند و شواهد معنایی باید مرور می‌شدند.",
+    "relations": {
+      "after": [
+        "EVT-007"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "9b0a64624c3b9754b2f43b46a4beb7bcd191ae8e",
+        "label": "نسخه شامل گزارش و مرور جزئی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/9b0a64624c3b9754b2f43b46a4beb7bcd191ae8e"
+      }
+    ]
+  },
+  {
+    "id": "EVT-009",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین بخش کاربردپذیری",
+    "title": "تأیید ناسازگاری معیار کاربردپذیری در AUD-016",
+    "detail": "کاربر بر پایه مثال پنج کاربر و سه وظیفه، ناسازگاری معیار پذیرش با NFR-USA-001 و پیشنهاد همسوسازی را تأیید کرد. انتخاب سنجه نهایی به مالک نیازمندی ارجاع شد. این بازبینی مربوط به بخش کاربردپذیری AUD-016 است.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "history/handovers/HO-003-T-020.md",
+      "04-requirements/audit-report.md",
+      "management/issues.json"
+    ],
+    "status": "observed",
+    "relations": {
+      "revisits": [
+        "EVT-008"
+      ]
+    }
+  },
+  {
+    "id": "EVT-010",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین",
+    "title": "تأیید اختلاف اعتبار داوری میان ثبت و انتشار تصمیم",
+    "detail": "کاربر یافته را تأیید کرد و کنترل دوباره در انتشار، توقف در صورت کمبود و حفظ تصمیم داخلی را پیشنهاد داد. پیشنهاد و سناریوی پذیرش برای تصویب دبیر علمی ذیل VAL-07 و Q-003 ثبت شدند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "history/handovers/HO-003-T-020.md",
+      "management/issues.json",
+      "04-requirements/requirements-models.md",
+      "02-governance/decisions.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-011",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین",
+    "title": "تأیید یافته‌های ناشناس‌سازی و سازگاری پرداخت در ممیزی",
+    "detail": "کاربر AUD-008 و AUD-010 را تأیید کرد. سناریوهای تکمیلی در تحویل ثبت شدند. Q-008 و Q-004 برای تصویب سیاست بازند و جمع‌بندی بازبینی و پیش‌نیازهای T-030 ثبت شدند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "history/handovers/HO-003-T-020.md",
+      "management/issues.json"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-012",
+    "date": "2026-12-10",
+    "kind": "delivery",
+    "actor": "Codex در نقش تحلیلگر",
+    "title": "تحویل جمع‌بندی T-020 برای تصمیم نهایی بازبین",
+    "detail": "برای ۲۹ یافته AUD و VAL مثال، شاهد، پیامد و پیشنهاد ثبت شد. مسیر پیگیری، مالک، مقصد و معیار تعیین تکلیف ۴۳ مسئله بررسی شدند. آمادگی T-020 و پیش‌نیاز آغاز T-030 برای تصمیم کاربر مستند شدند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-closeout-review.md",
+      "history/handovers/HO-003-T-020.md",
+      "management/issues.json",
+      "management/project.json"
+    ],
+    "status": "observed",
+    "commits": [
+      {
+        "sha": "d1ce84b50158769980a2ab6005b1e83c97d2723e",
+        "label": "نسخه جمع‌بندی بازبینی مستقل",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d1ce84b50158769980a2ab6005b1e83c97d2723e"
+      }
+    ]
+  },
+  {
+    "id": "EVT-013",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در مقام تأییدکننده تکمیل ممیزی",
+    "title": "تأیید انسانی و تکمیل رسمی T-020",
+    "detail": "کاربر اعلام کرد بازبینی مستقل d1ce84b پوشش ۱۸۴ رکورد، مسیر ۴۳ مسئله و چهار کنترل خودکار را تأیید کرد. پس از اصلاح شاهد AUD-002، ارجاع تفکیک شدت AUD-016 و تثبیت مسیرهای پیگیری، تکمیل ممیزی ثبت شد. ۴۳ مسئله برای تعیین تکلیف باقی مانده‌اند.",
+    "tasks": [
+      "T-020"
+    ],
+    "evidence": [
+      "04-requirements/audit-report.md",
+      "04-requirements/audit-closeout-review.md",
+      "management/issues.json",
+      "history/handovers/HO-003-T-020.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-012"
+      ],
+      "revisits": [
+        "EVT-008"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "848846d6b29a571bc16bc64001b3cd2ce10cb617",
+        "label": "ثبت انسانی تکمیل ممیزی در Git محلی"
+      }
+    ]
+  },
+  {
+    "id": "EVT-014",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز نخستین نمونه تعاملی ارسال اثر",
+    "detail": "نمونه دورریختنی نقش نویسنده با سه حالت مصنوعی آماده مرور انسانی است. کار روی مسیرهای بعد و بازخورد ادامه دارد.",
+    "tasks": [
+      "T-030"
+    ],
+    "evidence": [
+      "07-prototypes/ux/index.html",
+      "07-prototypes/ux/README.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "study_context": "ممیزی تکمیل شده بود. مسیر نویسنده از مدل نیازمندی انتخاب شد و پرسش‌های سیاستی باز بودند.",
+    "relations": {
+      "after": [
+        "EVT-013"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/submission-desktop.png",
+      "caption": "تصویر اجرای مرورگر از نمونه اولیه در عرض ۱۴۴۰ پیکسل؛ داده مصنوعی"
+    }
+  },
+  {
+    "id": "EVT-015",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز اخذ تصمیم‌های سیاستی ذی‌نفعان",
+    "detail": "بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.",
+    "tasks": [
+      "T-021"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "after": [
+        "EVT-013"
+      ],
+      "parallel": [
+        "EVT-014"
+      ]
+    }
+  },
+  {
+    "id": "EVT-016",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex",
+    "title": "آغاز ثبت مشاهدات واقعی همکاری انسان و عامل",
+    "detail": "مشاهدات مستند بازبینی و اصلاح شواهد ثبت شدند. زمان و هزینه اندازه‌گیری‌نشده خالی‌اند.",
+    "tasks": [
+      "T-100"
+    ],
+    "evidence": [
+      "13-evaluation/observations.csv",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed",
+    "relations": {
+      "parallel": [
+        "EVT-014",
+        "EVT-015"
+      ]
+    }
+  },
+  {
+    "id": "EVT-017",
+    "date": "2026-12-10",
+    "kind": "planning",
+    "actor": "Codex",
+    "title": "ثبت تطبیق گیت‌های سند مادر و توسعه محتوای آموزشی",
+    "detail": "T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برای تدوین درس عملی از ممیزی و نمونه ثبت شدند.",
+    "tasks": [
+      "T-012",
+      "T-102"
+    ],
+    "evidence": [
+      "00-guide/master-document.md",
+      "management/project.json",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "status": "observed"
+  },
+  {
+    "id": "EVT-018",
+    "date": "2026-12-10",
+    "kind": "review",
+    "actor": "کاربر در نقش مرورکننده نمونه",
+    "title": "رضایت کاربر از سه حالت نسخه اول نمونه ارسال",
+    "detail": "کاربر گزارش کرد شخصاً نمونه را در سه سناریوی ارائه‌شده آزمایش کرده و عملکرد را در همان محدوده رضایت‌بخش دیده است. مرور مسیرهای اصلی ادامه دارد.",
+    "tasks": [
+      "T-030",
+      "T-100"
+    ],
+    "evidence": [
+      "07-prototypes/ux/index.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-014"
+      ],
+      "parallel": [
+        "EVT-015",
+        "EVT-016"
+      ]
+    },
+    "status": "observed"
+  },
+  {
+    "id": "EVT-019",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "Codex در نقش تحلیلگر معماری",
+    "title": "آغاز مطالعه محرک‌ها و گزینه‌های معماری",
+    "study_context": "T-020 تکمیل شده و نیازمندی ۰٫۱ و پرسش‌های سیاستی باز، ورودی مطالعه‌اند.",
+    "detail": "پیش‌نویس سناریوهای کیفی و مقایسه سه ساختار تهیه شد. اولویت نهایی، اعداد محیط و شواهد PoC هنوز در بررسی‌اند.",
+    "tasks": [
+      "T-040"
+    ],
+    "evidence": [
+      "08-architecture/drivers.md",
+      "08-architecture/options.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-013"
+      ],
+      "parallel": [
+        "EVT-014",
+        "EVT-015"
+      ]
+    },
+    "status": "observed"
+  },
+  {
+    "id": "EVT-020",
+    "date": "2026-12-10",
+    "kind": "start",
+    "actor": "کاربر در نقش تعیین‌کننده هدف و Codex در نقش تدوین‌گر",
+    "title": "آغاز مسیر مطالعه موردی هم‌زمان با مهندسی",
+    "study_context": "روزنگار، منابع تصمیم، تحویل ممیزی و اولین نمونه موجود بودند و مسیر مطالعه تاریخ‌مند نداشتند.",
+    "detail": "به درخواست کاربر، درگاه زمان‌محور و فصل آموزشی از منابع موجود ساخته شدند. نمونه‌ها، اصلاحات و فعالیت‌های موازی در همین تکرار به رخدادها پیوند خوردند.",
+    "tasks": [
+      "T-102"
+    ],
+    "evidence": [
+      "handbook/08-audit-to-prototype-case.md",
+      "history/events.json",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-017"
+      ],
+      "parallel": [
+        "EVT-014",
+        "EVT-019"
+      ],
+      "revisits": [
+        "EVT-013"
+      ]
+    },
+    "status": "observed"
+  },
+  {
+    "id": "EVT-021",
+    "date": "2026-12-10",
+    "kind": "planning",
+    "actor": "کاربر و Codex",
+    "title": "ثبت رویه بازبینی و ادغام شاخه‌های کاری",
+    "detail": "طبق درخواست کاربر، رویه شاخه کاری، بازبینی PR، ادغام با حفظ کامیت‌ها، بررسی CI و Pages و حذف ایمن در راهنمای همکاری ثبت شد. ادغام شاخه این نقطه عطف به تأیید انسانی PR وابسته است.",
+    "tasks": [],
+    "evidence": [
+      "CONTRIBUTING.md"
     ],
     "status": "observed"
   }

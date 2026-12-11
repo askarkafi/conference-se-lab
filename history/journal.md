@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-03**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-10**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -46,3 +46,108 @@
 ورود snapshot واقعی، قواعد و راهنمای انتشار، CI و Pages اختیاری؛ بدون push عمومی و بدون تغییر SRS.
 
 **کار:** T-011 | **شواهد:** [history/git-history.md](git-history.md)، [publication/verification.md](../publication/verification.md)
+
+## EVT-007 | 2026-12-10 | واگذاری ممیزی T-020 به Codex
+**نوع:** authorization | **فاعل:** کاربر | **وضعیت:** observed
+
+کاربر ممیزی T-020 و نصب وابستگی محلی را واگذار کرد و تعیین بازبین مستقل را بر عهده گرفت. مبنای کار af78bf603b8e2f1c12ed6afe9f93d57facaca4e8 است.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)
+
+## EVT-008 | 2026-12-10 | تحویل ممیزی محتوایی برای بازبینی مستقل
+**نوع:** delivery | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+۵۲ نیازمندی، ۲۸ قاعده و ۱۰۴ سناریو بررسی و ۱۷ یافته تازه ثبت شد. پیشنهادهای VAL-12 و STK-012 و کنترل‌های محلی در تحویل مستند شده‌اند. وظیفه در بازبینی است و تعیین بازبین با کاربر است.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [management/issues.json](../management/issues.json)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)
+
+## EVT-009 | 2026-12-10 | تأیید ناسازگاری معیار کاربردپذیری در AUD-016
+**نوع:** review | **فاعل:** کاربر در نقش بازبین بخش کاربردپذیری | **وضعیت:** observed
+
+کاربر بر پایه مثال پنج کاربر و سه وظیفه، ناسازگاری معیار پذیرش با NFR-USA-001 و پیشنهاد همسوسازی را تأیید کرد. انتخاب سنجه نهایی به مالک نیازمندی ارجاع شد. این بازبینی مربوط به بخش کاربردپذیری AUD-016 است.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [management/issues.json](../management/issues.json)
+
+## EVT-010 | 2026-12-10 | تأیید اختلاف اعتبار داوری میان ثبت و انتشار تصمیم
+**نوع:** review | **فاعل:** کاربر در نقش بازبین | **وضعیت:** observed
+
+کاربر یافته را تأیید کرد و کنترل دوباره در انتشار، توقف در صورت کمبود و حفظ تصمیم داخلی را پیشنهاد داد. پیشنهاد و سناریوی پذیرش برای تصویب دبیر علمی ذیل VAL-07 و Q-003 ثبت شدند.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [04-requirements/requirements-models.md](../04-requirements/requirements-models.md)، [02-governance/decisions.md](../02-governance/decisions.md)
+
+## EVT-011 | 2026-12-10 | تأیید یافته‌های ناشناس‌سازی و سازگاری پرداخت در ممیزی
+**نوع:** review | **فاعل:** کاربر در نقش بازبین | **وضعیت:** observed
+
+کاربر AUD-008 و AUD-010 را تأیید کرد. سناریوهای تکمیلی در تحویل ثبت شدند. Q-008 و Q-004 برای تصویب سیاست بازند و جمع‌بندی بازبینی و پیش‌نیازهای T-030 ثبت شدند.
+
+**کار:** T-020 | **شواهد:** [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)
+
+## EVT-012 | 2026-12-10 | تحویل جمع‌بندی T-020 برای تصمیم نهایی بازبین
+**نوع:** delivery | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+برای ۲۹ یافته AUD و VAL مثال، شاهد، پیامد و پیشنهاد ثبت شد. مسیر پیگیری، مالک، مقصد و معیار تعیین تکلیف ۴۳ مسئله بررسی شدند. آمادگی T-020 و پیش‌نیاز آغاز T-030 برای تصمیم کاربر مستند شدند.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)، [management/issues.json](../management/issues.json)، [management/project.json](../management/project.json)
+
+## EVT-013 | 2026-12-10 | تأیید انسانی و تکمیل رسمی T-020
+**نوع:** review | **فاعل:** کاربر در مقام تأییدکننده تکمیل ممیزی | **وضعیت:** observed
+
+کاربر اعلام کرد بازبینی مستقل d1ce84b پوشش ۱۸۴ رکورد، مسیر ۴۳ مسئله و چهار کنترل خودکار را تأیید کرد. پس از اصلاح شاهد AUD-002، ارجاع تفکیک شدت AUD-016 و تثبیت مسیرهای پیگیری، تکمیل ممیزی ثبت شد. ۴۳ مسئله برای تعیین تکلیف باقی مانده‌اند.
+
+**کار:** T-020 | **شواهد:** [04-requirements/audit-report.md](../04-requirements/audit-report.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [management/issues.json](../management/issues.json)، [history/handovers/HO-003-T-020.md](handovers/HO-003-T-020.md)
+
+## EVT-014 | 2026-12-10 | آغاز نخستین نمونه تعاملی ارسال اثر
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+نمونه دورریختنی نقش نویسنده با سه حالت مصنوعی آماده مرور انسانی است. کار روی مسیرهای بعد و بازخورد ادامه دارد.
+
+**کار:** T-030 | **شواهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-015 | 2026-12-10 | آغاز اخذ تصمیم‌های سیاستی ذی‌نفعان
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است.
+
+**کار:** T-021 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-016 | 2026-12-10 | آغاز ثبت مشاهدات واقعی همکاری انسان و عامل
+**نوع:** start | **فاعل:** Codex | **وضعیت:** observed
+
+مشاهدات مستند بازبینی و اصلاح شواهد ثبت شدند. زمان و هزینه اندازه‌گیری‌نشده خالی‌اند.
+
+**کار:** T-100 | **شواهد:** [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-017 | 2026-12-10 | ثبت تطبیق گیت‌های سند مادر و توسعه محتوای آموزشی
+**نوع:** planning | **فاعل:** Codex | **وضعیت:** observed
+
+T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برای تدوین درس عملی از ممیزی و نمونه ثبت شدند.
+
+**کار:** T-012، T-102 | **شواهد:** [00-guide/master-document.md](../00-guide/master-document.md)، [management/project.json](../management/project.json)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-018 | 2026-12-10 | رضایت کاربر از سه حالت نسخه اول نمونه ارسال
+**نوع:** review | **فاعل:** کاربر در نقش مرورکننده نمونه | **وضعیت:** observed
+
+کاربر گزارش کرد شخصاً نمونه را در سه سناریوی ارائه‌شده آزمایش کرده و عملکرد را در همان محدوده رضایت‌بخش دیده است. مرور مسیرهای اصلی ادامه دارد.
+
+**کار:** T-030، T-100 | **شواهد:** [07-prototypes/ux/index.html](../07-prototypes/ux/index.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-019 | 2026-12-10 | آغاز مطالعه محرک‌ها و گزینه‌های معماری
+**نوع:** start | **فاعل:** Codex در نقش تحلیلگر معماری | **وضعیت:** observed
+
+پیش‌نویس سناریوهای کیفی و مقایسه سه ساختار تهیه شد. اولویت نهایی، اعداد محیط و شواهد PoC هنوز در بررسی‌اند.
+
+**کار:** T-040 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)
+
+## EVT-020 | 2026-12-10 | آغاز مسیر مطالعه موردی هم‌زمان با مهندسی
+**نوع:** start | **فاعل:** کاربر در نقش تعیین‌کننده هدف و Codex در نقش تدوین‌گر | **وضعیت:** observed
+
+به درخواست کاربر، درگاه زمان‌محور و فصل آموزشی از منابع موجود ساخته شدند. نمونه‌ها، اصلاحات و فعالیت‌های موازی در همین تکرار به رخدادها پیوند خوردند.
+
+**کار:** T-102 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/events.json](events.json)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-021 | 2026-12-10 | ثبت رویه بازبینی و ادغام شاخه‌های کاری
+**نوع:** planning | **فاعل:** کاربر و Codex | **وضعیت:** observed
+
+طبق درخواست کاربر، رویه شاخه کاری، بازبینی PR، ادغام با حفظ کامیت‌ها، بررسی CI و Pages و حذف ایمن در راهنمای همکاری ثبت شد. ادغام شاخه این نقطه عطف به تأیید انسانی PR وابسته است.
+
+**کار:**  | **شواهد:** [CONTRIBUTING.md](../CONTRIBUTING.md)

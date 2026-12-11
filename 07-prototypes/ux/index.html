@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ارسال اثر | نمونه تعاملی کنفرانس</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e9;
+      --surface: #fffcf5;
+      --ink: #1d2925;
+      --muted: #4c6057;
+      --line: #c9cfc1;
+      --teal: #145346;
+      --teal-dark: #0c4036;
+      --teal-pale: #e2eee4;
+      --warn: #763420;
+      --warn-pale: #f9e9df;
+      font: 16px/1.65 Tahoma, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button, label.choice-label { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 3px solid #9a5a29; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    h1, h2, p, dl, ol, fieldset { margin: 0; }
+    .wrap { width: min(1112px, calc(100% - 64px)); margin-inline: auto; }
+
+    .masthead { background: var(--ink); color: var(--surface); }
+    .masthead .wrap {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .conference { font-size: .99rem; font-weight: bold; }
+    .prototype-label { color: #d3e2d9; font-size: .81rem; }
+
+    main { padding-block: 34px 50px; }
+    .intro { padding-block-end: 22px; border-block-end: 1px solid var(--line); }
+    .intro h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-block-end: 9px; }
+    .intro p { color: var(--muted); font-size: .94rem; }
+
+    .scenario {
+      border: 0;
+      padding: 18px 0 0;
+      margin-block: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scenario legend { padding: 0; font-size: .88rem; font-weight: bold; }
+    .choice-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      min-height: 42px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: .87rem;
+    }
+    .choice-label:has(input:checked) { color: var(--teal-dark); background: var(--teal-pale); border-color: var(--teal); }
+    .choice-label input { margin: 0; accent-color: var(--teal); }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .39fr); gap: 22px; align-items: start; }
+    .panel, .rail {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    .panel { padding: clamp(16px, 4vw, 28px); }
+    .panel h2, .rail h2 { font-size: 1.17rem; margin-block-end: 14px; }
+    .panel h2 { margin-block-end: 20px; }
+    .fields { border: 0; padding: 0; min-width: 0; display: grid; gap: 14px; }
+    .field { display: grid; gap: 4px; min-width: 0; }
+    .field label, .file-sample dt { font-size: .85rem; font-weight: bold; }
+    .split { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+    input[type="text"], textarea, select {
+      background: #fffefa;
+      color: var(--ink);
+      width: 100%;
+      border: 1px solid #aeb9a8;
+      border-radius: 5px;
+      padding: 8px 11px;
+      min-height: 44px;
+    }
+    input:disabled, textarea:disabled, select:disabled { opacity: 1; background: #eeeee4; color: var(--muted); }
+    textarea { min-height: 85px; resize: vertical; }
+    .file-sample {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px 12px;
+      border: 1px dashed #9dac9b;
+      background: #f0f3e8;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+    .file-sample dd { margin: 0; font-size: .87rem; overflow-wrap: anywhere; }
+    .file-sample dd:last-child { color: var(--muted); grid-column: 1 / -1; font-size: .78rem; }
+    .result {
+      margin-block: 16px 3px;
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      padding: 10px 13px;
+      border-inline-start: 4px solid var(--teal);
+      border-radius: 5px;
+    }
+    .result[data-tone="error"] { background: var(--warn-pale); color: var(--warn); border-inline-start-color: var(--warn); }
+    .result p { font-size: .88rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 16px; }
+    button {
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 16px;
+      min-height: 44px;
+      font-weight: bold;
+    }
+    .primary { background: var(--teal); color: white; }
+    .primary:hover:not(:disabled) { background: var(--teal-dark); }
+    .primary:disabled { background: var(--teal-pale); color: var(--teal-dark); border-color: var(--line); }
+    .secondary { color: var(--teal-dark); background: transparent; border-color: var(--line); }
+    .secondary:hover { background: var(--teal-pale); }
+
+    .rail { border-block-start: 4px solid var(--teal); padding: 20px 17px; }
+    .period { margin-block-end: 18px; padding-block-end: 16px; border-block-end: 1px solid var(--line); }
+    .period dt { font-size: .79rem; color: var(--muted); }
+    .period dd { margin: 2px 0 0; font-size: .9rem; font-weight: bold; }
+    .period[data-closed="true"] #window-status { color: var(--warn); }
+    .stages { padding-inline-start: 25px; font-size: .89rem; color: var(--muted); margin-block-end: 18px; }
+    .stages li { padding-inline-start: 4px; padding-block: 5px; }
+    .stages [aria-current="step"] { color: var(--teal-dark); font-weight: bold; }
+    .rail-note { color: var(--muted); font-size: .84rem; border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+    code { font-size: .9em; }
+
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 32px); }
+      .masthead .wrap { padding-block: 11px; flex-wrap: wrap; min-height: 65px; gap: 4px 12px; }
+      main { padding-block: 24px; }
+      .scenario { margin-block-end: 17px; padding-block-start: 9px; }
+      .workspace { grid-template-columns: 1fr; gap: 14px; }
+      .rail { grid-row: 1; }
+      .rail h2 { margin-block-end: 8px; }
+      .period { margin-block-end: 7px; padding-block-end: 8px; }
+      .stages { display: flex; flex-wrap: wrap; gap: 4px 19px; margin-block-end: 7px; }
+      .rail-note { padding-block-start: 7px; }
+    }
+    @media (max-width: 435px) {
+      .scenario { gap: 5px; }
+      .choice-label { padding-inline: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="conference">کنفرانس مهندسی نرم‌افزار و سامانه‌های هوشمند</p>
+      <p class="prototype-label">نمونه تعاملی با داده ساختگی</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>ارسال اثر</h1>
+      <p>اطلاعات و فایل نمونه را مرور کنید، سپس نتیجه ثبت را ببینید.</p>
+    </div>
+
+    <fieldset class="scenario" id="scenario">
+      <legend>حالت آزمایشی</legend>
+      <label class="choice-label"><input type="radio" name="scenario" value="open" checked>مهلت باز</label>
+      <label class="choice-label"><input type="radio" name="scenario" value="closed">مهلت بسته</label>
+      <label class="choice-label"><input type="radio" name="scenario" value="invalid">فایل نامعتبر</label>
+    </fieldset>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="paper-title">
+        <h2 id="paper-title">اطلاعات اثر</h2>
+        <form id="submission">
+          <fieldset id="fields" class="fields">
+            <div class="field">
+              <label for="title">عنوان</label>
+              <input id="title" type="text" value="ارزیابی کاربردپذیری یک فرایند آموزشی" autocomplete="off" required>
+            </div>
+            <div class="split">
+              <div class="field">
+                <label for="track">محور</label>
+                <select id="track" required>
+                  <option value="quality">مهندسی و کیفیت نرم‌افزار</option>
+                  <option value="intelligence">سامانه‌های هوشمند</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="author">نویسنده مسئول نمونه</label>
+                <input id="author" type="text" value="نویسنده آزمایشی" readonly>
+              </div>
+            </div>
+            <div class="field">
+              <label for="abstract">چکیده</label>
+              <textarea id="abstract" required>این اثر نمونه، فهم مراحل ارسال مقاله در یک کنفرانس آزمایشی را بررسی می‌کند.</textarea>
+            </div>
+            <dl class="file-sample">
+              <dt>فایل نمونه</dt>
+              <dd><bdi dir="ltr" id="sample-name">sample-paper.pdf</bdi></dd>
+              <dd id="sample-type">PDF نمونه · ۱٫۸ مگابایت</dd>
+            </dl>
+          </fieldset>
+
+          <div class="result" id="result" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+            <strong id="result-title"></strong>
+            <p id="result-help"></p>
+          </div>
+          <div class="controls">
+            <button type="submit" class="primary" id="submit">ثبت آزمایشی اثر</button>
+            <button type="reset" class="secondary">بازنشانی نمونه</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="rail" aria-labelledby="tracking-title">
+        <h2 id="tracking-title">وضعیت اثر</h2>
+        <dl class="period" id="period" data-closed="false">
+          <dt>مهلت در سناریوی آزمایشی</dt>
+          <dd id="window-status">باز است</dd>
+        </dl>
+        <ol class="stages">
+          <li id="draft-stage" aria-current="step">پیش‌نویس</li>
+          <li id="submitted-stage">ثبت‌شده</li>
+        </ol>
+        <p class="rail-note" id="tracking-note">پس از ثبت موفق، شناسه و شماره نسخه نمونه نمایش داده می‌شود.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('submission');
+    const scenarios = document.getElementById('scenario');
+    const fields = document.getElementById('fields');
+    const submit = document.getElementById('submit');
+    const result = document.getElementById('result');
+    const draftStage = document.getElementById('draft-stage');
+    const submittedStage = document.getElementById('submitted-stage');
+    const note = document.getElementById('tracking-note');
+    let submitted = false;
+
+    function currentScenario() {
+      return scenarios.querySelector('input:checked').value;
+    }
+
+    function updateView() {
+      const scenario = currentScenario();
+      const closed = scenario === 'closed';
+      const invalid = scenario === 'invalid';
+      document.getElementById('period').dataset.closed = String(closed);
+      document.getElementById('window-status').textContent = closed ? 'پایان یافته است' : 'باز است';
+      document.getElementById('sample-name').textContent = invalid ? 'sample-paper.docx' : 'sample-paper.pdf';
+      document.getElementById('sample-type').textContent = invalid ? 'DOCX نمونه · قالب آزمایشی نامعتبر' : 'PDF نمونه · ۱٫۸ مگابایت';
+      fields.disabled = submitted;
+      submit.disabled = submitted;
+      draftStage.removeAttribute('aria-current');
+      submittedStage.removeAttribute('aria-current');
+      (submitted ? submittedStage : draftStage).setAttribute('aria-current', 'step');
+      note.textContent = submitted
+        ? 'شناسه نمونه ۰۰۱ · نسخه ۱. گام بعد در مدل، غربال اولیه است.'
+        : 'پس از ثبت موفق، شناسه و شماره نسخه نمونه نمایش داده می‌شود.';
+    }
+
+    function showResult(tone, title, help) {
+      result.dataset.tone = tone;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-help').textContent = help;
+      result.hidden = false;
+      result.focus();
+    }
+
+    scenarios.addEventListener('change', () => {
+      submitted = false;
+      result.hidden = true;
+      updateView();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (submitted) return;
+      const scenario = currentScenario();
+      if (scenario === 'closed') {
+        showResult('error', 'مهلت ارسال پایان یافته است.', 'اثر در پیش‌نویس است. برای تمرین ثبت، حالت «مهلت باز» را انتخاب کنید.');
+        return;
+      }
+      if (scenario === 'invalid') {
+        showResult('error', 'قالب فایل نمونه پذیرفته نشد.', 'اثر در پیش‌نویس است. برای تمرین ثبت با PDF نمونه، حالت «مهلت باز» را انتخاب کنید.');
+        return;
+      }
+      const blank = [...fields.querySelectorAll('input[required], textarea[required]')].find((field) => !field.value.trim());
+      if (blank) {
+        blank.focus();
+        blank.setCustomValidity('این فیلد را تکمیل کنید.');
+        blank.reportValidity();
+        return;
+      }
+      submitted = true;
+      updateView();
+      showResult('success', 'اثر در نمونه ثبت شد.', 'شناسه ۰۰۱ و نسخه ۱ در همین نمونه قابل مشاهده‌اند.');
+    });
+
+    fields.addEventListener('input', ({ target }) => {
+      if (typeof target.setCustomValidity === 'function') target.setCustomValidity('');
+    });
+
+    form.addEventListener('reset', () => {
+      scenarios.querySelector('[value="open"]').checked = true;
+      [...fields.querySelectorAll('input, textarea')].forEach((field) => field.setCustomValidity(''));
+      submitted = false;
+      result.hidden = true;
+      updateView();
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
