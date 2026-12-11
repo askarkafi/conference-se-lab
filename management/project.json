@@ -508,10 +508,11 @@
       "reviewer": null,
       "evidence": [
         "04-requirements/elicitation-records/T-021-decision-brief.md",
-        "history/handovers/HO-004-first-prototype.md"
+        "history/handovers/HO-004-first-prototype.md",
+        "history/decisions.md"
       ],
       "event": "EVT-015",
-      "note": "بسته اخذ تصمیم و ورودی T-022 آماده است. پاسخ یا فرضیه مورد توافق هنوز از ذی‌نفع دریافت نشده است."
+      "note": "موافقت کاربر با Q-001: الف و Q-010: ج در EVT-025 ثبت شد. معیارهای پیشنهادی UX، نقطه عطف اجرایی علمی و ارزیابی کامل آماده بازبینی‌اند. تصویب استاد و تصمیم‌های سایر مالکان بازند."
     },
     {
       "id": "T-022",
