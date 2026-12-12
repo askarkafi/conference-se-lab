@@ -510,4 +510,4 @@
 
 **شاهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
 
-فصل و درگاه هم‌زمان با رخدادهای واقعی گسترش می‌یابند. نتیجه مرور T-031 پس از ثبت به درس افزوده می‌شود.
+چهار مفهوم کنترل دسترسی، جداسازی، هم‌زمانی و Idempotency در فصل زمان‌محور با نسخه‌های شواهد و تمرین افزوده شدند. بازخورد T-031 و مرور خواننده تازه بازند.
