@@ -187,12 +187,26 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-040، T-100، T-102 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
+## EVT-027 | 2026-12-11 | آماده‌سازی گفت‌وگوی سیاست داوری، هویت و انتشار
+**نوع:** planning | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+برای سه پرسش، گزینه‌ها، پیامدها و شاهد پیشنهادی ثبت شدند. مثالِ نام در اعلان، فرق ناشناس‌سازی در یک کانال و اجرای سیاست در تمام کانال‌ها را نشان می‌دهد. سیاست‌ها در انتظار صاحب اختیارند.
+
+**کار:** T-021، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-028 | 2026-12-11 | طراحی اجرای مقایسه‌ای برای PoC معماری
 **نوع:** planning | **فاعل:** Codex در نقش معمار | **وضعیت:** observed
 
 متغیر مستقل، داده ثابت، نقاط توقف رقابت، معیار رد و شکل شاهد برای T-041 مشخص شدند. اجرای PoC، نتیجه فنی، معماری و فناوری همچنان بازند.
 
 **کار:** T-040، T-100 | **شواهد:** [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/drivers.md](../08-architecture/drivers.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-029 | 2026-12-11 | درس چهار مفهوم از دعوت داور تا انتشار نتیجه
+**نوع:** review | **فاعل:** Codex در نقش نویسنده آموزشی | **وضعیت:** observed
+
+چهار مفهوم با مثال و شاهد آموزش داده شدند. خط زمانی تفاوت اصلاح رابطِ مشاهده‌شده و آزمون فنیِ برنامه‌ریزی‌شده را حفظ می‌کند. تمرین خواننده دو ترتیب تعارض و انتشار همراه با تکرار است.
+
+**کار:** T-102، T-100 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 
 ## EVT-030 | 2026-12-11 | ادغام بازبینی‌شده طرح ارزیابی و کنترل انتشار
 **نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
@@ -221,3 +235,17 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 با Python و ورودی ثابت، ۷۵ اجرای نهایی جداسازی، مجوز، محرمانگی، سازگاری و تکرار گذشتند. شکست محیط محدود ویندوز و اجرای مجدد فرایند واقعی ثبت شدند. آزمون دو ترتیب کنترل‌شده و مشاهده ترتیب رقابت به نتایج پیوند دارند. نتیجه برای بازبینی T-041 آماده است.
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
+
+## EVT-035 | 2026-12-11 | روشن‌کردن محدوده تصمیم استثنایی در Q-003
+**نوع:** review | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
+
+در بازبینی PR شماره ۵ روشن شد که گزینه تصمیم استثنایی باید با قید محدوده پیش‌نویس BR-013 ارائه شود. متن بسته روشن می‌کند که ورود این گزینه به پایلوت نیازمند تصویب تغییر دامنه است. Q-003 همچنان باز است.
+
+**کار:** T-021 | **شواهد:** [03-domain/business-rules.yaml](../03-domain/business-rules.yaml)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-036 | 2026-12-11 | اصلاح ترتیب مرور فنی و انسانی نمونه داور در درس
+**نوع:** review | **فاعل:** Codex در نقش نویسنده آموزشی | **وضعیت:** observed
+
+مرور محتوایی PR شماره ۶ یک جمله با زمان نادرست را مشخص کرد. درس اکنون مرور انسانی گزارش‌شده در EVT-031 را پس از بازبینی فنی توضیح می‌دهد. شواهد مرور به نمونه داور محدود است. PR شماره ۵ با تأیید کاربر ادغام شد و شواهد انتشار آن ثبت شده‌اند.
+
+**کار:** T-102 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
