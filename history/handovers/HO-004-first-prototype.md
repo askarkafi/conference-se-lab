@@ -85,3 +85,5 @@ PR شماره ۶ روی 1b54ecc با تأیید کاربر ادغام شد و د
 **باز** بازبینی انسانی برش، بررسی قابلیت تعیین ریشه `public`، PHP 8.4 CLI و زمان‌بندی Cron روی هاست آزمایشی، آزمون استقرار روی جداسازی واقعی میزبان و تصمیم فناوری. سایت موجود تغییر نکرد. T-041 در حال اجرا باقی است.
 
 **کنترل مخزن** اجرای `build_views.py` و `build_views.py --check`، `validate.py --baseline`، `validate_requirements.py` و ۱۱ آزمون واحد ابزارها شواهد ساختاری را تأیید کرد. `composer install`، `composer check-platform-reqs`، `npm ci` و `npm run build` از منابع پاک بازتولید شدند.
+
+نخستین CI برای PR شماره ۷ نشان داد فهرست آموزشی یک پیوند به manifest محلی Vite دارد که در checkout پاک وجود ندارد. مسیر خروجی ساخت از منابع فهرست حذف شد و آزمون ابزار برای بازگشت این اختلاف اضافه شد. [PR شماره ۷](https://github.com/askarkafi/conference-se-lab/pull/7)

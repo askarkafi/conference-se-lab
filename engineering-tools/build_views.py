@@ -12,10 +12,12 @@ GEN='<!-- نمای تولیدشده؛ منبع JSON است. دستی ویرای�
 def source_files(root):
  exclude={'.git','.github','.cursor','__pycache__','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache'}
  slice_root=Path('07-prototypes/technical/laravel-slice')
+ runtime_paths={slice_root/name for name in ('node_modules','vendor','storage','public/build')}
  for directory, children, names in os.walk(root):
   path=Path(directory)
+  relative=path.relative_to(root)
   children[:]=[name for name in children if name not in exclude and not name.startswith('.env')
-               and not (path.relative_to(root)==slice_root and name in {'node_modules','vendor','storage'})]
+               and relative/name not in runtime_paths]
   for name in names:
    if not name.startswith('.env'):
     yield path/name

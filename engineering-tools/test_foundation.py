@@ -1,7 +1,8 @@
 import copy,unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from validate import load,check_records,check_graph,baseline,check_links
-from build_views import generate,state
+from build_views import generate,source_files,state
 R=Path(__file__).resolve().parents[1]
 class FoundationChecks(unittest.TestCase):
  def setUp(self):
@@ -28,5 +29,16 @@ class FoundationChecks(unittest.TestCase):
   a['required_gates']=['G0'];gg=copy.deepcopy(gs);gg['G0']['status']='pending';self.assertEqual(state(a,ts,gg),'waiting')
  def test_views_match(self):
   for p,s in generate(R).items():self.assertEqual((R/p).read_text(encoding='utf-8'),s,p)
+ def test_local_laravel_outputs_are_missing_from_view_sources(self):
+  with TemporaryDirectory() as directory:
+   root=Path(directory)
+   app=root/'07-prototypes/technical/laravel-slice'
+   names=('README.md','package-lock.json','public/build/manifest.json',
+          'node_modules/catalog.json','vendor/README.md','storage/app/private/paper.pdf')
+   for name in names:
+    path=app/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.touch()
+   self.assertEqual(set(source_files(root)),{app/'README.md',app/'package-lock.json'})
  def test_links(self):self.assertEqual(check_links(R)[0],[])
 if __name__=='__main__':unittest.main()
