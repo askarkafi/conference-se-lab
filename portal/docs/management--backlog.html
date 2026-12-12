@@ -86,7 +86,7 @@
   <td><bdi dir="ltr">T-041</bdi></td>
   <td>PoC ریسک‌های معماری و امنیت</td>
   <td>معمار/آزمون</td>
-  <td>در حال انجام</td>
+  <td>در بازبینی</td>
   <td>8–18</td>
 </tr>
 <tr>
@@ -300,14 +300,14 @@
 <p><strong>شاهد:</strong> <a href="08-architecture--drivers.html"><bdi dir="ltr">08-architecture/drivers.md</bdi></a>، <a href="08-architecture--options.html"><bdi dir="ltr">08-architecture/options.md</bdi></a>، <a href="history--handovers--HO-004-first-prototype.html"><bdi dir="ltr">history/handovers/HO-004-first-prototype.md</bdi></a></p>
 <p>پنج محرک کیفیت، سه گزینه، دو سناریوی مشترک و پروتکل <bdi dir="ltr">T-041</bdi> بازبینی و تأیید شدند. تصویب معماری، فناوری و G2 همچنان بازند.</p>
 <h2><bdi dir="ltr">T-041</bdi> | PoC ریسک‌های معماری و امنیت</h2>
-<p><strong>مرحله:</strong> <bdi dir="ltr">P-04</bdi> | <strong>وضعیت:</strong> در حال انجام | <strong>نقش:</strong> معمار/آزمون | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 8–18 نفرساعت</p>
+<p><strong>مرحله:</strong> <bdi dir="ltr">P-04</bdi> | <strong>وضعیت:</strong> در بازبینی | <strong>نقش:</strong> معمار/آزمون | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 8–18 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-040</bdi> | <strong>گیت لازم:</strong> ندارد</p>
 <p><strong>ورودی:</strong> <a href="08-architecture--README.html"><bdi dir="ltr">08-architecture/README.md</bdi></a>، <a href="../../04-requirements/requirements.yaml"><bdi dir="ltr">04-requirements/requirements.yaml</bdi></a></p>
 <p><strong>مقصد خروجی:</strong> <code><bdi dir="ltr">07-prototypes/technical</bdi></code>، <code><bdi dir="ltr">08-architecture/poc-report.md</bdi></code></p>
 <p><strong>معیار تکمیل:</strong> آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی</p>
-<p><strong>تاریخ واقعی:</strong> <bdi dir="ltr">2026-12-11</bdi> تا نامشخص | <strong>بازبین:</strong> تعیین نشده | <strong>رخداد:</strong> <bdi dir="ltr">EVT-038</bdi></p>
+<p><strong>تاریخ واقعی:</strong> <bdi dir="ltr">2026-12-11</bdi> تا نامشخص | <strong>بازبین:</strong> تعیین نشده | <strong>رخداد:</strong> <bdi dir="ltr">EVT-039</bdi></p>
 <p><strong>شاهد:</strong> <a href="08-architecture--poc-report.html"><bdi dir="ltr">08-architecture/poc-report.md</bdi></a>، <a href="../../07-prototypes/technical/t041_experiment.py"><bdi dir="ltr">07-prototypes/technical/t041_experiment.py</bdi></a>، <a href="../../07-prototypes/technical/t041-results.json"><bdi dir="ltr">07-prototypes/technical/t041-results.json</bdi></a>، <a href="08-architecture--options.html"><bdi dir="ltr">08-architecture/options.md</bdi></a>، <a href="07-prototypes--technical--laravel-slice--README.html"><bdi dir="ltr">07-prototypes/technical/laravel-slice/README.md</bdi></a>، <a href="../../07-prototypes/technical/laravel-slice/tests/run.py"><bdi dir="ltr">07-prototypes/technical/laravel-slice/tests/run.py</bdi></a></p>
-<p>برش <bdi dir="ltr">Laravel/MariaDB</bdi> و بسته نصب در آزمایش مستقل ویندوز بررسی شدند. بازبینی انسانی، احراز CLI و Cron و نصب ایزوله روی هاست و تصمیم رسمی معماری بازند.</p>
+<p>نسخه اجرایی برش در Windows برای بازبینی انسانی آماده است. استقرار واقعی به <bdi dir="ltr">T-090</bdi> ارجاع شد و اجرا نشده است. ثبت نتیجه بازبینی و تعیین تکلیف PR شماره ۷ بازند. تصویب معماری و فناوری در <bdi dir="ltr">T-042/G2</bdi> پیگیری می‌شود.</p>
 <h2><bdi dir="ltr">T-042</bdi> | توصیف معماری و تصمیم‌های مصوب</h2>
 <p><strong>مرحله:</strong> <bdi dir="ltr">P-04</bdi> | <strong>وضعیت:</strong> در انتظار پیش‌نیاز | <strong>نقش:</strong> معمار | <strong>فرد:</strong> تخصیص‌نیافته | <strong>برآورد:</strong> 8–16 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-040</bdi>, <bdi dir="ltr">T-041</bdi>, <bdi dir="ltr">T-022</bdi> | <strong>گیت لازم:</strong> G0</p>
@@ -421,6 +421,7 @@
 <p><strong>معیار تکمیل:</strong> استقرار آزمایشی و <bdi dir="ltr">rollback/restore</bdi> با شاهد؛ نسخه نهایی انتشار فقط بعد از G6</p>
 <p><strong>تاریخ واقعی:</strong> نامشخص تا نامشخص | <strong>بازبین:</strong> تعیین نشده | <strong>رخداد:</strong> —</p>
 <p><strong>شاهد:</strong> هنوز ثبت نشده</p>
+<p>آزمون استقرار واقعی برش در <bdi dir="ltr">EVT-039</bdi> به این وظیفه ارجاع شد و اجرا نشده است. هاست موجود به دلیل سهمیه پایگاه داده محیط آزمایش مستقل ندارد. پس از <bdi dir="ltr">T-081</bdi> و G5، مسئول عملیات باید مقصد مجاز با زیردامنه، پوشه و پایگاه مستقل آماده کند. معیار موفقیت شامل ورود SQL یا Migration نسخه‌دار، ریشه public و حفاظت داده، اجرای <bdi dir="ltr">CLI/Cron</bdi> و یک تحویل اعلان، و شاهد بازیابی آزمایشی است.</p>
 <h2><bdi dir="ltr">T-100</bdi> | ثبت داده ارزیابی در تمام تکرارها</h2>
 <p><strong>مرحله:</strong> <bdi dir="ltr">P-10</bdi> | <strong>وضعیت:</strong> در حال انجام | <strong>نقش:</strong> پژوهشگر | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 4–10 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-010</bdi> | <strong>گیت لازم:</strong> ندارد</p>

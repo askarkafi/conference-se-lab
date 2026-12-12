@@ -263,3 +263,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 در ویندوز، فرایندهای هم‌زمان PHP روی MariaDB مستقل یک تصمیم و اعلان را ثبت کردند. بازگشت اجباری، کنترل دسترسی، PDF خصوصی، یکتایی و تکرار صف بررسی شدند. SQL بسته در یک پایگاه خالی دوم وارد و خود برنامه از ZIP اجرا شد. PHP CLI و Cron هاست هنوز احراز نشده‌اند. انتخاب فناوری و بازبینی انسانی بازند.
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
+
+## EVT-039 | 2026-12-12 | آماده‌سازی برش T-041 برای بازبینی محلی و انتقال آزمون استقرار به T-090
+**نوع:** delivery | **فاعل:** کاربر برای تعیین محیط آزمایش و Codex برای آماده‌سازی بازبینی | **وضعیت:** observed
+
+همان برش از نسخه 5ca29d5 و با داده ساختگی روی Windows و MariaDB مستقل بالا آمد. ورود یک نویسنده، پاسخ پرونده و دریافت فایل‌های رابط بررسی شدند. سناریوهای بازبینی انسانی در گزارش ثبت شدند. آزمون استقرار واقعی اجرا نشده و با معیار و مسئول نقش به T-090 ارجاع شده است.
+
+**کار:** T-041، T-090، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)، [management/project.json](../management/project.json)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
