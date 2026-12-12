@@ -7173,7 +7173,85 @@ ux/، ux-review.md، technical/؛ برای هر نمونه هدف، فرضیه،
 
 ## پیش از شروع
 [راهنمای روش](../handbook/03-prototyping.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
-"><td><a href="docs/07-prototypes--README.html">نمونه‌سازی و شواهد</a></td><td><span class="ltr">07-prototypes/README.md</span></td><td><a href="../07-prototypes/README.md">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/t041-results.json 07-prototypes/technical/t041-results.json 07-prototypes"><td><a href="../07-prototypes/technical/t041-results.json"><bdi dir="ltr">07-prototypes/technical/t041-results.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/t041-results.json</span></td><td><a href="../07-prototypes/technical/t041-results.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/t041_experiment.py 07-prototypes/technical/t041_experiment.py 07-prototypes"><td><a href="../07-prototypes/technical/t041_experiment.py"><bdi dir="ltr">07-prototypes/technical/t041_experiment.py</bdi></a></td><td><span class="ltr">07-prototypes/technical/t041_experiment.py</span></td><td><a href="../07-prototypes/technical/t041_experiment.py">فایل اصلی</a></td></tr><tr data-search="نمونه‌های تعاملی نویسنده و داور | T-030 07-prototypes/ux/README.md 07-prototypes # نمونه‌های تعاملی نویسنده و داور | T-030
+"><td><a href="docs/07-prototypes--README.html">نمونه‌سازی و شواهد</a></td><td><span class="ltr">07-prototypes/README.md</span></td><td><a href="../07-prototypes/README.md">فایل اصلی</a></td></tr><tr data-search="برش اجرایی T-041 07-prototypes/technical/laravel-slice/README.md 07-prototypes # برش اجرایی T-041
+
+این برنامه آزمایشی یک تصمیم داخلی را با حداقل دو داوری معتبر منتشر و اعلان آن را در یک مقصد محلی ثبت می‌کند. دو کنفرانس و حساب‌های ساختگی برای مشاهده جداسازی داده دارند. حداقل داوری و رفتار تصمیم بخشی از آزمایش‌اند و تصویب سیاست محصول باید در مسیر خودش ثبت شود. فایل بارگذاری‌شده عیناً تحویل می‌شود. در این آزمایش فقط از PDF از پیش ناشناس استفاده کنید، چون نام و فراداده داخل PDF بررسی نمی‌شود.
+
+## راه‌اندازی ویندوز از clone پاک
+
+از ریشه مخزن وارد `07-prototypes/technical/laravel-slice` شوید. ابتدا نسخه ابزارها و افزونه‌ها را بررسی کنید. PHP 8.4، Composer 2، Node سازگار با Vite 8، npm و MariaDB 10.11 لازم‌اند. برای آزمون خودکار و ساخت ZIP، Python 3.11 یا جدیدتر و کارخواه خط فرمان MariaDB هم لازم‌اند. محیط می‌تواند با ابزارهای موجود ویندوز کار کند.
+
+```powershell
+Get-Command php,composer,node,npm.cmd,python
+php -v
+php -m
+composer --version
+node --version
+npm.cmd --version
+composer install --no-dev --prefer-dist --optimize-autoloader
+npm.cmd ci
+npm.cmd run build
+Copy-Item .env.example .env
+$runtime = @(&#x27;storage/app/private&#x27;,&#x27;storage/framework/cache/data&#x27;,&#x27;storage/framework/sessions&#x27;,&#x27;storage/framework/views&#x27;,&#x27;storage/logs&#x27;)
+$runtime | ForEach-Object { New-Item -ItemType Directory -Force $_ | Out-Null }
+php -r &quot;echo &#x27;base64:&#x27;, base64_encode(random_bytes(32)), PHP_EOL;&quot;
+```
+
+خروجی آخر را به‌عنوان `APP_KEY` در فایل محلی `.env` قرار دهید. با ابزار مدیریت MariaDB یک پایگاه تازه و یک کاربر محدود به همان پایگاه بسازید و مقادیر `DB_*` را در فایل محلی وارد کنید. سپس مهاجرت را اجرا کنید. برای بارگذاری PDF حداکثر ۲۰ MiB، تنظیمات نمونه زیر در اجرای محلی اندازه سربار درخواست را هم پوشش می‌دهند.
+
+```powershell
+php artisan migrate
+php -d upload_max_filesize=22M -d post_max_size=24M -S 127.0.0.1:8000 -t public
+```
+
+برای مشاهده نمونه به رکوردهای ساختگی نیاز دارید. در PowerShell یک گذرواژه تصادفی آزمایشی و فایل SQL محلی بسازید. این فایل را فقط در پایگاه خالی‌ای که مهاجرت روی آن اجرا شده وارد کنید. حساب‌های ساختگی گذرواژه مشترک دارند. آن را برای بازبینی از مسیر خصوصی بفرستید و پس از آزمایش حساب‌ها را برچینید.
+
+```powershell
+$demoPassword = php -r &quot;echo bin2hex(random_bytes(18));&quot;
+$demoPassword | php tools/demo-sql.php | Set-Content -Encoding ascii demo.sql
+```
+
+با `author-a@example.test` یک PDF ناشناس در پرونده ۱۰۰ ثبت کنید. با `reviewer-a@example.test` همان فایل را ببینید. `reviewer-b@example.test` فقط به کنفرانس دوم دسترسی دارد. با `chair-a@example.test` در پرونده ۱۰۱ ابتدا اعتبار یکی از دو داوری را لغو کنید و توقف انتشار را ببینید. در پرونده ۱۰۰ تصمیم را منتشر کنید و با حساب نویسنده وضعیت نتیجه را ببینید. فرمان زیر اعلان را در `captured_deliveries` ثبت می‌کند.
+
+```powershell
+php artisan queue:work database --queue=notifications --stop-when-empty --timeout=0
+```
+
+## آزمون قابل تکرار و ساخت بسته
+
+مانند توسعه، پیش‌نیازها را نصب و فایل‌های رابط را build کنید. برای آزمون یک نمونه MariaDB مستقل با اتصال TCP روی `127.0.0.1` و پورت اختصاصی فراهم کنید. دو پایگاه خالی `t041_slice_test` و `t041_slice_import` بسازید و به کاربر آزمایش فقط در همین دو پایگاه دسترسی بدهید. یک فایل JSON خارج از Git، با فیلدهای `host`، `port`، `user` و `password` برای ابزار آماده کنید. خروجی را خارج از فایل‌های قابل ثبت در Git قرار دهید. هر اجرا به دو پایگاه خالی و یک پوشه خروجی تازه نیاز دارد.
+
+```powershell
+python tests/run.py --php php --mariadb mariadb --db-config C:/lab-private/local-db.json --output C:/lab-private/t041-run
+```
+
+آزمون با ورود واقعی جلسه در HTTP و کارخواه MariaDB کار می‌کند. در ZIP از طرح پایگاه قبل از ورود داده نمونه استفاده می‌شود. ابزار بسته را در پوشه دیگر باز و SQL آن را در پایگاه دوم وارد می‌کند، با Migrationها و وضعیت نصب تطبیق می‌دهد و ورود و فایل‌های ساخته‌شده رابط را دوباره بررسی می‌کند. گزارش آزمون ظهور هر خط `PASS` را به بررسی همان سناریو مشروط می‌کند.
+
+## نصب اولیه در cPanel بدون SSH
+
+1. در cPanel یک زیردامنه آزمایشی، یک پوشه مستقل مانند `/home/ACCOUNT/conference-t041` و یک پایگاه و کاربر تازه با Database Wizard بسازید. کاربر فقط روی همان پایگاه مجوز داشته باشد. ریشه وب زیردامنه را **دقیقاً** `/home/ACCOUNT/conference-t041/public` تنظیم کنید. اگر میزبان تعیین این ریشه را خارج از ریشه‌های وب موجود محدود کرده است، ادامه نصب به تنظیم ارائه‌دهنده میزبانی وابسته است. [راهنمای Domains](https://docs.cpanel.net/cpanel/domains/domains/) و [راهنمای Database Wizard](https://docs.cpanel.net/cpanel/databases/database-wizard/)
+2. بسته را در پوشه مستقل باز کنید و ZIP را بیرون ریشه وب نگه دارید. در File Manager نمایش فایل‌های مخفی را روشن کنید و وجود `public/.htaccess` را بررسی کنید. PHP وب همان زیردامنه را روی 8.4 تنظیم کنید و HTTPS را برای همان زیردامنه تأیید کنید. افزونه‌های [موردنیاز Laravel](https://laravel.com/docs/13.x/deployment#server-requirements)، به‌ویژه `pdo_mysql` و `fileinfo`، لازم‌اند. کاربر PHP باید روی `storage` و `bootstrap/cache` دسترسی نوشتن داشته باشد. حد بارگذاری زیردامنه را حداقل `upload_max_filesize=22M` و `post_max_size=24M` بگذارید و محدودیت اضافی PHP یا پراکسی را برای فایل ۲۰ MiB بررسی کنید. [راهنمای PHP در cPanel](https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/)
+3. فایل `.env.example` را در پوشه برنامه به `.env` کپی کنید. `APP_ENV=production`، `APP_DEBUG=false`، `APP_URL=https://SUBDOMAIN` و `SESSION_SECURE_COOKIE=true` را اعمال کنید. یک `APP_KEY` تازه با فرمان PHP محلی تولید کنید و نام کامل پایگاه و کاربر (با پیشوند واقعی cPanel)، `DB_HOST`، `DB_PORT` و گذرواژه ویژه آزمایش را فقط در همین فایل تنظیم کنید. مقدار درگاه را از ارائه‌دهنده بگیرید. اگر PHP با کاربر مالک اجرا می‌شود، سطح دسترسی `.env` را `0600` بگذارید. دسترسی نوشتن به کاربرهای دیگر روی مسیرهای برنامه و فایل‌های خصوصی مجاز نباشد. در هاستی با کاربر سیستم مشترک، پوشه جدا معادل ایزوله‌سازی سطح کاربر سیستم نیست. از داده ساختگی استفاده کنید.
+4. در phpMyAdmin دقیقاً پایگاه خالی آزمایش را انتخاب و `deployment/install.sql` را یک بار وارد کنید. SQL شامل DDL و سابقه دو Migration در جدول `migrations` است. در صورت خطای میانه نصب، DDL می‌تواند بخشی از جدول‌ها را باقی بگذارد. برای سنجش دوباره از یک پایگاه آزمایشی تازه استفاده کنید. در صورت نیاز گزینه آزمایشی `demo.sql` را جداگانه وارد کنید. `deployment/synthetic-example.pdf` برای آزمایش بارگذاری است. قرارداد ساختار بعدی با فایل‌های نسخه‌بندی‌شده `database/migrations/` نگهداری می‌شود. [راهنمای Import در phpMyAdmin](https://docs.phpmyadmin.net/en/latest/import_export.html#import)
+5. زیردامنه را باز کنید و ورود، مشاهده نتیجه و امکان دریافت PDF برای نقش مجاز را بسنجید. مسیرهای `/.env`، `/composer.lock`، `/deployment/install.sql` و مسیر مستقیم فایل خصوصی باید از HTTP بیرون دسترس باشند. پس از انتشار آزمایشی، یک رکورد در `notices` و یک رکورد در `jobs` انتظار می‌رود. برای بررسی CLI ابتدا در Cron Jobs مسیر مطلق PHP 8.4 مختص میزبان را با `-v` و خروجی لاگ در پوشه مستقل احراز کنید. Cron به ورود SSH وابسته نیست و به مسیر PHP CLI قابل اجرا نیاز دارد.
+
+```cron
+* * * * * /ABSOLUTE/PHP84/CLI /home/ACCOUNT/conference-t041/artisan schedule:run &gt;&gt; /home/ACCOUNT/conference-t041/storage/logs/cron-lab.log 2&gt;&amp;1
+```
+
+پس از اجرای دوره‌ای، `jobs` باید تخلیه و یک ثبت در `captured_deliveries` دیده شود. در صورت نامشخص‌بودن PHP CLI یا سیاست زمان‌بندی میزبان، آزمایش صف روی هاست باز می‌ماند. نسخه وب ابزار اجرای صف ارائه نمی‌کند. [راهنمای Cron Jobs در cPanel](https://docs.cpanel.net/cpanel/advanced/cron-jobs/) و [زمان‌بندی Laravel](https://laravel.com/docs/13.x/scheduling)
+
+## طرح داده و دلیل انتخاب
+
+| رابطه | کاربرد در آزمایش |
+|---|---|
+| `users`، `conferences`، `memberships` | نقش هر کاربر در محدوده یک کنفرانس |
+| `submissions`، `reviews`، `decisions` | قطعه علمی با کلید خارجی مرکب حوزه و شناسه اثر و یکتایی داوری و تصمیم |
+| `audit_events`، `notices`، `jobs` | ثبت اثر تصمیم، اعلان یکتا و کار صف در همان تراکنش و همان اتصال پایگاه |
+| `captured_deliveries`، `failed_jobs` | یک ثبت محلی به‌ازای اعلان و محل ثبت شکست نهایی صف |
+
+قفل سطر اثر نقطه مشترک انتشار و لغو اعتبار است. بررسی پس از گرفتن قفل انجام می‌شود تا نتیجه وضعیت همان لحظه را ببیند. درج اعلان، کار صف و رخداد ممیزی همراه تغییر وضعیت commit می‌شوند. اگر بعداً صف به سرویس جدا منتقل شود، تضمین تراکنش مشترک از بین می‌رود و ثبت تحویل‌دادنی در پایگاه و ارسال قابل‌تکرار از آن (Transactional Outbox) باید بررسی شود. مقصد فعلی فقط دریافت محلی را اثبات می‌کند. یکتایی تحویل به سرویس واقعی، ظرفیت هاست و مسیر ارتقای نصب در این آزمایش شواهد جدا می‌خواهند. [مستند صف Laravel](https://laravel.com/docs/13.x/queues)
+"><td><a href="docs/07-prototypes--technical--laravel-slice--README.html">برش اجرایی <bdi dir="ltr">T-041</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/README.md</span></td><td><a href="../07-prototypes/technical/laravel-slice/README.md">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/laravel-slice/composer.json 07-prototypes/technical/laravel-slice/composer.json 07-prototypes"><td><a href="../07-prototypes/technical/laravel-slice/composer.json"><bdi dir="ltr">07-prototypes/technical/laravel-slice/composer.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/composer.json</span></td><td><a href="../07-prototypes/technical/laravel-slice/composer.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/laravel-slice/package-lock.json 07-prototypes/technical/laravel-slice/package-lock.json 07-prototypes"><td><a href="../07-prototypes/technical/laravel-slice/package-lock.json"><bdi dir="ltr">07-prototypes/technical/laravel-slice/package-lock.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/package-lock.json</span></td><td><a href="../07-prototypes/technical/laravel-slice/package-lock.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/laravel-slice/package.json 07-prototypes/technical/laravel-slice/package.json 07-prototypes"><td><a href="../07-prototypes/technical/laravel-slice/package.json"><bdi dir="ltr">07-prototypes/technical/laravel-slice/package.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/package.json</span></td><td><a href="../07-prototypes/technical/laravel-slice/package.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/laravel-slice/public/build/manifest.json 07-prototypes/technical/laravel-slice/public/build/manifest.json 07-prototypes"><td><a href="../07-prototypes/technical/laravel-slice/public/build/manifest.json"><bdi dir="ltr">07-prototypes/technical/laravel-slice/public/build/manifest.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/public/build/manifest.json</span></td><td><a href="../07-prototypes/technical/laravel-slice/public/build/manifest.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/laravel-slice/tests/run.py 07-prototypes/technical/laravel-slice/tests/run.py 07-prototypes"><td><a href="../07-prototypes/technical/laravel-slice/tests/run.py"><bdi dir="ltr">07-prototypes/technical/laravel-slice/tests/run.py</bdi></a></td><td><span class="ltr">07-prototypes/technical/laravel-slice/tests/run.py</span></td><td><a href="../07-prototypes/technical/laravel-slice/tests/run.py">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/t041-results.json 07-prototypes/technical/t041-results.json 07-prototypes"><td><a href="../07-prototypes/technical/t041-results.json"><bdi dir="ltr">07-prototypes/technical/t041-results.json</bdi></a></td><td><span class="ltr">07-prototypes/technical/t041-results.json</span></td><td><a href="../07-prototypes/technical/t041-results.json">فایل اصلی</a></td></tr><tr data-search="07-prototypes/technical/t041_experiment.py 07-prototypes/technical/t041_experiment.py 07-prototypes"><td><a href="../07-prototypes/technical/t041_experiment.py"><bdi dir="ltr">07-prototypes/technical/t041_experiment.py</bdi></a></td><td><span class="ltr">07-prototypes/technical/t041_experiment.py</span></td><td><a href="../07-prototypes/technical/t041_experiment.py">فایل اصلی</a></td></tr><tr data-search="نمونه‌های تعاملی نویسنده و داور | T-030 07-prototypes/ux/README.md 07-prototypes # نمونه‌های تعاملی نویسنده و داور | T-030
 
 [باز کردن نمونه در مرورگر](index.html). صفحه را مستقیم در مرورگر باز کنید. ورودی‌ها و فایل نمایش‌داده‌شده مصنوعی هستند و وضعیت نمونه در همان صفحه بازنشانی می‌شود.
 
@@ -7441,6 +7519,25 @@ python 07-prototypes/technical/t041_experiment.py --iterations 5
 **پیچیدگی و محدودیت.** گزینه لایه‌ای یک فراخوانی مستقیم دارد. ماژولار قرارداد درون‌فرایندی و مالکیت داده را قابل مشاهده می‌کند و فرایند دوم لازم ندارد. گزینه دوفرایندی راه‌اندازی، زمان‌سنجی، انتظار پاسخ و بستن فرایند را هم به پیاده‌سازی اضافه می‌کند. محیط آزمایش یک میزبان، داده حافظه‌ای، قفل مشترک هماهنگ‌کننده، و کانال‌های مصنوعی است. رفتار شبکه یا پایگاه داده، بار واقعی، امنیت فایل PDF و متادیتا، انعطاف‌پذیری در چند هماهنگ‌کننده و کارایی محصول هنوز شاهد اجرایی ندارند. برای اعمال سیاست هویت یا تصمیم منتشرشده، Q-008 و Q-003 بازند.
 
 یکپارچه ماژولار فرضیه اولیه مطلوب است. در این اجرا قرارداد ماژولی قابل آزمون بود و هزینه فرایند دوم را نداشت. نتیجه فعلی برای بازبینی T-041 ارائه می‌شود و تصویب معماری، فناوری و G2 به شواهد و اختیار بعدی وابسته‌اند.
+## برش اجرایی با پایگاه واقعی | 2026-12-12
+
+**مبنای ورودی** `5db4373` روی `codex/T-041-architecture-poc`. توسعه روی ویندوز با ابزارهای موجود انجام شد. کاربر اجرای آزمایش روی پشته پیشنهادی را مجاز کرد. Codex برش را پیاده و آزمون را اجرا کرد. نمونه از PHP 8.4.24، Laravel 13.46.0 و MariaDB 10.11.18 استفاده کرد. میزبان اعلام‌شده PHP 8.4 و MariaDB 10.11.20 دارد. شواهد محلی به پیکربندی Apache، cPanel و Cron آن میزبان تعمیم داده نمی‌شوند. [راهنمای اجرا، بازتولید و انتقال](../07-prototypes/technical/laravel-slice/README.md)
+
+| سناریو | مشاهده محلی |
+| --- | --- |
+| بازگشت اجباری پس از نوشتن | تصمیم داخلی حفظ شد. اثر انتشار، رخداد، اعلان و کار صف بازگشتند. |
+| ۲۰ درخواست هم‌زمان برای یک تصمیم | ۱ انتشار، ۱۹ پاسخ تکراری بی‌اثر، ۱ رخداد، ۱ اعلان و ۱ کار صف. |
+| رقابت انتشار و لغو اعتبار داوری | هر دو ترتیب کنترل‌شده اجرا شدند. در دو اجرا با شروع هم‌زمان، یک بار لغو اعتبار پیش افتاد و انتشار متوقف شد و یک بار انتشار پیش افتاد و تصمیم منتشرشده حفظ شد. |
+| کلیدهای پایگاه | MariaDB اعلان تکراری و ربط داوری به اثر کنفرانس دیگر را با خطاهای `1062` و `1452` رد کرد. |
+| نقش، محرمانگی و PDF | دسترسی کنفرانس دیگر، انتشار برای داور و دانلود پس از لغو عضویت رد شدند. پاسخ داور هویت نویسنده یا داوران دیگر را نشان نداد. PDF با محتوای صحیح در مرز ۲۰ MiB قبول و یک بایت بیشتر رد شد. |
+| صف اعلان | شکست ساختگی تلاش اول ثبت شد. بعد از دو تلاش و اجرای دوباره یک کار، فقط یک تحویل محلی وجود داشت و صف و جدول شکست نهایی خالی ماندند. |
+| انتقال بسته | ZIP در پوشه دیگر باز شد. SQL در یک MariaDB خالی وارد شد. طرح قابل استخراج مجدد با SQL بسته یکسان بود و وضعیت هر دو Migration اجراشده گزارش شد. ورود، پرونده داور و فایل‌های رابط از روی همان ZIP در ویندوز پاسخ دادند. |
+
+نخستین اجرای کنترل HTTP در انتظار کد `404` برای فایل مستقیم متوقف شد. سرور محلی دسترسی را با `403` رد کرده بود. آزمون به معیار دقیق‌تر «رد دسترسی بدون بازگرداندن PDF» اصلاح و همۀ سناریوها با پایگاه خالی دیگری اجرا شدند. شکست ساختگی صف هم از شکست اجرای آزمون جدا ثبت شد.
+
+نصب پاک با `composer install --no-dev --prefer-dist --optimize-autoloader`، کنترل `composer check-platform-reqs --no-dev` و `npm ci` انجام شد. نخستین ساخت CSS در دو پوشه یکسان نبود. Tailwind به قالب‌های Blade محدود شد و سه خروجی `npm run build` (manifest، JS و CSS) در دو محیط بایت‌به‌بایت یکسان شدند. [مستند تشخیص منابع Tailwind](https://tailwindcss.com/docs/detecting-classes-in-source-files#disabling-automatic-detection)
+
+صف پایگاهی، انتشار و ایجاد کار را در یک تراکنش نگه می‌دارد و وابستگی اولیه به سرویس جدا را کم می‌کند. مسیر ارتقا باید همچنان تضمین ثبت اعلان را حفظ کند. آزمایش حاضر ناشناس‌سازی متن یا فراداده PDF، تحویل به سرویس واقعی، ظرفیت نهایی و پیکربندی میزبان مشترک را پوشش نمی‌دهد. بازبینی انسانی و تصمیم نهایی معماری و فناوری بازند. [آزمون اجرایی](../07-prototypes/technical/laravel-slice/tests/run.py) · [پروتکل مقایسه](options.md)
 "><td><a href="docs/08-architecture--poc-report.html">گزارش اجرای آزمایش معماری | <bdi dir="ltr">T-041</bdi></a></td><td><span class="ltr">08-architecture/poc-report.md</span></td><td><a href="../08-architecture/poc-report.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>09-design</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="طراحی تفصیلی 09-design/README.md 09-design # طراحی تفصیلی
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
@@ -8252,6 +8349,12 @@ Verification: آیا محصول مطابق مشخصات ساخته شده؟ Vali
 
 **تمرین.** فرض کنید پلن ارزان‌تر cron دارد ولی کارگر اعلان را پیش از پردازش کار متوقف می‌کند. ابتدا شکست را با زمان انتظار صف و شمار تلاش‌ها اندازه بگیرید. سپس راه‌اندازی کارگر کوتاه‌عمر روی پلن مناسب‌تر و انتقال همان برنامه به VPS را با هزینه پشتیبان، ایمیل و نفرساعت عملیات مقایسه کنید. شاهد رفع مشکل و تصمیم نهایی را جدا ثبت کنید. انتخاب و هزینه واقعی در انتظار بررسی‌اند.
 
+## از قفل نمونه تا تراکنش پایگاه | 2026-12-12
+
+در برش T-041 ابتدا باید می‌فهمیدیم آیا با یک پایگاه روی هاست کم‌هزینه می‌شود تصمیم، ممیزی و اعلان را با هم ثبت کرد. در آزمایش ویندوز، ۲۰ درخواست برای یک تصمیم رسید. قفل سطر اثر ترتیب داد و قید پایگاه از ثبت اعلان دوم جلوگیری کرد. شکست ساختگی صف هم نشان داد «ثبت تصمیم» و «تحویل اعلان» دو زمان متفاوت دارند. اگر صف روزی به یک سرویس جدا منتقل شود، همین تراکنش دیگر نوشتن در هر دو سرویس را تضمین نمی‌کند. [گزارش T-041](../08-architecture/poc-report.md) · [رخداد EVT-038](../portal/case-timeline.html#EVT-038)
+
+**تمرین.** فرض کنید تصمیم ثبت شده و فرایند یک لحظه پیش از ارسال اعلان متوقف می‌شود. در برش فعلی کدام جدول به فرایند بعدی می‌گوید چه کاری مانده است؟ اگر صف خارج از پایگاه بود، چه رکوردی را در همان تراکنش تصمیم نگه می‌داشتید تا ارسال فراموش نشود؟
+
 ## تمرین‌ها و درس‌آموخته‌ها
 
 1. پیش از بازکردن نتیجه ممیزی، متن `BR-002` و `FR-CON-002` را بخوانید. اعتبار محور در کدام متن صریح است و چه مثال منفی باید به پذیرش اضافه شود؟ سپس استدلال خود را با اصلاح ثبت‌شده مقایسه کنید. **پاسخ راهنما.** اعتبار در قاعده آمده است. آزمون انتشار با محور نامعتبر یا متعلق به کنفرانس دیگر باید شرط را برای نیازمندی و پذیرش روشن کند. [اصلاح در گزارش](../04-requirements/audit-report.md)
@@ -8596,6 +8699,16 @@ T-041 با ۷۵ اجرای واقعی مقایسه‌ای آغاز شد. گزا�
 ## پیگیری T-041 | 2026-12-12 | EVT-037
 
 PR شماره ۶ روی 1b54ecc با تأیید کاربر ادغام شد و در 1cb3f66، حفظ تاریخچه، CI و تطابق درس زنده تأیید شدند. شاخه ادغام‌شده حذف شد. مطالعه فناوری و برش آزمون در EVT-037 و OBS-018 آماده مرورند. نمونه یکپارچه داوری برای بازبینی انسانی در شاخه مستقل در دسترس است. تصویب معماری، فناوری و دامنه بازند. [گزارش انتشار](https://github.com/askarkafi/conference-se-lab/actions/runs/48986799021) · [ارزیابی فناوری](../../08-architecture/options.md)
+
+## پیگیری T-041 | 2026-12-12 | EVT-038
+
+**مبنا** `5db4373` روی شاخه موجود T-041. کاربر اجرای برش را مجاز کرد. کد، Migrationهای نسخه‌بندی‌شده، اسکریپت آزمون و دستورهای clone ویندوز و نصب cPanel در [راهنمای برش](../../07-prototypes/technical/laravel-slice/README.md) هستند.
+
+**شواهد** PHP 8.4.24، Laravel 13.46.0 و MariaDB 10.11.18 روی نمونه مستقل ویندوز. بازگشت تراکنش، ۲۰ درخواست هم‌زمان، قیود پایگاه، کنترل دسترسی، PDF خصوصی در حد ۲۰ MiB و تکرار صف اجرا شدند. ZIP در پوشه دیگر باز و SQL به پایگاه مستقل دوم وارد شد. هر دو Migration در ledger اجراشده و فایل‌های رابط در نمونه نصب‌شده قابل دریافت بودند. [گزارش آزمون](../../08-architecture/poc-report.md)
+
+**باز** بازبینی انسانی برش، بررسی قابلیت تعیین ریشه `public`، PHP 8.4 CLI و زمان‌بندی Cron روی هاست آزمایشی، آزمون استقرار روی جداسازی واقعی میزبان و تصمیم فناوری. سایت موجود تغییر نکرد. T-041 در حال اجرا باقی است.
+
+**کنترل مخزن** اجرای `build_views.py` و `build_views.py --check`، `validate.py --baseline`، `validate_requirements.py` و ۱۱ آزمون واحد ابزارها شواهد ساختاری را تأیید کرد. `composer install`، `composer check-platform-reqs`، `npm ci` و `npm run build` از منابع پاک بازتولید شدند.
 "><td><a href="docs/history--handovers--HO-004-first-prototype.html">تحویل آغاز نمونه و مسیرهای موازی | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handovers/HO-004-first-prototype.md</span></td><td><a href="../history/handovers/HO-004-first-prototype.md">فایل اصلی</a></td></tr><tr data-search="روزنگار و تاریخچه مهندسی history/journal.md history &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # روزنگار و تاریخچه مهندسی
 
@@ -8854,6 +8967,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر مقصد عملیاتی، محدودیت هزینه میزبانی و توسعه ویندوز را تعیین کرد. شاهد رسمی ۱۵ محصول، نگاشت ۵۲ نیازمندی و طرح آزمایش پایدار برای تصمیم آماده شد. معیار ارتقا، هزینه و خطر وابستگی ثبت شدند. اجرای برش فنی و انتخاب رسمی بازند.
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [03-domain/domain-research.md](../03-domain/domain-research.md)، [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
+
+## EVT-038 | 2026-12-12 | اجرای برش علمی T-041 روی MariaDB و بازآزمایی بسته cPanel
+**نوع:** delivery | **فاعل:** کاربر برای مجوز آزمایش و Codex برای پیاده‌سازی و اجرای آزمون | **وضعیت:** observed
+
+در ویندوز، فرایندهای هم‌زمان PHP روی MariaDB مستقل یک تصمیم و اعلان را ثبت کردند. بازگشت اجباری، کنترل دسترسی، PDF خصوصی، یکتایی و تکرار صف بررسی شدند. SQL بسته در یک پایگاه خالی دوم وارد و خود برنامه از ZIP اجرا شد. PHP CLI و Cron هاست هنوز احراز نشده‌اند. انتخاب فناوری و بازبینی انسانی بازند.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -9152,11 +9272,11 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **معیار تکمیل:** آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی
 
-**تاریخ واقعی:** 2026-12-11 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-033
+**تاریخ واقعی:** 2026-12-11 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-038
 
-**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)، [08-architecture/options.md](../08-architecture/options.md)
+**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)، [08-architecture/options.md](../08-architecture/options.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)
 
-آزمایش اولیه اجرا شده است. ارزیابی گزینه فناوری، قیود میزبانی و طرح برش با پایگاه و صف واقعی در EVT-037 آماده بازبینی‌اند. اجرای تکمیلی و تصمیم فناوری بازند.
+برش Laravel/MariaDB و بسته نصب در آزمایش مستقل ویندوز بررسی شدند. بازبینی انسانی، احراز CLI و Cron و نصب ایزوله روی هاست و تصمیم رسمی معماری بازند.
 
 ## T-042 | توصیف معماری و تصمیم‌های مصوب
 **مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت

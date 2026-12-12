@@ -256,3 +256,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر مقصد عملیاتی، محدودیت هزینه میزبانی و توسعه ویندوز را تعیین کرد. شاهد رسمی ۱۵ محصول، نگاشت ۵۲ نیازمندی و طرح آزمایش پایدار برای تصمیم آماده شد. معیار ارتقا، هزینه و خطر وابستگی ثبت شدند. اجرای برش فنی و انتخاب رسمی بازند.
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [03-domain/domain-research.md](../03-domain/domain-research.md)، [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
+
+## EVT-038 | 2026-12-12 | اجرای برش علمی T-041 روی MariaDB و بازآزمایی بسته cPanel
+**نوع:** delivery | **فاعل:** کاربر برای مجوز آزمایش و Codex برای پیاده‌سازی و اجرای آزمون | **وضعیت:** observed
+
+در ویندوز، فرایندهای هم‌زمان PHP روی MariaDB مستقل یک تصمیم و اعلان را ثبت کردند. بازگشت اجباری، کنترل دسترسی، PDF خصوصی، یکتایی و تکرار صف بررسی شدند. SQL بسته در یک پایگاه خالی دوم وارد و خود برنامه از ZIP اجرا شد. PHP CLI و Cron هاست هنوز احراز نشده‌اند. انتخاب فناوری و بازبینی انسانی بازند.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)

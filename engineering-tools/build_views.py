@@ -9,6 +9,18 @@ ROOT=Path(__file__).resolve().parents[1]
 STATUS={'planned':'برنامه‌ریزی','in_progress':'در حال انجام','in_review':'در بازبینی','done':'تحویل‌شده','blocked':'مسدود','cancelled':'لغو','ready':'آماده پیشنهاد شروع','waiting':'در انتظار پیش‌نیاز','pending':'در انتظار تأیید','passed':'عبور تأییدشده','failed':'عدم عبور'}
 GEN='<!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->\n'
 
+def source_files(root):
+ exclude={'.git','.github','.cursor','__pycache__','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache'}
+ slice_root=Path('07-prototypes/technical/laravel-slice')
+ for directory, children, names in os.walk(root):
+  path=Path(directory)
+  children[:]=[name for name in children if name not in exclude and not name.startswith('.env')
+               and not (path.relative_to(root)==slice_root and name in {'node_modules','vendor','storage'})]
+  for name in names:
+   if not name.startswith('.env'):
+    yield path/name
+
+
 def load(r,p):return json.loads((r/p).read_text(encoding='utf-8'))
 def state(t,ts,gs):
  if t['status']!='planned':return t['status']
@@ -207,7 +219,7 @@ def generate(root):
 ## تحویل و ارزیابی
 شناسه و فایل‌های مطالعه، پاسخ تمرین، ابهام و وظیفه، بازبین و نتیجه را در [قالب زمینه](../../01-templates/foundation/context-packet.md) ثبت کنید. [تحویل قبلی](../../history/handover.md)، [نقشه آموزشی](../../LEARNING-ROADMAP.md)، [وضعیت پروژه](../../PROJECT-STATUS.md).''')
  # Render all source Markdown, including live content of v0.1, and all generated views.
- files={f.relative_to(root).as_posix() for f in root.rglob('*') if f.is_file() and not any(q in f.parts for q in ('.git','.github','.cursor','__pycache__','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache')) and not any(q.startswith('.env') for q in f.relative_to(root).parts) and not f.relative_to(root).as_posix().startswith('portal/') and (f.suffix in ('.md','.json','.yaml','.yml','.csv','.py','.docx','.pdf','.mmd','.svg','.txt','.dot') or f.name in ('CITATION.cff','LICENSE'))}
+ files={f.relative_to(root).as_posix() for f in source_files(root) if f.is_file() and not f.relative_to(root).as_posix().startswith('portal/') and (f.suffix in ('.md','.json','.yaml','.yml','.csv','.py','.docx','.pdf','.mmd','.svg','.txt','.dot') or f.name in ('CITATION.cff','LICENSE'))}
  files={f for f in files if f in out or not (f.endswith('.md') and (root/f).read_text(encoding='utf-8').startswith(GEN))}
  files.update(out.keys())
  mds=sorted(f for f in files if f.endswith('.md'))
@@ -279,7 +291,7 @@ def main():
  if args.check:
   extras=[f.relative_to(ROOT).as_posix() for f in (ROOT/'portal').rglob('*.html') if f.relative_to(ROOT).as_posix() not in out]
   bad+=extras
-  bad += [f.relative_to(ROOT).as_posix() for f in ROOT.rglob('*.md') if not any(x in f.parts for x in ('.git','.github','.cursor','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache')) and f.read_text(encoding='utf-8').startswith(GEN) and f.relative_to(ROOT).as_posix() not in out]
+  bad += [f.relative_to(ROOT).as_posix() for f in source_files(ROOT) if f.suffix=='.md' and f.read_text(encoding='utf-8').startswith(GEN) and f.relative_to(ROOT).as_posix() not in out]
   if bad:print('Stale/missing views:',*bad,sep='\n');return 1
  print(f'{len(out)} views: '+('PASS, up to date' if args.check else 'generated'));return 0
 if __name__=='__main__':sys.exit(main())

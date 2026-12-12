@@ -217,11 +217,11 @@
 
 **معیار تکمیل:** آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی
 
-**تاریخ واقعی:** 2026-12-11 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-033
+**تاریخ واقعی:** 2026-12-11 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-038
 
-**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)، [08-architecture/options.md](../08-architecture/options.md)
+**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)، [08-architecture/options.md](../08-architecture/options.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)
 
-آزمایش اولیه اجرا شده است. ارزیابی گزینه فناوری، قیود میزبانی و طرح برش با پایگاه و صف واقعی در EVT-037 آماده بازبینی‌اند. اجرای تکمیلی و تصمیم فناوری بازند.
+برش Laravel/MariaDB و بسته نصب در آزمایش مستقل ویندوز بررسی شدند. بازبینی انسانی، احراز CLI و Cron و نصب ایزوله روی هاست و تصمیم رسمی معماری بازند.
 
 ## T-042 | توصیف معماری و تصمیم‌های مصوب
 **مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت

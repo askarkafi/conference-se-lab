@@ -1032,5 +1032,42 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/59069a9c3c97273b6021b542347835cd4b4b3102"
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "status": "observed",
+    "id": "EVT-038",
+    "kind": "delivery",
+    "actor": "کاربر برای مجوز آزمایش و Codex برای پیاده‌سازی و اجرای آزمون",
+    "title": "اجرای برش علمی T-041 روی MariaDB و بازآزمایی بسته cPanel",
+    "study_context": "ارزیابی EVT-037 امکان استفاده از Laravel روی هاست کم‌هزینه را در حد پیشنهاد نشان داد. کاربر اجرای آزمایشی را با شرط جداسازی محیط و عدم اثر بر برنامه موجود مجاز کرد.",
+    "detail": "در ویندوز، فرایندهای هم‌زمان PHP روی MariaDB مستقل یک تصمیم و اعلان را ثبت کردند. بازگشت اجباری، کنترل دسترسی، PDF خصوصی، یکتایی و تکرار صف بررسی شدند. SQL بسته در یک پایگاه خالی دوم وارد و خود برنامه از ZIP اجرا شد. PHP CLI و Cron هاست هنوز احراز نشده‌اند. انتخاب فناوری و بازبینی انسانی بازند.",
+    "tasks": [
+      "T-041",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "08-architecture/poc-report.md",
+      "07-prototypes/technical/laravel-slice/README.md",
+      "07-prototypes/technical/laravel-slice/tests/run.py",
+      "13-evaluation/observations.csv",
+      "handbook/08-audit-to-prototype-case.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-037"
+      ],
+      "revisits": [
+        "EVT-033"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "5db43737dcfd09d6b7b0df4fefd696cf8b7c4008",
+        "label": "مبنای ارزیابی گزینه‌ها و طرح برش",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/5db43737dcfd09d6b7b0df4fefd696cf8b7c4008"
+      }
+    ]
   }
 ]
