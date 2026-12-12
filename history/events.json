@@ -989,5 +989,48 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/e03644b33d5ce00cbdd7dcc181e02490f2eb2e41"
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "status": "observed",
+    "id": "EVT-037",
+    "kind": "review",
+    "actor": "کاربر در تعیین قیود محصول و Codex در نقش معمار",
+    "title": "ارزیابی پیشنهادی فناوری با قیود هاست اشتراکی و رشد",
+    "study_context": "در نسخه 1cb3f66 درس بازبینی‌شده ادغام شده بود. اجرای اولیه T-041 فقط سه ساختار محلی و داده حافظه‌ای را مقایسه کرده بود.",
+    "detail": "کاربر مقصد عملیاتی، محدودیت هزینه میزبانی و توسعه ویندوز را تعیین کرد. شاهد رسمی ۱۵ محصول، نگاشت ۵۲ نیازمندی و طرح آزمایش پایدار برای تصمیم آماده شد. معیار ارتقا، هزینه و خطر وابستگی ثبت شدند. اجرای برش فنی و انتخاب رسمی بازند.",
+    "tasks": [
+      "T-041",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "03-domain/domain-research.md",
+      "08-architecture/options.md",
+      "08-architecture/poc-report.md",
+      "handbook/08-audit-to-prototype-case.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-033",
+        "EVT-036"
+      ],
+      "revisits": [
+        "EVT-019",
+        "EVT-028"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "1cb3f668b77db1c90930f524fda29cebd2d8e0a5",
+        "label": "مبنای پس از ادغام و انتشار درس",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/1cb3f668b77db1c90930f524fda29cebd2d8e0a5"
+      },
+      {
+        "sha": "59069a9c3c97273b6021b542347835cd4b4b3102",
+        "label": "شاهد اجرای اولیه T-041",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/59069a9c3c97273b6021b542347835cd4b4b3102"
+      }
+    ]
   }
 ]

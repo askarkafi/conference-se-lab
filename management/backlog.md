@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # فهرست کارهای مهندسی و معیار تکمیل
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-11**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-12**
 
 منبع: project.json. «آماده» فقط حاصل وابستگی و گیت است، نه انتصاب فرد یا اجازه تغییر. مسیر خروجی برنامه‌ریزی‌شده ممکن است هنوز وجود نداشته باشد.
 
@@ -219,9 +219,9 @@
 
 **تاریخ واقعی:** 2026-12-11 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-033
 
-**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
+**شاهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)، [08-architecture/options.md](../08-architecture/options.md)
 
-آزمایش اولیه سه ساختار روی داده مشترک اجرا شد. خروجی خام و محدودیت‌ها ثبت شدند. بازبینی T-041 و انتخاب معماری و فناوری همچنان بازند.
+آزمایش اولیه اجرا شده است. ارزیابی گزینه فناوری، قیود میزبانی و طرح برش با پایگاه و صف واقعی در EVT-037 آماده بازبینی‌اند. اجرای تکمیلی و تصمیم فناوری بازند.
 
 ## T-042 | توصیف معماری و تصمیم‌های مصوب
 **مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت

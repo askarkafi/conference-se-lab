@@ -2,7 +2,7 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.1",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
     "focus_task": "T-030",
@@ -690,10 +690,11 @@
       "evidence": [
         "08-architecture/poc-report.md",
         "07-prototypes/technical/t041_experiment.py",
-        "07-prototypes/technical/t041-results.json"
+        "07-prototypes/technical/t041-results.json",
+        "08-architecture/options.md"
       ],
       "event": "EVT-033",
-      "note": "آزمایش اولیه سه ساختار روی داده مشترک اجرا شد. خروجی خام و محدودیت‌ها ثبت شدند. بازبینی T-041 و انتخاب معماری و فناوری همچنان بازند."
+      "note": "آزمایش اولیه اجرا شده است. ارزیابی گزینه فناوری، قیود میزبانی و طرح برش با پایگاه و صف واقعی در EVT-037 آماده بازبینی‌اند. اجرای تکمیلی و تصمیم فناوری بازند."
     },
     {
       "id": "T-042",
