@@ -4,7 +4,7 @@
     "requirements_version": "0.2-rc1",
     "updated": "2026-12-13",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "مبنای مهندسی نیازمندی‌ها و معماری مصوب؛ برش ایجاد کنفرانس آماده طراحی",
+    "product_status": "طراحی مدل داده، مرز ماژول‌ها، مجوز، جریان، رابط دوزبانه، قرارداد و برنامه آزمون برش ایجاد کنفرانس آماده بازبینی راهبر فنی/آزمون است",
     "focus_task": "T-050",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 و G2 در EVT-046 بر پایه تأییدهای EVT-044 و EVT-045 ثبت شدند. G1 مصوب است. ارزیابی و پذیرش دانشگاهی جداگانه پیگیری می‌شود."
@@ -247,8 +247,11 @@
         "بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع"
       ],
       "reviewer": null,
-      "evidence": [],
-      "event": null
+      "evidence": [
+        "09-design/conference/create-conference.md",
+        "10-specifications/conference/create-conference.md"
+      ],
+      "event": "EVT-047"
     },
     {
       "id": "G4",
@@ -777,7 +780,7 @@
       "phase": "P-05",
       "title": "طراحی و مشخصات برش ایجاد کنفرانس",
       "role": "طراح/توسعه‌دهنده",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         4,
         8
@@ -801,13 +804,16 @@
       "definition_of_done": [
         "قرارداد، مدل داده، نقش، حالت منفی، تست و ردیابی؛ درخواست G3"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-13",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "09-design/conference/create-conference.md",
+        "10-specifications/conference/create-conference.md"
+      ],
+      "event": "EVT-047",
+      "note": "طراحی مدل داده، مرز ماژول‌ها، مجوز، جریان، رابط دوزبانه، قرارداد و برنامه آزمون برش ایجاد کنفرانس آماده بازبینی راهبر فنی/آزمون است. پاسخ G3 در انتظار است."
     },
     {
       "id": "T-051",

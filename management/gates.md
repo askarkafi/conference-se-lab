@@ -49,7 +49,7 @@
 - مشخصات و طراحی برش، AC مثبت/منفی، وابستگی و مجوزها مشخص
 - بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع
 
-**شاهد:** ثبت نشده | **بازبین:** ثبت نشده | **رخداد:** —
+**شاهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-047
 
 ## G4 | کیفیت پیاده‌سازی برش‌ها
 **پیش‌نیاز:** G3 | **وضعیت:** در انتظار تأیید | **مالک نقش:** نگه‌دارنده مخزن

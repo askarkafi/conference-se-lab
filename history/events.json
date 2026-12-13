@@ -1380,5 +1380,33 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/d2298706443a58a6151975cc8a78017afb997a85"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-047",
+    "kind": "delivery",
+    "actor": "Codex، طراح برش T-050",
+    "title": "طراحی ایجاد کنفرانس و آماده‌سازی تصمیم G3",
+    "study_context": "در EVT-046 گیت‌های G0 و G2 و پیش‌نیاز T-042 تکمیل شدند. نیازمندی FR-CON-001 و مرزهای Identity و Conference نقطه شروع طراحی بودند.",
+    "detail": "مدل داده، رابطه سازمان مالک و حساب ایجادکننده، قرارداد اختیار سازمان، ثبت خصوصی پیش‌نویس، رابط فارسی و انگلیسی و سناریوهای مثبت و منفی طراحی شدند. نحوه استفاده از قید یکتایی و تراکنش T-041 بررسی شد. T-050 به بازبینی ارائه شد. G3 منتظر تصمیم راهبر فنی/آزمون است. T-051 و آزمون‌های محصول آغاز نشده‌اند.",
+    "tasks": [
+      "T-050",
+      "T-100"
+    ],
+    "evidence": [
+      "09-design/conference/create-conference.md",
+      "10-specifications/conference/create-conference.md",
+      "08-architecture/poc-report.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-046"
+      ],
+      "revisits": [
+        "EVT-040"
+      ]
+    }
   }
 ]
