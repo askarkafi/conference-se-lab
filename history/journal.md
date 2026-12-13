@@ -340,3 +340,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 فایل HTML و تصویر نمونه با محتوای d7c1f52 و با حفظ کامیت اصلی وارد شاخه بازبینی شدند. EVT-034 و OBS-017 از شاخه نمونه به رجیستری جاری اضافه شدند. ثبت تأیید G1 و شواهد EVT-043 و EVT-044 برقرارند. این یکپارچه‌سازی آزمون اجرایی تازه محصول یا تصمیم دانشگاهی ایجاد نکرد.
 
 **کار:** T-030، T-031، T-100 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/scientific-flow-desktop.png](../07-prototypes/ux/scientific-flow-desktop.png)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-049 | 2026-12-13 | تثبیت GitHub Flow و جمع‌کردن شاخه‌های ادغام‌شده
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک پروژه GitHub Flow با main دائمی و ترجیح یک شاخه کوتاه‌عمر فعال را تعیین کرد. پس از تأیید دسترسی به نوک شاخه‌ها از main، شاخه‌های محلی T-012، T-100 و T-041 حذف شدند. تنها شاخه دوردست موجود از این سه، شاخه T-041 بود و پس از تطبیق نسخه حذف شد. حذف شاخه و Worktree نمونه علمی پس از دسترسی به نسخه آن از main انجام می‌شود.
+
+**کار:**  | **شواهد:** [CONTRIBUTING.md](../CONTRIBUTING.md)، [history/decisions.md](decisions.md)، [history/handover.md](handover.md)

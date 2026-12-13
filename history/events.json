@@ -1483,5 +1483,26 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-049",
+    "kind": "decision",
+    "actor": "مالک پروژه و Codex",
+    "title": "تثبیت GitHub Flow و جمع‌کردن شاخه‌های ادغام‌شده",
+    "study_context": "برای ورود به T-051 چند شاخه قدیمی با نوک‌های از قبل ادغام‌شده باقی مانده بودند.",
+    "detail": "مالک پروژه GitHub Flow با main دائمی و ترجیح یک شاخه کوتاه‌عمر فعال را تعیین کرد. پس از تأیید دسترسی به نوک شاخه‌ها از main، شاخه‌های محلی T-012، T-100 و T-041 حذف شدند. تنها شاخه دوردست موجود از این سه، شاخه T-041 بود و پس از تطبیق نسخه حذف شد. حذف شاخه و Worktree نمونه علمی پس از دسترسی به نسخه آن از main انجام می‌شود.",
+    "tasks": [],
+    "evidence": [
+      "CONTRIBUTING.md",
+      "history/decisions.md",
+      "history/handover.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-048"
+      ]
+    }
   }
 ]
