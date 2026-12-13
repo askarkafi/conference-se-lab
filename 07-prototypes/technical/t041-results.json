@@ -1,0 +1,141 @@
+{
+  "runtime": "3.14.6",
+  "system": "Windows",
+  "observations": {
+    "layered": [
+      {
+        "case": "isolation",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.109,
+        "median_setup_ms": 0.006
+      },
+      {
+        "case": "confidentiality",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.138,
+        "median_setup_ms": 0.004
+      },
+      {
+        "case": "invalidate_first",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.009,
+        "median_setup_ms": 0.003
+      },
+      {
+        "case": "publish_first_and_retry",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.019,
+        "median_setup_ms": 0.003
+      },
+      {
+        "case": "concurrent_requests",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.881,
+        "median_setup_ms": 0.008,
+        "observed_orders": {
+          "retained-internal": 5
+        }
+      }
+    ],
+    "modular": [
+      {
+        "case": "isolation",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.048,
+        "median_setup_ms": 0.005
+      },
+      {
+        "case": "confidentiality",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.13,
+        "median_setup_ms": 0.004
+      },
+      {
+        "case": "invalidate_first",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.011,
+        "median_setup_ms": 0.004
+      },
+      {
+        "case": "publish_first_and_retry",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.019,
+        "median_setup_ms": 0.003
+      },
+      {
+        "case": "concurrent_requests",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.866,
+        "median_setup_ms": 0.007,
+        "observed_orders": {
+          "retained-internal": 5
+        }
+      }
+    ],
+    "process": [
+      {
+        "case": "isolation",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 4.578,
+        "median_setup_ms": 345.188
+      },
+      {
+        "case": "confidentiality",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 2.366,
+        "median_setup_ms": 378.166
+      },
+      {
+        "case": "invalidate_first",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.533,
+        "median_setup_ms": 352.011
+      },
+      {
+        "case": "publish_first_and_retry",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 0.58,
+        "median_setup_ms": 313.361
+      },
+      {
+        "case": "concurrent_requests",
+        "status": "pass",
+        "planned_runs": 5,
+        "successful_runs": 5,
+        "median_case_ms": 1.749,
+        "median_setup_ms": 322.752,
+        "observed_orders": {
+          "retained-internal": 5
+        }
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-11**
+**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-12**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -222,6 +222,20 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [publication/verification.md](../publication/verification.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
 
+## EVT-032 | 2026-12-11 | تکمیل مطالعه معماری و تأیید پروتکل آزمایش
+**نوع:** review | **فاعل:** کاربر، بازبین مستقل گزارش‌شده و Codex | **وضعیت:** observed
+
+کاربر بازبینی مستقل PR شماره ۴ و تأیید ادغام و پروتکل را گزارش کرد. مطالعه با پوشش ASR، سناریوها، گزینه‌ها، ریسک‌ها و فرضیات تکمیل شد. CI و Pages روی b89b5a5 گذشتند و شاخه ادغام‌شده حذف شد. یکپارچه ماژولار فرضیه مقایسه است و تصویب معماری، فناوری و G2 بازند.
+
+**کار:** T-040، T-100 | **شواهد:** [08-architecture/drivers.md](../08-architecture/drivers.md)، [08-architecture/options.md](../08-architecture/options.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-033 | 2026-12-11 | اجرای اولیه مقایسه سه ساختار با داده ساختگی
+**نوع:** review | **فاعل:** Codex در نقش معمار و آزمون‌گر | **وضعیت:** observed
+
+با Python و ورودی ثابت، ۷۵ اجرای نهایی جداسازی، مجوز، محرمانگی، سازگاری و تکرار گذشتند. شکست محیط محدود ویندوز و اجرای مجدد فرایند واقعی ثبت شدند. آزمون دو ترتیب کنترل‌شده و مشاهده ترتیب رقابت به نتایج پیوند دارند. نتیجه برای بازبینی T-041 آماده است.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
+
 ## EVT-035 | 2026-12-11 | روشن‌کردن محدوده تصمیم استثنایی در Q-003
 **نوع:** review | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
 
@@ -235,3 +249,24 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 مرور محتوایی PR شماره ۶ یک جمله با زمان نادرست را مشخص کرد. درس اکنون مرور انسانی گزارش‌شده در EVT-031 را پس از بازبینی فنی توضیح می‌دهد. شواهد مرور به نمونه داور محدود است. PR شماره ۵ با تأیید کاربر ادغام شد و شواهد انتشار آن ثبت شده‌اند.
 
 **کار:** T-102 | **شواهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-037 | 2026-12-12 | ارزیابی پیشنهادی فناوری با قیود هاست اشتراکی و رشد
+**نوع:** review | **فاعل:** کاربر در تعیین قیود محصول و Codex در نقش معمار | **وضعیت:** observed
+
+کاربر مقصد عملیاتی، محدودیت هزینه میزبانی و توسعه ویندوز را تعیین کرد. شاهد رسمی ۱۵ محصول، نگاشت ۵۲ نیازمندی و طرح آزمایش پایدار برای تصمیم آماده شد. معیار ارتقا، هزینه و خطر وابستگی ثبت شدند. اجرای برش فنی و انتخاب رسمی بازند.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [03-domain/domain-research.md](../03-domain/domain-research.md)، [08-architecture/options.md](../08-architecture/options.md)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
+
+## EVT-038 | 2026-12-12 | اجرای برش علمی T-041 روی MariaDB و بازآزمایی بسته cPanel
+**نوع:** delivery | **فاعل:** کاربر برای مجوز آزمایش و Codex برای پیاده‌سازی و اجرای آزمون | **وضعیت:** observed
+
+در ویندوز، فرایندهای هم‌زمان PHP روی MariaDB مستقل یک تصمیم و اعلان را ثبت کردند. بازگشت اجباری، کنترل دسترسی، PDF خصوصی، یکتایی و تکرار صف بررسی شدند. SQL بسته در یک پایگاه خالی دوم وارد و خود برنامه از ZIP اجرا شد. PHP CLI و Cron هاست هنوز احراز نشده‌اند. انتخاب فناوری و بازبینی انسانی بازند.
+
+**کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/laravel-slice/README.md](../07-prototypes/technical/laravel-slice/README.md)، [07-prototypes/technical/laravel-slice/tests/run.py](../07-prototypes/technical/laravel-slice/tests/run.py)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)
+
+## EVT-039 | 2026-12-12 | آماده‌سازی برش T-041 برای بازبینی محلی و انتقال آزمون استقرار به T-090
+**نوع:** delivery | **فاعل:** کاربر برای تعیین محیط آزمایش و Codex برای آماده‌سازی بازبینی | **وضعیت:** observed
+
+همان برش از نسخه 5ca29d5 و با داده ساختگی روی Windows و MariaDB مستقل بالا آمد. ورود یک نویسنده، پاسخ پرونده و دریافت فایل‌های رابط بررسی شدند. سناریوهای بازبینی انسانی در گزارش ثبت شدند. آزمون استقرار واقعی اجرا نشده و با معیار و مسئول نقش به T-090 ارجاع شده است.
+
+**کار:** T-041، T-090، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)، [management/project.json](../management/project.json)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

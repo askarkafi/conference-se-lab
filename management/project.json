@@ -2,7 +2,7 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.1",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
     "focus_task": "T-030",
@@ -646,24 +646,24 @@
       "definition_of_done": [
         "ASR و سناریو کیفی، حداقل دو گزینه و trade-off، فرضیات و ریسک‌ها؛ بدون تصویب زودهنگام"
       ],
-      "status": "in_progress",
+      "status": "done",
       "actual_start": "2026-12-10",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-11",
+      "reviewer": "کاربر پس از بازبینی مستقل گزارش‌شده PR شماره ۴",
       "evidence": [
         "08-architecture/drivers.md",
         "08-architecture/options.md",
         "history/handovers/HO-004-first-prototype.md"
       ],
-      "event": "EVT-019",
-      "note": "پروتکل مقایسه T-041 با داده ثابت، ورودی کنترل، زمان‌بندی و معیار رد آماده بازبینی است. T-040 و Q-003 در جریان‌اند. اجرای فنی پس از احراز پیش‌نیاز ثبت می‌شود."
+      "event": "EVT-032",
+      "note": "پنج محرک کیفیت، سه گزینه، دو سناریوی مشترک و پروتکل T-041 بازبینی و تأیید شدند. تصویب معماری، فناوری و G2 همچنان بازند."
     },
     {
       "id": "T-041",
       "phase": "P-04",
       "title": "PoC ریسک‌های معماری و امنیت",
       "role": "معمار/آزمون",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         18
@@ -683,13 +683,20 @@
       "definition_of_done": [
         "آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-11",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "08-architecture/poc-report.md",
+        "07-prototypes/technical/t041_experiment.py",
+        "07-prototypes/technical/t041-results.json",
+        "08-architecture/options.md",
+        "07-prototypes/technical/laravel-slice/README.md",
+        "07-prototypes/technical/laravel-slice/tests/run.py"
+      ],
+      "event": "EVT-039",
+      "note": "نسخه اجرایی برش در Windows برای بازبینی انسانی آماده است. استقرار واقعی به T-090 ارجاع شد و اجرا نشده است. ثبت نتیجه بازبینی و تعیین تکلیف PR شماره ۷ بازند. تصویب معماری و فناوری در T-042/G2 پیگیری می‌شود."
     },
     {
       "id": "T-042",
@@ -1207,7 +1214,7 @@
       "reviewer": null,
       "evidence": [],
       "event": null,
-      "note": ""
+      "note": "آزمون استقرار واقعی برش در EVT-039 به این وظیفه ارجاع شد و اجرا نشده است. هاست موجود به دلیل سهمیه پایگاه داده محیط آزمایش مستقل ندارد. پس از T-081 و G5، مسئول عملیات باید مقصد مجاز با زیردامنه، پوشه و پایگاه مستقل آماده کند. معیار موفقیت شامل ورود SQL یا Migration نسخه‌دار، ریشه public و حفاظت داده، اجرای CLI/Cron و یک تحویل اعلان، و شاهد بازیابی آزمایشی است."
     },
     {
       "id": "T-100",
