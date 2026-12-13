@@ -502,7 +502,7 @@
       "definition_of_done": [
         "ثبت پاسخ واقعی یا فرضیه صریح مورد قبول مالک؛ تعیین Qهای کلیدی، داده مصنوعی و محدوده"
       ],
-      "status": "in_progress",
+      "status": "in_review",
       "actual_start": "2026-12-10",
       "actual_end": null,
       "reviewer": null,
@@ -511,8 +511,8 @@
         "history/handovers/HO-004-first-prototype.md",
         "history/decisions.md"
       ],
-      "event": "EVT-015",
-      "note": "پرسش‌ها و گزینه‌های Q-002، Q-008 و Q-003 برای گفت‌وگو با دبیر علمی آماده‌اند. تصویب رسمی Q-001 و Q-010 و تصمیم‌های سایر مالکان بازند."
+      "event": "EVT-041",
+      "note": "موافقت واقعی کاربر با طراحی آزمایشی Q-001 تا Q-010 و ملاحظات آن ثبت شد. بسته برای بازبینی آماده است. احراز اختیار و تأیید رسمی صاحبان سیاست در انتظارند."
     },
     {
       "id": "T-022",
@@ -545,9 +545,12 @@
       "actual_start": null,
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "بسته ورودی و تحلیل اثر در T-021 آماده است. آغاز رسمی پس از تکمیل اخذ تصمیم‌های T-021 ثبت می‌شود."
+      "evidence": [
+        "04-requirements/elicitation-records/T-021-decision-brief.md",
+        "04-requirements/elicitation-records/T-022-baseline-candidate.patch"
+      ],
+      "event": "EVT-041",
+      "note": "پچ پیش‌نویس تغییرات اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ محفوظ است. شروع رسمی پس از تکمیل T-021 و مبنای مصوب پس از تأیید G0 ثبت می‌شوند."
     },
     {
       "id": "T-030",

@@ -1141,5 +1141,41 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/a1d389a7360ead0d8a11974515a7c0c7842c9207"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-041",
+    "kind": "review",
+    "actor": "کاربر برای اعلام نظر واقعی و Codex برای ثبت و آماده‌سازی پیش‌نویس",
+    "title": "نظر کاربر درباره سیاست آزمایشی و آماده‌سازی پیش‌نویس نسخه مبنا",
+    "study_context": "بسته Q-001 تا Q-010 برای طراحی کنفرانس آزمایشی ارائه شد. نمونه گردش علمی و برش T-041 از قبل موجود بودند.",
+    "detail": "کاربر با بسته آزمایشی موافقت کرد. قواعد ثابت، تنظیمات رویداد و حدود پایلوت تفکیک شدند. پچ معیارهای اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ مرجع تاریخی باقی ماند. جلوگیری از بازگشت داده حذف‌شده پس از بازیابی و مسئولیت نویسنده، کنترل فراداده و بررسی انسانی فایل در پیشنهاد ثبت شدند. تأیید رسمی نقش‌ها، مرور انسانی G1 و تصویب گیت‌ها همچنان بازند.",
+    "tasks": [
+      "T-021",
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-100"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/elicitation-records/T-022-baseline-candidate.patch",
+      "history/decisions.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-025",
+        "EVT-040"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "3cee2c3910d3d307b8f7e55ebc0e6e8e86332fe6",
+        "label": "مبنای پیش‌نویس پالایش و ثبت نظر",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/3cee2c3910d3d307b8f7e55ebc0e6e8e86332fe6"
+      }
+    ]
   }
 ]

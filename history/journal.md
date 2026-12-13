@@ -277,3 +277,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر اجرای شخصی و بررسی محلی برش، رضایت از نتیجه کلی و نبود مانع برای ادامه را گزارش کرد. نتیجه تک‌سناریوها به او نسبت داده نشد. CI با بازبینی نسخه d63c424 تطبیق داده شد و PR شماره ۷ با دو والد ادغام شد. کاربر پشته و ساختار را برای ادامه قابل قبول دانست. تصویب رسمی با G0 و G2 و آزمون استقرار واقعی با T-090 پیگیری می‌شوند.
 
 **کار:** T-041، T-042، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-041 | 2026-12-13 | نظر کاربر درباره سیاست آزمایشی و آماده‌سازی پیش‌نویس نسخه مبنا
+**نوع:** review | **فاعل:** کاربر برای اعلام نظر واقعی و Codex برای ثبت و آماده‌سازی پیش‌نویس | **وضعیت:** observed
+
+کاربر با بسته آزمایشی موافقت کرد. قواعد ثابت، تنظیمات رویداد و حدود پایلوت تفکیک شدند. پچ معیارهای اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ مرجع تاریخی باقی ماند. جلوگیری از بازگشت داده حذف‌شده پس از بازیابی و مسئولیت نویسنده، کنترل فراداده و بررسی انسانی فایل در پیشنهاد ثبت شدند. تأیید رسمی نقش‌ها، مرور انسانی G1 و تصویب گیت‌ها همچنان بازند.
+
+**کار:** T-021، T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
