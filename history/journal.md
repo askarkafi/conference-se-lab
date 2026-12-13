@@ -298,3 +298,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر موفقیت کنترل ۵۲ نیازمندی، ۱۰۴ معیار، ۳۵۵۱ پیوند، ۲۰۱ نما و ۱۲ آزمون ابزار و حفظ اولویت‌های ۳۹ Must، ۱۰ Should و ۳ Could را از ChatGPT گزارش کرد. آزمون Chromium/Playwright مسیر علمی، نمای نویسنده، توقف پایدار و انتشار موفق را پوشش داد. این شاهد مستقل AI است. اصلاح‌های سندی اعمال و ۴۳ مسئله بررسی شدند. موافقت محصولی کاربر به رفع موارد گزارش‌شده وابسته بود. G0 و تأیید مالک محصول برای G1 در انتظارند.
 
 **کار:** T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [management/issues.json](../management/issues.json)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-044 | 2026-12-13 | تأیید محصولی نامزد G0، عبور G1 و ارائه بسته T-042
+**نوع:** decision | **فاعل:** کاربر در مقام مالک محصول و Codex برای تدوین نامزد معماری | **وضعیت:** observed
+
+مالک محصول d297454 و دامنه ۳۹ Must، ۱۰ Should و ۳ Could را تأیید کرد. تأیید رسمی G0 در مسیر محفوظ راهبری می‌ماند. مالک محصول d7c1f52 را در محدوده شواهد انسانی قبلی و بازبینی فنی AI پذیرفت و G1 ثبت شد. بسته معماری با شواهد موجود برای G2 آماده شد و ۲۷ مسئله باز به قوت خود باقی ماندند.
+
+**کار:** T-022، T-030، T-031، T-042، T-100 | **شواهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](decisions.md)
