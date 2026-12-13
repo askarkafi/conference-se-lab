@@ -1,0 +1,203 @@
+- id: BR-001
+  statement: هر رکورد متعلق به یک کنفرانس است؛ دسترسی بین کنفرانس‌ها منع می‌شود.
+  origin:
+  - DEC-001
+  exceptions: استثنا ندارد
+  owner: مدیر سامانه
+  status: proposed
+- id: BR-002
+  statement: فراخوان فقط با محور معتبر و بازه زمانی سازگار منتشر می‌شود.
+  origin:
+  - DP-01
+  exceptions: ندارد
+  owner: برگزارکننده
+  status: proposed
+- id: BR-003
+  statement: مهلت بر اساس زمان سرور و منطقه زمانی کنفرانس است؛ در لحظه پایان، پنجره بسته است.
+  origin:
+  - DP-02
+  exceptions: تمدید رسمی با نسخه سیاست
+  owner: دبیر علمی
+  status: proposed
+- id: BR-004
+  statement: هر اثر ثبت‌شده یک نویسنده مسئول و حداقل یک نویسنده دارد.
+  origin:
+  - DP-02
+  exceptions: اثر مدعو مستقل از ارسال تعریف می‌شود
+  owner: دبیر علمی
+  status: proposed
+- id: BR-005
+  statement: نسخه‌های ثبت‌شده در تاریخچه حفظ می‌شوند؛ ویرایش فقط در پنجره مجاز.
+  origin:
+  - DP-02
+  exceptions: نسخه نهایی پنجره جدا دارد
+  owner: دبیر علمی
+  status: proposed
+- id: BR-006
+  statement: فقط اثر غربال‌شده و فعال به داور همان کنفرانس تخصیص می‌یابد.
+  origin:
+  - DP-03
+  exceptions: ندارد
+  owner: دبیر علمی
+  status: proposed
+- id: BR-007
+  statement: تخصیص فعال برای زوج اثر/داور یکتا و در حد ظرفیت تعیین‌شده است.
+  origin:
+  - DP-03
+  exceptions: تغییر ظرفیت با ثبت دلیل
+  owner: دبیر علمی
+  status: proposed
+- id: BR-008
+  statement: تعارض فعال منع تخصیص قطعی دارد؛ تشخیص اولیه بر اساس اظهار و وابستگی طبق سیاست مصوب.
+  origin:
+  - DEC-002
+  - Q-002
+  exceptions: رفع تعارض تنها با تصمیم مستند پیش از تخصیص
+  owner: دبیر علمی
+  status: proposed
+- id: BR-009
+  statement: تعارض کشف‌شده بعد از تخصیص آن را معلق و داوری را از شمارش معتبر خارج می‌کند.
+  origin:
+  - DP-03
+  exceptions: بازگشت فقط پس از رفع تعارض مستند
+  owner: دبیر علمی
+  status: proposed
+- id: BR-010
+  statement: در داوری دوسوکور، نویسنده و داور به هویت طرف مقابل از مسیر سامانه دسترسی ندارند.
+  origin:
+  - DEC-002
+  - Q-008
+  exceptions: دبیر علمی مجاز؛ فایل خوداظهاری ناشناس لازم
+  owner: دبیر علمی
+  status: proposed
+- id: BR-011
+  statement: داوری معتبر نیازمند دعوت پذیرفته‌شده، پنجره باز و فرم کامل است.
+  origin:
+  - DP-04
+  exceptions: بازگشایی رسمی پنجره
+  owner: دبیر علمی
+  status: proposed
+- id: BR-012
+  statement: پاسخ نویسنده فقط در پنجره پاسخ و به نظرهای منتشرشده مجاز است.
+  origin:
+  - DP-04
+  exceptions: اگر مرحله غیرفعال، پاسخ ممنوع
+  owner: دبیر علمی
+  status: proposed
+- id: BR-013
+  statement: تصمیم عادی فقط با حداقل تعداد داوری معتبر مصوب ثبت می‌شود؛ پیش‌فرض دو.
+  origin:
+  - DEC-003
+  - Q-003
+  exceptions: در پایلوت تصمیم استثنایی خارج از محدوده
+  owner: دبیر علمی
+  status: proposed
+- id: BR-014
+  statement: تصمیم داخلی تا زمان انتشار برای نویسنده پنهان است؛ تغییر بعد از انتشار با ثبت نسخه و اعلان.
+  origin:
+  - DP-05
+  exceptions: ندارد
+  owner: دبیر علمی
+  status: proposed
+- id: BR-015
+  statement: فقط اثر پذیرفته و اعلان‌شده می‌تواند نسخه نهایی ارسال کند.
+  origin:
+  - DP-05
+  exceptions: ندارد
+  owner: دبیر علمی
+  status: proposed
+- id: BR-016
+  statement: یک شخص در هر کنفرانس حداکثر یک ثبت‌نام فعال دارد.
+  origin:
+  - DP-06
+  exceptions: لغو و ثبت دوباره طبق سیاست
+  owner: اجرایی
+  status: proposed
+- id: BR-017
+  statement: ثبت‌نام پولی پس از تأیید مبلغ و شناسه مرجع پرداخت معتبر تأیید می‌شود؛ رایگان بدون تراکنش.
+  origin:
+  - DEC-004
+  - Q-004
+  exceptions: ندارد
+  owner: مالی
+  status: proposed
+- id: BR-018
+  statement: پیام تکراری پرداخت با شناسه یکسان نباید ثبت یا رسید مضاعف ایجاد کند.
+  origin:
+  - DP-06
+  exceptions: ندارد
+  owner: مالی
+  status: proposed
+- id: BR-019
+  statement: محل و ارائه‌دهنده در بازه‌های هم‌پوشان رزرو نمی‌شوند؛ پایان یک بازه برابر آغاز بعدی مجاز است.
+  origin:
+  - DP-07
+  exceptions: ندارد
+  owner: اجرایی
+  status: proposed
+- id: BR-020
+  statement: تنها برنامه منتشرشده برای عموم قابل مشاهده است.
+  origin:
+  - DP-07
+  exceptions: نسخه پیش‌نمایش فقط مدیر
+  owner: اجرایی
+  status: proposed
+- id: BR-021
+  statement: ثبت ورود فقط برای ثبت‌نام تأییدشده؛ ورود تکراری همان رکورد را نمایش می‌دهد.
+  origin:
+  - DP-08
+  exceptions: ندارد
+  owner: اجرایی
+  status: proposed
+- id: BR-022
+  statement: گواهی حضور تنها برای ثبت ورود معتبر صادر می‌شود.
+  origin:
+  - DP-08
+  - Q-009
+  exceptions: نوع‌های دیگر گواهی خارج از پایلوت
+  owner: اجرایی
+  status: proposed
+- id: BR-023
+  statement: خروجی انتشار فقط اثر پذیرفته، نسخه نهایی و رضایت نشر را شامل می‌شود.
+  origin:
+  - DP-09
+  - Q-007
+  exceptions: ندارد
+  owner: دبیر علمی
+  status: proposed
+- id: BR-024
+  statement: عملیات حساس شامل تغییر نقش، سیاست، تخصیص، تصمیم، پرداخت و گواهی ممیزی می‌شود.
+  origin:
+  - DP-10
+  exceptions: عدم ثبت متن مقاله یا اسرار در لاگ
+  owner: مدیر سامانه
+  status: proposed
+- id: BR-025
+  statement: داده شخصی فقط با نقش و هدف مجاز صادر می‌شود؛ مدت نگهداری نیازمند تصویب است.
+  origin:
+  - Q-006
+  exceptions: در پایلوت فقط داده مصنوعی
+  owner: مالک داده
+  status: proposed
+- id: BR-026
+  statement: انصراف پیش از تصمیم، اثر را از جریان علمی خارج و تخصیص‌های فعال را لغو می‌کند.
+  origin:
+  - DP-02
+  exceptions: بعد از تصمیم، درخواست تغییر به دبیر ارجاع شود
+  owner: دبیر علمی
+  status: proposed
+- id: BR-027
+  statement: لغو ثبت‌نام بدون حذف تاریخچه است؛ بازپرداخت خودکار خارج از پایلوت.
+  origin:
+  - Q-004
+  exceptions: ثبت درخواست بررسی مالی
+  owner: مالی
+  status: proposed
+- id: BR-028
+  statement: ظرفیت ثبت‌نام در زمان تأیید کنترل می‌شود؛ ثبت‌نام رایگان اتمی و رزرو پرداخت مدت‌دار پیشنهادی است.
+  origin:
+  - DP-06
+  - Q-004
+  exceptions: مدت رزرو نیازمند تصویب
+  owner: اجرایی
+  status: proposed

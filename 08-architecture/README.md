@@ -2,9 +2,9 @@
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
-**وضعیت:** مطالعه T-040 در جریان است | **زمان:** P-04 و T-040 تا T-042
+**وضعیت:** نامزد معماری T-042 آماده بازبینی است | **زمان:** P-04 و T-040 تا T-042
 
-[پیش‌نویس محرک‌ها](drivers.md) و [تحلیل گزینه‌های ساختاری](options.md) برای مرور آماده‌اند. تصویب معماری، فناوری و اجرای PoC به مراحل مربوط وابسته‌اند.
+[محرک‌ها](drivers.md)، [تحلیل گزینه‌ها](options.md) و [شواهد T-041](poc-report.md) ورودی بسته‌اند. [توصیف معماری](sad.md)، [ADR](adr/ADR-001-modular-monolith.md)، [مدل تهدید](threat-model.md) و [ردیابی](traceability.csv) برای G2 ارائه شده‌اند. وضعیت رسمی طبق رجیستری گیت‌ها ثبت می‌شود.
 
 ## تحویل‌های مورد انتظار
 drivers.md، options.md، sad.md، diagrams/، adr/، threat-model.md، data.md، integration.md، deployment.md، poc-report.md، evaluation.md، traceability.csv؛ گیت G2 و شواهد ASR.

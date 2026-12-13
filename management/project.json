@@ -1,13 +1,13 @@
 {
   "meta": {
     "foundation_version": "0.3",
-    "requirements_version": "0.1",
+    "requirements_version": "0.2-rc1",
     "updated": "2026-12-13",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
-    "focus_task": "T-030",
+    "product_status": "نامزد نسخه مبنای نیازمندی در انتظار G0",
+    "focus_task": "T-022",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
-    "approval": "تأیید کاربر برای آماده‌سازی زیرساخت و Git؛ تصویب محصول، مجوز عمومی و انتشار هنوز ثبت نشده"
+    "approval": "تأیید محصولی مبنا و عبور G1 در EVT-044 ثبت شدند. تأیید رسمی G0 و تصویب G2 در انتظارند."
   },
   "phases": [
     {
@@ -183,23 +183,31 @@
         "ردیابی ساختاری موفق و وضعیت یافته‌های بالا با تصمیم روشن؛ آزمون اجرایی محصول شرط این گیت نیست"
       ],
       "reviewer": null,
-      "evidence": [],
-      "event": null
+      "evidence": [
+        "04-requirements/srs.md",
+        "04-requirements/validation-report.md",
+        "history/decisions.md"
+      ],
+      "event": "EVT-044"
     },
     {
       "id": "G1",
       "title": "بازبینی نمونه اولیه",
       "owner_role": "مالک محصول/نماینده نقش‌ها",
-      "status": "pending",
+      "status": "passed",
       "requires": [],
       "criteria": [
         "مسیرهای کاربر با داده مصنوعی بررسی شده",
         "بازخورد واقعی یا محدودیت عدم دسترسی ثبت شده؛ تأیید بازبین مجاز",
         "CRهای ناشی از نمونه ثبت و اثر آنها بر G0 بررسی شده"
       ],
-      "reviewer": null,
-      "evidence": [],
-      "event": null
+      "reviewer": "کاربر در نقش مالک محصول، در محدوده شواهد نمونه d7c1f52",
+      "evidence": [
+        "07-prototypes/ux-review.md",
+        "04-requirements/validation-report.md",
+        "history/decisions.md"
+      ],
+      "event": "EVT-044"
     },
     {
       "id": "G2",
@@ -215,8 +223,13 @@
         "SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص"
       ],
       "reviewer": null,
-      "evidence": [],
-      "event": null
+      "evidence": [
+        "08-architecture/sad.md",
+        "08-architecture/adr/ADR-001-modular-monolith.md",
+        "08-architecture/threat-model.md",
+        "08-architecture/traceability.csv"
+      ],
+      "event": "EVT-044"
     },
     {
       "id": "G3",
@@ -502,24 +515,24 @@
       "definition_of_done": [
         "ثبت پاسخ واقعی یا فرضیه صریح مورد قبول مالک؛ تعیین Qهای کلیدی، داده مصنوعی و محدوده"
       ],
-      "status": "in_progress",
+      "status": "done",
       "actual_start": "2026-12-10",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در محدوده اختیار مصوب کنفرانس آزمایشی",
       "evidence": [
         "04-requirements/elicitation-records/T-021-decision-brief.md",
         "history/handovers/HO-004-first-prototype.md",
         "history/decisions.md"
       ],
-      "event": "EVT-015",
-      "note": "پرسش‌ها و گزینه‌های Q-002، Q-008 و Q-003 برای گفت‌وگو با دبیر علمی آماده‌اند. تصویب رسمی Q-001 و Q-010 و تصمیم‌های سایر مالکان بازند."
+      "event": "EVT-042",
+      "note": "Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آزمایشی به تصویب صاحب اختیار ثبت‌شده رسیدند. اختیار دانشگاهی استاد و تصویب نسخه مبنا جداگانه‌اند."
     },
     {
       "id": "T-022",
       "phase": "P-02",
       "title": "پالایش نیازمندی و درخواست مبنا",
       "role": "تحلیلگر",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         6,
         12
@@ -541,13 +554,21 @@
       "definition_of_done": [
         "رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-13",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "بسته ورودی و تحلیل اثر در T-021 آماده است. آغاز رسمی پس از تکمیل اخذ تصمیم‌های T-021 ثبت می‌شود."
+      "evidence": [
+        "04-requirements/elicitation-records/T-021-decision-brief.md",
+        "04-requirements/elicitation-records/T-022-baseline-candidate.patch",
+        "04-requirements/srs.md",
+        "04-requirements/requirements.yaml",
+        "04-requirements/acceptance-criteria.yaml",
+        "04-requirements/traceability.csv",
+        "04-requirements/validation-report.md"
+      ],
+      "event": "EVT-044",
+      "note": "تأیید محصولی مالک محصول برای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could ثبت شد. تأیید رسمی G0 و اختیار دانشگاهی جداگانه در انتظارند."
     },
     {
       "id": "T-030",
@@ -574,25 +595,24 @@
       "definition_of_done": [
         "نمونه دورریختنی با داده مصنوعی و برچسب فرضیات؛ مرور مسیرهای اصلی و سناریوهای منفی"
       ],
-      "status": "in_progress",
+      "status": "done",
       "actual_start": "2026-12-10",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در نقش مالک محصول، در محدوده شواهد موجود",
       "evidence": [
-        "07-prototypes/ux/index.html",
         "07-prototypes/ux/README.md",
-        "history/handovers/HO-004-first-prototype.md",
-        "07-prototypes/ux/reviewer.html"
+        "07-prototypes/ux-review.md",
+        "history/decisions.md"
       ],
-      "event": "EVT-014",
-      "note": "کاربر رضایت خود را از نمونه داور در محدوده سناریوهای ارائه‌شده گزارش کرد. مرور گردش کامل علمی ادامه دارد. Q-008 و آزمون امنیت محصول بازند."
+      "event": "EVT-044",
+      "note": "نمونه یکپارچه d7c1f52 با داده مصنوعی در محدوده G1 تأیید شد. آزمون انسانی نهایی محصول در مسیر خود پیگیری می‌شود."
     },
     {
       "id": "T-031",
       "phase": "P-03",
       "title": "بازبینی نمونه و ثبت بازخورد",
       "role": "طراح/تحلیلگر",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         3,
         6
@@ -612,13 +632,17 @@
       "definition_of_done": [
         "ثبت بازخورد واقعی یا محدودیت، CR و درخواست G1؛ بازنگری G0 در صورت تغییر"
       ],
-      "status": "planned",
-      "actual_start": null,
-      "actual_end": null,
-      "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "status": "done",
+      "actual_start": "2026-12-13",
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در نقش مالک محصول",
+      "evidence": [
+        "07-prototypes/ux-review.md",
+        "04-requirements/validation-report.md",
+        "history/decisions.md"
+      ],
+      "event": "EVT-044",
+      "note": "شواهد انسانی محدود و شاهد AI جدا ثبت شدند. مالک محصول G1 را در همان محدوده پذیرفت. درخواست تغییر تازه‌ای در این نوبت ثبت نشد."
     },
     {
       "id": "T-040",
@@ -734,9 +758,15 @@
       "actual_start": null,
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": "پذیرش پیشنهادی کاربر از Modular Monolith و پشته برش محلی در EVT-040 ثبت شد. بررسی و تصویب رسمی فناوری و معماری پس از T-022 و G0، با خروجی‌های T-042 و تأیید G2 انجام می‌شود."
+      "evidence": [
+        "08-architecture/sad.md",
+        "08-architecture/adr/ADR-001-modular-monolith.md",
+        "08-architecture/threat-model.md",
+        "08-architecture/traceability.csv",
+        "08-architecture/poc-report.md"
+      ],
+      "event": "EVT-044",
+      "note": "بسته نامزد G2 بر مبنای شواهد موجود آماده ارائه است. شروع رسمی پس از تکمیل T-022 و G0، و تأیید G2 با راهبر فنی پیگیری می‌شود."
     },
     {
       "id": "T-050",

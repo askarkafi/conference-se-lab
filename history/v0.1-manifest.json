@@ -155,6 +155,19 @@
   },
   "relocated": {
     "README.md": "history/v0.1-originals/README.md",
-    "START-HERE.txt": "history/v0.1-originals/START-HERE.txt"
+    "START-HERE.txt": "history/v0.1-originals/START-HERE.txt",
+    "04-requirements/acceptance-criteria.md": "history/v0.1-originals/04-requirements/acceptance-criteria.md.orig",
+    "04-requirements/acceptance-criteria.yaml": "history/v0.1-originals/04-requirements/acceptance-criteria.yaml.orig",
+    "04-requirements/requirements-models.md": "history/v0.1-originals/04-requirements/requirements-models.md.orig",
+    "04-requirements/requirements.yaml": "history/v0.1-originals/04-requirements/requirements.yaml.orig",
+    "04-requirements/srs.md": "history/v0.1-originals/04-requirements/srs.md.orig",
+    "04-requirements/submission-state.mmd": "history/v0.1-originals/04-requirements/submission-state.mmd.orig",
+    "04-requirements/traceability.csv": "history/v0.1-originals/04-requirements/traceability.csv.orig",
+    "04-requirements/traceability.md": "history/v0.1-originals/04-requirements/traceability.md.orig",
+    "04-requirements/validation-report.md": "history/v0.1-originals/04-requirements/validation-report.md.orig",
+    "04-requirements/vision-and-scope.md": "history/v0.1-originals/04-requirements/vision-and-scope.md.orig",
+    "03-domain/business-rules.md": "history/v0.1-originals/03-domain/business-rules.md.orig",
+    "03-domain/business-rules.yaml": "history/v0.1-originals/03-domain/business-rules.yaml.orig",
+    "02-governance/decisions.md": "history/v0.1-originals/02-governance/decisions.md.orig"
   }
 }

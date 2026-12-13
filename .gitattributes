@@ -11,3 +11,7 @@
 *.jpg binary
 *.zip binary
 *.bundle binary
+# Historical inputs retain their original bytes for reference hash checks.
+history/v0.1-originals/04-requirements/*.orig binary
+history/v0.1-originals/03-domain/*.orig binary
+history/v0.1-originals/02-governance/*.orig binary

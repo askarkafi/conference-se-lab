@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -277,3 +277,31 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر اجرای شخصی و بررسی محلی برش، رضایت از نتیجه کلی و نبود مانع برای ادامه را گزارش کرد. نتیجه تک‌سناریوها به او نسبت داده نشد. CI با بازبینی نسخه d63c424 تطبیق داده شد و PR شماره ۷ با دو والد ادغام شد. کاربر پشته و ساختار را برای ادامه قابل قبول دانست. تصویب رسمی با G0 و G2 و آزمون استقرار واقعی با T-090 پیگیری می‌شوند.
 
 **کار:** T-041، T-042، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [history/handovers/HO-004-first-prototype.md](handovers/HO-004-first-prototype.md)
+
+## EVT-041 | 2026-12-13 | نظر کاربر درباره سیاست آزمایشی و آماده‌سازی پیش‌نویس نسخه مبنا
+**نوع:** review | **فاعل:** کاربر برای اعلام نظر واقعی و Codex برای ثبت و آماده‌سازی پیش‌نویس | **وضعیت:** observed
+
+کاربر با بسته آزمایشی موافقت کرد. قواعد ثابت، تنظیمات رویداد و حدود پایلوت تفکیک شدند. پچ معیارهای اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ مرجع تاریخی باقی ماند. جلوگیری از بازگشت داده حذف‌شده پس از بازیابی و مسئولیت نویسنده، کنترل فراداده و بررسی انسانی فایل در پیشنهاد ثبت شدند. تأیید رسمی نقش‌ها، مرور انسانی G1 و تصویب گیت‌ها همچنان بازند.
+
+**کار:** T-021، T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-042 | 2026-12-13 | تصویب تقسیم اختیار و سیاست‌های آزمایشی و ارائه نامزد نسخه مبنا
+**نوع:** decision | **فاعل:** کاربر در نقش صاحب اختیار داخلی کنفرانس آزمایشی | **وضعیت:** observed
+
+کاربر اختیار نقش‌های درون مطالعه و Q-001 تا Q-010 را با شش ملاحظه برای پایلوت تصویب کرد. اختیار دانشگاهی استاد محفوظ ماند. T-021 تکمیل شد و پچ توافق‌شده T-022 با حفظ اصل ۰٫۱ اعمال و نسخه 0.2-rc1 برای G0 آماده شد. شواهد پیشین UX مبنای تعیین خلأ G1 ماندند. تصویب نسخه مبنا و گیت‌ها هنوز ثبت نشده است.
+
+**کار:** T-021، T-022، T-030، T-031، T-042، T-100 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-043 | 2026-12-13 | ثبت بازبینی مستقل AI و اصلاح موضعی نامزد G0
+**نوع:** review | **فاعل:** کاربر برای نقل نتیجه بازبینی مستقل ChatGPT و Codex برای اصلاح مستندات | **وضعیت:** observed
+
+کاربر موفقیت کنترل ۵۲ نیازمندی، ۱۰۴ معیار، ۳۵۵۱ پیوند، ۲۰۱ نما و ۱۲ آزمون ابزار و حفظ اولویت‌های ۳۹ Must، ۱۰ Should و ۳ Could را از ChatGPT گزارش کرد. آزمون Chromium/Playwright مسیر علمی، نمای نویسنده، توقف پایدار و انتشار موفق را پوشش داد. این شاهد مستقل AI است. اصلاح‌های سندی اعمال و ۴۳ مسئله بررسی شدند. موافقت محصولی کاربر به رفع موارد گزارش‌شده وابسته بود. G0 و تأیید مالک محصول برای G1 در انتظارند.
+
+**کار:** T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [management/issues.json](../management/issues.json)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-044 | 2026-12-13 | تأیید محصولی نامزد G0، عبور G1 و ارائه بسته T-042
+**نوع:** decision | **فاعل:** کاربر در مقام مالک محصول و Codex برای تدوین نامزد معماری | **وضعیت:** observed
+
+مالک محصول d297454 و دامنه ۳۹ Must، ۱۰ Should و ۳ Could را تأیید کرد. تأیید رسمی G0 در مسیر محفوظ راهبری می‌ماند. مالک محصول d7c1f52 را در محدوده شواهد انسانی قبلی و بازبینی فنی AI پذیرفت و G1 ثبت شد. بسته معماری با شواهد موجود برای G2 آماده شد و ۲۷ مسئله باز به قوت خود باقی ماندند.
+
+**کار:** T-022، T-030، T-031، T-042، T-100 | **شواهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](decisions.md)

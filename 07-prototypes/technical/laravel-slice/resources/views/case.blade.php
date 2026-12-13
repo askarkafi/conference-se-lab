@@ -11,7 +11,7 @@
         @elseif ($role === 'author')
             <form class="space-y-2" method="post" enctype="multipart/form-data" action="{{ route('cases.upload', [$conference, $submission]) }}">
                 @csrf
-                <label class="block">PDF ساختگی و فاقد هویت، حداکثر ۲۰ مگابایت
+                <label class="block">PDF ساختگی و فاقد هویت، حداکثر ۲۰ MiB معادل ۲۰۹۷۱۵۲۰ بایت
                     <input class="field mt-1" type="file" name="pdf" accept="application/pdf,.pdf" required>
                 </label>
                 <p>برای آزمایش، فایل ساختگی‌ای را انتخاب کنید که نام و فراداده نویسنده از قبل از آن حذف شده باشد.</p>

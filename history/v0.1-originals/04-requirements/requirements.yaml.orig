@@ -1,0 +1,1052 @@
+- id: FR-CON-001
+  type: functional
+  statement: سامانه باید به برگزارکننده مجاز امکان ایجاد کنفرانس پیش‌نویس با عنوان، منطقه زمانی و مالک سازمان را
+    بدهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-001
+  business_rules:
+  - BR-001
+  domain_features:
+  - FEAT-001
+  actors:
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-CON-001-01
+  - AC-FR-CON-001-02
+- id: FR-CON-002
+  type: functional
+  statement: سامانه باید انتشار فراخوان را منوط به وجود حداقل یک محور و ترتیب معتبر آغاز و پایان ارسال کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-001
+  - STK-013
+  business_rules:
+  - BR-002
+  - BR-003
+  domain_features:
+  - FEAT-002
+  - FEAT-010
+  - FEAT-011
+  actors:
+  - برگزارکننده
+  - بازدیدکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-CON-002-01
+  - AC-FR-CON-002-02
+- id: FR-CON-003
+  type: functional
+  statement: سامانه باید پنجره ارسال، داوری، پاسخ و نسخه نهایی را بر اساس منطقه زمانی رویداد و سیاست نسخه‌دار کنترل
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-001
+  - STK-003
+  business_rules:
+  - BR-003
+  - BR-024
+  domain_features:
+  - FEAT-003
+  actors:
+  - برگزارکننده
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-CON-003-01
+  - AC-FR-CON-003-02
+- id: FR-CON-004
+  type: functional
+  statement: سامانه باید عنوان، فراخوان، زمان و اطلاعات تماس منتشرشده را بدون ورود کاربر نمایش دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-001
+  - STK-013
+  business_rules:
+  - BR-020
+  domain_features:
+  - FEAT-008
+  - FEAT-009
+  actors:
+  - برگزارکننده
+  - بازدیدکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-CON-004-01
+  - AC-FR-CON-004-02
+- id: FR-IAM-001
+  type: functional
+  statement: سامانه باید ورود و خروج حساب کاربری و بازیابی دسترسی با هویت تأییدشده را فراهم کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  - STK-002
+  business_rules:
+  - BR-001
+  domain_features:
+  - FEAT-005
+  actors:
+  - مدیر سامانه
+  - نویسنده مسئول
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-IAM-001-01
+  - AC-FR-IAM-001-02
+- id: FR-IAM-002
+  type: functional
+  statement: سامانه باید به مدیر دارای مجوز امکان اعطا و لغو عضویت نقش در محدوده کنفرانس و در صورت نیاز محور را
+    بدهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-001
+  - STK-003
+  - STK-011
+  business_rules:
+  - BR-001
+  - BR-024
+  domain_features:
+  - FEAT-006
+  - FEAT-007
+  actors:
+  - برگزارکننده
+  - دبیر علمی
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-IAM-002-01
+  - AC-FR-IAM-002-02
+- id: FR-IAM-003
+  type: functional
+  statement: سامانه باید کنترل مجوز در سطح هر منبع و عملیات را مستقل از رابط کاربری اعمال کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  - STK-005
+  - STK-011
+  business_rules:
+  - BR-001
+  - BR-010
+  domain_features:
+  - FEAT-007
+  actors:
+  - دبیر علمی
+  - داور
+  - دبیر محور
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-IAM-003-01
+  - AC-FR-IAM-003-02
+- id: FR-SUB-001
+  type: functional
+  statement: سامانه باید اثر را با عنوان، چکیده، محور، حداقل یک نویسنده، نویسنده مسئول و فایل معتبر در پنجره ارسال
+    ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  business_rules:
+  - BR-003
+  - BR-004
+  domain_features:
+  - FEAT-012
+  - FEAT-013
+  - FEAT-014
+  actors:
+  - نویسنده مسئول
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SUB-001-01
+  - AC-FR-SUB-001-02
+- id: FR-SUB-002
+  type: functional
+  statement: سامانه باید اصلاح اثر ثبت‌شده را در پنجره مجاز به صورت نسخه جدید با تاریخچه انجام دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  - STK-003
+  business_rules:
+  - BR-003
+  - BR-005
+  domain_features:
+  - FEAT-016
+  actors:
+  - نویسنده مسئول
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SUB-002-01
+  - AC-FR-SUB-002-02
+- id: FR-SUB-003
+  type: functional
+  statement: سامانه باید وضعیت مجاز و نسخه‌های اثر را به نویسنده مسئول نمایش دهد بدون افشای تصمیم منتشرنشده.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  business_rules:
+  - BR-001
+  - BR-014
+  domain_features:
+  - FEAT-017
+  actors:
+  - نویسنده مسئول
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SUB-003-01
+  - AC-FR-SUB-003-02
+- id: FR-SUB-004
+  type: functional
+  statement: سامانه باید امکان ثبت نتیجه غربال اولیه شامل عبور یا رد اولیه همراه دلیل را برای دبیر مجاز فراهم کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-005
+  business_rules:
+  - BR-006
+  domain_features:
+  - FEAT-013
+  actors:
+  - دبیر علمی
+  - دبیر محور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SUB-004-01
+  - AC-FR-SUB-004-02
+- id: FR-SUB-005
+  type: functional
+  statement: سامانه باید درخواست انصراف نویسنده مسئول پیش از تصمیم را ثبت و تخصیص‌های فعال اثر را لغو کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  - STK-003
+  business_rules:
+  - BR-026
+  domain_features:
+  - FEAT-018
+  actors:
+  - نویسنده مسئول
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SUB-005-01
+  - AC-FR-SUB-005-02
+- id: FR-REV-001
+  type: functional
+  statement: سامانه باید تخصیص دستی داور همان کنفرانس به اثر غربال‌شده را با کنترل یکتایی و ظرفیت ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  - STK-005
+  business_rules:
+  - BR-006
+  - BR-007
+  - BR-024
+  domain_features:
+  - FEAT-025
+  - FEAT-028
+  actors:
+  - دبیر علمی
+  - داور
+  - دبیر محور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-001-01
+  - AC-FR-REV-001-02
+- id: FR-REV-002
+  type: functional
+  statement: سامانه باید پیش از ثبت تخصیص، تعارض فعال را بر اساس سیاست مصوب بررسی و در صورت وجود از تخصیص جلوگیری
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  business_rules:
+  - BR-008
+  domain_features:
+  - FEAT-030
+  - FEAT-031
+  - FEAT-032
+  actors:
+  - دبیر علمی
+  - داور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-002-01
+  - AC-FR-REV-002-02
+- id: FR-REV-003
+  type: functional
+  statement: سامانه باید تعارض اظهار یا کشف‌شده پس از تخصیص را ثبت، تخصیص را معلق و داوری آن را از شمارش معتبر خارج
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  business_rules:
+  - BR-009
+  - BR-024
+  domain_features:
+  - FEAT-030
+  actors:
+  - دبیر علمی
+  - داور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-003-01
+  - AC-FR-REV-003-02
+- id: FR-REV-004
+  type: functional
+  statement: سامانه باید امکان قبول یا رد دعوت فعال برای داور دعوت‌شده را فراهم کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-004
+  - STK-003
+  business_rules:
+  - BR-006
+  - BR-007
+  - BR-011
+  domain_features:
+  - FEAT-040
+  - FEAT-023
+  actors:
+  - داور
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-004-01
+  - AC-FR-REV-004-02
+- id: FR-REV-005
+  type: functional
+  statement: سامانه باید در سیاست دوسوکور هویت داور و نویسنده را در نما، API، صادرات و اعلان‌های طرف مقابل پنهان
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  business_rules:
+  - BR-010
+  domain_features:
+  - FEAT-035
+  - FEAT-007
+  actors:
+  - دبیر علمی
+  - داور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-005-01
+  - AC-FR-REV-005-02
+- id: FR-REV-006
+  type: functional
+  statement: سامانه باید فرم داوری شامل معیارهای اجباری و نظر را برای دعوت پذیرفته‌شده در پنجره باز ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  business_rules:
+  - BR-011
+  domain_features:
+  - FEAT-033
+  - FEAT-034
+  actors:
+  - دبیر علمی
+  - داور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-006-01
+  - AC-FR-REV-006-02
+- id: FR-REV-007
+  type: functional
+  statement: سامانه باید شمار داوری‌های معتبر و وضعیت تخصیص‌های هر اثر را برای دبیر مجاز محاسبه و نمایش دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-005
+  business_rules:
+  - BR-009
+  - BR-011
+  - BR-013
+  domain_features:
+  - FEAT-034
+  - FEAT-041
+  actors:
+  - دبیر علمی
+  - دبیر محور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-007-01
+  - AC-FR-REV-007-02
+- id: FR-REV-008
+  type: functional
+  statement: سامانه باید در مرحله پاسخ فعال امکان ثبت پاسخ نویسنده مسئول به نظرهای منتشرشده را بدهد.
+  priority: Should
+  stakeholder_needs:
+  - STK-002
+  - STK-003
+  business_rules:
+  - BR-012
+  domain_features:
+  - FEAT-038
+  actors:
+  - نویسنده مسئول
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-008-01
+  - AC-FR-REV-008-02
+- id: FR-REV-009
+  type: functional
+  statement: سامانه باید پیشنهاد تخصیص غیرالزام‌آور را با رعایت ظرفیت و تعارض برای تأیید دبیر ایجاد کند.
+  priority: Could
+  stakeholder_needs:
+  - STK-003
+  - STK-004
+  business_rules:
+  - BR-006
+  - BR-007
+  - BR-008
+  domain_features:
+  - FEAT-026
+  - FEAT-029
+  actors:
+  - دبیر علمی
+  - داور
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-009-01
+  - AC-FR-REV-009-02
+- id: FR-REV-010
+  type: functional
+  statement: سامانه باید ثبت ترجیح داوری آثار مجاز در پنجره مشخص را برای داور ممکن کند.
+  priority: Could
+  stakeholder_needs:
+  - STK-004
+  - STK-003
+  business_rules:
+  - BR-001
+  - BR-010
+  domain_features:
+  - FEAT-027
+  actors:
+  - داور
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REV-010-01
+  - AC-FR-REV-010-02
+- id: FR-DEC-001
+  type: functional
+  statement: سامانه باید ثبت تصمیم داخلی پذیرش یا رد همراه دلیل را صرفاً برای دبیر علمی مجاز پس از حداقل داوری معتبر
+    انجام دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  business_rules:
+  - BR-013
+  - BR-024
+  domain_features:
+  - FEAT-041
+  actors:
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-DEC-001-01
+  - AC-FR-DEC-001-02
+- id: FR-DEC-002
+  type: functional
+  statement: سامانه باید انتشار تصمیم داخلی توسط دبیر مجاز را از ثبت اولیه جدا کند و نتیجه منتشرشده را به نویسنده
+    اعلان کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  - STK-003
+  business_rules:
+  - BR-014
+  - BR-024
+  domain_features:
+  - FEAT-042
+  - FEAT-043
+  actors:
+  - نویسنده مسئول
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-DEC-002-01
+  - AC-FR-DEC-002-02
+- id: FR-DEC-003
+  type: functional
+  statement: سامانه باید اصلاح تصمیم منتشرشده را با ثبت علت، نسخه قبلی و اعلان تغییر توسط دبیر علمی مجاز انجام دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-003
+  - STK-002
+  business_rules:
+  - BR-014
+  - BR-024
+  domain_features:
+  - FEAT-041
+  actors:
+  - دبیر علمی
+  - نویسنده مسئول
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-DEC-003-01
+  - AC-FR-DEC-003-02
+- id: FR-PUB-001
+  type: functional
+  statement: سامانه باید دریافت نسخه نهایی معتبر را فقط برای اثر پذیرفته و اعلان‌شده در پنجره نسخه نهایی ممکن کند.
+  priority: Should
+  stakeholder_needs:
+  - STK-002
+  - STK-010
+  business_rules:
+  - BR-005
+  - BR-015
+  domain_features:
+  - FEAT-020
+  - FEAT-019
+  actors:
+  - نویسنده مسئول
+  - ناشر/دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-PUB-001-01
+  - AC-FR-PUB-001-02
+- id: FR-PUB-002
+  type: functional
+  statement: سامانه باید به دبیر مجاز خروجی آثار پذیرفته دارای نسخه نهایی و رضایت نشر همراه شناسه و متاداده ارائه
+    کند.
+  priority: Should
+  stakeholder_needs:
+  - STK-010
+  business_rules:
+  - BR-023
+  - BR-025
+  domain_features:
+  - FEAT-065
+  - FEAT-067
+  - FEAT-069
+  actors:
+  - ناشر/دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-PUB-002-01
+  - AC-FR-PUB-002-02
+- id: FR-REG-001
+  type: functional
+  statement: سامانه باید ثبت‌نام فعال یکتا برای هر شرکت‌کننده و کنفرانس در پنجره ثبت‌نام ایجاد کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-006
+  - STK-001
+  business_rules:
+  - BR-016
+  - BR-028
+  domain_features:
+  - FEAT-044
+  actors:
+  - شرکت‌کننده
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REG-001-01
+  - AC-FR-REG-001-02
+- id: FR-REG-002
+  type: functional
+  statement: سامانه باید برای ثبت‌نام پولی مبلغ معتبر را محاسبه و درخواست پرداخت آزمایشی با مرجع یکتا ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-006
+  - STK-007
+  business_rules:
+  - BR-017
+  - BR-028
+  domain_features:
+  - FEAT-047
+  actors:
+  - شرکت‌کننده
+  - مدیر مالی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REG-002-01
+  - AC-FR-REG-002-02
+- id: FR-REG-003
+  type: functional
+  statement: سامانه باید پاسخ تأییدشده شبیه‌ساز را با مرجع و مبلغ تطبیق دهد و تنها یک پرداخت و رسید معتبر ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-006
+  - STK-007
+  business_rules:
+  - BR-017
+  - BR-018
+  - BR-028
+  domain_features:
+  - FEAT-047
+  - FEAT-048
+  actors:
+  - شرکت‌کننده
+  - مدیر مالی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REG-003-01
+  - AC-FR-REG-003-02
+- id: FR-REG-004
+  type: functional
+  statement: سامانه باید لغو ثبت‌نام را طبق سیاست با حفظ تاریخچه و در صورت پرداخت موفق ثبت درخواست بررسی مالی انجام
+    دهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-006
+  - STK-007
+  business_rules:
+  - BR-027
+  domain_features:
+  - FEAT-044
+  actors:
+  - شرکت‌کننده
+  - مدیر مالی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REG-004-01
+  - AC-FR-REG-004-02
+- id: FR-REG-005
+  type: functional
+  statement: سامانه باید گزارش تطبیق ثبت‌نام و تراکنش آزمایشی را شامل مرجع، مبلغ و وضعیت به مدیر مالی همان کنفرانس
+    بدهد.
+  priority: Must
+  stakeholder_needs:
+  - STK-007
+  business_rules:
+  - BR-017
+  - BR-018
+  - BR-025
+  domain_features:
+  - FEAT-068
+  - FEAT-069
+  actors:
+  - مدیر مالی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-REG-005-01
+  - AC-FR-REG-005-02
+- id: FR-SCH-001
+  type: functional
+  statement: سامانه باید ایجاد نشست در بازه معتبر با محل و زمان مشخص را با کنترل عدم تداخل محل ممکن کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-008
+  business_rules:
+  - BR-019
+  domain_features:
+  - FEAT-049
+  - FEAT-051
+  actors:
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SCH-001-01
+  - AC-FR-SCH-001-02
+- id: FR-SCH-002
+  type: functional
+  statement: سامانه باید انتساب اثر پذیرفته اعلام‌شده به ارائه در نشست را با کنترل تداخل ارائه‌دهنده فراهم کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-008
+  - STK-010
+  business_rules:
+  - BR-019
+  domain_features:
+  - FEAT-050
+  - FEAT-054
+  actors:
+  - برگزارکننده
+  - ناشر/دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SCH-002-01
+  - AC-FR-SCH-002-02
+- id: FR-SCH-003
+  type: functional
+  statement: سامانه باید انتشار نسخه معتبر برنامه و نمایش نسخه منتشرشده عمومی را ممکن کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-008
+  - STK-013
+  business_rules:
+  - BR-020
+  - BR-024
+  domain_features:
+  - FEAT-049
+  - FEAT-052
+  actors:
+  - برگزارکننده
+  - بازدیدکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-SCH-003-01
+  - AC-FR-SCH-003-02
+- id: FR-ATT-001
+  type: functional
+  statement: سامانه باید ثبت ورود برای ثبت‌نام تأییدشده را به مسئول پذیرش مجاز ارائه کند.
+  priority: Should
+  stakeholder_needs:
+  - STK-009
+  - STK-006
+  business_rules:
+  - BR-021
+  domain_features:
+  - FEAT-056
+  - FEAT-055
+  actors:
+  - مسئول پذیرش
+  - شرکت‌کننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-ATT-001-01
+  - AC-FR-ATT-001-02
+- id: FR-ATT-002
+  type: functional
+  statement: سامانه باید گواهی حضور با شناسه قابل پیگیری فقط برای حضور معتبر صادر کند.
+  priority: Should
+  stakeholder_needs:
+  - STK-009
+  - STK-006
+  business_rules:
+  - BR-022
+  - BR-024
+  domain_features:
+  - FEAT-066
+  actors:
+  - مسئول پذیرش
+  - شرکت‌کننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-ATT-002-01
+  - AC-FR-ATT-002-02
+- id: FR-NTF-001
+  type: functional
+  statement: سامانه باید اعلان‌های تصمیم و تغییر برنامه منتشرشده را با وضعیت ارسال و امکان تلاش مجدد ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-002
+  - STK-003
+  - STK-008
+  business_rules:
+  - BR-014
+  - BR-020
+  domain_features:
+  - FEAT-063
+  actors:
+  - نویسنده مسئول
+  - دبیر علمی
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-NTF-001-01
+  - AC-FR-NTF-001-02
+- id: FR-AUD-001
+  type: functional
+  statement: سامانه باید رخدادهای حساس را با زمان، عامل، کنفرانس، نوع عملیات و نتیجه در تاریخچه ممیزی قابل مشاهده
+    برای نقش مجاز ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  - STK-003
+  business_rules:
+  - BR-024
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-AUD-001-01
+  - AC-FR-AUD-001-02
+- id: FR-AUD-002
+  type: functional
+  statement: سامانه باید صادرات داده شخصی را به نقش دارای مجوز و محدوده کنفرانس محدود و عملیات را ثبت کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  business_rules:
+  - BR-025
+  - BR-001
+  domain_features:
+  - FEAT-069
+  actors:
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-AUD-002-01
+  - AC-FR-AUD-002-02
+- id: FR-WKS-001
+  type: functional
+  statement: سامانه باید انتخاب کارگاه دارای ظرفیت را برای شرکت‌کننده ثبت‌نام‌شده فراهم کند.
+  priority: Could
+  stakeholder_needs:
+  - STK-006
+  - STK-008
+  business_rules:
+  - BR-016
+  - BR-028
+  domain_features:
+  - FEAT-053
+  actors:
+  - شرکت‌کننده
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون عملکردی/بازبینی
+  acceptance_criteria:
+  - AC-FR-WKS-001-01
+  - AC-FR-WKS-001-02
+- id: NFR-SEC-001
+  type: quality
+  statement: سامانه باید در آزمون منفی تمام مسیرهای خصوصی نمونه شامل UI، API، فایل و صادرات، دسترسی بین کنفرانس
+    و افشای هویت ممنوع را مسدود کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  - STK-003
+  business_rules:
+  - BR-001
+  - BR-010
+  - BR-025
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-SEC-001-01
+  - AC-NFR-SEC-001-02
+- id: NFR-SEC-002
+  type: quality
+  statement: سامانه باید ارتباط شبکه غیرمحلی را با TLS و اعتبارنامه ذخیره‌شده را با سازوکار هش مناسب گذرواژه محافظت
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  business_rules:
+  - BR-001
+  - BR-025
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-SEC-002-01
+  - AC-NFR-SEC-002-02
+- id: NFR-SEC-003
+  type: quality
+  statement: سامانه باید بارگذاری فایل پایلوت را به PDF با حداکثر ۲۰ مگابایت و کنترل نوع محتوا محدود و فایل را فقط
+    با مجوز ارائه کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  - STK-003
+  business_rules:
+  - BR-005
+  - BR-010
+  - BR-025
+  domain_features:
+  - FEAT-019
+  actors:
+  - مدیر سامانه
+  - دبیر علمی
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-SEC-003-01
+  - AC-NFR-SEC-003-02
+- id: NFR-PER-001
+  type: quality
+  statement: در محیط آزمون ثبت‌شده با ۵۰ کاربر هم‌زمان و ۱۰۰۰ اثر مصنوعی، صدک ۹۵ زمان پاسخ درخواست‌های فهرست و وضعیت
+    نباید از ۲ ثانیه بیشتر باشد؛ خطای سرور کمتر از ۱ درصد طی ۱۰ دقیقه.
+  priority: Should
+  stakeholder_needs:
+  - STK-011
+  - STK-001
+  business_rules: []
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  - برگزارکننده
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-PER-001-01
+  - AC-NFR-PER-001-02
+- id: NFR-REL-001
+  type: quality
+  statement: سامانه باید در آزمون ۲۰ درخواست هم‌زمان تکراری تخصیص، پرداخت یا آخرین ظرفیت، ناوردایی یکتایی و ظرفیت
+    را حفظ کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  - STK-007
+  business_rules:
+  - BR-007
+  - BR-018
+  - BR-028
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  - مدیر مالی
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-REL-001-01
+  - AC-NFR-REL-001-02
+- id: NFR-REL-002
+  type: quality
+  statement: سامانه باید در محیط آزمایش از نسخه پشتیبان روزانه با هدف RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت قابل
+    بازیابی باشد.
+  priority: Should
+  stakeholder_needs:
+  - STK-011
+  business_rules:
+  - BR-024
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-REL-002-01
+  - AC-NFR-REL-002-02
+- id: NFR-USA-001
+  type: quality
+  statement: در آزمون کاربردپذیری با حداقل پنج نماینده انسانی، دست‌کم ۸۰ درصد باید سه وظیفه نقش خود را بدون کمک
+    تسهیلگر انجام دهند.
+  priority: Should
+  stakeholder_needs:
+  - STK-002
+  - STK-004
+  - STK-006
+  business_rules: []
+  domain_features: []
+  actors:
+  - نویسنده مسئول
+  - داور
+  - شرکت‌کننده
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-USA-001-01
+  - AC-NFR-USA-001-02
+- id: NFR-LOC-001
+  type: quality
+  statement: سامانه باید رابط فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست را برای مسیرهای اصلی و زمان محلی کنفرانس پشتیبانی
+    کند.
+  priority: Must
+  stakeholder_needs:
+  - STK-013
+  - STK-002
+  - STK-006
+  business_rules: []
+  domain_features: []
+  actors:
+  - بازدیدکننده
+  - نویسنده مسئول
+  - شرکت‌کننده
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-LOC-001-01
+  - AC-NFR-LOC-001-02
+- id: NFR-ACC-001
+  type: quality
+  statement: مسیرهای اصلی باید با صفحه‌کلید، برچسب فرم و پیام خطای قابل تشخیص قابل استفاده باشند؛ هدف منتخب WCAG
+    2.2 AA، نه ادعای انطباق کامل.
+  priority: Should
+  stakeholder_needs:
+  - STK-013
+  - STK-002
+  - STK-006
+  business_rules: []
+  domain_features: []
+  actors:
+  - بازدیدکننده
+  - نویسنده مسئول
+  - شرکت‌کننده
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-ACC-001-01
+  - AC-NFR-ACC-001-02
+- id: NFR-MNT-001
+  type: quality
+  statement: مخزن پروژه باید برای همه Mustهای پیاده‌شده شناسه نیازمندی، معیار پذیرش و آزمون یا روش بررسی نسخه‌پذیر
+    داشته باشد.
+  priority: Should
+  stakeholder_needs:
+  - STK-011
+  business_rules: []
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-MNT-001-01
+  - AC-NFR-MNT-001-02
+- id: NFR-PRI-001
+  type: quality
+  statement: محیط پایلوت باید فقط داده مصنوعی در فایل‌ها و پایگاه و لاگ‌ها داشته باشد؛ استفاده از داده واقعی نیازمند
+    مجوز جداگانه است.
+  priority: Must
+  stakeholder_needs:
+  - STK-011
+  business_rules:
+  - BR-025
+  domain_features: []
+  actors:
+  - مدیر سامانه
+  status: proposed
+  verification_method: آزمون کیفیت یا بازبینی مطابق معیار
+  acceptance_criteria:
+  - AC-NFR-PRI-001-01
+  - AC-NFR-PRI-001-02

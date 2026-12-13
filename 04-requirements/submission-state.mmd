@@ -5,8 +5,9 @@ stateDiagram-v2
   Submitted --> DeskRejected
   Screened --> UnderReview
   UnderReview --> DecisionPending
-  DecisionPending --> Accepted
-  DecisionPending --> Rejected
+  DecisionPending --> Accepted: authorized release with current quorum
+  DecisionPending --> Rejected: authorized release with current quorum
+  DecisionPending --> DecisionPending: release blocked if below quorum
   Accepted --> FinalSubmitted
   FinalSubmitted --> Archived
   Submitted --> Withdrawn

@@ -1141,5 +1141,154 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/a1d389a7360ead0d8a11974515a7c0c7842c9207"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-041",
+    "kind": "review",
+    "actor": "کاربر برای اعلام نظر واقعی و Codex برای ثبت و آماده‌سازی پیش‌نویس",
+    "title": "نظر کاربر درباره سیاست آزمایشی و آماده‌سازی پیش‌نویس نسخه مبنا",
+    "study_context": "بسته Q-001 تا Q-010 برای طراحی کنفرانس آزمایشی ارائه شد. نمونه گردش علمی و برش T-041 از قبل موجود بودند.",
+    "detail": "کاربر با بسته آزمایشی موافقت کرد. قواعد ثابت، تنظیمات رویداد و حدود پایلوت تفکیک شدند. پچ معیارهای اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ مرجع تاریخی باقی ماند. جلوگیری از بازگشت داده حذف‌شده پس از بازیابی و مسئولیت نویسنده، کنترل فراداده و بررسی انسانی فایل در پیشنهاد ثبت شدند. تأیید رسمی نقش‌ها، مرور انسانی G1 و تصویب گیت‌ها همچنان بازند.",
+    "tasks": [
+      "T-021",
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-100"
+    ],
+    "evidence": [
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/elicitation-records/T-022-baseline-candidate.patch",
+      "history/decisions.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-025",
+        "EVT-040"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "3cee2c3910d3d307b8f7e55ebc0e6e8e86332fe6",
+        "label": "مبنای پیش‌نویس پالایش و ثبت نظر",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/3cee2c3910d3d307b8f7e55ebc0e6e8e86332fe6"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-042",
+    "kind": "decision",
+    "actor": "کاربر در نقش صاحب اختیار داخلی کنفرانس آزمایشی",
+    "title": "تصویب تقسیم اختیار و سیاست‌های آزمایشی و ارائه نامزد نسخه مبنا",
+    "study_context": "در EVT-041 نظر کاربر ثبت و اثر پالایش در CR-001 تحلیل شد. مبنای اجرا نسخه a0cb5d1 بود.",
+    "detail": "کاربر اختیار نقش‌های درون مطالعه و Q-001 تا Q-010 را با شش ملاحظه برای پایلوت تصویب کرد. اختیار دانشگاهی استاد محفوظ ماند. T-021 تکمیل شد و پچ توافق‌شده T-022 با حفظ اصل ۰٫۱ اعمال و نسخه 0.2-rc1 برای G0 آماده شد. شواهد پیشین UX مبنای تعیین خلأ G1 ماندند. تصویب نسخه مبنا و گیت‌ها هنوز ثبت نشده است.",
+    "tasks": [
+      "T-021",
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-042",
+      "T-100"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "history/decisions.md",
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/srs.md",
+      "04-requirements/traceability.csv",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-041",
+        "EVT-040"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-043",
+    "kind": "review",
+    "actor": "کاربر برای نقل نتیجه بازبینی مستقل ChatGPT و Codex برای اصلاح مستندات",
+    "title": "ثبت بازبینی مستقل AI و اصلاح موضعی نامزد G0",
+    "study_context": "نامزد f83ac6c و نمونه UX d7c1f52 نسخه‌های بررسی‌شده‌اند. سیاست‌های آزمایشی پیش‌تر در EVT-042 تصویب شدند.",
+    "detail": "کاربر موفقیت کنترل ۵۲ نیازمندی، ۱۰۴ معیار، ۳۵۵۱ پیوند، ۲۰۱ نما و ۱۲ آزمون ابزار و حفظ اولویت‌های ۳۹ Must، ۱۰ Should و ۳ Could را از ChatGPT گزارش کرد. آزمون Chromium/Playwright مسیر علمی، نمای نویسنده، توقف پایدار و انتشار موفق را پوشش داد. این شاهد مستقل AI است. اصلاح‌های سندی اعمال و ۴۳ مسئله بررسی شدند. موافقت محصولی کاربر به رفع موارد گزارش‌شده وابسته بود. G0 و تأیید مالک محصول برای G1 در انتظارند.",
+    "tasks": [
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-100"
+    ],
+    "evidence": [
+      "04-requirements/validation-report.md",
+      "04-requirements/srs.md",
+      "management/issues.json",
+      "history/decisions.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-042"
+      ],
+      "revisits": [
+        "EVT-018",
+        "EVT-031"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-044",
+    "kind": "decision",
+    "actor": "کاربر در مقام مالک محصول و Codex برای تدوین نامزد معماری",
+    "title": "تأیید محصولی نامزد G0، عبور G1 و ارائه بسته T-042",
+    "study_context": "شواهد مستقل EVT-043 و اصلاح‌های d297454 مبنای تصمیم بودند. T-040 و T-041 شواهد معماری و آزمایش محلی را فراهم کردند.",
+    "detail": "مالک محصول d297454 و دامنه ۳۹ Must، ۱۰ Should و ۳ Could را تأیید کرد. تأیید رسمی G0 در مسیر محفوظ راهبری می‌ماند. مالک محصول d7c1f52 را در محدوده شواهد انسانی قبلی و بازبینی فنی AI پذیرفت و G1 ثبت شد. بسته معماری با شواهد موجود برای G2 آماده شد و ۲۷ مسئله باز به قوت خود باقی ماندند.",
+    "tasks": [
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-042",
+      "T-100"
+    ],
+    "evidence": [
+      "04-requirements/srs.md",
+      "04-requirements/validation-report.md",
+      "07-prototypes/ux-review.md",
+      "08-architecture/sad.md",
+      "08-architecture/adr/ADR-001-modular-monolith.md",
+      "08-architecture/threat-model.md",
+      "08-architecture/traceability.csv",
+      "history/decisions.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-043"
+      ],
+      "revisits": [
+        "EVT-018",
+        "EVT-031",
+        "EVT-040"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61",
+        "label": "نامزد مبنای اصلاح‌شده با تأیید محصولی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61"
+      },
+      {
+        "sha": "d7c1f52d3e368a47ccfc4adee519bd75eab60475",
+        "label": "نسخه یکپارچه UX تأییدشده برای G1",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
+      }
+    ]
   }
 ]

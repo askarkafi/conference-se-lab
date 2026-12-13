@@ -1,0 +1,133 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>توصیف معماری سامانه | T-042</title><style>*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت 0.3</small><strong>ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی"><a href="../../index.html">خانه و مسیر ورود</a><a href="PROJECT-STATUS.html">وضعیت</a><a href="ROADMAP.html">نقشه محصول</a><a href="LEARNING-ROADMAP.html">نقشه آموزشی</a><a href="onboarding--roles.html">نقش‌ها</a><a href="history--journal.html">تاریخچه</a><a href="../catalog.html">فهرست فایل‌ها</a></nav><main><article><h1>توصیف معماری سامانه | <bdi dir="ltr">T-042</bdi></h1>
+<p><strong>نسخه</strong> 0.1-rc1 · <strong>تاریخ</strong> <bdi dir="ltr">2026-12-13</bdi> · <strong>وضعیت</strong> نامزد برای G2 · <strong>مبنای نیازمندی</strong> <code>d297454</code> با تأیید محصولی در <bdi dir="ltr">EVT-044</bdi>. G0 رسمی در انتظار است.</p>
+<p>یک <strong>Modular Monolith</strong> با وب‌اپ و کارگر صف از یک انتشار. PHP 8.4، Laravel 13، MariaDB 10.11 و Blade با Alpine.js و Tailwind CSS. توسعه روی Windows با ابزارهای بومی و وابستگی‌های قفل‌شده انجام می‌شود. <a href="08-architecture--adr--ADR-001-modular-monolith.html">ADR انتخاب</a> · <a href="08-architecture--poc-report.html">شواهد <bdi dir="ltr">T-040/T-041</bdi></a></p>
+<h2>۱. زمینه و ظرف‌های اجرایی</h2>
+<pre><code class="language-mermaid">flowchart LR
+  Actors[&quot;برگزارکننده، نویسنده، داور، دبیر، مالی و پذیرش&quot;] --&gt;|&quot;HTTPS و نشست&quot;| Web
+  Public[&quot;بازدیدکننده&quot;] --&gt;|&quot;فراخوان و برنامه منتشرشده&quot;| Web
+  subgraph Product[&quot;مرز کنفرانس‌لب&quot;]
+    Web[&quot;وب Laravel / Blade / API مجاز&quot;]
+    Worker[&quot;کارگر Laravel / همان بسته انتشار&quot;]
+    DB[(&quot;MariaDB / داده و صف&quot;)]
+    Files[(&quot;فایل خصوصی خارج از public&quot;)]
+    Web --&gt; DB
+    Web --&gt; Files
+    Worker --&gt; DB
+    Worker --&gt; Files
+  end
+  Web &lt;--&gt;|&quot;پرداخت ساختگی&quot;| Sim[&quot;شبیه‌ساز پرداخت&quot;]
+  Worker --&gt;|&quot;اعلان کمینه&quot;| Notice[&quot;مقصد آزمایشی اعلان&quot;]
+  Web --&gt;|&quot;خروجی کنترل‌شده&quot;| Export[&quot;دبیر مجاز / تحویل نشر&quot;]
+</code></pre>
+<p>مرورگر رابط و کنترل‌های تعاملی را اجرا می‌کند. سرور مرجع مجوز، زمان، وضعیت و داده است. در حالت اولیه، صف و داده روی یک MariaDB و فایل در فضای خصوصی همان محیط‌اند. شبیه‌ساز، گیرنده اعلان و مصرف‌کننده خروجی پشت مرز اعتماد محصول قرار دارند. داده پایلوت مطابق <bdi dir="ltr">EVT-042</bdi> ساختگی است.</p>
+<h2>۲. اجزا و مالکیت داده</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>ماژول</th>
+  <th>داده تحت مالکیت</th>
+  <th>قراردادهای ورودی و وابستگی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>هویت و دسترسی</strong> <code>Identity</code></td>
+  <td>حساب، سازمان، نشست، بازیابی، عضویت و اختیار تفویض</td>
+  <td>احراز هویت، احراز اختیار سازمان یا محدوده کنفرانس و محور. به ماژول‌های گردش کار وابسته نیست.</td>
+</tr>
+<tr>
+  <td><strong>کنفرانس</strong> <code>Conference</code></td>
+  <td>کنفرانس، محور، نسخه سیاست، پنجره و نمای فراخوان منتشرشده</td>
+  <td>ایجاد با مجوز سازمان از Identity. ارائه سیاست جاری، منطقه زمانی، وضعیت و اطلاعات عمومی به ماژول‌ها.</td>
+</tr>
+<tr>
+  <td><strong>اثر</strong> <code>Submission</code></td>
+  <td>اثر، نویسندگان، نسخه، فایل خصوصی، غربال و انصراف</td>
+  <td>Identity و Conference. ارائه نسخه مجاز، شناسه و نمای اثر غربال‌شده. هماهنگ‌کننده انصراف و لغو تخصیص درباره دو مالک داده تصمیم می‌گیرد.</td>
+</tr>
+<tr>
+  <td><strong>داوری</strong> <code>Review</code></td>
+  <td>دعوت، تخصیص، تعارض، داوری، پاسخ اختیاری و شمار معتبر</td>
+  <td>Identity، Conference و قراردادهای Submission. خروجی به دیگران اطلاعات لازم بدون بدنه خصوصی داوری و هویت غیرمجاز است.</td>
+</tr>
+<tr>
+  <td><strong>تصمیم</strong> <code>Decision</code></td>
+  <td>تصمیم داخلی، نسخه منتشرشده و اصلاحیه</td>
+  <td>Identity، سیاست Conference، شناسه Submission و شمار معتبر از Review. فقط نتیجه منتشرشده از قرارداد عمومی داخلی این ماژول ارائه می‌شود.</td>
+</tr>
+<tr>
+  <td><strong>ثبت‌نام</strong> <code>Registration</code></td>
+  <td>ثبت‌نام، ظرفیت، رزرو، مرجع پرداخت، رسید، بررسی مالی و ظرفیت و ثبت‌نام مستقل کارگاه</td>
+  <td>Identity و Conference. درگاه آزمایشی پشت قرارداد پرداخت. خدمت خواندنی ثبت‌نام تأییدشده برای حضور.</td>
+</tr>
+<tr>
+  <td><strong>برنامه</strong> <code>Program</code></td>
+  <td>نشست، مکان، ارائه و نسخه منتشرشده برنامه</td>
+  <td>Identity، Conference و نتیجه منتشرشده Decision. نمای عمومی فقط از نسخه منتشرشده.</td>
+</tr>
+<tr>
+  <td><strong>حضور</strong> <code>Attendance</code></td>
+  <td>ثبت ورود و گواهی</td>
+  <td>Identity، Conference و ثبت‌نام تأییدشده از Registration. نوع گواهی تابع سیاست.</td>
+</tr>
+<tr>
+  <td><strong>نشر</strong> <code>Publication</code></td>
+  <td>رضایت نشر و سابقه یا کار صادرات</td>
+  <td>Identity، Conference، نسخه نهایی از Submission و پذیرش منتشرشده از Decision. خروجی طبق <bdi dir="ltr">Q-007</bdi> و فقط برای نقش مجاز.</td>
+</tr>
+<tr>
+  <td><strong>اعلان و ممیزی</strong> <code>Notification</code> / <code>Audit</code></td>
+  <td>قصد اعلان، وضعیت ارسال و تلاش‌ها، و تاریخچه عملیات حساس، هرکدام در جدول مالک خود</td>
+  <td>فرمان‌های ثبت رخداد و درج اعلان. ورودی شامل شناسه‌ها و داده کمینه است. ارسال پس از commit انجام می‌شود.</td>
+</tr>
+</tbody>
+</table></div>
+<p>حساب و سازمان سراسری‌اند. عضویت، محور، اثر، داوری، تصمیم، ثبت‌نام و داده عملیاتی مشابه با <code>conference_id</code> مرزبندی می‌شوند. کلید و ارتباط بین منابع وابسته باید کنفرانس را هم لحاظ کند. ماژول فقط جدول مالک خودش را می‌نویسد. خواندن بین ماژول‌ها از قرارداد داخلی، DTO محدود یا نمای خواندنی انجام می‌شود. نوشتن هماهنگ در چند ماژول از سرویس کاربردی و تراکنش مشترک انجام می‌شود. یک لایه کوچک مشترک برای شناسه، زمان و قرارداد مجوز کافی است.</p>
+<h2>۳. هماهنگی وضعیت و امنیت</h2>
+<ul>
+<li><strong>انتشار تصمیم:</strong> Review مالک قفل مشترک اثر در محدوده کنفرانس است. لغو اعتبار و انتشار از همان قفل و ترتیب دسترسی استفاده می‌کنند. Decision داخل همان تراکنش شمار معتبر را با سیاست نسخه‌دار تطبیق می‌دهد. در صورت کمبود، تصمیم داخلی حفظ می‌شود. در انتشار موفق، نسخه نتیجه، رخداد ممیزی، قصد اعلان و کار صف پایگاهی در یک تراکنش ثبت می‌شوند. ارسال به مقصد بیرونی پس از commit انجام می‌شود.</li>
+<li><strong>ظرفیت و اعلان:</strong> Registration هنگام تأیید رزرو و ظرفیت را اتمی بررسی می‌کند. مرجع پرداخت، رسید و کلید منطقی اعلان قید یکتایی دارند. شکست یا retry ارسال از وضعیت علمی مستقل است. در صورت گذار به صف بیرونی، قصد اعلان پایدار در پایگاه مبنای تحویل دوباره است. یکتایی اثر داخلی از تضمین تحویل سرویس بیرونی جداست.</li>
+<li><strong>دسترسی و محرمانگی:</strong> مجوز هر درخواست از نقش، قابلیت تفویض و محدوده منبع گرفته می‌شود. خوداعطایی و دسترسی بین کنفرانس‌ها رد می‌شوند. در دوسوکور، نما، API، صادرات، اعلان و فایل از داده مجاز کمینه ساخته می‌شوند. PDF خصوصی از مسیر کنترل‌شده و با احراز تازه تحویل می‌شود. سقف دقیق ۲۰ MiB یا ۲۰۹۷۱۵۲۰ بایت است. نویسنده مسئول ناشناس‌سازی است و فراداده مشکوک طبق <bdi dir="ltr">Q-008</bdi> به بررسی انسانی می‌رود.</li>
+<li><strong>حذف و بازیابی:</strong> پشتیبان پایگاه و فایل با نقطه بازیابی سازگار و فهرست حذف‌های کمینه بیرون از snapshot نگهداری می‌شوند. پیش از بازگشایی محیط بازیابی، حذف‌های لازم طبق <bdi dir="ltr">Q-006</bdi> در پایگاه و فضای فایل دوباره اعمال و بررسی می‌شوند. <a href="08-architecture--threat-model.html">مدل تهدید و طرح کنترل</a></li>
+</ul>
+<h2>۴. ساختار کد و ورود به برش اول</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>مسیر پیشنهادی</th>
+  <th>مسئولیت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><bdi dir="ltr">src/app/Modules/</bdi>&lt;Module&gt;/Domain/</code></td>
+  <td>قواعد و وضعیت دامنه</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">src/app/Modules/</bdi>&lt;Module&gt;/Application/</code> و <code>Contracts/</code></td>
+  <td>موارد کاربرد، قرارداد بین‌ماژولی و تراکنش</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">src/app/Modules/</bdi>&lt;Module&gt;/Infrastructure/</code></td>
+  <td>نگاشت MariaDB، فایل، صف یا شبیه‌ساز پشت قرارداد</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">src/routes/</bdi></code>، <code><bdi dir="ltr">src/resources/</bdi></code>، <code><bdi dir="ltr">src/public/</bdi></code></td>
+  <td>مرز HTTP، Blade و دارایی‌های ساخته‌شده. دسترسی عمومی به <code>public</code> محدود است.</td>
+</tr>
+<tr>
+  <td><code><bdi dir="ltr">src/database/migrations/</bdi></code> و <code>tests/</code></td>
+  <td>مهاجرت نسخه‌دار، آزمون قرارداد، مجوز و گردش. داده آزمون ساختگی است.</td>
+</tr>
+</tbody>
+</table></div>
+<p>در <bdi dir="ltr">T-050</bdi>، قرارداد ایجاد کنفرانس پیش‌نویس از <bdi dir="ltr">FR-CON-001</bdi> و <bdi dir="ltr">BR-001</bdi> شروع می‌شود. هویت و اختیار سازمان، عنوان، منطقه زمانی، مالک و رد عملیات غیرمجاز در طرح و آزمون برش می‌آیند. طراحی فقط پس از G2 آغاز می‌شود. زیرساخت و اجرای محلی <bdi dir="ltr">T-051</bdi> پس از G3 شکل می‌گیرد. بخش‌هایی مانند داوری، پرداخت و نشر در برش‌های خود پیاده می‌شوند. سند تصمیم، ردیابی و شاهد آزمون هر برش ورودی آموزش و پژوهش است.</p>
+<p><strong>استفاده مجدد از <bdi dir="ltr">T-041</bdi>.</strong> الگوهای قید مرکب، مجوز همزمان نقش و محدوده، تراکنش انتشار، قفل اعتبار، فایل خصوصی و سناریوهای منفی و هم‌زمانی به طراحی محصول منتقل می‌شوند. نصب از lockfile و ساخت تکرارپذیر رابط، ورودی <bdi dir="ltr">T-051</bdi> است. استفاده از هر قطعه کد مستلزم تطبیق با مدل داده، سیاست، گیت برش، بازبینی مستقل و آزمون محصول است. داده ساختگی PoC جایگزین داده محصول نمی‌شود. <a href="08-architecture--poc-report.html">نتایج و حدود شاهد</a></p>
+<h2>۵. استقرار، عملیات و رشد</h2>
+<ol>
+<li><strong>محلی و CI.</strong> ابزارهای <bdi dir="ltr">PHP/Composer</bdi> و <bdi dir="ltr">Node/npm</bdi> بومی Windows، MariaDB مستقل و داده ساختگی. اجرای خودکار روی نسخه قفل‌شده و ثبت دستور آماده‌سازی در <bdi dir="ltr">T-051</bdi>.</li>
+<li><strong>استقرار اولیه.</strong> هاست اشتراکی مناسب باید زیردامنه، ریشه <code>public</code>، TLS، پایگاه و کاربر مجزا، فضای خصوصی، PHP CLI و Cron برای صف و دسترسی به پشتیبان قابل بازیابی داشته باشد. خروجی انتشار شامل PHP و asset ساخته‌شده، مهاجرت نسخه‌دار و راهنمای عملیات است. رازها و پیکربندی بیرون از ریشه عمومی می‌مانند. استقرار و <bdi dir="ltr">rollback/restore</bdi> واقعی در <bdi dir="ltr">T-090</bdi> در انتظارند. میزبان فعلی سهمیه پایگاه مستقل آزمون ندارد.</li>
+<li><strong>مسیر رشد.</strong> اگر شرط جداسازی، بازیابی، کارگر یا هدف اندازه‌گیری‌شده <bdi dir="ltr">Q-005</bdi> برآورده نشود، همان بسته و موتور داده به VPS یا زیرساخت مناسب منتقل می‌شوند. بعد از مشاهده فشار واقعی، وب، کارگر صف، فایل خصوصی و پایگاه می‌توانند جدا اجرا شوند. قرارداد داخلی و قصد اعلان پایدار، مسیر انتقال را حفظ می‌کنند. جداسازی سرویس در صورت نیاز شاهددار تصمیم معماری تازه می‌خواهد.</li>
+</ol>
+<p>هدف <bdi dir="ltr">Q-005</bdi> در محیط ثبت‌شده ۵۰ کاربر هم‌زمان، ۱۰۰۰ اثر، p95 حداکثر ۲ ثانیه و خطای زیر ۱٪ در ۱۰ دقیقه است. بازیابی هدف RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت دارد. شاهد محصول برای این اهداف در <bdi dir="ltr">T-081</bdi> و شاهد مقصد در <bdi dir="ltr">T-090</bdi> تولید می‌شود. <a href="08-architecture--drivers.html">محرک‌های معماری</a> · <a href="../../08-architecture/traceability.csv">ردیابی معماری</a></p>
+</article></main><footer><a href="../../08-architecture/sad.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-13</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

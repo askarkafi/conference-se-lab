@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Submitted
+  Submitted --> Screened
+  Submitted --> DeskRejected
+  Screened --> UnderReview
+  UnderReview --> DecisionPending
+  DecisionPending --> Accepted
+  DecisionPending --> Rejected
+  Accepted --> FinalSubmitted
+  FinalSubmitted --> Archived
+  Submitted --> Withdrawn
+  Screened --> Withdrawn
+  UnderReview --> Withdrawn
+  Accepted --> Rejected: authorized correction
+  Rejected --> Accepted: authorized correction
