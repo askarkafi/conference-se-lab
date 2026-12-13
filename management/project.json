@@ -4,10 +4,10 @@
     "requirements_version": "0.2-rc1",
     "updated": "2026-12-13",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "طراحی مدل داده، مرز ماژول‌ها، مجوز، جریان، رابط دوزبانه، قرارداد و برنامه آزمون برش ایجاد کنفرانس آماده بازبینی راهبر فنی/آزمون است",
-    "focus_task": "T-050",
+    "product_status": "طراحی نخستین برش مصوب و زیربنای اجرایی آماده ساخت است",
+    "focus_task": "T-051",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
-    "approval": "G0 و G2 در EVT-046 بر پایه تأییدهای EVT-044 و EVT-045 ثبت شدند. G1 مصوب است. ارزیابی و پذیرش دانشگاهی جداگانه پیگیری می‌شود."
+    "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
   },
   "phases": [
     {
@@ -237,7 +237,7 @@
       "id": "G3",
       "title": "آمادگی برش اول",
       "owner_role": "راهبر فنی/آزمون",
-      "status": "pending",
+      "status": "passed",
       "requires": [
         "G0",
         "G2"
@@ -246,12 +246,13 @@
         "مشخصات و طراحی برش، AC مثبت/منفی، وابستگی و مجوزها مشخص",
         "بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع"
       ],
-      "reviewer": null,
+      "reviewer": "کاربر در نقش مالک محصول و راهبر فنی، تأیید صریح بسته G3 در 6357e8b",
       "evidence": [
         "09-design/conference/create-conference.md",
-        "10-specifications/conference/create-conference.md"
+        "10-specifications/conference/create-conference.md",
+        "history/decisions.md"
       ],
-      "event": "EVT-047"
+      "event": "EVT-050"
     },
     {
       "id": "G4",
@@ -806,16 +807,16 @@
       "definition_of_done": [
         "قرارداد، مدل داده، نقش، حالت منفی، تست و ردیابی؛ درخواست G3"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-13",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در نقش مالک محصول و راهبر فنی، تأیید صریح بسته G3 در 6357e8b",
       "evidence": [
         "09-design/conference/create-conference.md",
         "10-specifications/conference/create-conference.md"
       ],
-      "event": "EVT-047",
-      "note": "طراحی مدل داده، مرز ماژول‌ها، مجوز، جریان، رابط دوزبانه، قرارداد و برنامه آزمون برش ایجاد کنفرانس آماده بازبینی راهبر فنی/آزمون است. پاسخ G3 در انتظار است."
+      "event": "EVT-050",
+      "note": "طرح و بسته G3 نسخه 6357e8b با بازبینی مستقل AI گزارش‌شده و تصویب مالک محصول و راهبر فنی تکمیل شدند."
     },
     {
       "id": "T-051",

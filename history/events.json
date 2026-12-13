@@ -1504,5 +1504,43 @@
         "EVT-048"
       ]
     }
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-050",
+    "kind": "decision",
+    "actor": "کاربر در نقش مالک محصول و راهبر فنی، گزارش‌دهنده بازبینی مستقل ChatGPT",
+    "title": "تصویب طراحی ایجاد کنفرانس و عبور G3",
+    "detail": "کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی طرح T-050، بسته G3، تاریخچه PR شماره ۱۰ و CI را گزارش کرد و طراحی و گیت را تصویب کرد. PR شماره ۱۰ با حفظ هفت کامیت در 5126607 ادغام شد. این تصمیم آمادگی طراحی برای ساخت را ثبت می‌کند. آزمون محصول و پذیرش دانشگاهی در مسیرهای مربوط ثبت می‌شوند.",
+    "tasks": [
+      "T-050",
+      "T-051"
+    ],
+    "evidence": [
+      "09-design/conference/create-conference.md",
+      "10-specifications/conference/create-conference.md",
+      "history/decisions.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-049"
+      ],
+      "revisits": [
+        "EVT-047"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "6357e8bf5938b4d3c10bda462ddc264fd02f28d5",
+        "label": "نسخه بازبینی‌شده PR شماره ۱۰",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/6357e8bf5938b4d3c10bda462ddc264fd02f28d5"
+      },
+      {
+        "sha": "5126607a5a5e4b29d2691df58026a248217d0dfd",
+        "label": "ادغام با حفظ تاریخچه",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/5126607a5a5e4b29d2691df58026a248217d0dfd"
+      }
+    ]
   }
 ]

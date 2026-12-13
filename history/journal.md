@@ -347,3 +347,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 مالک پروژه GitHub Flow با main دائمی و ترجیح یک شاخه کوتاه‌عمر فعال را تعیین کرد. پس از تأیید دسترسی به نوک شاخه‌ها از main، شاخه‌های محلی T-012، T-100 و T-041 حذف شدند. تنها شاخه دوردست موجود از این سه، شاخه T-041 بود و پس از تطبیق نسخه حذف شد. حذف شاخه و Worktree نمونه علمی پس از دسترسی به نسخه آن از main انجام می‌شود.
 
 **کار:**  | **شواهد:** [CONTRIBUTING.md](../CONTRIBUTING.md)، [history/decisions.md](decisions.md)، [history/handover.md](handover.md)
+
+## EVT-050 | 2026-12-13 | تصویب طراحی ایجاد کنفرانس و عبور G3
+**نوع:** decision | **فاعل:** کاربر در نقش مالک محصول و راهبر فنی، گزارش‌دهنده بازبینی مستقل ChatGPT | **وضعیت:** observed
+
+کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی طرح T-050، بسته G3، تاریخچه PR شماره ۱۰ و CI را گزارش کرد و طراحی و گیت را تصویب کرد. PR شماره ۱۰ با حفظ هفت کامیت در 5126607 ادغام شد. این تصمیم آمادگی طراحی برای ساخت را ثبت می‌کند. آزمون محصول و پذیرش دانشگاهی در مسیرهای مربوط ثبت می‌شوند.
+
+**کار:** T-050، T-051 | **شواهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [history/decisions.md](decisions.md)

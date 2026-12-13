@@ -10,7 +10,7 @@
 | G0 | آمادگی نیازمندی و محدوده | مالک محصول | عبور تأییدشده |
 | G1 | بازبینی نمونه اولیه | مالک محصول/نماینده نقش‌ها | عبور تأییدشده |
 | G2 | آمادگی معماری | راهبر فنی | عبور تأییدشده |
-| G3 | آمادگی برش اول | راهبر فنی/آزمون | در انتظار تأیید |
+| G3 | آمادگی برش اول | راهبر فنی/آزمون | عبور تأییدشده |
 | G4 | کیفیت پیاده‌سازی برش‌ها | نگه‌دارنده مخزن | در انتظار تأیید |
 | G5 | کیفیت یکپارچگی | مسئول آزمون | در انتظار تأیید |
 | G6 | پذیرش پایلوت | استاد/نماینده ذی‌نفع | در انتظار تأیید |
@@ -44,12 +44,12 @@
 **شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045 | **رخداد:** EVT-046
 
 ## G3 | آمادگی برش اول
-**پیش‌نیاز:** G0، G2 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی/آزمون
+**پیش‌نیاز:** G0، G2 | **وضعیت:** عبور تأییدشده | **مالک نقش:** راهبر فنی/آزمون
 
 - مشخصات و طراحی برش، AC مثبت/منفی، وابستگی و مجوزها مشخص
 - بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع
 
-**شاهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-047
+**شاهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش مالک محصول و راهبر فنی، تأیید صریح بسته G3 در 6357e8b | **رخداد:** EVT-050
 
 ## G4 | کیفیت پیاده‌سازی برش‌ها
 **پیش‌نیاز:** G3 | **وضعیت:** در انتظار تأیید | **مالک نقش:** نگه‌دارنده مخزن
