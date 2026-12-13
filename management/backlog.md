@@ -168,7 +168,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **تاریخ واقعی:** 2026-12-10 تا 2026-12-13 | **بازبین:** کاربر در نقش مالک محصول، در محدوده شواهد موجود | **رخداد:** EVT-044
 
-**شاهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [history/decisions.md](../history/decisions.md)
+**شاهد:** [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [history/decisions.md](../history/decisions.md)، [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/scientific-flow-desktop.png](../07-prototypes/ux/scientific-flow-desktop.png)
 
 نمونه یکپارچه d7c1f52 با داده مصنوعی در محدوده G1 تأیید شد. آزمون انسانی نهایی محصول در مسیر خود پیگیری می‌شود.
 

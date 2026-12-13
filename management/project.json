@@ -608,7 +608,9 @@
       "evidence": [
         "07-prototypes/ux/README.md",
         "07-prototypes/ux-review.md",
-        "history/decisions.md"
+        "history/decisions.md",
+        "07-prototypes/ux/scientific-flow.html",
+        "07-prototypes/ux/scientific-flow-desktop.png"
       ],
       "event": "EVT-044",
       "note": "نمونه یکپارچه d7c1f52 با داده مصنوعی در محدوده G1 تأیید شد. آزمون انسانی نهایی محصول در مسیر خود پیگیری می‌شود."

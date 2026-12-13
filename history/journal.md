@@ -236,6 +236,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
 
+## EVT-034 | 2026-12-11 | اجرای مرورگر گردش یکپارچه علمی
+**نوع:** review | **فاعل:** عامل پیاده‌ساز و عامل بازبین طراحی در Codex | **وضعیت:** observed
+
+هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-035 | 2026-12-11 | روشن‌کردن محدوده تصمیم استثنایی در Q-003
 **نوع:** review | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
 
@@ -326,3 +333,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 مدل داده، رابطه سازمان مالک و حساب ایجادکننده، قرارداد اختیار سازمان، ثبت خصوصی پیش‌نویس، رابط فارسی و انگلیسی و سناریوهای مثبت و منفی طراحی شدند. نحوه استفاده از قید یکتایی و تراکنش T-041 بررسی شد. T-050 به بازبینی ارائه شد. G3 منتظر تصمیم راهبر فنی/آزمون است. T-051 و آزمون‌های محصول آغاز نشده‌اند.
 
 **کار:** T-050، T-100 | **شواهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-048 | 2026-12-13 | حفظ نمونه یکپارچه گردش علمی و شواهد نسخه بازبینی‌شده
+**نوع:** delivery | **فاعل:** Codex، یکپارچه‌سازی نسخه بازبینی‌شده نمونه | **وضعیت:** observed
+
+فایل HTML و تصویر نمونه با محتوای d7c1f52 و با حفظ کامیت اصلی وارد شاخه بازبینی شدند. EVT-034 و OBS-017 از شاخه نمونه به رجیستری جاری اضافه شدند. ثبت تأیید G1 و شواهد EVT-043 و EVT-044 برقرارند. این یکپارچه‌سازی آزمون اجرایی تازه محصول یا تصمیم دانشگاهی ایجاد نکرد.
+
+**کار:** T-030، T-031، T-100 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/scientific-flow-desktop.png](../07-prototypes/ux/scientific-flow-desktop.png)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

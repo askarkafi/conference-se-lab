@@ -7,3 +7,5 @@
 - در این نوبت درخواست تغییر تازه‌ای برای نمونه یا G0 ثبت نشد. پاسخ نویسنده در محصول تابع فعال‌بودن سیاست کنفرانس است. نتیجه مرور انسانی سرتاسری، سنجه کاربردپذیری و شاهد محصول طبق NFR-USA-001 و G6 جداگانه پیگیری می‌شوند.
 
 [نمونه و مستندات نسخه تأییدشده](https://github.com/askarkafi/conference-se-lab/tree/d7c1f52d3e368a47ccfc4adee519bd75eab60475/07-prototypes/ux) · [حدود شواهد](../04-requirements/validation-report.md) · [تحویل](../history/handovers/HO-004-first-prototype.md)
+
+[اجرای نمونه یکپارچه در مرورگر](ux/scientific-flow.html) · [تصویر نمونه](ux/scientific-flow-desktop.png) · [ثبت یکپارچه‌سازی](../portal/case-timeline.html#EVT-048)

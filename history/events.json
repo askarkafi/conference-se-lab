@@ -926,6 +926,42 @@
     }
   },
   {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-034",
+    "kind": "review",
+    "actor": "عامل پیاده‌ساز و عامل بازبین طراحی در Codex",
+    "title": "اجرای مرورگر گردش یکپارچه علمی",
+    "study_context": "در نسخه b89b5a5 نمونه‌های جداگانه نویسنده و داور وجود داشتند و نظر کاربر درباره نمونه داور ثبت شده بود. مسیر یکپارچه مورد نیاز ارزیابی هنوز ساخته نشده بود.",
+    "detail": "هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/scientific-flow.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-031"
+      ],
+      "revisits": [
+        "EVT-018",
+        "EVT-025"
+      ],
+      "parallel": [
+        "EVT-028"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/scientific-flow-desktop.png",
+      "caption": "اجرای واقعی پایان مسیر علمی ساختگی در Edge"
+    }
+  },
+  {
     "id": "EVT-035",
     "date": "2026-12-11",
     "kind": "review",
@@ -1408,5 +1444,44 @@
         "EVT-040"
       ]
     }
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-048",
+    "kind": "delivery",
+    "actor": "Codex، یکپارچه‌سازی نسخه بازبینی‌شده نمونه",
+    "title": "حفظ نمونه یکپارچه گردش علمی و شواهد نسخه بازبینی‌شده",
+    "study_context": "نسخه نمونه از شاخه اختصاصی در EVT-034 بررسی فنی شد و در EVT-044 تأیید مالک محصول برای G1 را دریافت کرد. هنگام تثبیت طراحی T-050، خود نمونه و شاهد تصویری به شاخه بازبینی منتقل شدند.",
+    "detail": "فایل HTML و تصویر نمونه با محتوای d7c1f52 و با حفظ کامیت اصلی وارد شاخه بازبینی شدند. EVT-034 و OBS-017 از شاخه نمونه به رجیستری جاری اضافه شدند. ثبت تأیید G1 و شواهد EVT-043 و EVT-044 برقرارند. این یکپارچه‌سازی آزمون اجرایی تازه محصول یا تصمیم دانشگاهی ایجاد نکرد.",
+    "tasks": [
+      "T-030",
+      "T-031",
+      "T-100"
+    ],
+    "evidence": [
+      "07-prototypes/ux/scientific-flow.html",
+      "07-prototypes/ux/scientific-flow-desktop.png",
+      "07-prototypes/ux/README.md",
+      "07-prototypes/ux-review.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-047"
+      ],
+      "revisits": [
+        "EVT-034",
+        "EVT-043",
+        "EVT-044"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d7c1f52d3e368a47ccfc4adee519bd75eab60475",
+        "label": "کامیت اصلی نمونه یکپارچه گردش علمی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
+      }
+    ]
   }
 ]
