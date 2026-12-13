@@ -2,7 +2,7 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.1",
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
     "product_status": "پیش‌نویس نیازمندی؛ بدون کد، معماری یا نمونه مصوب",
     "focus_task": "T-030",
@@ -683,10 +683,10 @@
       "definition_of_done": [
         "آزمایش جداسازی، مجوز، گردش وضعیت و محرمانگی با داده مصنوعی؛ نتیجه واقعی و محدودیت؛ کد دورریختنی"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-11",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر پس از اجرای شخصی و بازبینی محلی",
       "evidence": [
         "08-architecture/poc-report.md",
         "07-prototypes/technical/t041_experiment.py",
@@ -695,8 +695,8 @@
         "07-prototypes/technical/laravel-slice/README.md",
         "07-prototypes/technical/laravel-slice/tests/run.py"
       ],
-      "event": "EVT-039",
-      "note": "نسخه اجرایی برش در Windows برای بازبینی انسانی آماده است. استقرار واقعی به T-090 ارجاع شد و اجرا نشده است. ثبت نتیجه بازبینی و تعیین تکلیف PR شماره ۷ بازند. تصویب معماری و فناوری در T-042/G2 پیگیری می‌شود."
+      "event": "EVT-040",
+      "note": "با شواهد خودکار و تأیید کلی بازبین انسانی، برش دورریختنی محلی تکمیل شد. PR شماره ۷ در a1d389a ادغام شد. آزمون استقرار واقعی در T-090 اجرا نشده و تصویب رسمی معماری و فناوری در T-042/G2 باز است."
     },
     {
       "id": "T-042",
@@ -736,7 +736,7 @@
       "reviewer": null,
       "evidence": [],
       "event": null,
-      "note": ""
+      "note": "پذیرش پیشنهادی کاربر از Modular Monolith و پشته برش محلی در EVT-040 ثبت شد. بررسی و تصویب رسمی فناوری و معماری پس از T-022 و G0، با خروجی‌های T-042 و تأیید G2 انجام می‌شود."
     },
     {
       "id": "T-050",
