@@ -1918,6 +1918,7 @@ VAL-12 در پذیرش محصول؛ فعلاً هیچ آزمون اجرایی. �
 | موضوع | مسئول پیشنهاد | بازبین | نقش صاحب اختیار |
 | --- | --- | --- | --- |
 | دامنه پایلوت و سیاست محصول | راهبر پروژه | تیم | کاربر در محدوده فوق |
+| تصویب مبنای مهندسی نیازمندی‌ها در G0 | تحلیلگر | بازبین مستقل | مالک محصول طبق CR-002 و EVT-046 |
 | تأیید دانشگاهی و هدف آموزشی | راهبر پروژه | تیم | استاد یا نماینده دانشگاهی مجاز |
 | سیاست داوری، تعارض و دسترسی | تحلیلگر و دبیر علمی | امنیت و آزمون | کاربر در نقش صاحب اختیار علمی مطالعه |
 | سیاست مالی و نگهداری | مسئول اجرایی و داده | امنیت و مالی | کاربر در نقش صاحب اختیار مالی، اجرایی یا داده |
@@ -1935,17 +1936,16 @@ VAL-12 در پذیرش محصول؛ فعلاً هیچ آزمون اجرایی. �
 ## وضعیت مصنوعات
 `proposed` پیش‌نویس؛ `in_review` در بازبینی؛ `approved` دارای تأیید ثبت‌شده؛ `superseded` جایگزین‌شده؛ `rejected` ردشده. وضعیت آزمون `not_executed`، `passed`، `failed`، `blocked` از وضعیت نیازمندی مستقل است. وضعیت فعالیت در [مدیریت کار](../management/workflow.md) جداگانه است. در صورت تغییر مصوب، گیت تحت تأثیر مجدداً ارزیابی شود.
 
-## پیشنهاد تفکیک تصویب مهندسی و دانشگاهی | CR-002
+## تفکیک تصویب مهندسی و دانشگاهی | CR-002
 
-**درخواست** کاربر، 2026-12-13، پس از بازبینی `d229870` · **وضعیت** پیشنهادی برای تصمیم مرجع مجاز راهبری.
+**درخواست** کاربر، 2026-12-13، پس از بازبینی `d229870` · **وضعیت** مصوب و اعمال‌شده در راهبری پروژه در EVT-046.
 
-طبق رجیستری جاری، صاحب G0 «استاد/نماینده علمی» است. تأیید محصولی `d297454` در EVT-044 و تأیید فنی T-042 در EVT-045 ثبت شده‌اند. شاهد تأیید G0 از صاحب اختیار فعلی در دست نیست. این وضعیت در زنجیره پیش‌نیاز G2 و T-050 مانع آغاز رسمی طراحی است. در مسیر جاری، کافی است استاد یا نماینده علمی با اختیار مستند، همان نسخه و معیارهای G0 را بررسی و تصمیم را ثبت کند. [رجیستری گیت‌ها](../management/gates.md) · [ثبت تصمیم‌ها](../history/decisions.md)
+مالک پروژه در گفت‌وگوی پروژه اعلام کرد که استاد با CR-002 و تفکیک مسیر مهندسی محصول از ارزیابی و پذیرش دانشگاهی موافقت کرده است. گزارش مالک پروژه منشأ ثبت این موافقت است. متن مستقیم یا امضای جداگانه استاد در ورودی ثبت موجود نیست. این موافقت ناظر به تغییر راهبری است. [ثبت تصمیم‌ها](../history/decisions.md)
 
-**پیشنهاد برای توسعه مستقل محصول.** با تصویب صریح اصلاح مدل راهبری، G0 با همان شناسه، وابستگی‌ها و معیارهای فنی حفظ شود و مالک محصول یا نماینده علمیِ محصول با اختیار ثبت‌شده، مبنای مهندسی را بر پایه شواهد مستقل تصویب کند. پذیرش و ارزیابی دانشگاهی تصمیم‌های جدا با مرجع استاد یا نماینده دانشگاهی مجاز باقی بمانند. الزامات فعلی G6 و G7 برقرارند و زمان و شرایط سایر تأییدهای دانشگاهی را مرجع دانشگاهی تعیین می‌کند.
+**قاعده اجرا.** مالک محصول صاحب اختیار تصویب مبنای مهندسی نیازمندی‌ها در G0 است. راهبر فنی اختیار تصویب معماری و فناوری در G2 را دارد. ارزیابی علمی، آموزشی و پژوهشی و پذیرش دانشگاهی در اختیار استاد و مرجع دانشگاهی مجاز است. مالک‌ها، معیارها و وابستگی‌های G6 و G7 و شرایط دانشگاهی تعیین‌شده توسط مرجع مربوط برقرارند. [رجیستری گیت‌ها](../management/gates.md)
 
-در این مسیر، VAL-01، VAL-09 و RISK-002 به‌عنوان محدودیت شواهد و موضوع ارزیابی دانشگاهی باز می‌مانند. اثر مهندسی هرکدام روی نسخه مورد بررسی در G0 ثبت می‌شود. هیچ پیش‌نیاز فنی پایین‌تر نمی‌آید و هیچ امضای دانشگاهی از پذیرش محصولی استنباط نمی‌شود. دامنه، اولویت و معیارهای پذیرش محصول با این پیشنهاد تغییر نمی‌کنند.
+**اثر بر مبنا و پیگیری.** معیارها و وابستگی‌های مهندسی گیت‌ها و دامنه، اولویت و معیارهای پذیرش محصول حفظ شدند. تأیید ثبت‌شده `d297454` در EVT-044 شاهد تصمیم مهندسی G0 است. تأیید `d229870` در EVT-045 شاهد G2 است. VAL-01، VAL-09 و RISK-002 برای پیگیری شواهد ذی‌نفع، ظرفیت اجرای اختیاری و ارزیابی دانشگاهی باز می‌مانند. [رجیستری مسائل](../management/issues.md)
 
-**شرط اجرا.** مرجع دارای اختیار تغییر مدل راهبری باید حدود تفکیک و صاحب G0 را صریح تأیید کند. اختیارات دانشگاهی محفوظ نیز تابع تصمیم مرجع صلاحیت‌دار دانشگاهی‌اند. پس از تأیید اصلاح، رجیستری G0 و مسیر مسائل مرتبط در همان تغییر نسخه‌دار همسو و تصمیم مهندسی G0 ثبت می‌شود. تا آن زمان، رجیستری جاری مبنای اقدام است.
 
 ## حریم خصوصی و امنیت
 طبق Q-001 مصوب برای آزمایش، داده مصنوعی استفاده می‌شود. راز، رمز، کلید API و داده مقاله واقعی در مخزن یا زمینه AI ممنوع. دسترسی حداقلی و کنترل سمت سرور در آینده الزامی‌اند. منابع بیرونی، کد تولیدی و فایل پیوست غیرقابل اعتمادند؛ فرمان را از داده جدا کنید. ابزار خودکار مجاز به ارسال ایمیل، پرداخت، انتشار نتیجه یا تغییر سرویس واقعی بدون مجوز مشخص نیست. در رخداد امنیتی، توقف و گزارش به مسئول انسانی.
@@ -2045,7 +2045,7 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
 | BR-027 | لغو ثبت‌نام بدون حذف تاریخچه است؛ بازپرداخت خودکار خارج از پایلوت. | Q-004 | ثبت درخواست بررسی مالی | مالی |
 | BR-028 | ظرفیت در تأیید کنترل می‌شود و ثبت‌نام رایگان اتمی است. در Q-004 مصوب آزمایشی، رزرو پرداخت به‌طور پیش‌فرض ۱۵ دقیقه از ایجاد تلاش پرداخت اعتبار دارد و پاسخ پس از انقضا به بررسی مالی می‌رود. | DP-06, Q-004 | پاسخ دیرهنگام رزرو را احیا نمی‌کند و ثبت‌نام یا رسید تازه ایجاد نمی‌کند. | اجرایی |
 "><td><a href="docs/03-domain--business-rules.html"><bdi dir="ltr">DA-08</bdi> | کاتالوگ قواعد کسب‌وکار</a></td><td><span class="ltr">03-domain/business-rules.md</span></td><td><a href="../03-domain/business-rules.md">فایل اصلی</a></td></tr><tr data-search="03-domain/business-rules.yaml 03-domain/business-rules.yaml 03-domain # Q-001 تا Q-010 برای طراحی و کنفرانس آزمایشی در EVT-042 تصویب شده‌اند.
-# وضعیت قواعد پیشنهادی به تصویب نسخه مبنای کامل در G0 مربوط است.
+# قواعد پیوندخورده به نیازمندی‌ها در مبنای مهندسی d297454 طبق EVT-044 و G0 در EVT-046 تصویب شده‌اند.
 - id: BR-001
   statement: حساب و سازمان سراسری‌اند و دسترسی به آن‌ها تابع اختیار سراسری یا سازمانی است. عضویت نقش، اثر، داوری،
     تصمیم و ثبت‌نام تابع کنفرانس خود هستند و دسترسی بین کنفرانس‌ها ممنوع است.
@@ -2053,49 +2053,49 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - DEC-001
   exceptions: نقش کنفرانس به‌تنهایی دسترسی سراسری یا حق اعطای اختیار به خود ایجاد نمی‌کند.
   owner: مدیر سامانه
-  status: proposed
+  status: approved
 - id: BR-002
   statement: فراخوان فقط با محور معتبر و بازه زمانی سازگار منتشر می‌شود.
   origin:
   - DP-01
   exceptions: ندارد
   owner: برگزارکننده
-  status: proposed
+  status: approved
 - id: BR-003
   statement: مهلت بر اساس زمان سرور و منطقه زمانی کنفرانس است؛ در لحظه پایان، پنجره بسته است.
   origin:
   - DP-02
   exceptions: تمدید رسمی با نسخه سیاست
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-004
   statement: هر اثر ثبت‌شده یک نویسنده مسئول و حداقل یک نویسنده دارد.
   origin:
   - DP-02
   exceptions: اثر مدعو مستقل از ارسال تعریف می‌شود
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-005
   statement: نسخه‌های ثبت‌شده در تاریخچه حفظ می‌شوند؛ ویرایش فقط در پنجره مجاز.
   origin:
   - DP-02
   exceptions: نسخه نهایی پنجره جدا دارد
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-006
   statement: فقط اثر غربال‌شده و فعال به داور همان کنفرانس تخصیص می‌یابد.
   origin:
   - DP-03
   exceptions: ندارد
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-007
   statement: تخصیص فعال برای زوج اثر/داور یکتا و در حد ظرفیت تعیین‌شده است.
   origin:
   - DP-03
   exceptions: تغییر ظرفیت با ثبت دلیل
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-008
   statement: تعارض فعال مانع تخصیص است. مورد مشکوک بر پایه اظهار و وابستگی طبق Q-002 مصوب آزمایشی تا بررسی نقش
     علمی مجاز و تعیین تکلیف مستند معلق می‌ماند.
@@ -2104,14 +2104,14 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-002
   exceptions: در مدت تعلیق، تخصیص و دعوت صادر نمی‌شوند.
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-009
   statement: تعارض کشف‌شده بعد از تخصیص آن را معلق و داوری را از شمارش معتبر خارج می‌کند.
   origin:
   - DP-03
   exceptions: بازگشت فقط پس از رفع تعارض مستند
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-010
   statement: در داوری دوسوکور هویت طرفین در کانال‌های مشمول پوشانده می‌شود. در Q-008 مصوب آزمایشی، دبیر علمی مجاز
     همان کنفرانس فقط برای بررسی تعارض یا فایل مشکوک و با ثبت دلیل حق مشاهده هویت دارد.
@@ -2121,14 +2121,14 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   exceptions: نویسنده مسئول ناشناس‌سازی متن و فراداده است. فایل علامت‌خورده یا گزارش‌شده پیش از بررسی انسانی و
     پذیرش نسخه اصلاحی به داور تحویل نمی‌شود.
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-011
   statement: داوری معتبر نیازمند دعوت پذیرفته‌شده، پنجره باز و فرم کامل است.
   origin:
   - DP-04
   exceptions: بازگشایی رسمی پنجره
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-012
   statement: پاسخ نویسنده فقط در کنفرانسی که سیاست پاسخ را فعال کرده، در پنجره پاسخ و برای نظرهای منتشرشده مجاز
     است.
@@ -2136,7 +2136,7 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - DP-04
   exceptions: با سیاست غیرفعال، گردش علمی بدون مرحله پاسخ به تصمیم می‌رسد.
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-013
   statement: تصمیم عادی فقط با حداقل تعداد داوری معتبر مصوب ثبت می‌شود؛ پیش‌فرض دو.
   origin:
@@ -2144,28 +2144,28 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-003
   exceptions: در پایلوت تصمیم استثنایی خارج از محدوده
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-014
   statement: تصمیم داخلی تا زمان انتشار برای نویسنده پنهان است؛ تغییر بعد از انتشار با ثبت نسخه و اعلان.
   origin:
   - DP-05
   exceptions: ندارد
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-015
   statement: فقط اثر پذیرفته و اعلان‌شده می‌تواند نسخه نهایی ارسال کند.
   origin:
   - DP-05
   exceptions: ندارد
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-016
   statement: یک شخص در هر کنفرانس حداکثر یک ثبت‌نام فعال دارد.
   origin:
   - DP-06
   exceptions: لغو و ثبت دوباره طبق سیاست
   owner: اجرایی
-  status: proposed
+  status: approved
 - id: BR-017
   statement: ثبت‌نام پولی پس از تأیید مبلغ و شناسه مرجع پرداخت معتبر تأیید می‌شود؛ رایگان بدون تراکنش.
   origin:
@@ -2173,35 +2173,35 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-004
   exceptions: ندارد
   owner: مالی
-  status: proposed
+  status: approved
 - id: BR-018
   statement: پیام تکراری پرداخت با شناسه یکسان نباید ثبت یا رسید مضاعف ایجاد کند.
   origin:
   - DP-06
   exceptions: ندارد
   owner: مالی
-  status: proposed
+  status: approved
 - id: BR-019
   statement: محل و ارائه‌دهنده در بازه‌های هم‌پوشان رزرو نمی‌شوند؛ پایان یک بازه برابر آغاز بعدی مجاز است.
   origin:
   - DP-07
   exceptions: ندارد
   owner: اجرایی
-  status: proposed
+  status: approved
 - id: BR-020
   statement: تنها برنامه منتشرشده برای عموم قابل مشاهده است.
   origin:
   - DP-07
   exceptions: نسخه پیش‌نمایش فقط مدیر
   owner: اجرایی
-  status: proposed
+  status: approved
 - id: BR-021
   statement: ثبت ورود فقط برای ثبت‌نام تأییدشده؛ ورود تکراری همان رکورد را نمایش می‌دهد.
   origin:
   - DP-08
   exceptions: ندارد
   owner: اجرایی
-  status: proposed
+  status: approved
 - id: BR-022
   statement: گواهی حضور تنها برای ثبت ورود معتبر صادر می‌شود.
   origin:
@@ -2209,7 +2209,7 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-009
   exceptions: نوع‌های دیگر گواهی خارج از پایلوت
   owner: اجرایی
-  status: proposed
+  status: approved
 - id: BR-023
   statement: خروجی انتشار فقط اثر پذیرفته، نسخه نهایی و رضایت نشر را شامل می‌شود.
   origin:
@@ -2217,14 +2217,14 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-007
   exceptions: ندارد
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-024
   statement: عملیات حساس شامل تغییر نقش، سیاست، تخصیص، تصمیم، پرداخت و گواهی ممیزی می‌شود.
   origin:
   - DP-10
   exceptions: عدم ثبت متن مقاله یا اسرار در لاگ
   owner: مدیر سامانه
-  status: proposed
+  status: approved
 - id: BR-025
   statement: دسترسی و صادرات داده شخصی به نقش و هدف مجاز محدود است. دوره‌های Q-006 مصوب آزمایشی برای فایل و متن
     داوری ۱۸۰ روز از پایان کنفرانس، برای ممیزی ۳۶۵ روز از ثبت و برای پشتیبان ۳۰ روز از ایجادند.
@@ -2233,21 +2233,21 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   exceptions: در پایلوت فقط داده مصنوعی. پیش از بازگشایی محیط بازیابی‌شده، حذف‌های سررسیدشده یا ثبت‌شده پس از
     پشتیبان اعمال می‌شوند. دسترسی استثنایی طبق Q-008 و BR-010 است.
   owner: مالک داده
-  status: proposed
+  status: approved
 - id: BR-026
   statement: انصراف پیش از تصمیم، اثر را از جریان علمی خارج و تخصیص‌های فعال را لغو می‌کند.
   origin:
   - DP-02
   exceptions: بعد از تصمیم، درخواست تغییر به دبیر ارجاع شود
   owner: دبیر علمی
-  status: proposed
+  status: approved
 - id: BR-027
   statement: لغو ثبت‌نام بدون حذف تاریخچه است؛ بازپرداخت خودکار خارج از پایلوت.
   origin:
   - Q-004
   exceptions: ثبت درخواست بررسی مالی
   owner: مالی
-  status: proposed
+  status: approved
 - id: BR-028
   statement: ظرفیت در تأیید کنترل می‌شود و ثبت‌نام رایگان اتمی است. در Q-004 مصوب آزمایشی، رزرو پرداخت به‌طور
     پیش‌فرض ۱۵ دقیقه از ایجاد تلاش پرداخت اعتبار دارد و پاسخ پس از انقضا به بررسی مالی می‌رود.
@@ -2256,7 +2256,7 @@ UTF-8، تاریخ میلادی ISO، شناسه ASCII. شناسه‌های مو
   - Q-004
   exceptions: پاسخ دیرهنگام رزرو را احیا نمی‌کند و ثبت‌نام یا رسید تازه ایجاد نمی‌کند.
   owner: اجرایی
-  status: proposed
+  status: approved
 "><td><a href="../03-domain/business-rules.yaml"><bdi dir="ltr">03-domain/business-rules.yaml</bdi></a></td><td><span class="ltr">03-domain/business-rules.yaml</span></td><td><a href="../03-domain/business-rules.yaml">فایل اصلی</a></td></tr><tr data-search="DA-05 | واژه‌نامه و زبان مشترک 03-domain/domain-glossary.md 03-domain # DA-05 | واژه‌نامه و زبان مشترک
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** پیش‌نویس آموزشی — نیازمند بازبینی انسانی
@@ -5808,7 +5808,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-001
   actors:
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-001-01
@@ -5831,7 +5832,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-002-01
@@ -5852,7 +5854,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - برگزارکننده
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-003-01
@@ -5872,7 +5875,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-004-01
@@ -5891,7 +5895,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-001-01
@@ -5917,7 +5922,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - برگزارکننده
   - دبیر علمی
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-002-01
@@ -5942,7 +5948,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - داور
   - دبیر محور
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-003-01
@@ -5963,7 +5970,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-014
   actors:
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-001-01
@@ -5983,7 +5991,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-002-01
@@ -6001,7 +6010,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-017
   actors:
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-003-01
@@ -6020,7 +6030,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-004-01
@@ -6039,7 +6050,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-005-01
@@ -6063,7 +6075,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - دبیر علمی
   - داور
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-001-01
@@ -6085,7 +6098,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-002-01
@@ -6107,7 +6121,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-003-01
@@ -6129,7 +6144,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - داور
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-004-01
@@ -6151,7 +6167,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-005-01
@@ -6172,7 +6189,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-006-01
@@ -6194,7 +6212,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-007-01
@@ -6213,7 +6232,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-008-01
@@ -6235,7 +6255,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-009-01
@@ -6255,7 +6276,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - داور
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-010-01
@@ -6274,7 +6296,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-041
   actors:
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-001-01
@@ -6299,7 +6322,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-002-01
@@ -6319,7 +6343,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - دبیر علمی
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-003-01
@@ -6340,7 +6365,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - نویسنده مسئول
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-PUB-001-01
@@ -6361,7 +6387,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-069
   actors:
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-PUB-002-01
@@ -6381,7 +6408,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - شرکت‌کننده
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-001-01
@@ -6401,7 +6429,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-002-01
@@ -6423,7 +6452,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-003-01
@@ -6443,7 +6473,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-004-01
@@ -6464,7 +6495,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-069
   actors:
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-005-01
@@ -6482,7 +6514,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-051
   actors:
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-001-01
@@ -6502,7 +6535,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - برگزارکننده
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-002-01
@@ -6523,7 +6557,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-003-01
@@ -6543,7 +6578,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مسئول پذیرش
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-ATT-001-01
@@ -6563,7 +6599,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مسئول پذیرش
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-ATT-002-01
@@ -6585,7 +6622,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - نویسنده مسئول
   - دبیر علمی
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-NTF-001-01
@@ -6604,7 +6642,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-AUD-001-01
@@ -6622,7 +6661,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - FEAT-069
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-AUD-002-01
@@ -6642,7 +6682,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - شرکت‌کننده
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-WKS-001-01
@@ -6663,7 +6704,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-001-01
@@ -6681,7 +6723,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-002-01
@@ -6703,7 +6746,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-003-01
@@ -6721,7 +6765,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-PER-001-01
@@ -6742,7 +6787,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   actors:
   - مدیر سامانه
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-REL-001-01
@@ -6760,7 +6806,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-REL-002-01
@@ -6780,7 +6827,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - نویسنده مسئول
   - داور
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-USA-001-01
@@ -6800,7 +6848,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - بازدیدکننده
   - نویسنده مسئول
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-LOC-001-01
@@ -6820,7 +6869,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   - بازدیدکننده
   - نویسنده مسئول
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-ACC-001-01
@@ -6836,7 +6886,8 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-MNT-001-01
@@ -6853,14 +6904,15 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-PRI-001-01
   - AC-NFR-PRI-001-02
 "><td><a href="../04-requirements/requirements.yaml"><bdi dir="ltr">04-requirements/requirements.yaml</bdi></a></td><td><span class="ltr">04-requirements/requirements.yaml</span></td><td><a href="../04-requirements/requirements.yaml">فایل اصلی</a></td></tr><tr data-search="RE-05 | مشخصات نیازمندی‌های نرم‌افزار (SRS) 04-requirements/srs.md 04-requirements # RE-05 | مشخصات نیازمندی‌های نرم‌افزار (SRS)
 
-**نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** نامزد نسخه مبنا در انتظار G0
+**نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** مبنای مهندسی مصوب در G0، با محتوای مرجع `d297454`
 
 ## ۱. معرفی و وضعیت
 سامانه مدیریت کنفرانس علمی، نسخه پیشنهادی پایلوت. مرز محصول در RE-01 و زبان مشترک در DA-05 تعریف شده است. منبع اصلی نیازمندی‌ها `requirements.yaml` است و این سند نمای خوانای آن است. سیاست‌های کنفرانس آزمایشی در EVT-042 تصویب شده‌اند. تصویب نسخه مبنای نیازمندی در G0 و آزمون اجرایی محصول جداگانه پیگیری می‌شوند. در صورت اختلاف، اصلاح در منبع ساختاریافته و بازتولید سند انجام شود. [بسته ارائه نسخه مبنا](elicitation-records/T-021-decision-brief.md)
@@ -7004,7 +7056,7 @@ DEC-001 تا DEC-007 و Q-001 تا Q-010 در پوشه حاکمیت آمده‌�
 موجودیت‌های DA-06 مبنا هستند. حساب و سازمان سراسری‌اند و منابع وابسته با کنفرانس مالک، زمان معتبر، تاریخچه نسخه و وضعیت لازم نگهداری می‌شوند. مقاله و گزارش داوری خصوصی‌اند. دوره‌های نگهداری آزمایشی و اعمال حذف پس از بازیابی مطابق Q-006 و BR-025 هستند. دسترسی استثنایی هویتی تابع Q-008 و BR-010 و سقف فایل تابع NFR-SEC-003 است. طراحی پایگاه داده و قالب API به مرحله طراحی موکول می‌شود.
 
 ## ۸. تأیید و پذیرش
-RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا مرزی دارد و برای موارد اثرپذیرفته از بازبینی، سناریوهای تکمیلی دارد. RE-08 روابط را تعریف می‌کند. معیارهای کیفیت با ابزار آزمون مناسب و ثبت محیط ارزیابی می‌شوند. Q-001 تا Q-010 برای طراحی و کنفرانس آزمایشی در EVT-042 تصویب شده‌اند. وضعیت آزمون محصول و تصویب نسخه مبنا مستقل است و G0 در انتظار تأیید رسمی است. [سیاست مصوب آزمایشی](elicitation-records/T-021-decision-brief.md)
+RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا مرزی دارد و برای موارد اثرپذیرفته از بازبینی، سناریوهای تکمیلی دارد. RE-08 روابط را تعریف می‌کند. معیارهای کیفیت با ابزار آزمون مناسب و ثبت محیط ارزیابی می‌شوند. Q-001 تا Q-010 برای طراحی و کنفرانس آزمایشی در EVT-042 تصویب شده‌اند. G0 بر پایه تأیید مالک محصول در EVT-044 و طبق CR-002 در EVT-046 ثبت شد. اجرای آزمون محصول و تصمیم دانشگاهی در مسیرهای مربوط پیگیری می‌شوند. [تصمیم نسخه‌دار](../history/decisions.md) · [سیاست مصوب آزمایشی](elicitation-records/T-021-decision-brief.md)
 "><td><a href="docs/04-requirements--srs.html"><bdi dir="ltr">RE-05</bdi> | مشخصات نیازمندی‌های نرم‌افزار (SRS)</a></td><td><span class="ltr">04-requirements/srs.md</span></td><td><a href="../04-requirements/srs.md">فایل اصلی</a></td></tr><tr data-search="RE-04 | مشخصات نیازهای ذی‌نفعان (StRS) 04-requirements/stakeholder-requirements.md 04-requirements # RE-04 | مشخصات نیازهای ذی‌نفعان (StRS)
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** پیش‌نویس آموزشی — نیازمند بازبینی انسانی
@@ -7168,7 +7220,7 @@ RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا م
 تغییر BR-008، نیازمندی‌های دارای پیوند، معیارهای پذیرش، مدل حالت تخصیص و دسترسی را در معرض اثر قرار می‌دهد. جست‌وجوی ماشینی فقط نامزدهای اثر را نشان می‌دهد؛ مهندس باید آثار معنایی خارج از پیوندها را نیز بررسی کند.
 "><td><a href="docs/04-requirements--traceability.html"><bdi dir="ltr">RE-08</bdi> | راهنمای ماتریس ردیابی</a></td><td><span class="ltr">04-requirements/traceability.md</span></td><td><a href="../04-requirements/traceability.md">فایل اصلی</a></td></tr><tr data-search="RE-09 | گزارش اعتبارسنجی و بازبینی نیازمندی‌ها 04-requirements/validation-report.md 04-requirements # RE-09 | گزارش اعتبارسنجی و بازبینی نیازمندی‌ها
 
-**نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** نامزد نسخه مبنا در انتظار G0
+**نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** مبنای مهندسی تأییدشده در G0
 
 ## ۱. حدود بازبینی
 این گزارش کنترل ساختاری ۰٫۱، گزارش بازبینی مستقل AI و اصلاح‌های بعدی نامزد مبنا را جدا نگه می‌دارد. شاهد اجرای محصول، آزمون کاربردپذیری انسانی و تأیید دانشگاهی در مسیرهای مربوط ثبت می‌شوند.
@@ -7198,10 +7250,10 @@ RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا م
 
 سیاست‌های Q-001 تا Q-010 برای طراحی و کنفرانس آزمایشی مطابق EVT-042 مصوب‌اند. وضعیت هر ۴۳ مسئله در رجیستری ثبت شده است. رفع خلأ مستنداتی یا تصویب سیاست، از آزمون واقعی محصول و تأیید دانشگاهی جداست. نامزد اصلاح‌شده ۵۲ نیازمندی و ۱۰۹ معیار پذیرش دارد. معیارهای محصول در انتظار اجرا هستند. [رجیستری مسائل](../management/issues.md)
 
-در EVT-044 مالک محصول نامزد `d297454` را در دامنه ۳۹ Must، ۱۰ Should و ۳ Could تأیید کرد. تأیید رسمی G0 جداگانه پیگیری می‌شود. پذیرش G1 برای نسخه `d7c1f52` با حدود شواهد انسانی قبلی و بازبینی فنی AI ثبت شد. [تصمیم نسخه‌دار](../history/decisions.md) · [گزارش G1](../07-prototypes/ux-review.md)
+در EVT-044 مالک محصول `d297454` را در دامنه ۳۹ Must، ۱۰ Should و ۳ Could تأیید کرد. تأیید G0 بر پایه همان تصمیم، بازبینی ثبت‌شده EVT-043 و کنترل ردیابی، طبق CR-002 در EVT-046 ثبت شد. پذیرش G1 برای نسخه `d7c1f52` با حدود شواهد انسانی قبلی و بازبینی فنی AI ثبت شد. [تصمیم نسخه‌دار](../history/decisions.md) · [گزارش G1](../07-prototypes/ux-review.md)
 
 ## ۴. دروازه تصویب
-در G0، محدوده Must و سناریوهای آزمون‌پذیر پس از تعیین تکلیف موارد بالای اثرگذار و کنترل ردیابی به تأیید استاد یا نماینده مجاز می‌رسند. برای نقش‌های در دسترس، شواهد واقعی ثبت می‌شوند. در صورت نبود ذی‌نفع، فرض طراحی مشخص با تأیید مالک مجاز برای دامنه آزمایشی ثبت می‌شود. VAL-12 به اجرای واقعی آزمون محصول در G6 مربوط است و تا مشاهده شواهد باز می‌ماند. وضعیت درخواست نسخه مبنا پیشنهادی و در انتظار تأیید است. [معیارهای گیت](../management/gates.md)
+در G0، مالک محصول محدوده Must و سناریوهای آزمون‌پذیر را پس از تعیین مسیر موارد بالای اثرگذار و کنترل ردیابی تصویب می‌کند. برای نقش‌های در دسترس، شواهد واقعی ثبت می‌شوند. در صورت نبود ذی‌نفع، فرض طراحی مشخص با تأیید مالک مجاز برای دامنه آزمایشی ثبت می‌شود. VAL-12 در G6 منتظر شواهد واقعی آزمون محصول است. بررسی شواهد ذی‌نفع و تناسب با ظرفیت درس جداگانه پیگیری می‌شود. [معیارهای گیت](../management/gates.md) · [مسائل باز](../management/issues.md)
 
 ## ۵. ریسک و تغییر
 هر تغییر بر اساس شناسه و نسخه ثبت شود. اگر تغییر سیاست در حال اجرا اثر روی تصمیم یا تراکنش داشته باشد، تا تعیین رویه مجاز متوقف شود. بازبینی انسانی نباید صرفاً تکرار تأیید AI باشد.
@@ -7234,7 +7286,7 @@ RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا م
 شبیه‌ساز پرداخت و محدودشدن صدور به گواهی حضور، سیاست‌های کنفرانس آزمایشی‌اند. دامنه مصوب محصول و اولویت‌های همین سند مرجع برش‌های بعدی‌اند. مقادیر آزمایشی مانند حداقل داوری و زمان رزرو در بسته سیاست کنفرانس تعریف شده‌اند. [بسته تصمیم پایلوت](elicitation-records/T-021-decision-brief.md)
 
 ## معیار موفقیت پیشنهادی
-مسیر Must از ایجاد کنفرانس تا تصمیم و برنامه قابل دمو باشد؛ هیچ تست منفی جداسازی، محرمانگی و تعارض شکست نخورد؛ تمام Must دارای منشأ و AC باشد؛ موارد باز مهم قبل از مبنا حل شوند. مقادیر کیفی SRS اهداف پیشنهادی هستند نه اندازه‌گیری واقعی. محدوده و اولویت‌بندی باید توسط استاد و نماینده علمی تأیید شود.
+مسیر Must از ایجاد کنفرانس تا تصمیم و برنامه قابل دمو باشد. آزمون‌های منفی جداسازی، محرمانگی و تعارض باید موفق شوند و همه Mustها منشأ و معیار پذیرش داشته باشند. مقادیر کیفی SRS هدف آزمون‌اند. محدوده و اولویت‌بندی مبنای مهندسی در G0 طبق تأیید مالک محصول ثبت شده است. تناسب محدوده با هدف و ظرفیت درس در مسیر ارزیابی دانشگاهی بررسی می‌شود. [ثبت تصمیم](../history/decisions.md)
 "><td><a href="docs/04-requirements--vision-and-scope.html"><bdi dir="ltr">RE-01</bdi> | چشم‌انداز و محدوده محصول</a></td><td><span class="ltr">04-requirements/vision-and-scope.md</span></td><td><a href="../04-requirements/vision-and-scope.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>05-validation</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="05-validation/check_links.py 05-validation/check_links.py 05-validation"><td><a href="../05-validation/check_links.py"><bdi dir="ltr">05-validation/check_links.py</bdi></a></td><td><span class="ltr">05-validation/check_links.py</span></td><td><a href="../05-validation/check_links.py">فایل اصلی</a></td></tr><tr data-search="05-validation/delivery-check.json 05-validation/delivery-check.json 05-validation"><td><a href="../05-validation/delivery-check.json"><bdi dir="ltr">05-validation/delivery-check.json</bdi></a></td><td><span class="ltr">05-validation/delivery-check.json</span></td><td><a href="../05-validation/delivery-check.json">فایل اصلی</a></td></tr><tr data-search="05-validation/evaluation-log.csv 05-validation/evaluation-log.csv 05-validation"><td><a href="../05-validation/evaluation-log.csv"><bdi dir="ltr">05-validation/evaluation-log.csv</bdi></a></td><td><span class="ltr">05-validation/evaluation-log.csv</span></td><td><a href="../05-validation/evaluation-log.csv">فایل اصلی</a></td></tr><tr data-search="طرح ارزیابی نقش هوش مصنوعی در مطالعه موردی 05-validation/evaluation-plan.md 05-validation # طرح ارزیابی نقش هوش مصنوعی در مطالعه موردی
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** پیش‌نویس آموزشی — نیازمند بازبینی انسانی
@@ -7438,7 +7490,7 @@ python tests/run.py --php php --mariadb mariadb --db-config C:/lab-private/local
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
-**وضعیت:** نامزد معماری T-042 آماده بازبینی است | **زمان:** P-04 و T-040 تا T-042
+**وضعیت:** بسته T-042 مصوب در G2 از EVT-046 | **زمان:** P-04 و T-040 تا T-042
 
 [محرک‌ها](drivers.md)، [تحلیل گزینه‌ها](options.md) و [شواهد T-041](poc-report.md) ورودی بسته‌اند. [توصیف معماری](sad.md)، [ADR](adr/ADR-001-modular-monolith.md)، [مدل تهدید](threat-model.md) و [ردیابی](traceability.csv) برای G2 ارائه شده‌اند. وضعیت رسمی طبق رجیستری گیت‌ها ثبت می‌شود.
 
@@ -7449,7 +7501,7 @@ drivers.md، options.md، sad.md، diagrams/، adr/، threat-model.md، data.md�
 [راهنمای روش](../handbook/04-architecture.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
 "><td><a href="docs/08-architecture--README.html">معماری و ریسک‌های فنی</a></td><td><span class="ltr">08-architecture/README.md</span></td><td><a href="../08-architecture/README.md">فایل اصلی</a></td></tr><tr data-search="ADR-001 | یکپارچه ماژولار و پشته اجرای اولیه 08-architecture/adr/ADR-001-modular-monolith.md 08-architecture # ADR-001 | یکپارچه ماژولار و پشته اجرای اولیه
 
-**تاریخ** 2026-12-13 · **وضعیت** تأیید فنی بسته `d229870` ثبت شد، G2 در انتظار G0 · **نسخه نیازمندی** `d297454` · **تصمیم‌گیر** کاربر در نقش راهبر فنی مطالعه · **جایگزین** ندارد
+**تاریخ** 2026-12-13 · **وضعیت** مصوب در G2 برای `d229870` طبق EVT-045 و EVT-046 · **نسخه نیازمندی** `d297454` · **تصمیم‌گیر** کاربر در نقش راهبر فنی مطالعه · **جایگزین** ندارد
 
 ## تصمیم تأییدشده راهبر فنی
 
@@ -7463,7 +7515,7 @@ T-041 قید پایگاه، هم‌زمانی، انتشار، فایل خصوص
 
 ## تأیید و زمان بازبینی
 
-در EVT-045، نتیجه مثبت بازبینی مستقل ChatGPT روی `d229870` به نقل از کاربر ثبت شد و راهبر فنی بسته معماری همان نسخه را تأیید کرد. پس از احراز G0 رسمی، نتیجه G2 با ارجاع به همین تأیید ثبت می‌شود. بازنگری با تغییر دامنه یا شکست شاهد جداسازی، بازیابی یا اهداف عملیات انجام می‌شود. جابه‌جایی میزبان به‌تنهایی مرز ماژول‌ها را تغییر نمی‌دهد. [ثبت تأیید](../../history/decisions.md)
+در EVT-045، نتیجه مثبت بازبینی مستقل ChatGPT روی `d229870` به نقل از کاربر ثبت شد و راهبر فنی بسته معماری همان نسخه را تأیید کرد. پس از G0، G2 با همین تأیید در EVT-046 ثبت شد. بازنگری با تغییر دامنه یا شکست شاهد جداسازی، بازیابی یا اهداف عملیات انجام می‌شود. جابه‌جایی میزبان به‌تنهایی مرز ماژول‌ها را تغییر نمی‌دهد. [ثبت تأیید](../../history/decisions.md)
 "><td><a href="docs/08-architecture--adr--ADR-001-modular-monolith.html"><bdi dir="ltr">ADR-001</bdi> | یکپارچه ماژولار و پشته اجرای اولیه</a></td><td><span class="ltr">08-architecture/adr/ADR-001-modular-monolith.md</span></td><td><a href="../08-architecture/adr/ADR-001-modular-monolith.md">فایل اصلی</a></td></tr><tr data-search="محرک‌ها و سناریوهای معماری | T-040 08-architecture/drivers.md 08-architecture # محرک‌ها و سناریوهای معماری | T-040
 
 **وضعیت** پیش‌نویس مطالعه · **مبنا** تکمیل `T-020` در `848846d` و نیازمندی ۰٫۱ · **مسئول مطالعه** Codex
@@ -7717,7 +7769,7 @@ python 07-prototypes/technical/t041_experiment.py --iterations 5
 ترجیح انسانی برای معماری و فناوری ثبت شد. تصویب رسمی با نسخه مبنای G0، ADR و ارزیابی G2 دنبال می‌شود. [ثبت نظر](../history/decisions.md)
 "><td><a href="docs/08-architecture--poc-report.html">گزارش اجرای آزمایش معماری | <bdi dir="ltr">T-041</bdi></a></td><td><span class="ltr">08-architecture/poc-report.md</span></td><td><a href="../08-architecture/poc-report.md">فایل اصلی</a></td></tr><tr data-search="توصیف معماری سامانه | T-042 08-architecture/sad.md 08-architecture # توصیف معماری سامانه | T-042
 
-**نسخه** 0.1-rc1 · **تاریخ** 2026-12-13 · **وضعیت** نامزد برای G2 · **مبنای نیازمندی** `d297454` با تأیید محصولی در EVT-044. G0 رسمی در انتظار است.
+**نسخه** 0.1-rc1 · **تاریخ** 2026-12-13 · **وضعیت** مصوب در G2 با مرجع `d229870` و ثبت EVT-046 · **مبنای نیازمندی** `d297454` مصوب G0 طبق تأیید EVT-044.
 
 یک **Modular Monolith** با وب‌اپ و کارگر صف از یک انتشار. PHP 8.4، Laravel 13، MariaDB 10.11 و Blade با Alpine.js و Tailwind CSS. توسعه روی Windows با ابزارهای بومی و وابستگی‌های قفل‌شده انجام می‌شود. [ADR انتخاب](adr/ADR-001-modular-monolith.md) · [شواهد T-040/T-041](poc-report.md)
 
@@ -7797,7 +7849,7 @@ flowchart LR
 هدف Q-005 در محیط ثبت‌شده ۵۰ کاربر هم‌زمان، ۱۰۰۰ اثر، p95 حداکثر ۲ ثانیه و خطای زیر ۱٪ در ۱۰ دقیقه است. بازیابی هدف RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت دارد. شاهد محصول برای این اهداف در T-081 و شاهد مقصد در T-090 تولید می‌شود. [محرک‌های معماری](drivers.md) · [ردیابی معماری](traceability.csv)
 "><td><a href="docs/08-architecture--sad.html">توصیف معماری سامانه | <bdi dir="ltr">T-042</bdi></a></td><td><span class="ltr">08-architecture/sad.md</span></td><td><a href="../08-architecture/sad.md">فایل اصلی</a></td></tr><tr data-search="مدل تهدید و طرح کنترل | T-042 08-architecture/threat-model.md 08-architecture # مدل تهدید و طرح کنترل | T-042
 
-**نسخه** 0.1-rc1 · **تاریخ** 2026-12-13 · **وضعیت** نامزد برای G2 · **مبنا** `d297454` و سیاست آزمایشی EVT-042 · **مالک بازبینی** راهبر فنی
+**نسخه** 0.1-rc1 · **تاریخ** 2026-12-13 · **وضعیت** بخشی از بسته مصوب G2 در EVT-046 · **مبنا** `d297454` و سیاست آزمایشی EVT-042 · **مالک بازبینی** راهبر فنی
 
 دارایی‌ها شامل حساب و نشست، عضویت و اختیار، هویت نویسنده و داور، PDF و نسخه اثر، تصمیم منتشرنشده، ظرفیت و رسید، رخداد و پشتیبان‌اند. مرزهای اعتماد از مرورگر به سرور، از سرور به فایل و پایگاه، از کارگر به مقصد اعلان، از شبیه‌ساز به پرداخت و از خروجی به نقش دریافت‌کننده‌اند. جریان داده و مالکیت در [توصیف معماری](sad.md) آمده‌اند. احتمال و اثر در جدول برآورد طراحی‌اند و آزمون‌های محصول برنامه‌ریزی شده‌اند.
 
@@ -8129,16 +8181,16 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 **زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
 
-**وضعیت محصول:** نامزد نسخه مبنای نیازمندی در انتظار G0
+**وضعیت محصول:** مبنای مهندسی نیازمندی‌ها و معماری مصوب؛ برش ایجاد کنفرانس آماده طراحی
 
-**اختیار:** تأیید محصولی مبنا و عبور G1 در EVT-044 ثبت شدند. تأیید رسمی G0 و تصویب G2 در انتظارند.
+**اختیار:** G0 و G2 در EVT-046 بر پایه تأییدهای EVT-044 و EVT-045 ثبت شدند. G1 مصوب است. ارزیابی و پذیرش دانشگاهی جداگانه پیگیری می‌شود.
 
 ## اقدام پیشنهادی جاری
-**T-022 — پالایش نیازمندی و درخواست مبنا** | در بازبینی | مالک نقش: تحلیلگر | نفرساعت برآوردی: 6–12
+**T-050 — طراحی و مشخصات برش ایجاد کنفرانس** | آماده پیشنهاد شروع | مالک نقش: طراح/توسعه‌دهنده | نفرساعت برآوردی: 4–8
 
-تأیید محصولی مبنای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 ثبت شده است. تأیید رسمی G0 با استاد یا نماینده علمی است. CR-002 مسیر تفکیک تصویب مهندسی و دانشگاهی را برای تصمیم مجاز پیشنهاد می‌دهد.
 
-معیار تکمیل: رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند
+
+معیار تکمیل: قرارداد، مدل داده، نقش، حالت منفی، تست و ردیابی؛ درخواست G3
 
 [جزئیات وظیفه‌ها](management/backlog.md) | [تحویل قبلی](history/handover.md) | [نقشه مطالعه](onboarding/roles.md)
 
@@ -8147,10 +8199,10 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 | --- | --- | --- |
 | P-00 شناخت دامنه و پیش‌نویس نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | سابقه؛ 2026-11-29 |
 | P-01 زیرساخت راهبری و ورود | آماده اقدام | اکنون؛ 2026-12-03 |
-| P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | در جریان | تکرار ۱؛ قبل از کدنویسی |
+| P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱؛ قبل از کدنویسی |
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش |
-| P-04 معماری و ریسک‌های فنی | برنامه آینده | تکرار ۲؛ پس از محرک‌های کافی |
-| P-05 طراحی برش و زیربنای اجرایی | برنامه آینده | تکرار ۳؛ بعد از G0/G2 |
+| P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی |
+| P-05 طراحی برش و زیربنای اجرایی | آماده اقدام | تکرار ۳؛ بعد از G0/G2 |
 | P-06 توسعه مسیر علمی | برنامه آینده | تکرار ۴–۶؛ افزایشی |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها |
@@ -8159,9 +8211,10 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 ## کارهای آماده از نظر وابستگی
 - T-012 تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری
+- T-050 طراحی و مشخصات برش ایجاد کنفرانس
 
 ## دروازه‌ها
-1 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
+3 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
 
 ## داده‌های قبلی و محدودیت‌ها
 نسخه ۰٫۱ snapshot است؛ آمار تحویل در [کنترل اولیه](05-validation/structural-check.json) و [گزارش اعتبارسنجی](04-requirements/validation-report.md) ثبت شده. تاریخچه [روزنگار](history/journal.md). 27 مورد باز ثبت شده‌اند. تاریخ آینده و افراد تعیین نشده؛ ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند.
@@ -8225,10 +8278,10 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | --- | --- | --- | --- |
 | P-00 شناخت دامنه و پیش‌نویس نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | سابقه؛ 2026-11-29 | بسته DA/RE نسخه ۰٫۱ (پیش‌نویس) |
 | P-01 زیرساخت راهبری و ورود | آماده اقدام | اکنون؛ 2026-12-03 | زیرساخت ۰٫۳، تاریخچه Git و بازبینی ورود |
-| P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | در جریان | تکرار ۱؛ قبل از کدنویسی | گزارش ممیزی، پاسخ یا فرضیات مصوب، SRS پالایش‌شده، G0 |
+| P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱؛ قبل از کدنویسی | گزارش ممیزی، پاسخ یا فرضیات مصوب، SRS پالایش‌شده، G0 |
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش | نمونه تعاملی، بازخورد، CR و G1 |
-| P-04 معماری و ریسک‌های فنی | برنامه آینده | تکرار ۲؛ پس از محرک‌های کافی | SAD، ADR، PoC، مدل تهدید، G2 |
-| P-05 طراحی برش و زیربنای اجرایی | برنامه آینده | تکرار ۳؛ بعد از G0/G2 | spec، طراحی، CI، زیرساخت اجرایی و G3 |
+| P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی | SAD، ADR، PoC، مدل تهدید، G2 |
+| P-05 طراحی برش و زیربنای اجرایی | آماده اقدام | تکرار ۳؛ بعد از G0/G2 | spec، طراحی، CI، زیرساخت اجرایی و G3 |
 | P-06 توسعه مسیر علمی | برنامه آینده | تکرار ۴–۶؛ افزایشی | برش کنفرانس، ارسال، داوری و تصمیم با آزمون G4/G5 |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت | ثبت‌نام و برنامه؛ امکانات Should فقط با تصمیم |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها | گزارش آزمون، ریسک باقیمانده، G6 |
@@ -8262,7 +8315,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | --- | --- | --- | --- | --- |
 | T-020 ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شده | 6–12 | T-011 | — |
 | T-021 جلسه ذی‌نفع و تعیین تصمیم‌های مسدودکننده | تحویل‌شده | 4–10 | T-020 | — |
-| T-022 پالایش نیازمندی و درخواست مبنا | در بازبینی | 6–12 | T-020، T-021 | — |
+| T-022 پالایش نیازمندی و درخواست مبنا | تحویل‌شده | 6–12 | T-020، T-021 | — |
 
 
 ### P-03 | نمونه‌سازی و اعتبارسنجی UX
@@ -8281,7 +8334,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | --- | --- | --- | --- | --- |
 | T-040 محرک‌های معماری و تحلیل گزینه‌ها | تحویل‌شده | 6–12 | T-020 | — |
 | T-041 PoC ریسک‌های معماری و امنیت | تحویل‌شده | 8–18 | T-040 | — |
-| T-042 توصیف معماری و تصمیم‌های مصوب | در انتظار پیش‌نیاز | 8–16 | T-040، T-041، T-022 | G0 |
+| T-042 توصیف معماری و تصمیم‌های مصوب | تحویل‌شده | 8–16 | T-040، T-041، T-022 | G0 |
 
 
 ### P-05 | طراحی برش و زیربنای اجرایی
@@ -8289,7 +8342,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 
 | وظیفه | وضعیت | نفرساعت | وابستگی | گیت |
 | --- | --- | --- | --- | --- |
-| T-050 طراحی و مشخصات برش ایجاد کنفرانس | در انتظار پیش‌نیاز | 4–8 | T-042 | G0، G2 |
+| T-050 طراحی و مشخصات برش ایجاد کنفرانس | آماده پیشنهاد شروع | 4–8 | T-042 | G0، G2 |
 | T-051 Walking Skeleton و زیرساخت CI | در انتظار پیش‌نیاز | 8–16 | T-050 | G3 |
 
 
@@ -8741,6 +8794,14 @@ F01/F02/F08 و مفهوم F10 و راهنمای رسمی Claude در بررسی 
 در ۲۰۲۶-۱۲-۱۳، کاربر به‌عنوان مالک محصول و راهبر فنی بسته معماری `d229870` را تأیید کرد. تصمیم شامل معماری یکپارچه ماژولار، مرز ماژول‌ها، مالکیت داده، قراردادهای داخلی، راهبرد استقرار و پشته پیشنهادشده در ADR-001 است. کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی مستندات کلیدی و وضعیت CI همان نسخه را گزارش کرد. PR شماره ۹ پس از کنترل نسخه و CI، با حفظ چهار کامیت در `42b12b0` ادغام شد. ثبت رسمی G2 در انتظار G0 است. [بسته معماری](../08-architecture/sad.md) · [PR شماره ۹](https://github.com/askarkafi/conference-se-lab/pull/9)
 
 مبنای `d297454` تأیید محصولی EVT-044 را دارد. بستن G0 طبق قواعد فعلی به ثبت تأیید همان نسخه توسط استاد یا نماینده علمی نیاز دارد. CR-002 برای تصویب مستقل مهندسی محصول و حفظ جداگانه اختیار دانشگاهی استاد پیشنهاد شد. پیش‌نیازهای G0 و G2 و اختیارهای ثبت‌شده برقرارند. [مدل راهبری و CR-002](../02-governance/operating-model.md)
+
+## اجرای CR-002 و ثبت G0 و G2 | EVT-046
+
+در تاریخ ۲۰۲۶-۱۲-۱۳، مالک پروژه در گفت‌وگو گزارش کرد که استاد با تفکیک مسیر مهندسی محصول از مسیر پذیرش و ارزیابی دانشگاهی موافقت کرده است. این گزارش منشأ ثبت موافقت استاد با تغییر راهبری است. از این رخداد، تأیید دانشگاهی مبنای نیازمندی، معماری یا محصول استنباط نمی‌شود. اختیار علمی، آموزشی، پژوهشی و پذیرش دانشگاهی استاد محفوظ است. [CR-002](../02-governance/operating-model.md)
+
+**G0 و T-022.** مبنای `d297454` با ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 به تأیید مالک محصول رسید. ممیزی، تعیین مسیر یافته‌های بااهمیت، فرض‌های آزمایشی EVT-042، بازبینی و اصلاح‌های EVT-043 و کنترل ردیابی و معیارهای پذیرش مبنای احراز گیت‌اند. VAL-01، VAL-09 و RISK-002 به‌عنوان محدودیت شواهد و ظرفیت باز ماندند و مسیر پیگیری‌شان مشخص شد. [گزارش اعتبارسنجی](../04-requirements/validation-report.md) · [مسائل](../management/issues.md)
+
+**G2 و T-042.** پس از G0، تأیید راهبر فنی روی `d229870` در EVT-045 و شواهد موجود شامل ASR، بده‌بستان‌ها، SAD، ADR، ردیابی، مدل تهدید و نتایج و حدود T-041 مبنای ثبت عبور از G2 بودند. آزمون استقرار محیط واقعی همچنان در T-090 است. [بسته معماری](../08-architecture/README.md)
 "><td><a href="docs/history--decisions.html">تاریخچه تصمیمات راهبری و پیشنهادهای مهندسی</a></td><td><span class="ltr">history/decisions.md</span></td><td><a href="../history/decisions.md">فایل اصلی</a></td></tr><tr data-search="history/events.json history/events.json history"><td><a href="../history/events.json"><bdi dir="ltr">history/events.json</bdi></a></td><td><span class="ltr">history/events.json</span></td><td><a href="../history/events.json">فایل اصلی</a></td></tr><tr data-search="تاریخچه Git و منشأ نسخه‌ها history/git-history.md history # تاریخچه Git و منشأ نسخه‌ها
 
 دو ZIP واقعی تحویل‌شده (۰٫۱ و ۰٫۲) به ترتیب وارد Git شده‌اند. کامیت‌های import در زمان آماده‌سازی نسخه ۰٫۳ ساخته شده‌اند و **کامیت‌های واقعی تاریخی ۲۹ نوامبر نیستند**. تاریخ رخدادهای قبلی فقط در رجیستری `history/events.json` با منشأ ثبت می‌شود. هیچ نام همکلاسی، استاد یا کاربر به عنوان نویسنده کامیت جعل نشده است؛ شناسه محلی «Repository preparation» و دامنه example.invalid برای import و آماده‌سازی به کار رفته، و باید برای کارهای آتی هویت واقعی تنظیم شود.
@@ -8754,9 +8815,9 @@ F01/F02/F08 و مفهوم F10 و راهنمای رسمی Claude در بررسی 
 `git log --oneline --decorate --graph --all`، `git show v0.1.0-requirements-draft:README.md`، `git diff v0.1.0-requirements-draft v0.2.0-engineering-foundation --stat` و `git diff v0.2.0-engineering-foundation v0.3.0-github-ready --stat` مسیر بررسی‌اند. Tag را پس از انتشار تغییر ندهید؛ هر اصلاح انتشار tag جدید. تاریخچه رویداد و دلیل تصمیم‌ها کنار Git نگهداری می‌شود، زیرا diff توضیح معنایی کامل نیست.
 "><td><a href="docs/history--git-history.html">تاریخچه Git و منشأ نسخه‌ها</a></td><td><span class="ltr">history/git-history.md</span></td><td><a href="../history/git-history.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | HO-004 history/handover.md history # آخرین تحویل کار | HO-004
 
-**تاریخ** 2026-12-13 · **وظایف** `T-022`، `T-031` و `T-042`
+**تاریخ** 2026-12-13 · **وظایف** `T-022` و `T-042`
 
-تأیید محصولی نامزد G0 و پذیرش نمونه در G1 در EVT-044 ثبت شدند. تأیید فنی بسته معماری `d229870` و ادغام PR شماره ۹ در EVT-045 ثبت شدند. گیت G2 در انتظار G0 است. اقدام بعدی، تصمیم صاحب اختیار رسمی G0 یا بررسی پیشنهاد CR-002 است. [تحویل جاری](handovers/HO-004-first-prototype.md) · [نامزد نسخه مبنا](../04-requirements/srs.md) · [مدل راهبری](../02-governance/operating-model.md)
+CR-002 بر اساس موافقت گزارش‌شده استاد توسط مالک پروژه اعمال شد. تأییدهای موجود `d297454` و `d229870` به ترتیب مبنای G0 و G2 در EVT-046 هستند. T-022 و T-042 تکمیل شدند. اقدام بعدی طراحی برش ایجاد کنفرانس در T-050 است. [تحویل جاری](handovers/HO-004-first-prototype.md) · [مبنای مهندسی](../04-requirements/srs.md) · [مدل راهبری](../02-governance/operating-model.md)
 
 [جمع‌بندی نهایی ممیزی و مسیر پیگیری](../04-requirements/audit-closeout-review.md)
 "><td><a href="docs/history--handover.html">آخرین تحویل کار | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handover.md</span></td><td><a href="../history/handover.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | Handover history/handovers/HO-001-v0.2.md history # آخرین تحویل کار | Handover
@@ -9052,6 +9113,10 @@ PR شماره ۶ روی 1b54ecc با تأیید کاربر ادغام شد و د
 ## پیگیری T-042 | 2026-12-13 | EVT-045
 
 بسته معماری `d229870` با تأیید محتوایی راهبر فنی و پس از موفقیت CI در PR شماره ۹ به `main` ادغام شد. بازبینی مستقل ChatGPT را کاربر گزارش کرد و تأیید فنی نسخه در EVT-045 ثبت شد. G0 و G2 رسمی همچنان در انتظارند. اقدام بعدی، ثبت نظر صاحب اختیار فعلی G0 برای `d297454` یا تعیین تکلیف رسمی [CR-002](../../02-governance/operating-model.md) است. پس از G0، تکمیل T-022 و T-042 و تعیین تکلیف G2، T-050 برای طراحی برش ایجاد کنفرانس آغاز می‌شود. مسائل باز در مرحله پیگیری خود باقی می‌مانند.
+
+## تحویل مبنای مهندسی و معماری | 2026-12-13 | EVT-046
+
+CR-002 با موافقت استاد به گزارش مالک پروژه اعمال شد. T-022 و T-042 با ثبت G0 و G2 تکمیل شدند. نسخه‌های مرجع به‌ترتیب `d297454` و `d229870` هستند. VAL-01، VAL-09 و RISK-002 باز و دارای مقصد مشخص‌اند. خروجی بعدی، طراحی برش ایجاد کنفرانس برای G3 است. [ثبت تصمیم](../decisions.md) · [گیت‌ها](../../management/gates.md)
 "><td><a href="docs/history--handovers--HO-004-first-prototype.html">تحویل آغاز نمونه و مسیرهای موازی | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handovers/HO-004-first-prototype.md</span></td><td><a href="../history/handovers/HO-004-first-prototype.md">فایل اصلی</a></td></tr><tr data-search="روزنگار و تاریخچه مهندسی history/journal.md history &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # روزنگار و تاریخچه مهندسی
 
@@ -9366,6 +9431,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی SAD، ADR-001، مدل تهدید، رجیستری گیت‌ها، مدل راهبری و CI نسخه d229870 را گزارش کرد و بسته معماری را در مقام مالک محصول و راهبر فنی تأیید کرد. PR شماره ۹ همراه با چهار کامیت در 42b12b0 ادغام شد. G2 در انتظار G0 باقی ماند. CR-002 برای استقلال تصویب مهندسی G0 از پذیرش دانشگاهی پیشنهاد شد و اختیار رسمی موجود پابرجاست.
 
 **کار:** T-042، T-022، T-050، T-100 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-046 | 2026-12-13 | ثبت تفکیک مسیر مهندسی و دانشگاهی و عبور G0 و G2
+**نوع:** decision | **فاعل:** مالک پروژه، گزارش‌دهنده موافقت استاد با CR-002؛ مالک محصول و راهبر فنی در تأییدهای قبلی | **وضعیت:** observed
+
+مالک پروژه در گفت‌وگو اعلام کرد استاد با CR-002 موافقت کرده است. با ثبت این منشأ، اختیار تصویب مبنای مهندسی G0 به مالک محصول سپرده شد. اختیار دانشگاهی استاد و معیارها و وابستگی‌های گیت‌ها حفظ شدند. G0 و T-022 با تأیید d297454 در EVT-044 و شواهد بازبینی نیازمندی ثبت شدند. سپس G2 و T-042 بر اساس تأیید فنی d229870 در EVT-045 ثبت شدند. تصمیم دانشگاهی درباره پذیرش محصول یا ارزیابی علمی در این رخداد ثبت نشده است.
+
+**کار:** T-022، T-042 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [history/decisions.md](decisions.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [management/project.json](../management/project.json)، [management/issues.json](../management/issues.json)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -9460,13 +9532,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 | T-012 | تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری | راهبری مهندسی / بازبین مستندات | آماده پیشنهاد شروع | ثبت نشده |
 | T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحلیلگر/بازبین | تحویل‌شده | 6–12 |
 | T-021 | جلسه ذی‌نفع و تعیین تصمیم‌های مسدودکننده | تحلیلگر/استاد | تحویل‌شده | 4–10 |
-| T-022 | پالایش نیازمندی و درخواست مبنا | تحلیلگر | در بازبینی | 6–12 |
+| T-022 | پالایش نیازمندی و درخواست مبنا | تحلیلگر | تحویل‌شده | 6–12 |
 | T-030 | نمونه UX کم‌هزینه و مرور سناریو | طراح UI/UX | تحویل‌شده | 6–14 |
 | T-031 | بازبینی نمونه و ثبت بازخورد | طراح/تحلیلگر | تحویل‌شده | 3–6 |
 | T-040 | محرک‌های معماری و تحلیل گزینه‌ها | معمار | تحویل‌شده | 6–12 |
 | T-041 | PoC ریسک‌های معماری و امنیت | معمار/آزمون | تحویل‌شده | 8–18 |
-| T-042 | توصیف معماری و تصمیم‌های مصوب | معمار | در انتظار پیش‌نیاز | 8–16 |
-| T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | در انتظار پیش‌نیاز | 4–8 |
+| T-042 | توصیف معماری و تصمیم‌های مصوب | معمار | تحویل‌شده | 8–16 |
+| T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | آماده پیشنهاد شروع | 4–8 |
 | T-051 | Walking Skeleton و زیرساخت CI | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-060 | برش مدیریت کنفرانس و فراخوان | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-061 | برش ارسال مقاله و نسخه‌ها | توسعه‌دهنده | در انتظار پیش‌نیاز | 10–20 |
@@ -9586,7 +9658,7 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آزمایشی به تصویب صاحب اختیار ثبت‌شده رسیدند. اختیار دانشگاهی استاد و تصویب نسخه مبنا جداگانه‌اند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
-**مرحله:** P-02 | **وضعیت:** در بازبینی | **نقش:** تحلیلگر | **فرد:** Codex | **برآورد:** 6–12 نفرساعت
+**مرحله:** P-02 | **وضعیت:** تحویل‌شده | **نقش:** تحلیلگر | **فرد:** Codex | **برآورد:** 6–12 نفرساعت
 
 **پیش‌نیاز:** T-020, T-021 | **گیت لازم:** ندارد
 
@@ -9596,11 +9668,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند
 
-**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
+**تاریخ واقعی:** 2026-12-13 تا 2026-12-13 | **بازبین:** کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044 | **رخداد:** EVT-046
 
-**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/requirements.yaml](../04-requirements/requirements.yaml)، [04-requirements/acceptance-criteria.yaml](../04-requirements/acceptance-criteria.yaml)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)
+**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/requirements.yaml](../04-requirements/requirements.yaml)، [04-requirements/acceptance-criteria.yaml](../04-requirements/acceptance-criteria.yaml)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md)
 
-تأیید محصولی مبنای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 ثبت شده است. تأیید رسمی G0 با استاد یا نماینده علمی است. CR-002 مسیر تفکیک تصویب مهندسی و دانشگاهی را برای تصمیم مجاز پیشنهاد می‌دهد.
+مبنای d297454 شامل ۳۹ Must، ۱۰ Should و ۳ Could با تأیید ثبت‌شده EVT-044 در G0 تثبیت شد. اجرای آزمون محصول و ارزیابی دانشگاهی در مسیرهای مربوط پیگیری می‌شوند.
 
 ## T-030 | نمونه UX کم‌هزینه و مرور سناریو
 **مرحله:** P-03 | **وضعیت:** تحویل‌شده | **نقش:** طراح UI/UX | **فرد:** Codex | **برآورد:** 6–14 نفرساعت
@@ -9671,7 +9743,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 با شواهد خودکار و تأیید کلی بازبین انسانی، برش دورریختنی محلی تکمیل شد. PR شماره ۷ در a1d389a ادغام شد. آزمون استقرار واقعی در T-090 اجرا نشده و تصویب رسمی معماری و فناوری در T-042/G2 باز است.
 
 ## T-042 | توصیف معماری و تصمیم‌های مصوب
-**مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
+**مرحله:** P-04 | **وضعیت:** تحویل‌شده | **نقش:** معمار | **فرد:** Codex | **برآورد:** 8–16 نفرساعت
 
 **پیش‌نیاز:** T-040, T-041, T-022 | **گیت لازم:** G0
 
@@ -9681,14 +9753,14 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** SAD و C4، مرز ماژول و داده، امنیت و استقرار، ADR و ارزیابی؛ درخواست G2
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
+**تاریخ واقعی:** 2026-12-13 تا 2026-12-13 | **بازبین:** کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045 | **رخداد:** EVT-046
 
-**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)
+**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/decisions.md](../history/decisions.md)
 
-راهبر فنی بسته معماری d229870 را پس از بازبینی مستقل ChatGPT گزارش‌شده در EVT-045 تأیید کرد. بسته در main ادغام شده است. تکمیل رسمی T-042 پس از G0 و تکمیل T-022 پیگیری می‌شود.
+بسته d229870 شامل SAD، C4، مدل تهدید، ADR و ردیابی پس از G0 با تأیید فنی EVT-045 در G2 تثبیت شد. آزمون استقرار واقعی همچنان در T-090 پیگیری می‌شود.
 
 ## T-050 | طراحی و مشخصات برش ایجاد کنفرانس
-**مرحله:** P-05 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
+**مرحله:** P-05 | **وضعیت:** آماده پیشنهاد شروع | **نقش:** طراح/توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
 
 **پیش‌نیاز:** T-042 | **گیت لازم:** G0, G2
 
@@ -9967,9 +10039,9 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 | شناسه | گیت | مالک نقش | وضعیت |
 | --- | --- | --- | --- |
-| G0 | آمادگی نیازمندی و محدوده | استاد/نماینده علمی | در انتظار تأیید |
+| G0 | آمادگی نیازمندی و محدوده | مالک محصول | عبور تأییدشده |
 | G1 | بازبینی نمونه اولیه | مالک محصول/نماینده نقش‌ها | عبور تأییدشده |
-| G2 | آمادگی معماری | راهبر فنی | در انتظار تأیید |
+| G2 | آمادگی معماری | راهبر فنی | عبور تأییدشده |
 | G3 | آمادگی برش اول | راهبر فنی/آزمون | در انتظار تأیید |
 | G4 | کیفیت پیاده‌سازی برش‌ها | نگه‌دارنده مخزن | در انتظار تأیید |
 | G5 | کیفیت یکپارچگی | مسئول آزمون | در انتظار تأیید |
@@ -9977,13 +10049,13 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 | G7 | ارزیابی مطالعه موردی | استاد/مسئول پژوهش | در انتظار تأیید |
 
 ## G0 | آمادگی نیازمندی و محدوده
-**پیش‌نیاز:** ندارد | **وضعیت:** در انتظار تأیید | **مالک نقش:** استاد/نماینده علمی
+**پیش‌نیاز:** ندارد | **وضعیت:** عبور تأییدشده | **مالک نقش:** مالک محصول
 
 - ممیزی معنایی و پاسخ یا فرضیات صریح مورد توافق برای موارد تعیین‌کننده
 - محدوده Must و سناریوهای کیفی قابل آزمون؛ تأیید انسانی نسخه مبنا
 - ردیابی ساختاری موفق و وضعیت یافته‌های بالا با تصمیم روشن؛ آزمون اجرایی محصول شرط این گیت نیست
 
-**شاهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-044
+**شاهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md)، [02-governance/operating-model.md](../02-governance/operating-model.md) | **بازبین:** کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044 | **رخداد:** EVT-046
 
 ## G1 | بازبینی نمونه اولیه
 **پیش‌نیاز:** ندارد | **وضعیت:** عبور تأییدشده | **مالک نقش:** مالک محصول/نماینده نقش‌ها
@@ -9995,13 +10067,13 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 **شاهد:** [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش مالک محصول، در محدوده شواهد نمونه d7c1f52 | **رخداد:** EVT-044
 
 ## G2 | آمادگی معماری
-**پیش‌نیاز:** G0 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی
+**پیش‌نیاز:** G0 | **وضعیت:** عبور تأییدشده | **مالک نقش:** راهبر فنی
 
 - ASR، سناریوهای کیفیت، گزینه‌ها و ADR دارای تأیید
 - مدل تهدید و PoC ریسک‌های اصلی، نتایج و محدودیت‌ها ثبت شده
 - SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص
 
-**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-045
+**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045 | **رخداد:** EVT-046
 
 ## G3 | آمادگی برش اول
 **پیش‌نیاز:** G0، G2 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی/آزمون
@@ -10063,7 +10135,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 | Q-008 | چه نقش‌هایی حق مشاهده هویت واقعی دارند؟ | نیازمند تعیین در ممیزی | دبیر علمی | T-021 / G0 | accepted | [مرجع](../02-governance/decisions.md) |
 | Q-009 | گواهی برای حضور، ارائه یا پذیرش؟ | نیازمند تعیین در ممیزی | اجرایی | T-021 / تعیین در ممیزی | accepted | [مرجع](../02-governance/decisions.md) |
 | Q-010 | استاد چه دامنه و روش ارزیابی پایلوت را تصویب می‌کند؟ | نیازمند تعیین در ممیزی | استاد | T-021 / G0 | accepted | [مرجع](../02-governance/decisions.md) |
-| VAL-01 | ذی‌نفع واقعی مصاحبه نشده؛ نیازها فرضیه‌اند | بالا | تحلیلگر/مالک سیاست | T-022 / G0 | open | [مرجع](../04-requirements/validation-report.md) |
+| VAL-01 | ذی‌نفع واقعی مصاحبه نشده؛ نیازها فرضیه‌اند | بالا | تحلیلگر/مالک سیاست | T-101 / G7 | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-02 | سیاست تعارض و رفع تعارض هنوز مصوب نیست | بالا | تحلیلگر/مالک سیاست | T-020 / G0 | resolved | [مرجع](../04-requirements/validation-report.md) |
 | VAL-03 | هویت در متن PDF ممکن است خودافشا شود | بالا | تحلیلگر/مالک سیاست | T-081 / G5 | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-04 | سیاست انقضای رزرو و callback دیرهنگام تعیین نشده | بالا | تحلیلگر/مالک سیاست | T-020 / G0 | resolved | [مرجع](../04-requirements/validation-report.md) |
@@ -10071,12 +10143,12 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 | VAL-06 | نسخه و دسترسی برخی محصولات نامعلوم است | متوسط | تحلیلگر/مالک سیاست | T-040 / تعیین در ممیزی | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-07 | اثر تعارض کشف‌شده پس از انتشار تصمیم نیازمند سیاست است | بالا | تحلیلگر/مالک سیاست | T-020 / G0 | resolved | [مرجع](../04-requirements/validation-report.md) |
 | VAL-08 | مرز اختیارات مدیر سراسری/اعطای نقش خود نیاز به تصمیم دارد | متوسط | تحلیلگر/مالک سیاست | T-020 / G0 | resolved | [مرجع](../04-requirements/validation-report.md) |
-| VAL-09 | محدوده Should/Could نیازمند برآورد امکان‌پذیری است | متوسط | تحلیلگر/مالک سیاست | T-022 / G0 | open | [مرجع](../04-requirements/validation-report.md) |
+| VAL-09 | محدوده Should/Could نیازمند برآورد امکان‌پذیری است | متوسط | تحلیلگر/مالک سیاست | T-072 / G7 | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-10 | هدف WCAG منتخب است نه انطباق کامل | متوسط | تحلیلگر/مالک سیاست | T-081 / G5 | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-11 | قالب و حقوق نشر تعیین نشده | متوسط | تحلیلگر/مالک سیاست | T-072 / G6 | open | [مرجع](../04-requirements/validation-report.md) |
 | VAL-12 | هیچ آزمون محصول اجرا نشده | بالا | تحلیلگر/مالک سیاست | T-082 / G6 | open | [مرجع](../04-requirements/validation-report.md) |
 | RISK-001 | وابستگی به حافظه گفتگو یا عامل خاص | بالا | راهبر | T-102 / G7 | open | [مرجع](../onboarding/START.md) |
-| RISK-002 | دامنه بزرگ برای ظرفیت نامعلوم درس | بالا | استاد/مدیر پروژه | T-022 / G0 | open | [مرجع](../04-requirements/vision-and-scope.md) |
+| RISK-002 | دامنه بزرگ برای ظرفیت نامعلوم درس | بالا | استاد/مدیر پروژه | T-101 / G7 | open | [مرجع](../04-requirements/vision-and-scope.md) |
 | RISK-003 | خطای مشترک عامل در کد و آزمون | بالا | آزمون | T-081 / G5 | open | [مرجع](../02-governance/quality-policy.md) |
 | RISK-004 | کهنه شدن نماهای خواندنی ۰٫۱ در تغییر نیازمندی | متوسط | نگه‌دارنده | T-022 / G0 | resolved | [مرجع](../02-governance/source-of-truth.md) |
 | AUD-001 | دامنه نقش، عضویت و جداسازی داده | بالا | مدیر سامانه / بازبین امنیت | T-081 / G5 | open | [مرجع](../04-requirements/audit-report.md) |
@@ -10108,7 +10180,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 - **Q-008:** سیاست مصوب آزمایشی در EVT-042. آزمون محصول و تصویب دانشگاهی در مسیر مستقل خود ثبت می‌شوند. | اثر: امنیت | پاسخ: EVT-042 و بسته تصمیم T-021. ناشناس‌سازی در کانال‌های مشمول و دسترسی استثنایی علمی با ثبت دلیل.
 - **Q-009:** سیاست مصوب آزمایشی در EVT-042. آزمون محصول و تصویب دانشگاهی در مسیر مستقل خود ثبت می‌شوند. | اثر: گواهی | پاسخ: EVT-042 و بسته تصمیم T-021. گواهی حضور یکتا در محدوده پایلوت.
 - **Q-010:** سیاست مصوب آزمایشی در EVT-042. آزمون محصول و تصویب دانشگاهی در مسیر مستقل خود ثبت می‌شوند. | اثر: همه اسناد | پاسخ: EVT-042 و بسته تصمیم T-021. ارزیابی مرحله‌ای گردش علمی و سپس همه Mustهای مصوب. تأیید دانشگاهی جداگانه است.
-- **VAL-01:** EVT-042 فرض‌های طراحی آزمایشی را با اختیار واقعی کاربر ثبت کرد. شاهد مصاحبه بیرونی یا نظر دانشگاهی هنوز موجود نیست. تصویب رسمی G0 جداگانه ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
+- **VAL-01:** فرض‌های طراحی آزمایشی در EVT-042 ثبت شد و کفایت آن‌ها برای مبنای مهندسی d297454 در EVT-046 تعیین شد. تا ارائه شواهد واقعی ذی‌نفع یا ثبت صریح محدودیت اعتبار بیرونی در ارزیابی G7، مسئله باز بماند. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-02:** شواهد آزمون اجرا در AUD-007 و AUD-008 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: Q-002/Q-008 در EVT-042 مصوب پایلوت شدند. BR-008 و AC-FR-REV-002-03 توقف مورد مشکوک را ثبت می‌کنند.
 - **VAL-03:** سیاست Q-008 و BR-010 و معیارهای FR-REV-005 مشخص‌اند. فایل خودافشاگر، فراداده و مسیر بررسی انسانی در محصول آزموده شوند. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-04:** آزمون رقابت ظرفیت و تکرار پاسخ در AUD-010 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: Q-004، BR-028 و UC-09 انقضا، پاسخ دیرهنگام و بررسی مالی را مشخص کردند.
@@ -10116,12 +10188,12 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 - **VAL-06:** نسخه و دسترسی محصول بیرونی همچنان محدودیت شاهد است. در صورت استفاده از آن در ادعای مقایسه، نسخه یا دمو معتبر و تاریخ بررسی ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-07:** شاهد محصول در AUD-006 و VAL-12 باز است. | اثر: تغییر اعتبار داوری قبل و بعد از انتشار. BR-009، FR-DEC-001/002، Q-003 و مدل تصمیم در RE-06. | پاسخ: Q-003 و معیار FR-DEC-002 کنترل مجدد هنگام انتشار و FR-DEC-003 اصلاح نسخه‌دار را پوشش می‌دهند.
 - **VAL-08:** آزمون مجوز محصول در AUD-001 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ماتریس RE-06 و AC-FR-IAM-002-03 منع اعطای اختیار به خود و خارج از اختیار تفویض را صریح کردند.
-- **VAL-09:** اولویت‌های ۳۹ Must، ۱۰ Should و ۳ Could حفظ شدند. تأیید دانشگاهی محدوده و تصمیم اجرای اختیاری بر پایه ظرفیت در T-072 ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
+- **VAL-09:** اولویت‌های مصوب حفظ شدند. پیش از اجرای قابلیت اختیاری، برآورد ظرفیت و تصمیم اجرا یا تعویق در T-072 ثبت شود. تناسب این محدوده با هدف آموزشی در G7 جدا بررسی شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-10:** شواهد فنی UX فقط مسیرهای بررسی‌شده را پوشش می‌دهند. دامنه آزمون دسترس‌پذیری، صفحه‌کلید، پیام خطا و محدودیت صفحه‌خوان ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-11:** قالب و رضایت نشر برای آزمایش در Q-007 تعیین شدند. نشر واقعی نیازمند تأیید حقوق و فرمت ناشر و آزمون خروجی است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-12:** گزارش فنی AI و آزمون برش دورریختنی جای RE-07 محصول نیستند. شواهد آزمون اجرایی محصول در پذیرش G6 ثبت شوند. | اثر: آزمون اجرایی محصول و پذیرش G6. عبارت RE-09 درباره یافته‌های بالا نیازمند تصریح مرز G0 و G6 است. | پاسخ: ثبت نشده
 - **RISK-001:** تصمیم‌ها، مرور و تحویل نسخه‌دار شدند. ارزش آن‌ها در ورود خواننده تازه و ارزیابی آموزشی هنوز باید مشاهده شود. | اثر: انتقال نامطمئن | پاسخ: ثبت نشده
-- **RISK-002:** تعداد و اولویت Must/Should/Could حفظ شدند. تصمیم دانشگاهی درباره تناسب دامنه و ظرفیت تیم در بازبینی G0 ثبت شود. | اثر: تاخیر یا افت کیفیت | پاسخ: ثبت نشده
+- **RISK-002:** دامنه مهندسی در EVT-046 تثبیت شد. در برنامه‌ریزی مراحل، ظرفیت واقعی و مصالحه‌های زمانی ثبت شوند. تعیین تکلیف ریسک در G7 بر پایه شواهد ظرفیت و تصمیم استاد درباره تناسب با درس است. | اثر: تاخیر یا افت کیفیت | پاسخ: ثبت نشده
 - **RISK-003:** بازبینی مستقل AI شاهد مستقیم انسانی آزمون محصول نیست. انتظار آزمون مستقل از کد، خصوصاً آزمون منفی، قبل از اجرای محصول مشخص شود. | اثر: پذیرش کاذب | پاسخ: ثبت نشده
 - **RISK-004:** کنترل همگامی در به‌روزرسانی بعدی تکرار شود. | اثر: تعارض منبع و نما | پاسخ: اصل ۰٫۱ آرشیو شد و نسخه نامزد و نماهای مرتبط جدا هستند. هش‌ها و بازتولید نماها کنترل شدند.
 - **AUD-001:** BR-001 منابع سراسری را از منابع کنفرانس جدا می‌کند و معیارهای IAM تغییر غیرمجاز و خوداعطایی را رد می‌کنند. خواندن و تغییر خارج از محدوده در محصول آزموده شوند. | اثر: BR-001، FR-IAM-002/003، NFR-SEC-001. مرتبط با Q-008، VAL-08. | پاسخ: ثبت نشده
@@ -10387,7 +10459,7 @@ T-030 | نمونه UX کم‌هزینه و مرور سناریو | تحویل‌
 پیش از کد، spec ایجاد کنفرانس را پس از گیت طراحی کنید؛ فعلاً تمرین کاغذی.
 
 ## نخستین مأموریت مرتبط
-T-050 | طراحی و مشخصات برش ایجاد کنفرانس | در انتظار پیش‌نیاز. [صفحه مأموریت](../../portal/tasks/T-050.html) و [backlog](../../management/backlog.md) را بازبینی کنید؛ اگر منتظر پیش‌نیاز است فقط مطالعه/تمرین/تحلیل مجاز طبق قواعد، نه کد محصول.
+T-050 | طراحی و مشخصات برش ایجاد کنفرانس | آماده پیشنهاد شروع. [صفحه مأموریت](../../portal/tasks/T-050.html) و [backlog](../../management/backlog.md) را بازبینی کنید؛ اگر منتظر پیش‌نیاز است فقط مطالعه/تمرین/تحلیل مجاز طبق قواعد، نه کد محصول.
 
 **شرط توقف:** کد محصول تا G0/G2/G3 و مأموریت آماده ممنوع؛ تحلیل مجاز.
 

@@ -13,13 +13,13 @@
 | T-012 | تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری | راهبری مهندسی / بازبین مستندات | آماده پیشنهاد شروع | ثبت نشده |
 | T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحلیلگر/بازبین | تحویل‌شده | 6–12 |
 | T-021 | جلسه ذی‌نفع و تعیین تصمیم‌های مسدودکننده | تحلیلگر/استاد | تحویل‌شده | 4–10 |
-| T-022 | پالایش نیازمندی و درخواست مبنا | تحلیلگر | در بازبینی | 6–12 |
+| T-022 | پالایش نیازمندی و درخواست مبنا | تحلیلگر | تحویل‌شده | 6–12 |
 | T-030 | نمونه UX کم‌هزینه و مرور سناریو | طراح UI/UX | تحویل‌شده | 6–14 |
 | T-031 | بازبینی نمونه و ثبت بازخورد | طراح/تحلیلگر | تحویل‌شده | 3–6 |
 | T-040 | محرک‌های معماری و تحلیل گزینه‌ها | معمار | تحویل‌شده | 6–12 |
 | T-041 | PoC ریسک‌های معماری و امنیت | معمار/آزمون | تحویل‌شده | 8–18 |
-| T-042 | توصیف معماری و تصمیم‌های مصوب | معمار | در انتظار پیش‌نیاز | 8–16 |
-| T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | در انتظار پیش‌نیاز | 4–8 |
+| T-042 | توصیف معماری و تصمیم‌های مصوب | معمار | تحویل‌شده | 8–16 |
+| T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | آماده پیشنهاد شروع | 4–8 |
 | T-051 | Walking Skeleton و زیرساخت CI | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-060 | برش مدیریت کنفرانس و فراخوان | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-061 | برش ارسال مقاله و نسخه‌ها | توسعه‌دهنده | در انتظار پیش‌نیاز | 10–20 |
@@ -139,7 +139,7 @@
 Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آزمایشی به تصویب صاحب اختیار ثبت‌شده رسیدند. اختیار دانشگاهی استاد و تصویب نسخه مبنا جداگانه‌اند.
 
 ## T-022 | پالایش نیازمندی و درخواست مبنا
-**مرحله:** P-02 | **وضعیت:** در بازبینی | **نقش:** تحلیلگر | **فرد:** Codex | **برآورد:** 6–12 نفرساعت
+**مرحله:** P-02 | **وضعیت:** تحویل‌شده | **نقش:** تحلیلگر | **فرد:** Codex | **برآورد:** 6–12 نفرساعت
 
 **پیش‌نیاز:** T-020, T-021 | **گیت لازم:** ندارد
 
@@ -149,11 +149,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند
 
-**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
+**تاریخ واقعی:** 2026-12-13 تا 2026-12-13 | **بازبین:** کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044 | **رخداد:** EVT-046
 
-**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/requirements.yaml](../04-requirements/requirements.yaml)، [04-requirements/acceptance-criteria.yaml](../04-requirements/acceptance-criteria.yaml)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)
+**شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/requirements.yaml](../04-requirements/requirements.yaml)، [04-requirements/acceptance-criteria.yaml](../04-requirements/acceptance-criteria.yaml)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md)
 
-تأیید محصولی مبنای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 ثبت شده است. تأیید رسمی G0 با استاد یا نماینده علمی است. CR-002 مسیر تفکیک تصویب مهندسی و دانشگاهی را برای تصمیم مجاز پیشنهاد می‌دهد.
+مبنای d297454 شامل ۳۹ Must، ۱۰ Should و ۳ Could با تأیید ثبت‌شده EVT-044 در G0 تثبیت شد. اجرای آزمون محصول و ارزیابی دانشگاهی در مسیرهای مربوط پیگیری می‌شوند.
 
 ## T-030 | نمونه UX کم‌هزینه و مرور سناریو
 **مرحله:** P-03 | **وضعیت:** تحویل‌شده | **نقش:** طراح UI/UX | **فرد:** Codex | **برآورد:** 6–14 نفرساعت
@@ -224,7 +224,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 با شواهد خودکار و تأیید کلی بازبین انسانی، برش دورریختنی محلی تکمیل شد. PR شماره ۷ در a1d389a ادغام شد. آزمون استقرار واقعی در T-090 اجرا نشده و تصویب رسمی معماری و فناوری در T-042/G2 باز است.
 
 ## T-042 | توصیف معماری و تصمیم‌های مصوب
-**مرحله:** P-04 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** معمار | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
+**مرحله:** P-04 | **وضعیت:** تحویل‌شده | **نقش:** معمار | **فرد:** Codex | **برآورد:** 8–16 نفرساعت
 
 **پیش‌نیاز:** T-040, T-041, T-022 | **گیت لازم:** G0
 
@@ -234,14 +234,14 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** SAD و C4، مرز ماژول و داده، امنیت و استقرار، ADR و ارزیابی؛ درخواست G2
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
+**تاریخ واقعی:** 2026-12-13 تا 2026-12-13 | **بازبین:** کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045 | **رخداد:** EVT-046
 
-**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)
+**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [history/decisions.md](../history/decisions.md)
 
-راهبر فنی بسته معماری d229870 را پس از بازبینی مستقل ChatGPT گزارش‌شده در EVT-045 تأیید کرد. بسته در main ادغام شده است. تکمیل رسمی T-042 پس از G0 و تکمیل T-022 پیگیری می‌شود.
+بسته d229870 شامل SAD، C4، مدل تهدید، ADR و ردیابی پس از G0 با تأیید فنی EVT-045 در G2 تثبیت شد. آزمون استقرار واقعی همچنان در T-090 پیگیری می‌شود.
 
 ## T-050 | طراحی و مشخصات برش ایجاد کنفرانس
-**مرحله:** P-05 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
+**مرحله:** P-05 | **وضعیت:** آماده پیشنهاد شروع | **نقش:** طراح/توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
 
 **پیش‌نیاز:** T-042 | **گیت لازم:** G0, G2
 

@@ -4,10 +4,10 @@
     "requirements_version": "0.2-rc1",
     "updated": "2026-12-13",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "نامزد نسخه مبنای نیازمندی در انتظار G0",
-    "focus_task": "T-022",
+    "product_status": "مبنای مهندسی نیازمندی‌ها و معماری مصوب؛ برش ایجاد کنفرانس آماده طراحی",
+    "focus_task": "T-050",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
-    "approval": "تأیید محصولی مبنا و عبور G1 در EVT-044 ثبت شدند. تأیید رسمی G0 و تصویب G2 در انتظارند."
+    "approval": "G0 و G2 در EVT-046 بر پایه تأییدهای EVT-044 و EVT-045 ثبت شدند. G1 مصوب است. ارزیابی و پذیرش دانشگاهی جداگانه پیگیری می‌شود."
   },
   "phases": [
     {
@@ -174,21 +174,22 @@
     {
       "id": "G0",
       "title": "آمادگی نیازمندی و محدوده",
-      "owner_role": "استاد/نماینده علمی",
-      "status": "pending",
+      "owner_role": "مالک محصول",
+      "status": "passed",
       "requires": [],
       "criteria": [
         "ممیزی معنایی و پاسخ یا فرضیات صریح مورد توافق برای موارد تعیین‌کننده",
         "محدوده Must و سناریوهای کیفی قابل آزمون؛ تأیید انسانی نسخه مبنا",
         "ردیابی ساختاری موفق و وضعیت یافته‌های بالا با تصمیم روشن؛ آزمون اجرایی محصول شرط این گیت نیست"
       ],
-      "reviewer": null,
+      "reviewer": "کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044",
       "evidence": [
         "04-requirements/srs.md",
         "04-requirements/validation-report.md",
-        "history/decisions.md"
+        "history/decisions.md",
+        "02-governance/operating-model.md"
       ],
-      "event": "EVT-044"
+      "event": "EVT-046"
     },
     {
       "id": "G1",
@@ -213,7 +214,7 @@
       "id": "G2",
       "title": "آمادگی معماری",
       "owner_role": "راهبر فنی",
-      "status": "pending",
+      "status": "passed",
       "requires": [
         "G0"
       ],
@@ -222,7 +223,7 @@
         "مدل تهدید و PoC ریسک‌های اصلی، نتایج و محدودیت‌ها ثبت شده",
         "SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص"
       ],
-      "reviewer": null,
+      "reviewer": "کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045",
       "evidence": [
         "08-architecture/sad.md",
         "08-architecture/adr/ADR-001-modular-monolith.md",
@@ -230,7 +231,7 @@
         "08-architecture/traceability.csv",
         "history/decisions.md"
       ],
-      "event": "EVT-045"
+      "event": "EVT-046"
     },
     {
       "id": "G3",
@@ -555,10 +556,10 @@
       "definition_of_done": [
         "رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-13",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044",
       "evidence": [
         "04-requirements/elicitation-records/T-021-decision-brief.md",
         "04-requirements/elicitation-records/T-022-baseline-candidate.patch",
@@ -566,10 +567,11 @@
         "04-requirements/requirements.yaml",
         "04-requirements/acceptance-criteria.yaml",
         "04-requirements/traceability.csv",
-        "04-requirements/validation-report.md"
+        "04-requirements/validation-report.md",
+        "history/decisions.md"
       ],
-      "event": "EVT-045",
-      "note": "تأیید محصولی مبنای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 ثبت شده است. تأیید رسمی G0 با استاد یا نماینده علمی است. CR-002 مسیر تفکیک تصویب مهندسی و دانشگاهی را برای تصمیم مجاز پیشنهاد می‌دهد."
+      "event": "EVT-046",
+      "note": "مبنای d297454 شامل ۳۹ Must، ۱۰ Should و ۳ Could با تأیید ثبت‌شده EVT-044 در G0 تثبیت شد. اجرای آزمون محصول و ارزیابی دانشگاهی در مسیرهای مربوط پیگیری می‌شوند."
     },
     {
       "id": "T-030",
@@ -728,7 +730,7 @@
       "phase": "P-04",
       "title": "توصیف معماری و تصمیم‌های مصوب",
       "role": "معمار",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         16
@@ -755,19 +757,20 @@
       "definition_of_done": [
         "SAD و C4، مرز ماژول و داده، امنیت و استقرار، ADR و ارزیابی؛ درخواست G2"
       ],
-      "status": "planned",
-      "actual_start": null,
-      "actual_end": null,
-      "reviewer": null,
+      "status": "done",
+      "actual_start": "2026-12-13",
+      "actual_end": "2026-12-13",
+      "reviewer": "کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045",
       "evidence": [
         "08-architecture/sad.md",
         "08-architecture/adr/ADR-001-modular-monolith.md",
         "08-architecture/threat-model.md",
         "08-architecture/traceability.csv",
-        "08-architecture/poc-report.md"
+        "08-architecture/poc-report.md",
+        "history/decisions.md"
       ],
-      "event": "EVT-045",
-      "note": "راهبر فنی بسته معماری d229870 را پس از بازبینی مستقل ChatGPT گزارش‌شده در EVT-045 تأیید کرد. بسته در main ادغام شده است. تکمیل رسمی T-042 پس از G0 و تکمیل T-022 پیگیری می‌شود."
+      "event": "EVT-046",
+      "note": "بسته d229870 شامل SAD، C4، مدل تهدید، ADR و ردیابی پس از G0 با تأیید فنی EVT-045 در G2 تثبیت شد. آزمون استقرار واقعی همچنان در T-090 پیگیری می‌شود."
     },
     {
       "id": "T-050",

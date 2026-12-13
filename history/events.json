@@ -1334,5 +1334,51 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/42b12b0555547c78bc28718500bc7b775f2019a1"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-046",
+    "kind": "decision",
+    "actor": "مالک پروژه، گزارش‌دهنده موافقت استاد با CR-002؛ مالک محصول و راهبر فنی در تأییدهای قبلی",
+    "title": "ثبت تفکیک مسیر مهندسی و دانشگاهی و عبور G0 و G2",
+    "study_context": "مبنای نیازمندی در EVT-044 و بسته معماری در EVT-045 تأیید شده‌اند. پیشنهاد CR-002 به‌منظور روشن‌شدن اختیار G0 ثبت شده بود.",
+    "detail": "مالک پروژه در گفت‌وگو اعلام کرد استاد با CR-002 موافقت کرده است. با ثبت این منشأ، اختیار تصویب مبنای مهندسی G0 به مالک محصول سپرده شد. اختیار دانشگاهی استاد و معیارها و وابستگی‌های گیت‌ها حفظ شدند. G0 و T-022 با تأیید d297454 در EVT-044 و شواهد بازبینی نیازمندی ثبت شدند. سپس G2 و T-042 بر اساس تأیید فنی d229870 در EVT-045 ثبت شدند. تصمیم دانشگاهی درباره پذیرش محصول یا ارزیابی علمی در این رخداد ثبت نشده است.",
+    "tasks": [
+      "T-022",
+      "T-042"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "history/decisions.md",
+      "04-requirements/srs.md",
+      "04-requirements/validation-report.md",
+      "08-architecture/sad.md",
+      "08-architecture/adr/ADR-001-modular-monolith.md",
+      "08-architecture/threat-model.md",
+      "management/project.json",
+      "management/issues.json"
+    ],
+    "relations": {
+      "after": [
+        "EVT-045"
+      ],
+      "revisits": [
+        "EVT-043",
+        "EVT-044"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61",
+        "label": "محتوای مبنای مهندسی نیازمندی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61"
+      },
+      {
+        "sha": "d2298706443a58a6151975cc8a78017afb997a85",
+        "label": "محتوای بسته مصوب معماری",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d2298706443a58a6151975cc8a78017afb997a85"
+      }
+    ]
   }
 ]
