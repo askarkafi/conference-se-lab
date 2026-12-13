@@ -291,3 +291,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر اختیار نقش‌های درون مطالعه و Q-001 تا Q-010 را با شش ملاحظه برای پایلوت تصویب کرد. اختیار دانشگاهی استاد محفوظ ماند. T-021 تکمیل شد و پچ توافق‌شده T-022 با حفظ اصل ۰٫۱ اعمال و نسخه 0.2-rc1 برای G0 آماده شد. شواهد پیشین UX مبنای تعیین خلأ G1 ماندند. تصویب نسخه مبنا و گیت‌ها هنوز ثبت نشده است.
 
 **کار:** T-021، T-022، T-030، T-031، T-042، T-100 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-043 | 2026-12-13 | ثبت بازبینی مستقل AI و اصلاح موضعی نامزد G0
+**نوع:** review | **فاعل:** کاربر برای نقل نتیجه بازبینی مستقل ChatGPT و Codex برای اصلاح مستندات | **وضعیت:** observed
+
+کاربر موفقیت کنترل ۵۲ نیازمندی، ۱۰۴ معیار، ۳۵۵۱ پیوند، ۲۰۱ نما و ۱۲ آزمون ابزار و حفظ اولویت‌های ۳۹ Must، ۱۰ Should و ۳ Could را از ChatGPT گزارش کرد. آزمون Chromium/Playwright مسیر علمی، نمای نویسنده، توقف پایدار و انتشار موفق را پوشش داد. این شاهد مستقل AI است. اصلاح‌های سندی اعمال و ۴۳ مسئله بررسی شدند. موافقت محصولی کاربر به رفع موارد گزارش‌شده وابسته بود. G0 و تأیید مالک محصول برای G1 در انتظارند.
+
+**کار:** T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [management/issues.json](../management/issues.json)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

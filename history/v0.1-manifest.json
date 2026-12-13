@@ -165,6 +165,9 @@
     "04-requirements/traceability.csv": "history/v0.1-originals/04-requirements/traceability.csv.orig",
     "04-requirements/traceability.md": "history/v0.1-originals/04-requirements/traceability.md.orig",
     "04-requirements/validation-report.md": "history/v0.1-originals/04-requirements/validation-report.md.orig",
-    "04-requirements/vision-and-scope.md": "history/v0.1-originals/04-requirements/vision-and-scope.md.orig"
+    "04-requirements/vision-and-scope.md": "history/v0.1-originals/04-requirements/vision-and-scope.md.orig",
+    "03-domain/business-rules.md": "history/v0.1-originals/03-domain/business-rules.md.orig",
+    "03-domain/business-rules.yaml": "history/v0.1-originals/03-domain/business-rules.yaml.orig",
+    "02-governance/decisions.md": "history/v0.1-originals/02-governance/decisions.md.orig"
   }
 }
