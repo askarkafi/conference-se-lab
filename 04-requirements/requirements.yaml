@@ -11,7 +11,8 @@
   - FEAT-001
   actors:
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-001-01
@@ -34,7 +35,8 @@
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-002-01
@@ -55,7 +57,8 @@
   actors:
   - برگزارکننده
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-003-01
@@ -75,7 +78,8 @@
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-CON-004-01
@@ -94,7 +98,8 @@
   actors:
   - مدیر سامانه
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-001-01
@@ -120,7 +125,8 @@
   - برگزارکننده
   - دبیر علمی
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-002-01
@@ -145,7 +151,8 @@
   - داور
   - دبیر محور
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-IAM-003-01
@@ -166,7 +173,8 @@
   - FEAT-014
   actors:
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-001-01
@@ -186,7 +194,8 @@
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-002-01
@@ -204,7 +213,8 @@
   - FEAT-017
   actors:
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-003-01
@@ -223,7 +233,8 @@
   actors:
   - دبیر علمی
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-004-01
@@ -242,7 +253,8 @@
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SUB-005-01
@@ -266,7 +278,8 @@
   - دبیر علمی
   - داور
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-001-01
@@ -288,7 +301,8 @@
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-002-01
@@ -310,7 +324,8 @@
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-003-01
@@ -332,7 +347,8 @@
   actors:
   - داور
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-004-01
@@ -354,7 +370,8 @@
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-005-01
@@ -375,7 +392,8 @@
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-006-01
@@ -397,7 +415,8 @@
   actors:
   - دبیر علمی
   - دبیر محور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-007-01
@@ -416,7 +435,8 @@
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-008-01
@@ -438,7 +458,8 @@
   actors:
   - دبیر علمی
   - داور
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-009-01
@@ -458,7 +479,8 @@
   actors:
   - داور
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REV-010-01
@@ -477,7 +499,8 @@
   - FEAT-041
   actors:
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-001-01
@@ -502,7 +525,8 @@
   actors:
   - نویسنده مسئول
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-002-01
@@ -522,7 +546,8 @@
   actors:
   - دبیر علمی
   - نویسنده مسئول
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-DEC-003-01
@@ -543,7 +568,8 @@
   actors:
   - نویسنده مسئول
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-PUB-001-01
@@ -564,7 +590,8 @@
   - FEAT-069
   actors:
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-PUB-002-01
@@ -584,7 +611,8 @@
   actors:
   - شرکت‌کننده
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-001-01
@@ -604,7 +632,8 @@
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-002-01
@@ -626,7 +655,8 @@
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-003-01
@@ -646,7 +676,8 @@
   actors:
   - شرکت‌کننده
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-004-01
@@ -667,7 +698,8 @@
   - FEAT-069
   actors:
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-REG-005-01
@@ -685,7 +717,8 @@
   - FEAT-051
   actors:
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-001-01
@@ -705,7 +738,8 @@
   actors:
   - برگزارکننده
   - ناشر/دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-002-01
@@ -726,7 +760,8 @@
   actors:
   - برگزارکننده
   - بازدیدکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-SCH-003-01
@@ -746,7 +781,8 @@
   actors:
   - مسئول پذیرش
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-ATT-001-01
@@ -766,7 +802,8 @@
   actors:
   - مسئول پذیرش
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-ATT-002-01
@@ -788,7 +825,8 @@
   - نویسنده مسئول
   - دبیر علمی
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-NTF-001-01
@@ -807,7 +845,8 @@
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-AUD-001-01
@@ -825,7 +864,8 @@
   - FEAT-069
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-AUD-002-01
@@ -845,7 +885,8 @@
   actors:
   - شرکت‌کننده
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون عملکردی/بازبینی
   acceptance_criteria:
   - AC-FR-WKS-001-01
@@ -866,7 +907,8 @@
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-001-01
@@ -884,7 +926,8 @@
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-002-01
@@ -906,7 +949,8 @@
   actors:
   - مدیر سامانه
   - دبیر علمی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-SEC-003-01
@@ -924,7 +968,8 @@
   actors:
   - مدیر سامانه
   - برگزارکننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-PER-001-01
@@ -945,7 +990,8 @@
   actors:
   - مدیر سامانه
   - مدیر مالی
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-REL-001-01
@@ -963,7 +1009,8 @@
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-REL-002-01
@@ -983,7 +1030,8 @@
   - نویسنده مسئول
   - داور
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-USA-001-01
@@ -1003,7 +1051,8 @@
   - بازدیدکننده
   - نویسنده مسئول
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-LOC-001-01
@@ -1023,7 +1072,8 @@
   - بازدیدکننده
   - نویسنده مسئول
   - شرکت‌کننده
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-ACC-001-01
@@ -1039,7 +1089,8 @@
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-MNT-001-01
@@ -1056,7 +1107,8 @@
   domain_features: []
   actors:
   - مدیر سامانه
-  status: proposed
+  status: approved
+  approval_ref: EVT-044 / G0 EVT-046
   verification_method: آزمون کیفیت یا بازبینی مطابق معیار
   acceptance_criteria:
   - AC-NFR-PRI-001-01

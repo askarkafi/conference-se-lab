@@ -236,6 +236,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 
 **کار:** T-041، T-100، T-102 | **شواهد:** [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [07-prototypes/technical/t041_experiment.py](../07-prototypes/technical/t041_experiment.py)، [07-prototypes/technical/t041-results.json](../07-prototypes/technical/t041-results.json)
 
+## EVT-034 | 2026-12-11 | اجرای مرورگر گردش یکپارچه علمی
+**نوع:** review | **فاعل:** عامل پیاده‌ساز و عامل بازبین طراحی در Codex | **وضعیت:** observed
+
+هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.
+
+**کار:** T-030، T-100، T-102 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
 ## EVT-035 | 2026-12-11 | روشن‌کردن محدوده تصمیم استثنایی در Q-003
 **نوع:** review | **فاعل:** Codex در نقش تحلیلگر | **وضعیت:** observed
 
@@ -305,3 +312,38 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 مالک محصول d297454 و دامنه ۳۹ Must، ۱۰ Should و ۳ Could را تأیید کرد. تأیید رسمی G0 در مسیر محفوظ راهبری می‌ماند. مالک محصول d7c1f52 را در محدوده شواهد انسانی قبلی و بازبینی فنی AI پذیرفت و G1 ثبت شد. بسته معماری با شواهد موجود برای G2 آماده شد و ۲۷ مسئله باز به قوت خود باقی ماندند.
 
 **کار:** T-022، T-030، T-031، T-042، T-100 | **شواهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](decisions.md)
+
+## EVT-045 | 2026-12-13 | تأیید فنی بسته معماری و پیشنهاد تفکیک تصویب G0
+**نوع:** decision | **فاعل:** کاربر در نقش مالک محصول و راهبر فنی، گزارش‌دهنده بازبینی مستقل ChatGPT | **وضعیت:** observed
+
+کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی SAD، ADR-001، مدل تهدید، رجیستری گیت‌ها، مدل راهبری و CI نسخه d229870 را گزارش کرد و بسته معماری را در مقام مالک محصول و راهبر فنی تأیید کرد. PR شماره ۹ همراه با چهار کامیت در 42b12b0 ادغام شد. G2 در انتظار G0 باقی ماند. CR-002 برای استقلال تصویب مهندسی G0 از پذیرش دانشگاهی پیشنهاد شد و اختیار رسمی موجود پابرجاست.
+
+**کار:** T-042، T-022، T-050، T-100 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-046 | 2026-12-13 | ثبت تفکیک مسیر مهندسی و دانشگاهی و عبور G0 و G2
+**نوع:** decision | **فاعل:** مالک پروژه، گزارش‌دهنده موافقت استاد با CR-002؛ مالک محصول و راهبر فنی در تأییدهای قبلی | **وضعیت:** observed
+
+مالک پروژه در گفت‌وگو اعلام کرد استاد با CR-002 موافقت کرده است. با ثبت این منشأ، اختیار تصویب مبنای مهندسی G0 به مالک محصول سپرده شد. اختیار دانشگاهی استاد و معیارها و وابستگی‌های گیت‌ها حفظ شدند. G0 و T-022 با تأیید d297454 در EVT-044 و شواهد بازبینی نیازمندی ثبت شدند. سپس G2 و T-042 بر اساس تأیید فنی d229870 در EVT-045 ثبت شدند. تصمیم دانشگاهی درباره پذیرش محصول یا ارزیابی علمی در این رخداد ثبت نشده است.
+
+**کار:** T-022، T-042 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [history/decisions.md](decisions.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [management/project.json](../management/project.json)، [management/issues.json](../management/issues.json)
+
+## EVT-047 | 2026-12-13 | طراحی ایجاد کنفرانس و آماده‌سازی تصمیم G3
+**نوع:** delivery | **فاعل:** Codex، طراح برش T-050 | **وضعیت:** observed
+
+مدل داده، رابطه سازمان مالک و حساب ایجادکننده، قرارداد اختیار سازمان، ثبت خصوصی پیش‌نویس، رابط فارسی و انگلیسی و سناریوهای مثبت و منفی طراحی شدند. نحوه استفاده از قید یکتایی و تراکنش T-041 بررسی شد. T-050 به بازبینی ارائه شد. G3 منتظر تصمیم راهبر فنی/آزمون است. T-051 و آزمون‌های محصول آغاز نشده‌اند.
+
+**کار:** T-050، T-100 | **شواهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-048 | 2026-12-13 | حفظ نمونه یکپارچه گردش علمی و شواهد نسخه بازبینی‌شده
+**نوع:** delivery | **فاعل:** Codex، یکپارچه‌سازی نسخه بازبینی‌شده نمونه | **وضعیت:** observed
+
+فایل HTML و تصویر نمونه با محتوای d7c1f52 و با حفظ کامیت اصلی وارد شاخه بازبینی شدند. EVT-034 و OBS-017 از شاخه نمونه به رجیستری جاری اضافه شدند. ثبت تأیید G1 و شواهد EVT-043 و EVT-044 برقرارند. این یکپارچه‌سازی آزمون اجرایی تازه محصول یا تصمیم دانشگاهی ایجاد نکرد.
+
+**کار:** T-030، T-031، T-100 | **شواهد:** [07-prototypes/ux/scientific-flow.html](../07-prototypes/ux/scientific-flow.html)، [07-prototypes/ux/scientific-flow-desktop.png](../07-prototypes/ux/scientific-flow-desktop.png)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-049 | 2026-12-13 | تثبیت GitHub Flow و جمع‌کردن شاخه‌های ادغام‌شده
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک پروژه GitHub Flow با main دائمی و ترجیح یک شاخه کوتاه‌عمر فعال را تعیین کرد. پس از تأیید دسترسی به نوک شاخه‌ها از main، شاخه‌های محلی T-012، T-100 و T-041 حذف شدند. تنها شاخه دوردست موجود از این سه، شاخه T-041 بود و پس از تطبیق نسخه حذف شد. حذف شاخه و Worktree نمونه علمی پس از دسترسی به نسخه آن از main انجام می‌شود.
+
+**کار:**  | **شواهد:** [CONTRIBUTING.md](../CONTRIBUTING.md)، [history/decisions.md](decisions.md)، [history/handover.md](handover.md)

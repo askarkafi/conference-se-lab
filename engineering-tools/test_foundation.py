@@ -12,7 +12,10 @@ class FoundationChecks(unittest.TestCase):
  def test_cycle(self):self.assertTrue(check_graph({'a':['b'],'b':['a']},'x'))
  def test_unknown_dependency(self):self.assertTrue(check_graph({'a':['b']},'x'))
  def test_duplicate(self):self.p['tasks'].append(copy.deepcopy(self.p['tasks'][0]));self.assertTrue(any('duplicate' in s for s in self.errors()))
- def test_gate_without_evidence(self):self.p['gates'][0]['status']='passed';self.assertTrue(any('lacks reviewer' in s for s in self.errors()))
+ def test_gate_without_evidence(self):
+  gate=next(g for g in self.p['gates'] if g['id']=='G0')
+  gate.update(status='passed', reviewer=None, evidence=[], event=None)
+  self.assertIn('G0: decision lacks reviewer/evidence/event', self.errors())
  def test_done_without_evidence(self):
   task=next(t for t in self.p['tasks'] if t['id']=='T-020')
   task.update(status='done', evidence=[])

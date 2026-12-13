@@ -7,9 +7,9 @@
 
 | شناسه | گیت | مالک نقش | وضعیت |
 | --- | --- | --- | --- |
-| G0 | آمادگی نیازمندی و محدوده | استاد/نماینده علمی | در انتظار تأیید |
+| G0 | آمادگی نیازمندی و محدوده | مالک محصول | عبور تأییدشده |
 | G1 | بازبینی نمونه اولیه | مالک محصول/نماینده نقش‌ها | عبور تأییدشده |
-| G2 | آمادگی معماری | راهبر فنی | در انتظار تأیید |
+| G2 | آمادگی معماری | راهبر فنی | عبور تأییدشده |
 | G3 | آمادگی برش اول | راهبر فنی/آزمون | در انتظار تأیید |
 | G4 | کیفیت پیاده‌سازی برش‌ها | نگه‌دارنده مخزن | در انتظار تأیید |
 | G5 | کیفیت یکپارچگی | مسئول آزمون | در انتظار تأیید |
@@ -17,13 +17,13 @@
 | G7 | ارزیابی مطالعه موردی | استاد/مسئول پژوهش | در انتظار تأیید |
 
 ## G0 | آمادگی نیازمندی و محدوده
-**پیش‌نیاز:** ندارد | **وضعیت:** در انتظار تأیید | **مالک نقش:** استاد/نماینده علمی
+**پیش‌نیاز:** ندارد | **وضعیت:** عبور تأییدشده | **مالک نقش:** مالک محصول
 
 - ممیزی معنایی و پاسخ یا فرضیات صریح مورد توافق برای موارد تعیین‌کننده
 - محدوده Must و سناریوهای کیفی قابل آزمون؛ تأیید انسانی نسخه مبنا
 - ردیابی ساختاری موفق و وضعیت یافته‌های بالا با تصمیم روشن؛ آزمون اجرایی محصول شرط این گیت نیست
 
-**شاهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-044
+**شاهد:** [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md)، [02-governance/operating-model.md](../02-governance/operating-model.md) | **بازبین:** کاربر در نقش مالک محصول؛ تأیید d297454 در EVT-044 | **رخداد:** EVT-046
 
 ## G1 | بازبینی نمونه اولیه
 **پیش‌نیاز:** ندارد | **وضعیت:** عبور تأییدشده | **مالک نقش:** مالک محصول/نماینده نقش‌ها
@@ -35,13 +35,13 @@
 **شاهد:** [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش مالک محصول، در محدوده شواهد نمونه d7c1f52 | **رخداد:** EVT-044
 
 ## G2 | آمادگی معماری
-**پیش‌نیاز:** G0 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی
+**پیش‌نیاز:** G0 | **وضعیت:** عبور تأییدشده | **مالک نقش:** راهبر فنی
 
 - ASR، سناریوهای کیفیت، گزینه‌ها و ADR دارای تأیید
 - مدل تهدید و PoC ریسک‌های اصلی، نتایج و محدودیت‌ها ثبت شده
 - SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص
 
-**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv) | **بازبین:** ثبت نشده | **رخداد:** EVT-044
+**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش راهبر فنی؛ تأیید d229870 در EVT-045 | **رخداد:** EVT-046
 
 ## G3 | آمادگی برش اول
 **پیش‌نیاز:** G0، G2 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی/آزمون
@@ -49,7 +49,7 @@
 - مشخصات و طراحی برش، AC مثبت/منفی، وابستگی و مجوزها مشخص
 - بازبین و معیار تکمیل مستقل؛ تغییر سیاست بدون تصمیم ممنوع
 
-**شاهد:** ثبت نشده | **بازبین:** ثبت نشده | **رخداد:** —
+**شاهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-047
 
 ## G4 | کیفیت پیاده‌سازی برش‌ها
 **پیش‌نیاز:** G3 | **وضعیت:** در انتظار تأیید | **مالک نقش:** نگه‌دارنده مخزن

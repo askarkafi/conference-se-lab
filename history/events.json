@@ -926,6 +926,42 @@
     }
   },
   {
+    "date": "2026-12-11",
+    "status": "observed",
+    "id": "EVT-034",
+    "kind": "review",
+    "actor": "عامل پیاده‌ساز و عامل بازبین طراحی در Codex",
+    "title": "اجرای مرورگر گردش یکپارچه علمی",
+    "study_context": "در نسخه b89b5a5 نمونه‌های جداگانه نویسنده و داور وجود داشتند و نظر کاربر درباره نمونه داور ثبت شده بود. مسیر یکپارچه مورد نیاز ارزیابی هنوز ساخته نشده بود.",
+    "detail": "هفت مورد کاربرد در یک نمونه آفلاین پیاده و در Edge در سه عرض بررسی شدند. کنترل‌های توقف، ناشناس‌بودن نمایش، نتیجه مخفی تا انتشار و بازنشانی در نمونه مشاهده شدند. مرور انسانی این نسخه و آزمون محصول بازند.",
+    "tasks": [
+      "T-030",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "07-prototypes/ux/scientific-flow.html",
+      "07-prototypes/ux/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-031"
+      ],
+      "revisits": [
+        "EVT-018",
+        "EVT-025"
+      ],
+      "parallel": [
+        "EVT-028"
+      ]
+    },
+    "illustration": {
+      "path": "07-prototypes/ux/scientific-flow-desktop.png",
+      "caption": "اجرای واقعی پایان مسیر علمی ساختگی در Edge"
+    }
+  },
+  {
     "id": "EVT-035",
     "date": "2026-12-11",
     "kind": "review",
@@ -1290,5 +1326,183 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-045",
+    "kind": "decision",
+    "actor": "کاربر در نقش مالک محصول و راهبر فنی، گزارش‌دهنده بازبینی مستقل ChatGPT",
+    "title": "تأیید فنی بسته معماری و پیشنهاد تفکیک تصویب G0",
+    "study_context": "در EVT-044 تأیید محصولی مبنای d297454 و عبور G1 ثبت شد. بسته معماری d229870 برای بازبینی مستقل و تصمیم راهبر فنی در PR شماره ۹ ارائه شده بود.",
+    "detail": "کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی SAD، ADR-001، مدل تهدید، رجیستری گیت‌ها، مدل راهبری و CI نسخه d229870 را گزارش کرد و بسته معماری را در مقام مالک محصول و راهبر فنی تأیید کرد. PR شماره ۹ همراه با چهار کامیت در 42b12b0 ادغام شد. G2 در انتظار G0 باقی ماند. CR-002 برای استقلال تصویب مهندسی G0 از پذیرش دانشگاهی پیشنهاد شد و اختیار رسمی موجود پابرجاست.",
+    "tasks": [
+      "T-042",
+      "T-022",
+      "T-050",
+      "T-100"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "08-architecture/sad.md",
+      "08-architecture/adr/ADR-001-modular-monolith.md",
+      "08-architecture/threat-model.md",
+      "history/decisions.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-044"
+      ],
+      "revisits": [
+        "EVT-040"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d2298706443a58a6151975cc8a78017afb997a85",
+        "label": "نسخه تأییدشده بسته معماری",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d2298706443a58a6151975cc8a78017afb997a85"
+      },
+      {
+        "sha": "42b12b0555547c78bc28718500bc7b775f2019a1",
+        "label": "ادغام PR شماره ۹ با حفظ تاریخچه",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/42b12b0555547c78bc28718500bc7b775f2019a1"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-046",
+    "kind": "decision",
+    "actor": "مالک پروژه، گزارش‌دهنده موافقت استاد با CR-002؛ مالک محصول و راهبر فنی در تأییدهای قبلی",
+    "title": "ثبت تفکیک مسیر مهندسی و دانشگاهی و عبور G0 و G2",
+    "study_context": "مبنای نیازمندی در EVT-044 و بسته معماری در EVT-045 تأیید شده‌اند. پیشنهاد CR-002 به‌منظور روشن‌شدن اختیار G0 ثبت شده بود.",
+    "detail": "مالک پروژه در گفت‌وگو اعلام کرد استاد با CR-002 موافقت کرده است. با ثبت این منشأ، اختیار تصویب مبنای مهندسی G0 به مالک محصول سپرده شد. اختیار دانشگاهی استاد و معیارها و وابستگی‌های گیت‌ها حفظ شدند. G0 و T-022 با تأیید d297454 در EVT-044 و شواهد بازبینی نیازمندی ثبت شدند. سپس G2 و T-042 بر اساس تأیید فنی d229870 در EVT-045 ثبت شدند. تصمیم دانشگاهی درباره پذیرش محصول یا ارزیابی علمی در این رخداد ثبت نشده است.",
+    "tasks": [
+      "T-022",
+      "T-042"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "history/decisions.md",
+      "04-requirements/srs.md",
+      "04-requirements/validation-report.md",
+      "08-architecture/sad.md",
+      "08-architecture/adr/ADR-001-modular-monolith.md",
+      "08-architecture/threat-model.md",
+      "management/project.json",
+      "management/issues.json"
+    ],
+    "relations": {
+      "after": [
+        "EVT-045"
+      ],
+      "revisits": [
+        "EVT-043",
+        "EVT-044"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61",
+        "label": "محتوای مبنای مهندسی نیازمندی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d29745427b0b97813f9db4f9b5bf5b9f3b0ebc61"
+      },
+      {
+        "sha": "d2298706443a58a6151975cc8a78017afb997a85",
+        "label": "محتوای بسته مصوب معماری",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d2298706443a58a6151975cc8a78017afb997a85"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-047",
+    "kind": "delivery",
+    "actor": "Codex، طراح برش T-050",
+    "title": "طراحی ایجاد کنفرانس و آماده‌سازی تصمیم G3",
+    "study_context": "در EVT-046 گیت‌های G0 و G2 و پیش‌نیاز T-042 تکمیل شدند. نیازمندی FR-CON-001 و مرزهای Identity و Conference نقطه شروع طراحی بودند.",
+    "detail": "مدل داده، رابطه سازمان مالک و حساب ایجادکننده، قرارداد اختیار سازمان، ثبت خصوصی پیش‌نویس، رابط فارسی و انگلیسی و سناریوهای مثبت و منفی طراحی شدند. نحوه استفاده از قید یکتایی و تراکنش T-041 بررسی شد. T-050 به بازبینی ارائه شد. G3 منتظر تصمیم راهبر فنی/آزمون است. T-051 و آزمون‌های محصول آغاز نشده‌اند.",
+    "tasks": [
+      "T-050",
+      "T-100"
+    ],
+    "evidence": [
+      "09-design/conference/create-conference.md",
+      "10-specifications/conference/create-conference.md",
+      "08-architecture/poc-report.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-046"
+      ],
+      "revisits": [
+        "EVT-040"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-048",
+    "kind": "delivery",
+    "actor": "Codex، یکپارچه‌سازی نسخه بازبینی‌شده نمونه",
+    "title": "حفظ نمونه یکپارچه گردش علمی و شواهد نسخه بازبینی‌شده",
+    "study_context": "نسخه نمونه از شاخه اختصاصی در EVT-034 بررسی فنی شد و در EVT-044 تأیید مالک محصول برای G1 را دریافت کرد. هنگام تثبیت طراحی T-050، خود نمونه و شاهد تصویری به شاخه بازبینی منتقل شدند.",
+    "detail": "فایل HTML و تصویر نمونه با محتوای d7c1f52 و با حفظ کامیت اصلی وارد شاخه بازبینی شدند. EVT-034 و OBS-017 از شاخه نمونه به رجیستری جاری اضافه شدند. ثبت تأیید G1 و شواهد EVT-043 و EVT-044 برقرارند. این یکپارچه‌سازی آزمون اجرایی تازه محصول یا تصمیم دانشگاهی ایجاد نکرد.",
+    "tasks": [
+      "T-030",
+      "T-031",
+      "T-100"
+    ],
+    "evidence": [
+      "07-prototypes/ux/scientific-flow.html",
+      "07-prototypes/ux/scientific-flow-desktop.png",
+      "07-prototypes/ux/README.md",
+      "07-prototypes/ux-review.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-047"
+      ],
+      "revisits": [
+        "EVT-034",
+        "EVT-043",
+        "EVT-044"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d7c1f52d3e368a47ccfc4adee519bd75eab60475",
+        "label": "کامیت اصلی نمونه یکپارچه گردش علمی",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-049",
+    "kind": "decision",
+    "actor": "مالک پروژه و Codex",
+    "title": "تثبیت GitHub Flow و جمع‌کردن شاخه‌های ادغام‌شده",
+    "study_context": "برای ورود به T-051 چند شاخه قدیمی با نوک‌های از قبل ادغام‌شده باقی مانده بودند.",
+    "detail": "مالک پروژه GitHub Flow با main دائمی و ترجیح یک شاخه کوتاه‌عمر فعال را تعیین کرد. پس از تأیید دسترسی به نوک شاخه‌ها از main، شاخه‌های محلی T-012، T-100 و T-041 حذف شدند. تنها شاخه دوردست موجود از این سه، شاخه T-041 بود و پس از تطبیق نسخه حذف شد. حذف شاخه و Worktree نمونه علمی پس از دسترسی به نسخه آن از main انجام می‌شود.",
+    "tasks": [],
+    "evidence": [
+      "CONTRIBUTING.md",
+      "history/decisions.md",
+      "history/handover.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-048"
+      ]
+    }
   }
 ]
