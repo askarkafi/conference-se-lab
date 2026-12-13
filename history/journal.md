@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -284,3 +284,10 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر با بسته آزمایشی موافقت کرد. قواعد ثابت، تنظیمات رویداد و حدود پایلوت تفکیک شدند. پچ معیارهای اثرپذیرفته روی نسخه پاک بررسی شد و اصل ۰٫۱ مرجع تاریخی باقی ماند. جلوگیری از بازگشت داده حذف‌شده پس از بازیابی و مسئولیت نویسنده، کنترل فراداده و بررسی انسانی فایل در پیشنهاد ثبت شدند. تأیید رسمی نقش‌ها، مرور انسانی G1 و تصویب گیت‌ها همچنان بازند.
 
 **کار:** T-021، T-022، T-030، T-031، T-100 | **شواهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [history/decisions.md](decisions.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-042 | 2026-12-13 | تصویب تقسیم اختیار و سیاست‌های آزمایشی و ارائه نامزد نسخه مبنا
+**نوع:** decision | **فاعل:** کاربر در نقش صاحب اختیار داخلی کنفرانس آزمایشی | **وضعیت:** observed
+
+کاربر اختیار نقش‌های درون مطالعه و Q-001 تا Q-010 را با شش ملاحظه برای پایلوت تصویب کرد. اختیار دانشگاهی استاد محفوظ ماند. T-021 تکمیل شد و پچ توافق‌شده T-022 با حفظ اصل ۰٫۱ اعمال و نسخه 0.2-rc1 برای G0 آماده شد. شواهد پیشین UX مبنای تعیین خلأ G1 ماندند. تصویب نسخه مبنا و گیت‌ها هنوز ثبت نشده است.
+
+**کار:** T-021، T-022، T-030، T-031، T-042، T-100 | **شواهد:** [02-governance/operating-model.md](../02-governance/operating-model.md)، [history/decisions.md](decisions.md)، [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

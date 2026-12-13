@@ -1177,5 +1177,37 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/3cee2c3910d3d307b8f7e55ebc0e6e8e86332fe6"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-042",
+    "kind": "decision",
+    "actor": "کاربر در نقش صاحب اختیار داخلی کنفرانس آزمایشی",
+    "title": "تصویب تقسیم اختیار و سیاست‌های آزمایشی و ارائه نامزد نسخه مبنا",
+    "study_context": "در EVT-041 نظر کاربر ثبت و اثر پالایش در CR-001 تحلیل شد. مبنای اجرا نسخه a0cb5d1 بود.",
+    "detail": "کاربر اختیار نقش‌های درون مطالعه و Q-001 تا Q-010 را با شش ملاحظه برای پایلوت تصویب کرد. اختیار دانشگاهی استاد محفوظ ماند. T-021 تکمیل شد و پچ توافق‌شده T-022 با حفظ اصل ۰٫۱ اعمال و نسخه 0.2-rc1 برای G0 آماده شد. شواهد پیشین UX مبنای تعیین خلأ G1 ماندند. تصویب نسخه مبنا و گیت‌ها هنوز ثبت نشده است.",
+    "tasks": [
+      "T-021",
+      "T-022",
+      "T-030",
+      "T-031",
+      "T-042",
+      "T-100"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "history/decisions.md",
+      "04-requirements/elicitation-records/T-021-decision-brief.md",
+      "04-requirements/srs.md",
+      "04-requirements/traceability.csv",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-041",
+        "EVT-040"
+      ]
+    }
   }
 ]
