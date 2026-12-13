@@ -1290,5 +1290,49 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/d7c1f52d3e368a47ccfc4adee519bd75eab60475"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-045",
+    "kind": "decision",
+    "actor": "کاربر در نقش مالک محصول و راهبر فنی، گزارش‌دهنده بازبینی مستقل ChatGPT",
+    "title": "تأیید فنی بسته معماری و پیشنهاد تفکیک تصویب G0",
+    "study_context": "در EVT-044 تأیید محصولی مبنای d297454 و عبور G1 ثبت شد. بسته معماری d229870 برای بازبینی مستقل و تصمیم راهبر فنی در PR شماره ۹ ارائه شده بود.",
+    "detail": "کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی SAD، ADR-001، مدل تهدید، رجیستری گیت‌ها، مدل راهبری و CI نسخه d229870 را گزارش کرد و بسته معماری را در مقام مالک محصول و راهبر فنی تأیید کرد. PR شماره ۹ همراه با چهار کامیت در 42b12b0 ادغام شد. G2 در انتظار G0 باقی ماند. CR-002 برای استقلال تصویب مهندسی G0 از پذیرش دانشگاهی پیشنهاد شد و اختیار رسمی موجود پابرجاست.",
+    "tasks": [
+      "T-042",
+      "T-022",
+      "T-050",
+      "T-100"
+    ],
+    "evidence": [
+      "02-governance/operating-model.md",
+      "08-architecture/sad.md",
+      "08-architecture/adr/ADR-001-modular-monolith.md",
+      "08-architecture/threat-model.md",
+      "history/decisions.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-044"
+      ],
+      "revisits": [
+        "EVT-040"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d2298706443a58a6151975cc8a78017afb997a85",
+        "label": "نسخه تأییدشده بسته معماری",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d2298706443a58a6151975cc8a78017afb997a85"
+      },
+      {
+        "sha": "42b12b0555547c78bc28718500bc7b775f2019a1",
+        "label": "ادغام PR شماره ۹ با حفظ تاریخچه",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/42b12b0555547c78bc28718500bc7b775f2019a1"
+      }
+    ]
   }
 ]

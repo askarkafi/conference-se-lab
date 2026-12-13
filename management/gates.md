@@ -41,7 +41,7 @@
 - مدل تهدید و PoC ریسک‌های اصلی، نتایج و محدودیت‌ها ثبت شده
 - SAD و ردیابی، دامنه ماژول و استقرار حداقلی مشخص
 
-**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv) | **بازبین:** ثبت نشده | **رخداد:** EVT-044
+**شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** ثبت نشده | **رخداد:** EVT-045
 
 ## G3 | آمادگی برش اول
 **پیش‌نیاز:** G0، G2 | **وضعیت:** در انتظار تأیید | **مالک نقش:** راهبر فنی/آزمون

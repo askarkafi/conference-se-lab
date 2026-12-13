@@ -149,11 +149,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** رفع یافته‌های تعیین‌کننده، ردیابی و معیار پذیرش، نسخه مبنا و گیت G0 با تأیید؛ اگر تأیید نیست پیش‌نویس باقی بماند
 
-**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-044
+**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
 
 **شاهد:** [04-requirements/elicitation-records/T-021-decision-brief.md](../04-requirements/elicitation-records/T-021-decision-brief.md)، [04-requirements/elicitation-records/T-022-baseline-candidate.patch](../04-requirements/elicitation-records/T-022-baseline-candidate.patch)، [04-requirements/srs.md](../04-requirements/srs.md)، [04-requirements/requirements.yaml](../04-requirements/requirements.yaml)، [04-requirements/acceptance-criteria.yaml](../04-requirements/acceptance-criteria.yaml)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [04-requirements/validation-report.md](../04-requirements/validation-report.md)
 
-تأیید محصولی مالک محصول برای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could ثبت شد. تأیید رسمی G0 و اختیار دانشگاهی جداگانه در انتظارند.
+تأیید محصولی مبنای d297454 و ۳۹ Must، ۱۰ Should و ۳ Could در EVT-044 ثبت شده است. تأیید رسمی G0 با استاد یا نماینده علمی است. CR-002 مسیر تفکیک تصویب مهندسی و دانشگاهی را برای تصمیم مجاز پیشنهاد می‌دهد.
 
 ## T-030 | نمونه UX کم‌هزینه و مرور سناریو
 **مرحله:** P-03 | **وضعیت:** تحویل‌شده | **نقش:** طراح UI/UX | **فرد:** Codex | **برآورد:** 6–14 نفرساعت
@@ -234,11 +234,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** SAD و C4، مرز ماژول و داده، امنیت و استقرار، ADR و ارزیابی؛ درخواست G2
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-044
+**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-045
 
 **شاهد:** [08-architecture/sad.md](../08-architecture/sad.md)، [08-architecture/adr/ADR-001-modular-monolith.md](../08-architecture/adr/ADR-001-modular-monolith.md)، [08-architecture/threat-model.md](../08-architecture/threat-model.md)، [08-architecture/traceability.csv](../08-architecture/traceability.csv)، [08-architecture/poc-report.md](../08-architecture/poc-report.md)
 
-بسته نامزد G2 بر مبنای شواهد موجود آماده ارائه است. شروع رسمی پس از تکمیل T-022 و G0، و تأیید G2 با راهبر فنی پیگیری می‌شود.
+راهبر فنی بسته معماری d229870 را پس از بازبینی مستقل ChatGPT گزارش‌شده در EVT-045 تأیید کرد. بسته در main ادغام شده است. تکمیل رسمی T-042 پس از G0 و تکمیل T-022 پیگیری می‌شود.
 
 ## T-050 | طراحی و مشخصات برش ایجاد کنفرانس
 **مرحله:** P-05 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** طراح/توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
