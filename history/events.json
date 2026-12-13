@@ -1103,5 +1103,43 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/5ca29d5191bab2861000d8ae6dbd099b8ce963be"
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "status": "observed",
+    "id": "EVT-040",
+    "kind": "review",
+    "actor": "کاربر در نقش بازبین انسانی برش و Codex برای ثبت مستند",
+    "title": "تأیید بازبینی انسانی محلی و تکمیل برش آزمایشی T-041",
+    "detail": "کاربر اجرای شخصی و بررسی محلی برش، رضایت از نتیجه کلی و نبود مانع برای ادامه را گزارش کرد. نتیجه تک‌سناریوها به او نسبت داده نشد. CI با بازبینی نسخه d63c424 تطبیق داده شد و PR شماره ۷ با دو والد ادغام شد. کاربر پشته و ساختار را برای ادامه قابل قبول دانست. تصویب رسمی با G0 و G2 و آزمون استقرار واقعی با T-090 پیگیری می‌شوند.",
+    "tasks": [
+      "T-041",
+      "T-042",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "08-architecture/poc-report.md",
+      "history/decisions.md",
+      "13-evaluation/observations.csv",
+      "history/handovers/HO-004-first-prototype.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-039"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "d63c424e776afb4204ebc8ee205582f3125a1b3a",
+        "label": "نسخه تأییدشده PR شماره ۷",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/d63c424e776afb4204ebc8ee205582f3125a1b3a"
+      },
+      {
+        "sha": "a1d389a7360ead0d8a11974515a7c0c7842c9207",
+        "label": "ادغام با حفظ تاریخچه",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/a1d389a7360ead0d8a11974515a7c0c7842c9207"
+      }
+    ]
   }
 ]
