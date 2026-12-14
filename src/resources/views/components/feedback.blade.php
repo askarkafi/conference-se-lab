@@ -1,5 +1,5 @@
-@if (session('status'))
-    <p class="notice" role="status">{{ session('status') }}</p>
+@if (session('status') || session('conference_notice'))
+    <p class="notice" role="status">{{ session('status') ?? session('conference_notice') }}</p>
 @endif
 
 @if ($errors->any())

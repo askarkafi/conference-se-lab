@@ -389,3 +389,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک محصول نسخه 1392454 را تأیید کرد و نتیجه مثبت بازبینی ChatGPT روی PR شماره ۱۱، تنظیمات پالت، قرارداد سیستم طراحی و CI را گزارش کرد. PR با حفظ هر پنج کامیت در 6e7de84 ادغام شد. توسعه برش ایجاد و انتشار فراخوان در T-060 ادامه دارد.
 
 **کار:** T-051، T-060 | **شواهد:** [history/decisions.md](decisions.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
+
+## EVT-056 | 2026-12-14 | اولین گردش واقعی مدیریت کنفرانس و انتشار فراخوان
+**نوع:** delivery | **فاعل:** Codex، پیاده‌ساز و اجراکننده کنترل‌های خودکار | **وضعیت:** observed
+
+ایجاد پیش‌نویس، مدیریت محور و زمان، و انتشار در محصول Laravel اجرا شدند. اختلاف میان پیش‌نویس قابل تغییر و نسخه‌ای که عموم می‌بینند با ذخیرهٔ نسخه عمومی در همان تراکنش رفع شد. ۲۰ آزمون PHPUnit با ۲۶۵ وارسی، اجرای دو اتصال MariaDB و مسیر مرورگر از فرم ایجاد تا انتشار موفق بودند. بازبینی محصول و G4 باز هستند.
+
+**کار:** T-060، T-100، T-102 | **شواهد:** [10-specifications/conference/management.md](../10-specifications/conference/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

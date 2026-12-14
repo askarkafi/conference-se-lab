@@ -1,8 +1,11 @@
 @php
     $currentLanguage = app()->getLocale();
-    $localeRoute = request()->routeIs('conferences.show') ? 'conferences.show' : (auth()->check() ? 'workspace' : 'login');
+    $page = request()->route()?->getName();
+    $conferencePages = ['conferences.show', 'conferences.edit', 'conferences.public'];
+    $localeRoute = in_array($page, [...$conferencePages, 'conferences.create'], true)
+        ? $page : (auth()->check() ? 'workspace' : 'login');
     $currentLocation = match (true) {
-        $localeRoute === 'conferences.show' => ['conference' => request()->route('conference')],
+        in_array($localeRoute, $conferencePages, true) => ['conference' => request()->route('conference')],
         $localeRoute === 'workspace' && request()->integer('page') > 1 => ['page' => request()->integer('page')],
         default => [],
     };

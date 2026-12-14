@@ -3,8 +3,12 @@
 namespace App\Modules\Identity\Contracts;
 
 use App\Modules\Identity\Infrastructure\Organization;
+use App\Modules\Identity\Infrastructure\OrganizationMembership;
+use App\Modules\Identity\Infrastructure\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use LogicException;
 
 final class OrganizationAccess
 {
@@ -18,6 +22,24 @@ final class OrganizationAccess
     public function canOrganize(int $actorId, int $organizationId): bool
     {
         return $this->eligibleFor($actorId)->whereKey($organizationId)->exists();
+    }
+
+    public function lockOrganizerAccess(int $actorId, int $organizationId): bool
+    {
+        if (DB::transactionLevel() === 0) {
+            throw new LogicException('A transaction is required to lock organizer access.');
+        }
+
+        $actor = User::query()->sharedLock()->find($actorId);
+        $organization = Organization::query()->sharedLock()->find($organizationId);
+        if (! $actor?->active || ! $organization?->active) {
+            return false;
+        }
+
+        $membership = OrganizationMembership::query()->where('organization_id', $organizationId)
+            ->where('user_id', $actorId)->lockForUpdate()->first();
+
+        return $membership?->role === 'organizer' && $membership->revoked_at === null;
     }
 
     private function eligibleFor(int $actorId): Builder

@@ -867,7 +867,7 @@
       "phase": "P-06",
       "title": "برش مدیریت کنفرانس و فراخوان",
       "role": "توسعه‌دهنده",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         16
@@ -890,13 +890,17 @@
       "definition_of_done": [
         "FRهای مصوب برش، مجوز و جداسازی، G3 محلی و بازبینی G4 محلی"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-14",
       "actual_end": null,
-      "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "reviewer": "مالک محصول",
+      "evidence": [
+        "10-specifications/conference/management.md",
+        "12-deployment/dev-run.md",
+        "tests/README.md"
+      ],
+      "event": "EVT-056",
+      "note": "نسخه اجرایی محلی برای مرور مالک آماده است. تصویب G4، پذیرش انسانی و آزمون قرارداد زمان‌بندی در ارسال/داوری باز هستند."
     },
     {
       "id": "T-061",

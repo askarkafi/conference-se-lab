@@ -12,7 +12,11 @@
 <body class="bg-canvas text-content">
     <a class="skip-link" href="#main-content">{{ __('ui.skip') }}</a>
 
-    @auth
+    @hasSection('public-content')
+        <x-public-conference-shell>
+            @yield('public-content')
+        </x-public-conference-shell>
+    @elseif (auth()->check())
         <x-workspace-shell>
             <x-slot:context>@yield('context', __('ui.workspace'))</x-slot:context>
             @yield('content')
@@ -21,6 +25,6 @@
         <x-authentication-shell>
             @yield('content')
         </x-authentication-shell>
-    @endauth
+    @endif
 </body>
 </html>
