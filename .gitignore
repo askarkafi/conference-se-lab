@@ -15,6 +15,14 @@ secrets/
 .idea/
 .vscode/
 .cursor/scratchpad.md
+# Reinstallable UI/UX Pro Max bundle (see agents/README.md)
+/.agents/skills/banner-design/
+/.agents/skills/brand/
+/.agents/skills/design/
+/.agents/skills/design-system/
+/.agents/skills/slides/
+/.agents/skills/ui-styling/
+/.agents/skills/ui-ux-pro-max/
 site/
 .pytest_cache/
 *.bundle
