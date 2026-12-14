@@ -10,7 +10,7 @@ STATUS={'planned':'برنامه‌ریزی','in_progress':'در حال انجا�
 GEN='<!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->\n'
 
 def source_files(root):
- exclude={'.git','.github','.cursor','__pycache__','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache'}
+ exclude={'.git','.github','.agents','.cursor','__pycache__','.venv','private-data','secrets','.idea','.vscode','site','.pytest_cache'}
  slice_root=Path('07-prototypes/technical/laravel-slice')
  runtime_paths={slice_root/name for name in ('node_modules','vendor','storage','public/build')}
  for directory, children, names in os.walk(root):

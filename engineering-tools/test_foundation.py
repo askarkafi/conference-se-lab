@@ -51,6 +51,9 @@ class FoundationChecks(unittest.TestCase):
     path=app/name
     path.parent.mkdir(parents=True,exist_ok=True)
     path.touch()
+   local_skill=root/'.agents/skills/design/SKILL.md'
+   local_skill.parent.mkdir(parents=True)
+   local_skill.touch()
    self.assertEqual(set(source_files(root)),{app/'README.md'})
  def test_links(self):self.assertEqual(check_links(R)[0],[])
 if __name__=='__main__':unittest.main()
