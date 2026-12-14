@@ -4,8 +4,8 @@
     "requirements_version": "0.2-rc1",
     "updated": "2026-12-14",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "زیربنای اجرایی محصول در بازبینی T-051",
-    "focus_task": "T-051",
+    "product_status": "زیربنای اجرایی مصوب و برش مدیریت کنفرانس آماده آغاز است",
+    "focus_task": "T-060",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
   },
@@ -847,19 +847,20 @@
       "definition_of_done": [
         "اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-13",
-      "actual_end": null,
-      "reviewer": null,
+      "actual_end": "2026-12-14",
+      "reviewer": "مالک محصول؛ تأیید نسخه 1392454 همراه با گزارش بازبینی مستقل ChatGPT",
       "evidence": [
         "src/README.md",
         "12-deployment/dev-run.md",
         "tests/README.md",
         "09-design/appearance/theme-design.md",
+        "history/decisions.md",
         "history/decisions.md"
       ],
-      "event": "EVT-054",
-      "note": "نسخه اجرایی با رواق و پالت پیش‌فرض مصوب ارائه شد. کنترل‌های ظاهری و ۱۱ آزمون MariaDB موفق شدند. بازبینی نسخه و ادغام پیش‌نیاز شروع T-060 است."
+      "event": "EVT-055",
+      "note": "نسخه 1392454 و هر دو CI تأیید شدند. PR شماره ۱۱ با حفظ پنج کامیت در 6e7de84 ادغام شد."
     },
     {
       "id": "T-060",

@@ -1649,5 +1649,40 @@
         "EVT-051"
       ]
     }
+  },
+  {
+    "date": "2026-12-14",
+    "status": "observed",
+    "id": "EVT-055",
+    "kind": "decision",
+    "actor": "مالک محصول، گزارش‌دهنده بازبینی مستقل ChatGPT",
+    "title": "تکمیل و ادغام نسخه اجرایی T-051",
+    "detail": "مالک محصول نسخه 1392454 را تأیید کرد و نتیجه مثبت بازبینی ChatGPT روی PR شماره ۱۱، تنظیمات پالت، قرارداد سیستم طراحی و CI را گزارش کرد. PR با حفظ هر پنج کامیت در 6e7de84 ادغام شد. توسعه برش ایجاد و انتشار فراخوان در T-060 ادامه دارد.",
+    "tasks": [
+      "T-051",
+      "T-060"
+    ],
+    "evidence": [
+      "history/decisions.md",
+      "12-deployment/dev-run.md",
+      "09-design/appearance/theme-design.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-054"
+      ]
+    },
+    "commits": [
+      {
+        "sha": "13924540a9cf31c62789cabea17f8680aa6186cb",
+        "label": "زیربنای بازبینی‌شده",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/13924540a9cf31c62789cabea17f8680aa6186cb"
+      },
+      {
+        "sha": "6e7de8454ccb388600290290b9b0889c6a5b2744",
+        "label": "ادغام PR شماره ۱۱",
+        "url": "https://github.com/askarkafi/conference-se-lab/commit/6e7de8454ccb388600290290b9b0889c6a5b2744"
+      }
+    ]
   }
 ]

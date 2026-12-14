@@ -382,3 +382,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 رواق در Laravel با پالت متمرکز، توکن‌های CSS/Tailwind، اجزای Blade، فونت محلی و دو پوسته ورود و فضای کار اعمال شد. آزمون PHPUnit روی MariaDB در ۱۱ آزمون و ۱۰۱ وارسی موفق بود. مرور Edge ۶۰ چیدمان و ۱۰ حالت باریک ورود را بررسی کرد. صفحه عمومی، ایجاد و فراخوان به برش T-060 وابسته‌اند. نسخه برای بازبینی T-051 ارائه شده است.
 
 **کار:** T-051، T-100 | **شواهد:** [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [history/decisions.md](decisions.md)، [tests/README.md](../tests/README.md)
+
+## EVT-055 | 2026-12-14 | تکمیل و ادغام نسخه اجرایی T-051
+**نوع:** decision | **فاعل:** مالک محصول، گزارش‌دهنده بازبینی مستقل ChatGPT | **وضعیت:** observed
+
+مالک محصول نسخه 1392454 را تأیید کرد و نتیجه مثبت بازبینی ChatGPT روی PR شماره ۱۱، تنظیمات پالت، قرارداد سیستم طراحی و CI را گزارش کرد. PR با حفظ هر پنج کامیت در 6e7de84 ادغام شد. توسعه برش ایجاد و انتشار فراخوان در T-060 ادامه دارد.
+
+**کار:** T-051، T-060 | **شواهد:** [history/decisions.md](decisions.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
