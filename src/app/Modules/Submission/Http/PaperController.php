@@ -134,6 +134,13 @@ final readonly class PaperController
         return PrivatePdf::download($version->private_path, $version->number);
     }
 
+    public function screeningFile(Request $request, string $locale, int $conference, int $paper, int $version): StreamedResponse
+    {
+        $record = $this->workflow->screeningFile($this->actor($request), $conference, $paper, $version);
+
+        return PrivatePdf::download($record->private_path, $record->number);
+    }
+
     private function manuscriptRules(): array
     {
         return [

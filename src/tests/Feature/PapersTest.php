@@ -182,7 +182,9 @@ final class PapersTest extends TestCase
         ]);
         $this->post($route, $form)->assertNotFound();
         $this->actingAs($this->chair)->get($route)->assertOk()->assertSee('flagged for human review')
-            ->assertDontSee($this->author->name)->assertDontSee($first->private_path);
+            ->assertDontSee($this->author->name)->assertDontSee($first->private_path)
+            ->assertDontSee($route.'/files/'.$first->id);
+        $this->get($route.'/files/'.$first->id)->assertNotFound();
         $this->postJson($route, $form)->assertUnprocessable()->assertJsonValidationErrors('outcome');
         $this->postJson($route.'/inspect', ['version_id' => $first->id])->assertUnprocessable();
         $this->post($route.'/inspect', ['version_id' => $first->id, 'inspection_reason' => 'Check flagged metadata'])
@@ -218,6 +220,144 @@ final class PapersTest extends TestCase
         self::assertSame('desk_rejected', $paper->fresh()->status);
         $this->assertDatabaseHas('paper_screenings', ['outcome' => 'reject', 'reason' => 'Required scientific scope']);
         self::assertNull(app(AssignmentCandidate::class)->forConference($this->conference->id, $paper->id));
+        $this->get($route.'/files/'.$version->id)->assertNotFound();
+    }
+
+    public function test_screening_pdf_requires_current_scope_and_switches_to_audited_access_after_a_report(): void
+    {
+        $paper = $this->actingAs($this->author)->submit();
+        $version = $paper->currentVersion()->firstOrFail();
+        $route = '/en/events/'.$this->conference->id.'/screening/'.$paper->id;
+        $link = $route.'/files/'.$version->id;
+        $this->get($link)->assertNotFound();
+        $wrongConference = Conference::where('created_by', $this->other->id)->sole();
+        DB::table('conference_scientific_roles')->insert([
+            'conference_id' => $wrongConference->id, 'user_id' => $this->other->id,
+        ]);
+        $wrongTrack = $this->conference->tracks()->create(['title' => 'Other track']);
+        DB::table('conference_scientific_roles')->insert([
+            'conference_id' => $this->conference->id, 'track_id' => $wrongTrack->id, 'user_id' => $this->other->id,
+        ]);
+        $this->actingAs($this->other)->get($link)->assertNotFound();
+        $this->get('/en/events/'.$wrongConference->id.'/screening/'.$paper->id.'/files/'.$version->id)->assertNotFound();
+
+        $this->actingAs($this->chair)->get($route)->assertOk()->assertSee($link)->assertDontSee($version->private_path);
+        $response = $this->get($link)->assertOk()->assertDownload('manuscript-v1.pdf')
+            ->assertHeader('Content-Type', 'application/octet-stream')->assertHeader('X-Content-Type-Options', 'nosniff');
+        self::assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+        self::assertSame(file_get_contents($this->fixture()), $response->streamedContent());
+        $this->post($route.'/inspect', ['version_id' => $version->id, 'inspection_reason' => 'Review'])
+            ->assertNotFound();
+
+        $roles = DB::table('conference_scientific_roles')->where('conference_id', $paper->conference_id)
+            ->where('track_id', $paper->track_id)->where('user_id', $this->other->id);
+        DB::table('conference_scientific_roles')->insert([
+            'conference_id' => $paper->conference_id, 'track_id' => $paper->track_id, 'user_id' => $this->other->id,
+        ]);
+        $this->actingAs($this->other)->get($link)->assertOk()->assertDownload('manuscript-v1.pdf');
+        $roles->update(['revoked_at' => now()]);
+        $this->get($link)->assertNotFound();
+        $roles->update(['revoked_at' => null]);
+
+        $this->post($route, ['version_id' => $version->id, 'outcome' => 'flag', 'reason' => 'Possible identity disclosure'])
+            ->assertStatus(303);
+        $this->get($link)->assertNotFound();
+        $inspection = ['version_id' => $version->id, 'inspection_reason' => 'Check the reported document'];
+        $this->post($route.'/inspect', $inspection)->assertNotFound();
+        $this->actingAs($this->chair)->get($link)->assertNotFound();
+        $this->post($route.'/inspect', $inspection)->assertOk()->assertDownload('manuscript-v1.pdf');
+        $this->assertDatabaseHas('paper_screenings', [
+            'paper_id' => $paper->id, 'version_id' => $version->id, 'actor_id' => $this->chair->id,
+            'outcome' => 'inspection', 'reason' => $inspection['inspection_reason'],
+        ]);
+    }
+
+    public function test_revising_a_screened_paper_returns_it_to_screening_and_allows_pass_or_reject(): void
+    {
+        $paper = $this->actingAs($this->author)->submit();
+        $first = $paper->currentVersion()->firstOrFail();
+        $screen = '/en/events/'.$this->conference->id.'/screening/'.$paper->id;
+        $revision = '/en/papers/'.$paper->id.'/versions';
+        $pass = ['outcome' => 'pass', 'reviewed' => '1'];
+        $this->actingAs($this->chair)->post($screen, [...$pass, 'version_id' => $first->id])->assertStatus(303);
+        self::assertSame('screened', $paper->fresh()->status);
+        $firstDownload = $screen.'/files/'.$first->id;
+        $this->get($firstDownload)->assertOk();
+
+        $data = $this->payload(['title' => 'Version two']);
+        $this->actingAs($this->author)->post($revision, $data)->assertStatus(303);
+        $second = $paper->currentVersion()->firstOrFail();
+        self::assertSame('submitted', $paper->fresh()->status);
+        self::assertNull(app(AssignmentCandidate::class)->forConference($paper->conference_id, $paper->id));
+        $this->get('/en/papers/'.$paper->id)->assertOk()->assertSee('Awaiting screening');
+        $this->get('/fa/papers')->assertOk()->assertSee('در انتظار غربال');
+        $this->get('/en/papers/'.$paper->id.'/files/'.$first->id)->assertOk();
+
+        $this->actingAs($this->chair)->get('/en/events/'.$this->conference->id.'/screening')->assertOk()->assertSee('Awaiting screening');
+        $this->get($screen)->assertOk()->assertSee('Awaiting screening')->assertSee($screen.'/files/'.$second->id);
+        $this->get($firstDownload)->assertConflict();
+        $this->post($screen, [...$pass, 'version_id' => $first->id])->assertConflict();
+        $this->get($screen.'/files/'.$second->id)->assertOk()->assertDownload('manuscript-v2.pdf');
+        $this->post($screen, [...$pass, 'version_id' => $second->id])->assertStatus(303);
+        self::assertSame($second->id, app(AssignmentCandidate::class)->forConference($paper->conference_id, $paper->id)['version_id']);
+        $this->actingAs($this->author)->post($revision, $data)->assertStatus(303);
+        self::assertSame('screened', $paper->fresh()->status);
+        $this->assertDatabaseCount('paper_versions', 2);
+
+        $this->post($revision, $this->payload(['title' => 'Version three']))->assertStatus(303);
+        $third = $paper->currentVersion()->firstOrFail();
+        $this->actingAs($this->chair)->post($screen, [
+            'version_id' => $third->id, 'outcome' => 'reject', 'reason' => 'The revised manuscript is out of scope',
+        ])->assertStatus(303);
+        self::assertSame('desk_rejected', $paper->fresh()->status);
+        self::assertNull(app(AssignmentCandidate::class)->forConference($paper->conference_id, $paper->id));
+        $this->assertDatabaseHas('paper_screenings', ['version_id' => $first->id, 'outcome' => 'pass']);
+        $this->assertDatabaseHas('paper_screenings', ['version_id' => $second->id, 'outcome' => 'pass']);
+        $this->assertDatabaseHas('paper_screenings', ['version_id' => $third->id, 'outcome' => 'reject']);
+    }
+
+    public function test_migration_requeues_only_papers_with_an_unscreened_current_version(): void
+    {
+        $this->actingAs($this->author);
+        $superseded = $this->submit();
+        $upToDate = $this->submit();
+        foreach ([$superseded, $upToDate] as $paper) {
+            $version = $paper->currentVersion()->firstOrFail();
+            $this->actingAs($this->chair)->post('/en/events/'.$paper->conference_id.'/screening/'.$paper->id, [
+                'version_id' => $version->id, 'outcome' => 'pass', 'reviewed' => '1',
+            ])->assertStatus(303);
+        }
+
+        $this->actingAs($this->author)->post('/en/papers/'.$superseded->id.'/versions', $this->payload())->assertStatus(303);
+        $superseded->fresh()->update(['status' => 'screened']);
+        $migration = require database_path('migrations/2026_12_14_000006_requeue_unscreened_paper_versions.php');
+        $migration->up();
+        $migration->up();
+
+        self::assertSame('submitted', $superseded->fresh()->status);
+        self::assertSame('screened', $upToDate->fresh()->status);
+        $this->assertDatabaseCount('paper_screenings', 2);
+        $this->assertDatabaseCount('paper_versions', 3);
+    }
+
+    public function test_failed_return_to_screening_keeps_the_approved_version_and_removes_the_new_file(): void
+    {
+        $paper = $this->actingAs($this->author)->submit();
+        $version = $paper->currentVersion()->firstOrFail();
+        $this->actingAs($this->chair)->post('/en/events/'.$paper->conference_id.'/screening/'.$paper->id, [
+            'version_id' => $version->id, 'outcome' => 'pass', 'reviewed' => '1',
+        ])->assertStatus(303);
+        Paper::updating(function (Paper $paper): void {
+            if ($paper->isDirty('status') && $paper->status === 'submitted') {
+                throw new RuntimeException('Deliberate failure returning to screening');
+            }
+        });
+
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/versions', $this->payload())->assertServerError();
+        self::assertSame('screened', $paper->fresh()->status);
+        self::assertSame($version->id, app(AssignmentCandidate::class)->forConference($paper->conference_id, $paper->id)['version_id']);
+        $this->assertDatabaseCount('paper_versions', 1);
+        self::assertSame([$version->private_path], Storage::disk('papers')->allFiles());
     }
 
     public function test_file_and_metadata_roll_back_together_when_version_persistence_fails(): void

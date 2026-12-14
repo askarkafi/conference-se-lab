@@ -78,9 +78,12 @@ final readonly class PaperWorkflow
             }
             $this->requireWindow($policy);
             $this->requireTrack($policy, $paper->track_id);
-            abort_unless(in_array($paper->status, ['submitted', 'screened'], true), 409);
+            abort_unless($paper->isInInitialScreening(), 409);
             $number = (int) $paper->versions()->max('number') + 1;
             $this->writeVersion($paper, $data, $scan, $policy['policy_version_id'], $number, $key, $hash, $save($file));
+            if ($paper->status === 'screened') {
+                $paper->update(['status' => 'submitted']);
+            }
         });
     }
 
@@ -125,7 +128,7 @@ final readonly class PaperWorkflow
             $paper = $this->lockScreening($actor, $conference, $id);
             $version = $this->expectCurrent($paper, $input['version_id']);
             $outcome = $input['outcome'];
-            abort_unless(in_array($paper->status, ['submitted', 'screened'], true), 409);
+            abort_unless($paper->isInInitialScreening(), 409);
             if ($outcome === 'pass') {
                 if ($this->flagged($version)) {
                     throw ValidationException::withMessages(['outcome' => __('papers.flagged_requires_revision')]);
@@ -138,6 +141,18 @@ final readonly class PaperWorkflow
             }
             $this->recordScreening($paper, $version, $actor, $outcome, $input['reason'] ?? null);
             $paper->save();
+        });
+    }
+
+    public function screeningFile(int $actor, int $conference, int $id, int $versionId): PaperVersion
+    {
+        return DB::transaction(function () use ($actor, $conference, $id, $versionId): PaperVersion {
+            $paper = $this->lockScreening($actor, $conference, $id);
+            abort_unless($paper->isInInitialScreening(), 404);
+            $version = $this->expectCurrent($paper, $versionId);
+            abort_if($this->flagged($version), 404);
+
+            return $version;
         });
     }
 

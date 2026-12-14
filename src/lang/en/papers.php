@@ -26,6 +26,7 @@ return [
     'version' => 'Version :number',
     'policy' => 'Applied policy',
     'download' => 'Download PDF',
+    'screening_pdf' => 'Download current PDF for screening',
     'revise' => 'Submit a revised version',
     'withdraw' => 'Withdraw paper',
     'withdrawn' => 'The paper was withdrawn.',
@@ -50,7 +51,7 @@ return [
     'reviewed' => 'I reviewed this version for screening.',
 
     'state' => [
-        'submitted' => 'Submitted',
+        'submitted' => 'Awaiting screening',
         'screened' => 'Screened',
         'desk_rejected' => 'Desk-rejected',
         'withdrawn' => 'Withdrawn',

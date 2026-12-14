@@ -26,6 +26,7 @@ return [
     'version' => 'نسخه :number',
     'policy' => 'سیاست اعمال‌شده',
     'download' => 'دریافت PDF',
+    'screening_pdf' => 'دریافت PDF نسخهٔ جاری برای غربال',
     'revise' => 'ارسال نسخه اصلاحی',
     'withdraw' => 'انصراف از مقاله',
     'withdrawn' => 'انصراف مقاله ثبت شد.',
@@ -50,7 +51,7 @@ return [
     'reviewed' => 'این نسخه را برای غربال بررسی کرده‌ام.',
 
     'state' => [
-        'submitted' => 'ثبت‌شده',
+        'submitted' => 'در انتظار غربال',
         'screened' => 'غربال‌شده',
         'desk_rejected' => 'رد اولیه',
         'withdrawn' => 'انصراف‌داده',

@@ -24,4 +24,9 @@ final class Paper extends Model
     {
         return $this->status === 'decision_pending' ? 'under_review' : $this->status;
     }
+
+    public function isInInitialScreening(): bool
+    {
+        return in_array($this->status, ['submitted', 'screened'], true);
+    }
 }

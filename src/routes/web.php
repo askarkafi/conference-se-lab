@@ -32,6 +32,8 @@ Route::prefix('{locale}')->group(function (): void {
             Route::get('/screening', [PaperController::class, 'queue'])->name('papers.queue');
             Route::get('/screening/{paper}', [PaperController::class, 'screening'])->whereNumber('paper')->name('papers.screening');
             Route::post('/screening/{paper}', [PaperController::class, 'screen'])->whereNumber('paper')->name('papers.screen');
+            Route::get('/screening/{paper}/files/{version}', [PaperController::class, 'screeningFile'])
+                ->whereNumber(['paper', 'version'])->name('papers.screening.file');
             Route::post('/screening/{paper}/inspect', [PaperController::class, 'inspect'])->whereNumber('paper')->name('papers.inspect');
         });
         Route::get('/', [WorkspaceController::class, 'index'])->name('workspace');

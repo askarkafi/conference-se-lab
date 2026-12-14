@@ -7,14 +7,22 @@
     @php $params = [app()->getLocale(), $conference, $paper->id]; @endphp
     <a class="back-link" href="{{ route('papers.queue', [app()->getLocale(), $conference]) }}">{{ __('papers.screen') }}</a>
     <div class="page-heading">
+        <span class="status-tag">{{ __('papers.state.'.$paper->authorStatus()) }}</span>
         <h1 dir="auto">{{ $version->title }}</h1>
         <p>{{ __('papers.version', ['number' => $version->number]) }} · {{ __('papers.'.($eligible ? 'eligible' : 'ineligible')) }}</p>
     </div>
     <div class="conference-management">
         <x-panel heading-id="anonymous-summary" :heading="__('papers.abstract')">
             <p class="conference-call-text" dir="auto">{{ $version->abstract }}</p>
+            @if ($paper->isInInitialScreening() && ! $flagged)
+                <div class="conference-form">
+                    <div><a class="secondary-button" href="{{ route('papers.screening.file', [...$params, $version->id]) }}">
+                        {{ __('papers.screening_pdf') }}
+                    </a></div>
+                </div>
+            @endif
         </x-panel>
-        @if (in_array($paper->status, ['submitted', 'screened'], true))
+        @if ($paper->isInInitialScreening())
             <x-panel heading-id="screening-outcome" :heading="__('papers.outcome')">
                 <form class="conference-form" action="{{ route('papers.screen', $params) }}" method="post">
                     @csrf
