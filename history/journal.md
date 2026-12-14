@@ -431,3 +431,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 دانلود نسخهٔ جاریِ بدون علامت به مجوز همان کنفرانس یا محور محدود شد. گزارش هویت مسیر عادی را می‌بندد و بررسی استثنایی دلیل و شاهد ممیزی دارد. اصلاح مقالهٔ غربال‌شده وضعیت را در همان تراکنش به صف غربال بازمی‌گرداند. مهاجرت داده رکوردهای قدیمی ناسازگار را اصلاح می‌کند. ۳۲ آزمون با ۴۸۳ وارسی و اجرای واقعی HTTP موفق بودند. تأیید مالک برای نسخهٔ اصلاح‌شده در انتظار است.
 
 **کار:** T-061، T-100 | **شواهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
+
+## EVT-062 | 2026-12-14 | تکمیل T-061 و توقف توسعه پیش از برش داوری
+**نوع:** decision | **فاعل:** مالک محصول، گزارش‌دهندهٔ بازبینی فنی ChatGPT و تأییدکنندهٔ ادغام | **وضعیت:** observed
+
+مالک تأیید کرد که هر دو اصلاح در بازبینی فنی ChatGPT پذیرفته شدند و ادغام نسخهٔ دقیق 1bbc0c7 را مجاز اعلام کرد. PR شماره ۱۳ در 81fd43b با حفظ هر سه کامیت ادغام شد. توسعه به درخواست مالک موقتاً متوقف است. T-062 برنامه‌ریزی‌شده و G4 در انتظار شواهد برش‌های بعدی است.
+
+**کار:** T-061، T-062 | **شواهد:** [history/handover.md](handover.md)، [tests/README.md](../tests/README.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)
