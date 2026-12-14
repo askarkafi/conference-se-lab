@@ -43,5 +43,14 @@ class FoundationChecks(unittest.TestCase):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.touch()
    self.assertEqual(set(source_files(root)),{app/'README.md',app/'package-lock.json'})
+ def test_product_runtime_is_outside_the_static_catalog(self):
+  with TemporaryDirectory() as directory:
+   root=Path(directory)
+   app=root/'src'
+   for name in ('README.md','composer.lock','vendor/example.php','public/build/manifest.json'):
+    path=app/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.touch()
+   self.assertEqual(set(source_files(root)),{app/'README.md'})
  def test_links(self):self.assertEqual(check_links(R)[0],[])
 if __name__=='__main__':unittest.main()

@@ -16,6 +16,11 @@ def source_files(root):
  for directory, children, names in os.walk(root):
   path=Path(directory)
   relative=path.relative_to(root)
+  if relative==Path('src'):
+   children[:]=[]
+   if 'README.md' in names:
+    yield path/'README.md'
+   continue
   children[:]=[name for name in children if name not in exclude and not name.startswith('.env')
                and relative/name not in runtime_paths]
   for name in names:
@@ -289,7 +294,7 @@ def main():
   f=ROOT/p
   if args.check:
    if not f.exists() or f.read_text(encoding='utf-8')!=s:bad.append(p)
-  else:f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s,encoding='utf-8')
+  else:f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s,encoding='utf-8',newline='\n')
  if args.check:
   extras=[f.relative_to(ROOT).as_posix() for f in (ROOT/'portal').rglob('*.html') if f.relative_to(ROOT).as_posix() not in out]
   bad+=extras

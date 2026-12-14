@@ -2,9 +2,9 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.2-rc1",
-    "updated": "2026-12-13",
+    "updated": "2026-12-14",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "طراحی نخستین برش مصوب و زیربنای اجرایی آماده ساخت است",
+    "product_status": "زیربنای اجرایی محصول در بازبینی T-051",
     "focus_task": "T-051",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
@@ -823,7 +823,7 @@
       "phase": "P-05",
       "title": "Walking Skeleton و زیرساخت CI",
       "role": "توسعه‌دهنده",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         16
@@ -847,13 +847,17 @@
       "definition_of_done": [
         "اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-13",
       "actual_end": null,
       "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "evidence": [
+        "src/README.md",
+        "12-deployment/dev-run.md",
+        "tests/README.md"
+      ],
+      "event": "EVT-051",
+      "note": "زیربنای اجرایی و راه‌اندازی مستقل، نشست و دسترسی سازمانی، نمای خصوصی، رابط دوزبانه و CI آماده بازبینی‌اند. ۹ آزمون محلی موفق شدند. ایجاد پیش‌نویس از UI و مدیریت فراخوان در T-060 پیگیری می‌شوند."
     },
     {
       "id": "T-060",

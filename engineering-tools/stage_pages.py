@@ -20,6 +20,8 @@ def stage(root, output):
             raise ValueError(f'Unsupported tracked entry: {rel}')
         if any(part in {'.git', '.github', '.cursor', 'private-data', 'secrets', '.venv', '__pycache__'} or part.startswith('.env') for part in rel.parts):
             continue
+        if rel.parts[0] == 'src' and rel != Path('src/README.md'):
+            continue
         dest = output / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(subprocess.check_output(['git', 'cat-file', 'blob', oid], cwd=root))

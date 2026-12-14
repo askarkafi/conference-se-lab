@@ -8016,7 +8016,60 @@ dev-run.md، runbook.md، release-notes.md، تنظیمات نمونه بدون 
 
 ## پیش از شروع
 [راهنمای روش](../handbook/07-deployment-evaluation.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
-"><td><a href="docs/12-deployment--README.html">استقرار و عملیات</a></td><td><span class="ltr">12-deployment/README.md</span></td><td><a href="../12-deployment/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>13-evaluation</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="ارزیابی آموزشی و پژوهشی 13-evaluation/README.md 13-evaluation # ارزیابی آموزشی و پژوهشی
+"><td><a href="docs/12-deployment--README.html">استقرار و عملیات</a></td><td><span class="ltr">12-deployment/README.md</span></td><td><a href="../12-deployment/README.md">فایل اصلی</a></td></tr><tr data-search="اجرای محلی محصول | T-051 12-deployment/dev-run.md 12-deployment # اجرای محلی محصول | T-051
+
+**محیط** Windows با PHP 8.4 و افزونه‌های PDO MySQL، DOM، XML و mbstring، Composer 2، Node 24 و MariaDB 10.11. Composer و npm از lockfileهای `src` نصب می‌کنند. Docker برای اجرای محلی لازم نیست. [راهنمای Laravel 13](https://laravel.com/docs/13.x/installation)
+
+## راه‌اندازی از Clone
+
+در MariaDB محلی، پایگاه‌های مستقل `conferencese_dev` و `conferencese_test` با `utf8mb4` بسازید. برای هر پایگاه، کاربر loopback و رمز مجزا تعریف کنید و دسترسی را به همان پایگاه محدود کنید. میزبان و پورت واقعی نصب محلی را در فایل‌های محیطی وارد کنید.
+
+```sql
+CREATE DATABASE conferencese_dev CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE conferencese_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+از ریشه مخزن در PowerShell اجرا کنید:
+
+```powershell
+Set-Location src
+composer install --prefer-dist
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+Copy-Item .env.example .env
+# Configure the development database and its account in .env.
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8051
+```
+
+اگر `.env` و کلید از اجرای قبلی وجود دارند، همان‌ها را نگه دارید. برای بازبینی در مرورگر به [ورود فارسی](http://127.0.0.1:8051/fa/login) یا [ورود انگلیسی](http://127.0.0.1:8051/en/login) بروید. این نشانی فقط روی رایانه‌ای باز می‌شود که برنامه آنجا اجراست. دارایی‌های CSS/JS را پس از تغییر رابط با `npm.cmd run build` بازتولید کنید.
+
+| حساب آزمایشی | نتیجه مورد انتظار |
+| --- | --- |
+| `organizer.a@example.test` | سازمان آفتاب و پیش‌نویس «همایش ملی مهندسی نرم‌افزار» |
+| `organizer.b@example.test` | سازمان Mehr و پیش‌نویس «Research Systems Forum» |
+| `member@example.test` | ورود و محیط کار بدون دسترسی برگزارکننده |
+
+رمز هر سه حساب ساختگی `LocalDemo!051` است. Seed فقط برای محیط local/testing و پایگاه نام‌گذاری‌شده اجرا می‌شود. در محیط بهره‌برداری ریشه وب `src/public`، HTTPS، کوکی نشست امن و پیکربندی و کلید مستقل لازم‌اند. فایل‌های `.env`، `.env.testing` و داده‌های محلی در Git وارد نمی‌شوند.
+
+## آزمون
+
+برای اجرای PHPUnit، `.env.example` را به `.env.testing` کپی کنید، `APP_ENV=testing` و `DB_DATABASE=conferencese_test` و حساب همان پایگاه را تنظیم کنید. آزمون قبل از اجرای مهاجرت پاک، نوع موتور، loopback و نام پایگاه را بررسی می‌کند.
+
+```powershell
+php artisan key:generate --env=testing
+composer test
+```
+
+Workflow `product-check.yml` همان نصب، ساخت دارایی و آزمون را روی محیط CI با MariaDB 10.11 اجرا می‌کند. [سناریوهای G3 و محدوده T-060](../10-specifications/conference/create-conference.md)
+
+## شاهد اجرای T-051
+
+در Windows، PHP 8.4.24، Laravel 13.46.0 و MariaDB 10.11.18، migration و seed از پایگاه توسعه خالی و build دارایی‌های Vite موفق بودند. PHPUnit روی پایگاه آزمون واقعی ۹ آزمون و ۵۴ assertion را موفق اجرا کرد. دامنه آزمون شامل حساب فعال و غیرفعال، ورود و خروج، جداسازی، لغو اختیار، قید یکتایی و جهت وابستگی importهای ماژول‌ها بود. درخواست واقعی HTTP در هر دو زبان، رد ارسال بدون CSRF، نمایش پیش‌نویس خود، رد شناسه سازمان دیگر و رد مسیر `/.env` را بررسی کرد. Edge در عرض‌های ۱۴۴۰ و ۳۹۰ از ورود تا نمایش جزئیات و جهت‌های RTL و LTR بررسی شد.
+
+تفاوت کاربردی الگوهای T-041 در این برش دیده می‌شود. کلید یکتا حتی با دو مسیر تولید رکورد از پایگاه محافظت می‌کند. ثبت در این مرحله فقط از seed انجام می‌شود و آزمون یکتایی تنها رفتار قید را بررسی کرده است. آزمون تکرار درخواست HTTP، تراکنش ایجاد، انتشار فراخوان و سناریوهای کامل پذیرش ایجاد در T-060 اجرا می‌شوند. استقرار مقصد و آزمون‌های جامع امنیت و کاربردپذیری در گیت‌های مربوط پیگیری می‌شوند.
+"><td><a href="docs/12-deployment--dev-run.html">اجرای محلی محصول | <bdi dir="ltr">T-051</bdi></a></td><td><span class="ltr">12-deployment/dev-run.md</span></td><td><a href="../12-deployment/dev-run.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>13-evaluation</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="ارزیابی آموزشی و پژوهشی 13-evaluation/README.md 13-evaluation # ارزیابی آموزشی و پژوهشی
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
@@ -8101,7 +8154,7 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 "><td><a href="docs/CONTRIBUTING.html">راهنمای همکاری انسان و عامل</a></td><td><span class="ltr">CONTRIBUTING.md</span></td><td><a href="../CONTRIBUTING.md">فایل اصلی</a></td></tr><tr data-search="نقشه راه آموزشی مهندسی نرم‌افزار LEARNING-ROADMAP.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه راه آموزشی مهندسی نرم‌افزار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 این مسیر برای یادگیری هم‌زمان با کار طراحی شده است. ساعت‌ها برآورد مطالعه و تمرین فردی‌اند، نه زمان واقعی. پس از مسیر مشترک و نقش، فصل مربوط به مأموریت را بخوانید؛ خواندن همه فایل‌ها پیش از شروع لازم نیست. خروجی تمرین جایگزین مصنوع واقعی یا گیت نیست.
 
@@ -8280,16 +8333,16 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 "><td><a href="docs/LEARNING-ROADMAP.html">نقشه راه آموزشی مهندسی نرم‌افزار</a></td><td><span class="ltr">LEARNING-ROADMAP.md</span></td><td><a href="../LEARNING-ROADMAP.md">فایل اصلی</a></td></tr><tr data-search="LICENSE LICENSE ریشه"><td><a href="../LICENSE">LICENSE</a></td><td><span class="ltr">LICENSE</span></td><td><a href="../LICENSE">فایل اصلی</a></td></tr><tr data-search="وضعیت معتبر پروژه PROJECT-STATUS.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # وضعیت معتبر پروژه
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
-**وضعیت محصول:** طراحی نخستین برش مصوب و زیربنای اجرایی آماده ساخت است
+**وضعیت محصول:** زیربنای اجرایی محصول در بازبینی T-051
 
 **اختیار:** G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است.
 
 ## اقدام پیشنهادی جاری
-**T-051 — Walking Skeleton و زیرساخت CI** | آماده پیشنهاد شروع | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 8–16
+**T-051 — Walking Skeleton و زیرساخت CI** | در بازبینی | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 8–16
 
-
+زیربنای اجرایی و راه‌اندازی مستقل، نشست و دسترسی سازمانی، نمای خصوصی، رابط دوزبانه و CI آماده بازبینی‌اند. ۹ آزمون محلی موفق شدند. ایجاد پیش‌نویس از UI و مدیریت فراخوان در T-060 پیگیری می‌شوند.
 
 معیار تکمیل: اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز
 
@@ -8303,7 +8356,7 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 | P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱؛ قبل از کدنویسی |
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش |
 | P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی |
-| P-05 طراحی برش و زیربنای اجرایی | آماده اقدام | تکرار ۳؛ بعد از G0/G2 |
+| P-05 طراحی برش و زیربنای اجرایی | در جریان | تکرار ۳؛ بعد از G0/G2 |
 | P-06 توسعه مسیر علمی | برنامه آینده | تکرار ۴–۶؛ افزایشی |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها |
@@ -8312,7 +8365,6 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 ## کارهای آماده از نظر وابستگی
 - T-012 تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری
-- T-051 Walking Skeleton و زیرساخت CI
 
 ## دروازه‌ها
 4 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
@@ -8328,7 +8380,7 @@ Start with [Persian README](README.md), [offline Persian portal](index.html), [p
 
 **نسخه زیرساخت:** 0.3 | **تاریخ تدوین:** 2026-12-03
 
-این مخزن، مطالعه موردی آموزشی چرخه مهندسی نرم‌افزار در عصر هوش مصنوعی است. هدف دوگانه است: ساخت یک محصول قابل آزمون و یادگیری/ارزیابی روش مهندسی انسان و عامل. محصول پیشنهادی وب‌اپ چندکنفرانسی است؛ محدوده و سیاست‌های آن هنوز مصوب نیستند.
+این مخزن مطالعه موردی آموزشی چرخه مهندسی نرم‌افزار با همکاری انسان و هوش مصنوعی است. ConferenceSE Lab یک وب‌اپ چندکنفرانسی است. مبنای مهندسی نیازمندی، معماری و طراحی برش اول تصویب شده‌اند و زیربنای اجرایی برای بازبینی محلی آماده است.
 
 ## ورود پس از Clone و انتشار
 [راهنمای راه‌اندازی و مشارکت GitHub](publication/github-setup.md) · [تاریخچه Git](history/git-history.md) · [وضعیت مجوز و انتشار](publication/README.md). برای استفاده از عامل، از ریشه مخزن `AGENTS.md` را باز کنید؛ برای مرور فارسی آفلاین `index.html` را باز کنید. راهنمای انگلیسی کوتاه در [README.en.md](README.en.md) است.
@@ -8354,7 +8406,7 @@ Start with [Persian README](README.md), [offline Persian portal](index.html), [p
 | onboarding، handbook، agents | مسیرهای ورود، آموزش و دستور کار عامل |
 | management، history | داده‌های رسمی برنامه، وظایف، وضعیت، ریسک و تاریخچه |
 | 07-prototypes تا 13-evaluation | محل مصنوعات آینده؛ فایل راهنما به معنی انجام مرحله نیست |
-| src، tests | محل کد و آزمون‌های آینده؛ هنوز کد محصول وجود ندارد |
+| src، tests | زیربنای اجرایی محصول Laravel و آزمون‌های آن؛ [اجرای محلی](12-deployment/dev-run.md) |
 | engineering-tools | بازتولید نقشه راه، فهرست و کنترل ساختاری |
 
 ## فهرست مصنوعات
@@ -8371,7 +8423,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 "><td><a href="docs/README.html">ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</a></td><td><span class="ltr">README.md</span></td><td><a href="../README.md">فایل اصلی</a></td></tr><tr data-search="نقشه راه توسعه محصول و چرخه مهندسی ROADMAP.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه راه توسعه محصول و چرخه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 این برنامه مسیر محصول خاص کنفرانس است؛ ترتیب وابستگی مهم‌تر از شماره تکرار است. پالایش، UX و تحلیل معماری می‌توانند با پیش‌نیاز کافی موازی شوند؛ کد محصول بعد از گیت. برآوردها اولیه و بدون تعهد زمانی‌اند. برای آموزش [نقشه آموزشی](LEARNING-ROADMAP.md) را ببینید.
 
@@ -8382,7 +8434,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | P-02 ممیزی، پالایش و مبنای نیازمندی‌ها | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱؛ قبل از کدنویسی | گزارش ممیزی، پاسخ یا فرضیات مصوب، SRS پالایش‌شده، G0 |
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش | نمونه تعاملی، بازخورد، CR و G1 |
 | P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی | SAD، ADR، PoC، مدل تهدید، G2 |
-| P-05 طراحی برش و زیربنای اجرایی | آماده اقدام | تکرار ۳؛ بعد از G0/G2 | spec، طراحی، CI، زیرساخت اجرایی و G3 |
+| P-05 طراحی برش و زیربنای اجرایی | در جریان | تکرار ۳؛ بعد از G0/G2 | spec، طراحی، CI، زیرساخت اجرایی و G3 |
 | P-06 توسعه مسیر علمی | برنامه آینده | تکرار ۴–۶؛ افزایشی | برش کنفرانس، ارسال، داوری و تصمیم با آزمون G4/G5 |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت | ثبت‌نام و برنامه؛ امکانات Should فقط با تصمیم |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها | گزارش آزمون، ریسک باقیمانده، G6 |
@@ -8444,7 +8496,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | وظیفه | وضعیت | نفرساعت | وابستگی | گیت |
 | --- | --- | --- | --- | --- |
 | T-050 طراحی و مشخصات برش ایجاد کنفرانس | تحویل‌شده | 4–8 | T-042 | G0، G2 |
-| T-051 Walking Skeleton و زیرساخت CI | آماده پیشنهاد شروع | 8–16 | T-050 | G3 |
+| T-051 Walking Skeleton و زیرساخت CI | در بازبینی | 8–16 | T-050 | G3 |
 
 
 ### P-06 | توسعه مسیر علمی
@@ -8924,9 +8976,9 @@ F01/F02/F08 و مفهوم F10 و راهنمای رسمی Claude در بررسی 
 `git log --oneline --decorate --graph --all`، `git show v0.1.0-requirements-draft:README.md`، `git diff v0.1.0-requirements-draft v0.2.0-engineering-foundation --stat` و `git diff v0.2.0-engineering-foundation v0.3.0-github-ready --stat` مسیر بررسی‌اند. Tag را پس از انتشار تغییر ندهید؛ هر اصلاح انتشار tag جدید. تاریخچه رویداد و دلیل تصمیم‌ها کنار Git نگهداری می‌شود، زیرا diff توضیح معنایی کامل نیست.
 "><td><a href="docs/history--git-history.html">تاریخچه Git و منشأ نسخه‌ها</a></td><td><span class="ltr">history/git-history.md</span></td><td><a href="../history/git-history.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | HO-004 history/handover.md history # آخرین تحویل کار | HO-004
 
-**تاریخ** 2026-12-13 · **وظیفه جاری** `T-050`
+**تاریخ** 2026-12-14 · **وظیفه جاری** `T-051`
 
-T-050 و G3 با تصویب مالک محصول و راهبر فنی در EVT-050 تکمیل شدند. PR شماره ۱۰ در `5126607` با حفظ تاریخچه ادغام شد. ایستگاه بعد ساخت زیربنای اجرایی T-051 است. [تحویل جاری](handovers/HO-004-first-prototype.md) · [طراحی ایجاد کنفرانس](../09-design/conference/create-conference.md) · [بسته تصمیم G3](../10-specifications/conference/create-conference.md)
+T-050 و G3 در EVT-050 تکمیل شدند. زیربنای اجرایی T-051 در EVT-051 برای بازبینی ثبت شد. ورود، خروج، اختیار سازمانی و مشاهده خصوصی پیش‌نویس روی MariaDB اجرا و آزموده شدند. پس از بازبینی T-051، تکمیل ایجاد و مدیریت فراخوان در T-060 ادامه دارد. [تحویل جاری](handovers/HO-004-first-prototype.md) · [اجرای محلی و نتایج](../12-deployment/dev-run.md) · [بسته تصمیم G3](../10-specifications/conference/create-conference.md)
 
 نمونه یکپارچه علمی و شاهد تصویری از `main` با تاریخچه `d7c1f52` در دسترس‌اند. شاخه T-051 از `main` ادغام‌شده ایجاد شده است. [نمونه](../07-prototypes/ux/scientific-flow.html) · [گردش شاخه‌ها](../CONTRIBUTING.md)
 
@@ -9236,10 +9288,14 @@ CR-002 با موافقت استاد به گزارش مالک پروژه اعما
 ## پیگیری T-050 | 2026-12-13 | EVT-047
 
 T-050 برای بازبینی راهبر فنی/آزمون ارائه شد. [طراحی ایجاد کنفرانس](../../09-design/conference/create-conference.md) و [مشخصات و بسته G3](../../10-specifications/conference/create-conference.md) خروجی‌های این تحویل‌اند. رکورد محصول در این مرحله پیش‌نویس خصوصی تحت مالکیت سازمان است. گام بعد تصمیم G3 و پس از آن شروع T-051 مطابق محدوده زیربنای اجرایی است. سناریوهای پذیرش در انتظار اجرا بر محصول‌اند.
+
+## پیگیری T-051 | 2026-12-14 | EVT-051
+
+زیربنای T-051 برای بازبینی فراهم است. [راه‌اندازی محلی و شواهد آزمون](../../12-deployment/dev-run.md) نسخه و شیوه اجرا را مشخص می‌کند. نتیجه آزمون‌های نشست و خواندن خصوصی فقط به مسیر موجود مربوط است. معیارهای کامل ایجاد و انتشار بعد از تکمیل T-051 در T-060 اجرا می‌شوند.
 "><td><a href="docs/history--handovers--HO-004-first-prototype.html">تحویل آغاز نمونه و مسیرهای موازی | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handovers/HO-004-first-prototype.md</span></td><td><a href="../history/handovers/HO-004-first-prototype.md">فایل اصلی</a></td></tr><tr data-search="روزنگار و تاریخچه مهندسی history/journal.md history &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -9592,6 +9648,13 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 کاربر نتیجه مثبت بازبینی مستقل ChatGPT روی طرح T-050، بسته G3، تاریخچه PR شماره ۱۰ و CI را گزارش کرد و طراحی و گیت را تصویب کرد. PR شماره ۱۰ با حفظ هفت کامیت در 5126607 ادغام شد. این تصمیم آمادگی طراحی برای ساخت را ثبت می‌کند. آزمون محصول و پذیرش دانشگاهی در مسیرهای مربوط ثبت می‌شوند.
 
 **کار:** T-050، T-051 | **شواهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [history/decisions.md](decisions.md)
+
+## EVT-051 | 2026-12-14 | تحویل زیربنای Laravel و آزمون نشست و جداسازی
+**نوع:** delivery | **فاعل:** Codex، پیاده‌ساز و اجراکننده آزمون‌های زیربنا | **وضعیت:** observed
+
+Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار سازمانی، نمایش خصوصی پیش‌نویس و رابط دوزبانه آماده شدند. در Windows، ۹ آزمون PHPUnit و ۵۴ assertion روی MariaDB موفق شدند. اجرای زنده HTTP در هر دو زبان CSRF، ورود و خروج، فهرست مجاز و منع دسترسی متقاطع را تأیید کرد. مرورگر Edge در ۱۴۴۰ و ۳۹۰ پیکسل بررسی شد. T-051 در انتظار بازبینی است. ایجاد و انتشار کنفرانس در T-060 پیگیری می‌شوند.
+
+**کار:** T-051، T-100 | **شواهد:** [src/README.md](../src/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -9674,7 +9737,7 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 "><td><a href="docs/management--artifact-map.html">نقشه مصنوعات و تحویل‌های مهندسی</a></td><td><span class="ltr">management/artifact-map.md</span></td><td><a href="../management/artifact-map.md">فایل اصلی</a></td></tr><tr data-search="فهرست کارهای مهندسی و معیار تکمیل management/backlog.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # فهرست کارهای مهندسی و معیار تکمیل
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 منبع: project.json. «آماده» فقط حاصل وابستگی و گیت است، نه انتصاب فرد یا اجازه تغییر. مسیر خروجی برنامه‌ریزی‌شده ممکن است هنوز وجود نداشته باشد.
 
@@ -9693,7 +9756,7 @@ T-012 برای تطبیق شماره و معنای گیت‌ها و T-102 برا
 | T-041 | PoC ریسک‌های معماری و امنیت | معمار/آزمون | تحویل‌شده | 8–18 |
 | T-042 | توصیف معماری و تصمیم‌های مصوب | معمار | تحویل‌شده | 8–16 |
 | T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | تحویل‌شده | 4–8 |
-| T-051 | Walking Skeleton و زیرساخت CI | توسعه‌دهنده | آماده پیشنهاد شروع | 8–16 |
+| T-051 | Walking Skeleton و زیرساخت CI | توسعه‌دهنده | در بازبینی | 8–16 |
 | T-060 | برش مدیریت کنفرانس و فراخوان | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-061 | برش ارسال مقاله و نسخه‌ها | توسعه‌دهنده | در انتظار پیش‌نیاز | 10–20 |
 | T-062 | برش داوری و تعارض منافع | توسعه‌دهنده/امنیت | در انتظار پیش‌نیاز | 14–28 |
@@ -9931,7 +9994,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 طرح و بسته G3 نسخه 6357e8b با بازبینی مستقل AI گزارش‌شده و تصویب مالک محصول و راهبر فنی تکمیل شدند.
 
 ## T-051 | Walking Skeleton و زیرساخت CI
-**مرحله:** P-05 | **وضعیت:** آماده پیشنهاد شروع | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
+**مرحله:** P-05 | **وضعیت:** در بازبینی | **نقش:** توسعه‌دهنده | **فرد:** Codex | **برآورد:** 8–16 نفرساعت
 
 **پیش‌نیاز:** T-050 | **گیت لازم:** G3
 
@@ -9941,11 +10004,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** —
+**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-051
 
-**شاهد:** هنوز ثبت نشده
+**شاهد:** [src/README.md](../src/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)
 
-
+زیربنای اجرایی و راه‌اندازی مستقل، نشست و دسترسی سازمانی، نمای خصوصی، رابط دوزبانه و CI آماده بازبینی‌اند. ۹ آزمون محلی موفق شدند. ایجاد پیش‌نویس از UI و مدیریت فراخوان در T-060 پیگیری می‌شوند.
 
 ## T-060 | برش مدیریت کنفرانس و فراخوان
 **مرحله:** P-06 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
@@ -10187,7 +10250,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 "><td><a href="docs/management--backlog.html">فهرست کارهای مهندسی و معیار تکمیل</a></td><td><span class="ltr">management/backlog.md</span></td><td><a href="../management/backlog.md">فایل اصلی</a></td></tr><tr data-search="دروازه‌های کنترل کیفیت management/gates.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # دروازه‌های کنترل کیفیت
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 گیت فقط با شواهد و تأیید مجاز تغییر می‌کند؛ صرف تولید فایل یا موفقیت آزمون ساختاری کافی نیست.
 
@@ -10273,7 +10336,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 "><td><a href="docs/management--gates.html">دروازه‌های کنترل کیفیت</a></td><td><span class="ltr">management/gates.md</span></td><td><a href="../management/gates.md">فایل اصلی</a></td></tr><tr data-search="management/issues.json management/issues.json management"><td><a href="../management/issues.json"><bdi dir="ltr">management/issues.json</bdi></a></td><td><span class="ltr">management/issues.json</span></td><td><a href="../management/issues.json">فایل اصلی</a></td></tr><tr data-search="پرسش‌ها، یافته‌ها و ریسک‌های باز management/issues.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # پرسش‌ها، یافته‌ها و ریسک‌های باز
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌اند. تعیین گیت و اولویت پیشنهادی در این تحویل، تصمیم محصول نیست؛ در ممیزی تأیید شود.
 
@@ -10442,7 +10505,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 "><td><a href="docs/onboarding--independence-test.html">پروتکل آزمون استقلال و انتقال پروژه</a></td><td><span class="ltr">onboarding/independence-test.md</span></td><td><a href="../onboarding/independence-test.md">فایل اصلی</a></td></tr><tr data-search="onboarding/roles.json onboarding/roles.json onboarding"><td><a href="../onboarding/roles.json"><bdi dir="ltr">onboarding/roles.json</bdi></a></td><td><span class="ltr">onboarding/roles.json</span></td><td><a href="../onboarding/roles.json">فایل اصلی</a></td></tr><tr data-search="نقشه مطالعه بر اساس نقش onboarding/roles.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه مطالعه بر اساس نقش
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 ابتدا [مسیر مشترک](START.md) را طی کنید. زمان‌ها تقریبی‌اند و شامل تمرین نیستند. نقش عامل را همراه با نقش تخصصی بخوانید.
 
@@ -10460,7 +10523,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 "><td><a href="docs/onboarding--roles.html">نقشه مطالعه بر اساس نقش</a></td><td><span class="ltr">onboarding/roles.md</span></td><td><a href="../onboarding/roles.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | عامل هوش مصنوعی onboarding/roles/agent.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | عامل هوش مصنوعی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** کار محدود، مستقل از ابزار و قابل تحویل
 
@@ -10492,7 +10555,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--agent.html">مسیر نقش | عامل هوش مصنوعی</a></td><td><span class="ltr">onboarding/roles/agent.md</span></td><td><a href="../onboarding/roles/agent.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | تحلیلگر دامنه و نیازمندی onboarding/roles/analyst.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | تحلیلگر دامنه و نیازمندی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** ممیزی و پالایش پیش‌نویس واقعی
 
@@ -10526,7 +10589,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--analyst.html">مسیر نقش | تحلیلگر دامنه و نیازمندی</a></td><td><span class="ltr">onboarding/roles/analyst.md</span></td><td><a href="../onboarding/roles/analyst.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | معمار نرم‌افزار onboarding/roles/architect.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | معمار نرم‌افزار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** استخراج محرک‌ها و طراحی مبتنی بر ریسک
 
@@ -10557,7 +10620,7 @@ T-040 | محرک‌های معماری و تحلیل گزینه‌ها | تحو�
 "><td><a href="docs/onboarding--roles--architect.html">مسیر نقش | معمار نرم‌افزار</a></td><td><span class="ltr">onboarding/roles/architect.md</span></td><td><a href="../onboarding/roles/architect.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | طراح UI/UX onboarding/roles/designer.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | طراح UI/UX
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** اعتبارسنجی مسیرهای نقش و نیاز
 
@@ -10588,7 +10651,7 @@ T-030 | نمونه UX کم‌هزینه و مرور سناریو | تحویل‌
 "><td><a href="docs/onboarding--roles--designer.html">مسیر نقش | طراح <bdi dir="ltr">UI/UX</bdi></a></td><td><span class="ltr">onboarding/roles/designer.md</span></td><td><a href="../onboarding/roles/designer.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | توسعه‌دهنده و طراح تفصیلی onboarding/roles/developer.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | توسعه‌دهنده و طراح تفصیلی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** ادامه برش‌های مصوب با طراحی و تست
 
@@ -10622,7 +10685,7 @@ T-050 | طراحی و مشخصات برش ایجاد کنفرانس | تحویل
 "><td><a href="docs/onboarding--roles--developer.html">مسیر نقش | توسعه‌دهنده و طراح تفصیلی</a></td><td><span class="ltr">onboarding/roles/developer.md</span></td><td><a href="../onboarding/roles/developer.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مدیر پروژه و نگه‌دارنده onboarding/roles/manager.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مدیر پروژه و نگه‌دارنده
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** کنترل پیشرفت، ریسک، ظرفیت و انتقال
 
@@ -10654,7 +10717,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--manager.html">مسیر نقش | مدیر پروژه و نگه‌دارنده</a></td><td><span class="ltr">onboarding/roles/manager.md</span></td><td><a href="../onboarding/roles/manager.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مسئول عملیات و استقرار onboarding/roles/operations.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مسئول عملیات و استقرار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** تحویل تکرارپذیر و بازیابی
 
@@ -10683,7 +10746,7 @@ T-090 | بسته استقرار و تحویل فنی | در انتظار پیش�
 "><td><a href="docs/onboarding--roles--operations.html">مسیر نقش | مسئول عملیات و استقرار</a></td><td><span class="ltr">onboarding/roles/operations.md</span></td><td><a href="../onboarding/roles/operations.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | دانشجو و پژوهشگر onboarding/roles/student.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | دانشجو و پژوهشگر
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** درک روش علمی، ارزش و محدودیت AI
 
@@ -10713,7 +10776,7 @@ T-100 | ثبت داده ارزیابی در تمام تکرارها | در حا�
 "><td><a href="docs/onboarding--roles--student.html">مسیر نقش | دانشجو و پژوهشگر</a></td><td><span class="ltr">onboarding/roles/student.md</span></td><td><a href="../onboarding/roles/student.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مهندس آزمون و امنیت onboarding/roles/tester.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مهندس آزمون و امنیت
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-13**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
 **هدف:** تست از نیازمندی، مستقل از کد
 
@@ -10830,30 +10893,24 @@ git push origin --tags
 ## انتشار نمونه داور | 2026-12-11
 
 پس از ادغام [PR شماره ۳](https://github.com/askarkafi/conference-se-lab/pull/3) روی `c0dd460`، کنترل‌های لینوکس و ویندوز و انتشار Pages موفق شدند. صفحه اصلی، خط زمانی، نمای بسته تصمیم، صفحه نمونه داور و تصویر آن HTTP 200 برگرداندند و SHA-256 آن‌ها با محتوای همان کامیت مطابق بود. [CI](https://github.com/askarkafi/conference-se-lab/actions/runs/48777067601) · [انتشار Pages](https://github.com/askarkafi/conference-se-lab/actions/runs/48777067600) · [نمونه داور منتشرشده](https://askarkafi.github.io/conference-se-lab/07-prototypes/ux/reviewer.html)
-"><td><a href="docs/publication--verification.html">گزارش آماده‌سازی و دامنه اعتبارسنجی ۰٫۳</a></td><td><span class="ltr">publication/verification.md</span></td><td><a href="../publication/verification.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>src</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="محل آینده کد محصول src/README.md src # محل آینده کد محصول
+"><td><a href="docs/publication--verification.html">گزارش آماده‌سازی و دامنه اعتبارسنجی ۰٫۳</a></td><td><span class="ltr">publication/verification.md</span></td><td><a href="../publication/verification.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>src</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="برنامه محصول ConferenceSE Lab src/README.md src # برنامه محصول ConferenceSE Lab
+
+برنامه اجرایی Laravel 13 با PHP 8.4، MariaDB 10.11، Blade، Alpine و Tailwind. T-051 نشست وب، کاربر، سازمان، اختیار برگزارکننده، فهرست مجاز و نمای خصوصی پیش‌نویس را فراهم می‌کند. ترتیب توسعه طبق [مشخصات مصوب G3](../10-specifications/conference/create-conference.md) ادامه دارد.
+
+[راه‌اندازی محلی در Windows و حساب‌های ساختگی](../12-deployment/dev-run.md) · [آزمون‌ها](../tests/README.md) · [مدل و مرز ماژول‌ها](../09-design/conference/create-conference.md)
+
+ریشه عمومی زمان اجرا فقط `src/public` است. درگاه ایستای مهندسی، کد و دارایی‌های برنامه اجرایی را همراه خودش منتشر نمی‌کند.
+"><td><a href="docs/src--README.html">برنامه محصول ConferenceSE Lab</a></td><td><span class="ltr">src/README.md</span></td><td><a href="../src/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>tests</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="آزمون‌های اجرایی محصول tests/README.md tests # آزمون‌های اجرایی محصول
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
-**وضعیت:** برنامه‌ریزی‌شده | **زمان:** پس از G0/G2/G3 و T-051
+**وضعیت:** آزمون‌های زیربنای اجرایی T-051 موجودند | **زمان:** از T-051 بعد از گیت
 
-این پوشه فقط راهنماست؛ هیچ کد محصول وجود ندارد.
-
-## تحویل‌های مورد انتظار
-ساختار زبان/چارچوب بعد از ADR فناوری. هر برش باید spec و تست مصوب، مالک و trace داشته باشد.
-
-## پیش از شروع
-[راهنمای روش](../handbook/05-design-implementation.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
-"><td><a href="docs/src--README.html">محل آینده کد محصول</a></td><td><span class="ltr">src/README.md</span></td><td><a href="../src/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>tests</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="محل آینده آزمون‌های اجرایی محصول tests/README.md tests # محل آینده آزمون‌های اجرایی محصول
-
-**نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
-
-**وضعیت:** برنامه‌ریزی‌شده | **زمان:** از T-051 بعد از گیت
-
-این پوشه فقط راهنماست؛ تست اجرایی محصول وجود ندارد.
+آزمون‌های اجرایی T-051 در `src/tests` قرار دارند و از پوشه `src` با `composer test` اجرا می‌شوند. [راه‌اندازی پایگاه آزمون](../12-deployment/dev-run.md)
 
 ## تحویل‌های مورد انتظار
 آزمون واحد، مؤلفه، integration، E2E و امنیت با شناسه TC؛ آزمون مستندات در engineering-tools و 05-validation جداست.
 
 ## پیش از شروع
 [راهنمای روش](../handbook/06-testing.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
-"><td><a href="docs/tests--README.html">محل آینده آزمون‌های اجرایی محصول</a></td><td><span class="ltr">tests/README.md</span></td><td><a href="../tests/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><script>const q=document.querySelector('#q');q.addEventListener('input',()=>{let s=q.value.toLocaleLowerCase().trim();document.querySelectorAll('tr[data-search]').forEach(r=>r.hidden=!r.dataset.search.toLocaleLowerCase().includes(s));document.querySelectorAll('.catalog-group').forEach(g=>g.hidden=!g.querySelector('tr[data-search]:not([hidden])'));});</script></main><footer>آخرین ثبت: <span class="ltr">2026-12-13</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>
+"><td><a href="docs/tests--README.html">آزمون‌های اجرایی محصول</a></td><td><span class="ltr">tests/README.md</span></td><td><a href="../tests/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><script>const q=document.querySelector('#q');q.addEventListener('input',()=>{let s=q.value.toLocaleLowerCase().trim();document.querySelectorAll('tr[data-search]').forEach(r=>r.hidden=!r.dataset.search.toLocaleLowerCase().includes(s));document.querySelectorAll('.catalog-group').forEach(g=>g.hidden=!g.querySelector('tr[data-search]:not([hidden])'));});</script></main><footer>آخرین ثبت: <span class="ltr">2026-12-14</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

@@ -1542,5 +1542,34 @@
         "url": "https://github.com/askarkafi/conference-se-lab/commit/5126607a5a5e4b29d2691df58026a248217d0dfd"
       }
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "status": "observed",
+    "id": "EVT-051",
+    "kind": "delivery",
+    "actor": "Codex، پیاده‌ساز و اجراکننده آزمون‌های زیربنا",
+    "title": "تحویل زیربنای Laravel و آزمون نشست و جداسازی",
+    "study_context": "مالک محصول و راهبر فنی در EVT-050 طراحی و G3 را تصویب کرد. شاخه کار از main ادغام‌شده 5126607 ایجاد شد.",
+    "detail": "Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار سازمانی، نمایش خصوصی پیش‌نویس و رابط دوزبانه آماده شدند. در Windows، ۹ آزمون PHPUnit و ۵۴ assertion روی MariaDB موفق شدند. اجرای زنده HTTP در هر دو زبان CSRF، ورود و خروج، فهرست مجاز و منع دسترسی متقاطع را تأیید کرد. مرورگر Edge در ۱۴۴۰ و ۳۹۰ پیکسل بررسی شد. T-051 در انتظار بازبینی است. ایجاد و انتشار کنفرانس در T-060 پیگیری می‌شوند.",
+    "tasks": [
+      "T-051",
+      "T-100"
+    ],
+    "evidence": [
+      "src/README.md",
+      "12-deployment/dev-run.md",
+      "tests/README.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-050"
+      ],
+      "revisits": [
+        "EVT-040",
+        "EVT-047"
+      ]
+    }
   }
 ]
