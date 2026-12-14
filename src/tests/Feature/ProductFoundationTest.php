@@ -36,8 +36,8 @@ final class ProductFoundationTest extends TestCase
     {
         $this->get('/up')->assertOk();
         $this->get('/')->assertRedirect('/fa');
-        $this->get('/fa/login')->assertOk()->assertSee('lang="fa" dir="rtl"', false);
-        $this->get('/en/login')->assertOk()->assertSee('lang="en" dir="ltr"', false);
+        $this->get('/fa/login')->assertOk()->assertSee('lang="fa" dir="rtl"', false)->assertSee('/favicon.ico');
+        $this->get('/en/login')->assertOk()->assertSee('lang="en" dir="ltr"', false)->assertSee('/favicon.ico');
         $this->get('/en/conferences/1')->assertRedirect('/en/login');
         $this->get('/de/login')->assertNotFound();
     }

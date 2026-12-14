@@ -6,6 +6,11 @@
     <div class="page-heading">
         <h1>{{ __('ui.conferences') }}</h1>
         <p>{{ __('ui.workspace_description') }}</p>
+        @if ($organizations->isNotEmpty())
+            <div class="conference-actions">
+                <a class="primary-button" href="{{ route('conferences.create', app()->getLocale()) }}">{{ __('conference.create') }}</a>
+            </div>
+        @endif
     </div>
 
     <div class="dashboard-grid">

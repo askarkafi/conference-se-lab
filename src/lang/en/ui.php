@@ -28,5 +28,5 @@ return [
     'time_zone' => 'Time zone',
     'conference_id' => 'Conference ID',
     'back_to_conferences' => 'All conferences',
-    'status' => ['draft' => 'Draft'],
+    'status' => ['draft' => 'Draft', 'published' => 'Published'],
 ];

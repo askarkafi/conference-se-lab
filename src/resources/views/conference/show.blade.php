@@ -11,6 +11,12 @@
     <div class="page-heading detail-heading">
         <x-status-badge :status="$conference->status" />
         <h1 dir="auto">{{ $conference->title }}</h1>
+        <div class="conference-actions">
+            <a class="primary-button" href="{{ route('conferences.edit', ['locale' => app()->getLocale(), 'conference' => $conference->id]) }}">{{ __('conference.edit') }}</a>
+            @if ($conference->status === 'published')
+                <a class="secondary-button" href="{{ route('conferences.public', ['locale' => app()->getLocale(), 'conference' => $conference->id]) }}">{{ __('conference.public_link') }}</a>
+            @endif
+        </div>
     </div>
     <x-panel heading-id="details-title" :heading="__('ui.conference_details')" class="detail-panel">
         <dl class="conference-facts">

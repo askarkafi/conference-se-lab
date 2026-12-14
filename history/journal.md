@@ -382,3 +382,31 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 رواق در Laravel با پالت متمرکز، توکن‌های CSS/Tailwind، اجزای Blade، فونت محلی و دو پوسته ورود و فضای کار اعمال شد. آزمون PHPUnit روی MariaDB در ۱۱ آزمون و ۱۰۱ وارسی موفق بود. مرور Edge ۶۰ چیدمان و ۱۰ حالت باریک ورود را بررسی کرد. صفحه عمومی، ایجاد و فراخوان به برش T-060 وابسته‌اند. نسخه برای بازبینی T-051 ارائه شده است.
 
 **کار:** T-051، T-100 | **شواهد:** [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [history/decisions.md](decisions.md)، [tests/README.md](../tests/README.md)
+
+## EVT-055 | 2026-12-14 | تکمیل و ادغام نسخه اجرایی T-051
+**نوع:** decision | **فاعل:** مالک محصول، گزارش‌دهنده بازبینی مستقل ChatGPT | **وضعیت:** observed
+
+مالک محصول نسخه 1392454 را تأیید کرد و نتیجه مثبت بازبینی ChatGPT روی PR شماره ۱۱، تنظیمات پالت، قرارداد سیستم طراحی و CI را گزارش کرد. PR با حفظ هر پنج کامیت در 6e7de84 ادغام شد. توسعه برش ایجاد و انتشار فراخوان در T-060 ادامه دارد.
+
+**کار:** T-051، T-060 | **شواهد:** [history/decisions.md](decisions.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
+
+## EVT-056 | 2026-12-14 | اولین گردش واقعی مدیریت کنفرانس و انتشار فراخوان
+**نوع:** delivery | **فاعل:** Codex، پیاده‌ساز و اجراکننده کنترل‌های خودکار | **وضعیت:** observed
+
+ایجاد پیش‌نویس، مدیریت محور و زمان، و انتشار در محصول Laravel اجرا شدند. اختلاف میان پیش‌نویس قابل تغییر و نسخه‌ای که عموم می‌بینند با ذخیرهٔ نسخه عمومی در همان تراکنش رفع شد. ۲۰ آزمون PHPUnit با ۲۶۵ وارسی، اجرای دو اتصال MariaDB و مسیر مرورگر از فرم ایجاد تا انتشار موفق بودند. بازبینی محصول و G4 باز هستند.
+
+**کار:** T-060، T-100، T-102 | **شواهد:** [10-specifications/conference/management.md](../10-specifications/conference/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-057 | 2026-12-14 | ممیزی منشأ و مجوز Skillهای محلی طراحی
+**نوع:** review | **فاعل:** Codex، ممیز ابزارهای توسعه | **وضعیت:** observed
+
+از ۱۷۲ فایل ثبت‌نشده، ۱۷۱ فایل با بسته رسمی ui-ux-pro-max-cli نسخه 2.15.0 بایت‌به‌بایت مطابق بودند. یک فایل از قالب Codex همان نسخه بازتولید شد. هفت مسیر بسته در Git نادیده گرفته می‌شوند. نسخه منبع و ناسازگاری‌های موجود در اظهار مجوز ثبت شدند.
+
+**کار:** T-060، T-100، T-102 | **شواهد:** [agents/README.md](../agents/README.md)، [.gitignore](../.gitignore)
+
+## EVT-058 | 2026-12-14 | بازبینی مالک و آماده‌سازی T-060 برای ارائه ادغام
+**نوع:** review | **فاعل:** مالک محصول، گزارش‌دهنده بازبینی نسخه اجرایی؛ Codex، اجراکننده کنترل آیکون | **وضعیت:** observed
+
+موافقت انسانی به c4d003c و ادامه توسعه مربوط است. در اصلاح پیش از PR، آیکون محلی با پاسخ ۲۰۰ و تطبیق هش پاسخ با فایل تأیید شد. ۲۰ آزمون PHPUnit و ۲۶۷ وارسی موفق بودند. بازبینی نسخه نهایی PR و G4 هنوز در انتظارند. آزمون‌های مصرف واقعی سیاست در T-061 و T-062 اجرا نشده‌اند.
+
+**کار:** T-060، T-061، T-062 | **شواهد:** [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [history/handover.md](handover.md)

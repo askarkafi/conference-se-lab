@@ -28,5 +28,5 @@ return [
     'time_zone' => 'منطقه زمانی',
     'conference_id' => 'شناسه کنفرانس',
     'back_to_conferences' => 'همه کنفرانس‌ها',
-    'status' => ['draft' => 'پیش‌نویس'],
+    'status' => ['draft' => 'پیش‌نویس', 'published' => 'منتشرشده'],
 ];
