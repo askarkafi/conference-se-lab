@@ -855,11 +855,11 @@
         "src/README.md",
         "12-deployment/dev-run.md",
         "tests/README.md",
-        "09-design/design-review.md",
-        "09-design/appearance/theme-design.md"
+        "09-design/appearance/theme-design.md",
+        "history/decisions.md"
       ],
-      "event": "EVT-053",
-      "note": "ساختار رواق تأیید اولیه دارد. پنج پالت و قرارداد تم در EVT-053 برای تصمیم ارائه شدند. پس از انتخاب پالت، اجزای Blade، توکن‌ها و آزمون واقعی محصول تکمیل می‌شوند."
+      "event": "EVT-054",
+      "note": "نسخه اجرایی با رواق و پالت پیش‌فرض مصوب ارائه شد. کنترل‌های ظاهری و ۱۱ آزمون MariaDB موفق شدند. بازبینی نسخه و ادغام پیش‌نیاز شروع T-060 است."
     },
     {
       "id": "T-060",

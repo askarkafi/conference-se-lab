@@ -268,11 +268,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** اجرای تکرارپذیر محلی، اتصال داده آزمایشی، احراز هویت حداقلی، CI، آزمون دود و عدم افشای راز
 
-**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-053
+**تاریخ واقعی:** 2026-12-13 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-054
 
-**شاهد:** [src/README.md](../src/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [09-design/design-review.md](../09-design/design-review.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
+**شاهد:** [src/README.md](../src/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)، [history/decisions.md](../history/decisions.md)
 
-ساختار رواق تأیید اولیه دارد. پنج پالت و قرارداد تم در EVT-053 برای تصمیم ارائه شدند. پس از انتخاب پالت، اجزای Blade، توکن‌ها و آزمون واقعی محصول تکمیل می‌شوند.
+نسخه اجرایی با رواق و پالت پیش‌فرض مصوب ارائه شد. کنترل‌های ظاهری و ۱۱ آزمون MariaDB موفق شدند. بازبینی نسخه و ادغام پیش‌نیاز شروع T-060 است.
 
 ## T-060 | برش مدیریت کنفرانس و فراخوان
 **مرحله:** P-06 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت

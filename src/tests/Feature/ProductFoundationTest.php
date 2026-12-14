@@ -47,7 +47,10 @@ final class ProductFoundationTest extends TestCase
         $this->post('/en/login', ['email' => 'organizer.a@example.test', 'password' => 'LocalDemo!051'])
             ->assertStatus(303)->assertRedirect('/en');
         $this->assertAuthenticatedAs($this->account('organizer.a'));
+        config(['appearance.default' => 'burgundy-cream']);
         $this->get('/en')->assertOk()
+            ->assertSee('data-palette="burgundy-cream"', false)
+            ->assertSee('data-layout="workspace"', false)
             ->assertSee('همایش ملی مهندسی نرم‌افزار')->assertDontSee('Research Systems Forum');
         $this->post('/en/logout')->assertStatus(303)->assertRedirect('/en/login');
         $this->assertGuest();

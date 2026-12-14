@@ -9,15 +9,14 @@
         {{ __('ui.back_to_conferences') }}
     </a>
     <div class="page-heading detail-heading">
-        <span class="status-tag">{{ __('ui.status.'.$conference->status) }}</span>
+        <x-status-badge :status="$conference->status" />
         <h1 dir="auto">{{ $conference->title }}</h1>
     </div>
-    <section class="data-panel detail-panel" aria-labelledby="details-title">
-        <header class="panel-heading"><h2 id="details-title">{{ __('ui.conference_details') }}</h2></header>
+    <x-panel heading-id="details-title" :heading="__('ui.conference_details')" class="detail-panel">
         <dl class="conference-facts">
             <div><dt>{{ __('ui.owning_organization') }}</dt><dd dir="auto">{{ $organizationName }}</dd></div>
             <div><dt>{{ __('ui.time_zone') }}</dt><dd><bdi dir="ltr">{{ $conference->timezone }}</bdi></dd></div>
             <div><dt>{{ __('ui.conference_id') }}</dt><dd><bdi dir="ltr">{{ $conference->id }}</bdi></dd></div>
         </dl>
-    </section>
+    </x-panel>
 @endsection

@@ -1,0 +1,32 @@
+<div class="workspace-shell" data-layout="workspace">
+    <header class="workspace-masthead">
+        <x-brand :href="route('workspace', ['locale' => app()->getLocale()])" />
+        <div class="workspace-account">
+            <bdi class="account-name">{{ auth()->user()->name }}</bdi>
+            <form method="post" action="{{ route('logout', ['locale' => app()->getLocale()]) }}">
+                @csrf
+                <button class="logout-button" type="submit">{{ __('ui.sign_out') }}</button>
+            </form>
+        </div>
+    </header>
+
+    <aside class="workspace-sidebar">
+        <nav aria-label="{{ __('ui.primary_navigation') }}" class="sidebar-nav">
+            <a href="{{ route('workspace', ['locale' => app()->getLocale()]) }}" @if(request()->routeIs('workspace')) aria-current="page" @endif>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 10v9M14 13h3"/></svg>
+                {{ __('ui.workspace') }}
+            </a>
+        </nav>
+    </aside>
+
+    <div class="workspace-body">
+        <div class="workspace-bar">
+            <span class="workspace-context">{{ $context }}</span>
+            @include('shared.languages')
+        </div>
+        <main id="main-content" class="workspace-content" tabindex="-1">
+            <x-feedback />
+            {{ $slot }}
+        </main>
+    </div>
+</div>

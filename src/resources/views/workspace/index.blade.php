@@ -9,11 +9,10 @@
     </div>
 
     <div class="dashboard-grid">
-        <section aria-labelledby="conference-list-title" class="data-panel">
-            <header class="panel-heading">
-                <h2 id="conference-list-title">{{ __('ui.accessible_conferences') }}</h2>
+        <x-panel heading-id="conference-list-title" :heading="__('ui.accessible_conferences')">
+            <x-slot:headingAside>
                 <span class="result-count">{{ $conferences->count() }}</span>
-            </header>
+            </x-slot:headingAside>
             @if ($conferences->isEmpty())
                 <p class="empty-state">{{ __('ui.no_conferences') }}</p>
             @else
@@ -28,7 +27,7 @@
                                     <strong dir="auto">{{ $conference->title }}</strong>
                                     <span dir="auto">{{ $conference->organization_name }}</span>
                                 </span>
-                                <span class="status-tag">{{ __('ui.status.'.$conference->status) }}</span>
+                                <x-status-badge :status="$conference->status" />
                                 <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </a>
                         </li>
@@ -45,12 +44,9 @@
                     @endif
                 </nav>
             @endif
-        </section>
+        </x-panel>
 
-        <section aria-labelledby="organization-list-title" class="data-panel organization-panel">
-            <header class="panel-heading">
-                <h2 id="organization-list-title">{{ __('ui.organizations') }}</h2>
-            </header>
+        <x-panel heading-id="organization-list-title" :heading="__('ui.organizations')" class="organization-panel">
             @if ($organizations->isEmpty())
                 <p class="empty-state">{{ __('ui.no_organizations') }}</p>
             @else
@@ -60,6 +56,6 @@
                     @endforeach
                 </ul>
             @endif
-        </section>
+        </x-panel>
     </div>
 @endsection
