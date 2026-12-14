@@ -12,6 +12,9 @@
         <x-status-badge :status="$conference->status" />
         <h1 dir="auto">{{ $conference->title }}</h1>
         <div class="conference-actions">
+            @if (app(\App\Modules\Identity\Contracts\ScientificAccess::class)->scopes(auth()->id(), $conference->id)->isNotEmpty())
+                <a class="secondary-button" href="{{ route('papers.queue', [app()->getLocale(), $conference->id]) }}">{{ __('papers.view_screen') }}</a>
+            @endif
             <a class="primary-button" href="{{ route('conferences.edit', ['locale' => app()->getLocale(), 'conference' => $conference->id]) }}">{{ __('conference.edit') }}</a>
             @if ($conference->status === 'published')
                 <a class="secondary-button" href="{{ route('conferences.public', ['locale' => app()->getLocale(), 'conference' => $conference->id]) }}">{{ __('conference.public_link') }}</a>

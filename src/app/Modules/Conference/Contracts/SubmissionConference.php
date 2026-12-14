@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Modules\Conference\Contracts;
+
+use App\Modules\Conference\Infrastructure\Conference;
+use App\Modules\Conference\Infrastructure\ConferencePublication;
+use Illuminate\Support\Facades\DB;
+use LogicException;
+
+final class SubmissionConference
+{
+    public function published(int $id, bool $locked = false): array
+    {
+        if ($locked && DB::transactionLevel() === 0) {
+            throw new LogicException('Conference scheduling requires a transaction.');
+        }
+        $conferenceQuery = Conference::query()->where('status', 'published');
+        $conference = ($locked ? $conferenceQuery->lockForUpdate() : $conferenceQuery)->findOrFail($id);
+        $publication = ConferencePublication::query()->findOrFail($id);
+        $snapshot = $publication->snapshot;
+        $publishedTracks = collect($snapshot['track_options'] ?? [])->keyBy('id');
+        $tracks = $conference->tracks()->where('active', true)->whereIn('id', $publishedTracks->keys())
+            ->orderBy('id')->pluck('id')->map(fn (int $track) => $publishedTracks[$track])->values()->all();
+
+        return [
+            'title' => $snapshot['title'],
+            'timezone' => $snapshot['timezone'],
+            'tracks' => $tracks,
+            ...$publication->policy->windowDecision('submission', now()),
+        ];
+    }
+}

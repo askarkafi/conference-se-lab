@@ -4093,7 +4093,7 @@ OpenReview گردش‌های قابل تنظیم برای تغییر مهلت، 
 
 **نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** نامزد نسخه مبنا در انتظار G0
 
-این سند شامل ۱۰۹ سناریوی پیشنهادی است. مرجع آن `acceptance-criteria.yaml` است و وضعیت اجرای همه سناریوهای محصول `not_executed` است. پیش‌شرط عمومی شامل داده مصنوعی، نقش صحیح، کنفرانس مستقل و سیاست آزمایشی نسخه‌دار مطابق EVT-042 است. در آزمون منفی شرط مورد بررسی جداگانه تغییر داده می‌شود. کنترل‌های BR مرتبط نیز در آزمون عملکردی بررسی می‌شوند.
+این سند شرح ۱۰۹ سناریو را نگه می‌دارد. وضعیت اجرا و شواهد هر سناریو در [منبع معیارها](acceptance-criteria.yaml) ثبت می‌شوند. پیش‌شرط عمومی شامل داده مصنوعی، نقش صحیح، کنفرانس مستقل و سیاست آزمایشی نسخه‌دار مطابق EVT-042 است. در آزمون منفی شرط مورد بررسی جداگانه تغییر داده می‌شود. کنترل‌های BR مرتبط نیز در آزمون عملکردی بررسی می‌شوند.
 
 ### FR-CON-001 | Must
 
@@ -4506,14 +4506,16 @@ Scenario: Active conflict blocks assignment
   requirement: FR-CON-003
   scenario_type: normal
   scenario: درخواست در آغاز پنجره معتبر پذیرفته و نسخه سیاست اعمال‌شده ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-WINDOW
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_versioned_submission_window_inclusive_start_exclusive_end_and_extension&quot;
 - id: AC-FR-CON-003-02
   requirement: FR-CON-003
   scenario_type: negative_or_boundary
   scenario: در لحظه پایان پنجره درخواست جدید رد می‌شود؛ تمدید تنها با مجوز و ثبت علت اثر دارد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-WINDOW
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_versioned_submission_window_inclusive_start_exclusive_end_and_extension; ConferenceManagementTest::test_schedule_versions_use_utc_boundaries_and_audited_extensions&quot;
 - id: AC-FR-CON-004-01
   requirement: FR-CON-004
   scenario_type: normal
@@ -4586,26 +4588,30 @@ Scenario: Active conflict blocks assignment
   requirement: FR-SUB-001
   scenario_type: normal
   scenario: ارسال کامل در پنجره باز شناسه اثر و نسخه اول ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REGISTER
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_registered_paper_replays_and_private_files_are_bound_to_owner_and_version&quot;
 - id: AC-FR-SUB-001-02
   requirement: FR-SUB-001
   scenario_type: negative_or_boundary
   scenario: با نبود نویسنده مسئول، فایل نامعتبر یا پایان مهلت، اثر ثبت‌شده جدید ایجاد نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REGISTER
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest: guest and invalid PDF; exact closing second; conference and inactive-track denial&quot;
 - id: AC-FR-SUB-002-01
   requirement: FR-SUB-002
   scenario_type: normal
   scenario: نویسنده مسئول فایل اصلاح‌شده را ثبت می‌کند؛ نسخه قبلی حفظ می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REVISE
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_registered_paper_replays_and_private_files_are_bound_to_owner_and_version&quot;
 - id: AC-FR-SUB-002-02
   requirement: FR-SUB-002
   scenario_type: negative_or_boundary
   scenario: نویسنده غیرمسئول یا درخواست خارج از پنجره نمی‌تواند نسخه را تغییر دهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REVISE
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest: non-owner revision and closed-window revision&quot;
 - id: AC-FR-SUB-003-01
   requirement: FR-SUB-003
   scenario_type: normal
@@ -4622,14 +4628,16 @@ Scenario: Active conflict blocks assignment
   requirement: FR-SUB-004
   scenario_type: normal
   scenario: دبیر محور اثر کامل را واجد تخصیص می‌کند؛ وضعیت به غربال‌شده تغییر می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-SCREEN
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_screening_is_anonymous_scoped_and_stale_or_flagged_versions_cannot_pass&quot;
 - id: AC-FR-SUB-004-02
   requirement: FR-SUB-004
   scenario_type: negative_or_boundary
   scenario: اثر رد اولیه یا غربال‌نشده برای تخصیص داور واجد شرایط نیست.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-SCREEN
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_desk_reject_requires_reason_and_does_not_create_assignment_candidate&quot;
 - id: AC-FR-SUB-005-01
   requirement: FR-SUB-005
   scenario_type: normal
@@ -5038,14 +5046,16 @@ Scenario: Active conflict blocks assignment
   requirement: NFR-SEC-003
   scenario_type: normal
   scenario: PDF معتبر دقیقاً در مرز ۲۰ MiB معادل ۲۰۹۷۱۵۲۰ بایت پذیرفته می‌شود و فقط با مجوز قابل دریافت است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-PDF
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_real_pdf_bytes_enforce_size_type_and_anonymity_acknowledgement&quot;
 - id: AC-NFR-SEC-003-02
   requirement: NFR-SEC-003
   scenario_type: negative_or_boundary
   scenario: فایل غیر PDF، PDF با ۲۰۹۷۱۵۲۱ بایت یا بیشتر و دریافت بدون مجوز رد می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-PDF
+  execution_evidence: &quot;EVT-060 and tests/README.md; PapersTest::test_real_pdf_bytes_enforce_size_type_and_anonymity_acknowledgement&quot;
 - id: AC-NFR-PER-001-01
   requirement: NFR-PER-001
   scenario_type: normal
@@ -7201,7 +7211,7 @@ RE-07 برای هر نیازمندی سناریوی مثبت و منفی یا م
 
 **نسخه:** 0.2-rc1 | **تاریخ:** 2026-12-13 | **وضعیت:** نامزد نسخه مبنا در انتظار G0
 
-ماتریس `traceability.csv` شامل 109 ردیف، یک ردیف برای هر رابطه نیازمندی و معیار پذیرش است. ستون‌های طراحی، کد و آزمون عمداً خالی‌اند؛ مرحله بعد آن‌ها را تکمیل می‌کند. نیازهای فرایندی به محصول تحمیل نمی‌شوند: STK-012 به سند مادر، حاکمیت و گزارش ارزیابی پیوند دارد. قابلیت‌های دامنه ممکن است به نیازمندی تبدیل نشده باشند؛ پوشش صددرصد بازار هدف نیست. نیازهای فاقد نمونه بازار (امنیت یا کیفیت) می‌توانند بدون FEAT و با منشأ ذی‌نفع/قاعده ثبت شوند.
+ماتریس `traceability.csv` شامل ۱۰۹ ردیف، یک ردیف برای هر رابطه نیازمندی و معیار پذیرش است. ستون‌های طراحی، کد و آزمون با شواهد برش‌های اجراشده تکمیل می‌شوند. نیاز فرایندی STK-012 به سند مادر، حاکمیت و گزارش ارزیابی پیوند دارد. نیازهای فاقد نمونه بازار مانند امنیت یا کیفیت می‌توانند بدون FEAT و با منشأ ذی‌نفع یا قاعده ثبت شوند.
 
 در مسیر فرایندی STK-012، مسئول پژوهش در T-100 شاهد و شناسه نسخه را به تکرار جاری پیوند می‌دهد. T-101 از همین شاهد برای جمع‌بندی G7 استفاده می‌کند. [رجیستری شواهد پژوهش](../13-evaluation/observations.csv)
 
@@ -8016,7 +8026,67 @@ npx.cmd --yes ui-ux-pro-max-cli@2.15.0 init --ai codex --offline
 - در زوج‌های متنی آزموده‌شده، کمینه کنتراست سپهر ۵٫۹۹:۱، رواق ۵٫۸۵:۱ و مدار ۵٫۸۹:۱ بود. کمینه کنتراست مرز فیلد نسبت به سطح به‌ترتیب ۳٫۵۷، ۳٫۴۱ و ۴٫۳۶ بود. آزمون صفحه‌خوان، ارزیابی انسانی و تأیید کامل WCAG در این مرحله انجام نشده‌اند. [معیار WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
 **تصمیم باقی‌مانده** انتخاب جهت توسط مالک محصول. پس از آن پیاده‌سازی روی همان شاخه و اجرای دوباره آزمون‌های محصول انجام می‌شود. وضعیت T-051 در بازبینی و T-060 مطابق پیش‌نیاز فعلی است.
-"><td><a href="docs/09-design--design-review.html">بازبینی هویت بصری محصول | <bdi dir="ltr">T-051</bdi></a></td><td><span class="ltr">09-design/design-review.md</span></td><td><a href="../09-design/design-review.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>10-specifications</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="مشخصات قابلیت‌ها برای توسعه 10-specifications/README.md 10-specifications # مشخصات قابلیت‌ها برای توسعه
+"><td><a href="docs/09-design--design-review.html">بازبینی هویت بصری محصول | <bdi dir="ltr">T-051</bdi></a></td><td><span class="ltr">09-design/design-review.md</span></td><td><a href="../09-design/design-review.md">فایل اصلی</a></td></tr><tr data-search="طراحی برش ارسال مقاله | T-061 09-design/submission/management.md 09-design # طراحی برش ارسال مقاله | T-061
+
+مبنا `d3eedb3` و G3 مصوب است. مسیر نیازمندی FR-SUB-001 تا FR-SUB-005، FR-CON-003، NFR-SEC-003 و قواعد BR-003 تا BR-006، BR-010، BR-014 و BR-026 است. بازبین مالک محصول است. مسیرهای عملیاتی و آزمون‌ها در [قرارداد اجرایی](../../10-specifications/submission/management.md) ثبت می‌شوند.
+
+```mermaid
+erDiagram
+    CONFERENCES ||--o{ PAPERS : owns
+    CONFERENCE_TRACKS ||--o{ PAPERS : scopes
+    USERS ||--o{ PAPERS : corresponds
+    PAPERS ||--|{ PAPER_AUTHORS : lists
+    PAPERS ||--|{ PAPER_VERSIONS : versions
+    CONFERENCE_POLICY_VERSIONS ||--o{ PAPER_VERSIONS : governs
+    PAPERS ||--o{ PAPER_SCREENINGS : screens
+    PAPER_VERSIONS ||--o{ PAPER_SCREENINGS : reviewed
+```
+
+```mermaid
+classDiagram
+    PaperController --&gt; PaperWorkflow
+    PaperWorkflow --&gt; SubmissionConference
+    PaperWorkflow --&gt; ScientificAccess
+    PaperWorkflow --&gt; PrivatePdf
+    PaperWorkflow --&gt; Paper
+    Paper &quot;1&quot; --&gt; &quot;*&quot; PaperVersion
+```
+
+```mermaid
+sequenceDiagram
+    actor Author as نویسنده مسئول
+    participant Submission as Submission
+    participant Identity as Identity
+    participant Conference as Conference
+    participant Storage as Private PDF
+    Author-&gt;&gt;Submission: فرم، PDF و کلید تکرار
+    Submission-&gt;&gt;Submission: بررسی حجم، نوع محتوا و نشانه‌های هویت
+    Submission-&gt;&gt;Identity: قفل حساب فعال
+    Submission-&gt;&gt;Conference: قفل کنفرانس و خواندن بازه و محور منتشرشده
+    Submission-&gt;&gt;Storage: ذخیره با نام تولیدشده
+    Submission-&gt;&gt;Submission: ثبت اتمی اثر و نویسندگان و نسخه اعمال‌شده
+    Submission--&gt;&gt;Author: نمایش شناسه اثر
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --&gt; Submitted: ثبت کامل در بازه
+    Submitted --&gt; Screened: عبور مجاز نسخه جاری
+    Submitted --&gt; DeskRejected: رد اولیه با دلیل
+    Submitted --&gt; Withdrawn: انصراف نویسنده مسئول
+    Screened --&gt; Withdrawn: انصراف نویسنده مسئول
+    note right of Screened
+        صلاحیت تخصیص به نسخه غربال‌شده وابسته است.
+        داوری و پذیرش در برش‌های بعدی فعال می‌شوند.
+    end note
+```
+
+پیش‌نویس فرم در مرورگر است. وضعیت علمی از ثبت موفق شروع می‌شود. تاریخچه PDF تغییرناپذیر است. عنوان و چکیده هر نسخه نیز حفظ می‌شوند. نویسنده مسئول همان حساب فعال ثبت‌کننده و نخستین نویسنده است. نام هم‌نویسندگان مجوز خواندن یا تغییر ایجاد نمی‌کند.
+
+Identity مالک نقش علمی کنفرانس یا محور است. عضویت برگزارکننده به‌خودی‌خود مجوز غربال ایجاد نمی‌کند. Conference شناسه محورهای منتشرشده و شناسهٔ سیاست اعمال‌شده را می‌دهد. Submission مالک نسخه‌ها، غربال و سابقه دسترسی استثنایی به فایل مشکوک است. نسخهٔ عادی غربال فاقد فهرست نویسندگان است. در مورد علامت یا گزارش هویت، دبیر علمی همان کنفرانس با دلیل ثبت‌شده می‌تواند فایل خصوصی مشکوک را بررسی کند. عبور نسخه علامت‌خورده تا ارسال نسخهٔ اصلاح‌شده و تأیید انسانی همان نسخه مسدود است. بررسی ماشینی نشانه‌های شناخته‌شده را پیدا می‌کند و پوشش متن، تصویر یا فراداده فشرده به بررسی انسانی وابسته است.
+
+در این برش تخصیص فعال وجود ندارد. هماهنگی لغو تخصیص با انصراف هنگام ساخت Review در T-062 لازم است. مسیر نسخه نهایی پس از پذیرش منتشرشده به Decision متصل خواهد شد. [الگوی امنیت بارگذاری OWASP](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+"><td><a href="docs/09-design--submission--management.html">طراحی برش ارسال مقاله | <bdi dir="ltr">T-061</bdi></a></td><td><span class="ltr">09-design/submission/management.md</span></td><td><a href="../09-design/submission/management.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>10-specifications</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="مشخصات قابلیت‌ها برای توسعه 10-specifications/README.md 10-specifications # مشخصات قابلیت‌ها برای توسعه
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
@@ -8099,7 +8169,33 @@ sequenceDiagram
 ```
 
 مسیرهای صفحه خصوصی زیر `/{locale}/conferences` هستند. مسیر عمومی `/{locale}/events/{conference}` در طرح رواق مستقل از پوسته فضای کاری است و صرفاً محتوای مصوب عمومی را نمایش می‌دهد. داده‌های تألیفی خودکار ترجمه نمی‌شوند.
-"><td><a href="docs/10-specifications--conference--management.html">طراحی و قرارداد اجرایی <bdi dir="ltr">T-060</bdi></a></td><td><span class="ltr">10-specifications/conference/management.md</span></td><td><a href="../10-specifications/conference/management.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>11-testing</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="راهبرد، طراحی و شواهد آزمون 11-testing/README.md 11-testing # راهبرد، طراحی و شواهد آزمون
+"><td><a href="docs/10-specifications--conference--management.html">طراحی و قرارداد اجرایی <bdi dir="ltr">T-060</bdi></a></td><td><span class="ltr">10-specifications/conference/management.md</span></td><td><a href="../10-specifications/conference/management.md">فایل اصلی</a></td></tr><tr data-search="قرارداد اجرایی مقاله | T-061 10-specifications/submission/management.md 10-specifications # قرارداد اجرایی مقاله | T-061
+
+[طراحی، ERD و جریان‌ها](../../09-design/submission/management.md) · [قرارداد سیاست کنفرانس](../conference/management.md)
+
+| مسیر زیر پیشوند زبان | قید |
+| --- | --- |
+| `GET /papers` | آثار حساب نویسنده مسئول |
+| `GET/POST /events/{conference}/papers` | ثبت در کنفرانس منتشرشده، محور همان کنفرانس و بازه فعال |
+| `GET /papers/{paper}` و `POST /papers/{paper}/versions` | مالکیت نویسنده مسئول و تاریخچه؛ ایجاد نسخه جدید در بازه مجاز |
+| `GET /papers/{paper}/files/{version}` | دانلود با کنترل مالکیت به‌ازای هر درخواست |
+| `POST /papers/{paper}/withdrawal` | وضعیت پیش از تصمیم و اختیار نویسنده مسئول |
+| `GET /events/{conference}/screening` | صف محدود به نقش علمی کنفرانس یا محور |
+| `GET/POST /events/{conference}/screening/{paper}` | ثبت عبور، رد با دلیل یا گزارش احتمال افشای هویت |
+| `POST /events/{conference}/screening/{paper}/inspect` | بررسی فایل علامت‌خورده با دلیل دبیر علمی و سابقه ممیزی |
+
+سقف PDF دقیقاً `20971520` بایت است. پسوند، نوع محتوا از بایت‌ها و امضای PDF بررسی می‌شوند. فایل با نام غیرقابل‌انتخاب در دیسک اختصاصی بیرون ریشه عمومی ذخیره و به شکل پیوست دانلود می‌شود. مسیر ذخیره، اثرانگشت و نام اصلی فایل در رابط عمومی یا غربال نمایش داده نمی‌شوند. فایل بدون مجوز از مسیر عمومی قابل دریافت نیست. بررسی نوع و نشانگرها جای تحلیل کامل سند یا پالایش بدافزار را نمی‌گیرد. [مستند ذخیره‌سازی Laravel](https://github.com/laravel/docs/blob/13.x/filesystem.md)
+
+کلید UUID همراه با اثرانگشت درخواست و قید یکتا به همان اثر یا نسخه برمی‌گردد. تغییر داده با کلید قبل تعارض است. نسخه سیاست ثبت‌شده با کلید خارجی ترکیبی حتماً متعلق به همان کنفرانس است. آغاز شامل و پایان غیرشامل است. ویرایش زمان پیش از انتشار مجدد سیاست عمومی اعمال نمی‌شود. فراخوان‌های منتشرشده پیش از این برش برای حفظ شناسه پایدار محورها یک بار از فضای برگزارکننده بازانتشار می‌خواهند.
+
+| نیازمندی | کنترل |
+| --- | --- |
+| FR-SUB-001 و FR-CON-003 | ثبت در آغاز دقیق، رد پایان دقیق، ثبت شناسه سیاست، تمدید رسمی و رد محور خارج از کنفرانس |
+| FR-SUB-002/003 | نسخه مستقل، حفظ PDF قدیم و منع دسترسی دیگری و نمایش حداقلی نویسنده |
+| FR-SUB-004 | غربال بر اساس نقش، نسخه و وضعیت و محافظت در برابر فایل مشکوک |
+| FR-SUB-005 | انصراف پیش از تصمیم؛ لغو تخصیص واقعی در T-062 |
+| NFR-SEC-003 | مرز ۲۰ MiB، کنترل محتوا و دانلود خصوصی با مجوز |
+"><td><a href="docs/10-specifications--submission--management.html">قرارداد اجرایی مقاله | <bdi dir="ltr">T-061</bdi></a></td><td><span class="ltr">10-specifications/submission/management.md</span></td><td><a href="../10-specifications/submission/management.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>11-testing</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="راهبرد، طراحی و شواهد آزمون 11-testing/README.md 11-testing # راهبرد، طراحی و شواهد آزمون
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
@@ -8203,6 +8299,28 @@ Edge مسیر ایجاد، توقف انتشار ناقص، تکمیل اطلا�
 در آماده‌سازی PR، آیکون محلی رواق در `src/public/favicon.ico` اضافه شد. درخواست واقعی HTTP پاسخ ۲۰۰ با نوع `image/vnd.microsoft.icon` داد و هش پاسخ با فایل محلی یکسان بود. پس از اصلاح، ۲۰ آزمون PHPUnit با ۲۶۷ وارسی موفق شدند.
 
 [قرارداد اجرایی و شواهد مرتبط](../10-specifications/conference/management.md)
+
+## بازبینی محلی T-061
+
+در محیط توسعه مستقل، از پوشه `src` دستورهای زیر را اجرا کنید. PHP باید افزونه `fileinfo` فعال و پوشه موقت قابل نوشتن داشته باشد. سقف حمل HTTP در PHP جا برای فرم می‌گذارد و خود برنامه فایل بزرگ‌تر از ۲۰۹۷۱۵۲۰ بایت را رد می‌کند.
+
+```powershell
+php artisan migrate
+npm.cmd run build
+php artisan db:seed --class=SubmissionDemoSeeder
+php -d upload_max_filesize=22M -d post_max_size=24M -S 127.0.0.1:8052 -t public
+```
+
+Seed نشانی فراخوان ساختگی را چاپ می‌کند. در محیط بازبینی جاری شناسه کنفرانس ۶ است.
+
+1. در [فراخوان عمومی](http://127.0.0.1:8052/fa/events/6) گزینه ارسال مقاله را بزنید و با `member@example.test` وارد شوید. با فایل `src/tests/Fixtures/anonymous-paper.pdf` مقاله‌ای ساختگی ثبت و دانلود نسخه اول را از [مقاله‌های من](http://127.0.0.1:8052/fa/papers) امتحان کنید.
+2. نسخه اصلاحی با عنوان تازه ثبت کنید و بررسی کنید که دانلود هر دو نسخه از تاریخچه ممکن است. فرم را با فایل متنی یا بدون تأیید ناشناس‌سازی هم امتحان کنید.
+3. با `organizer.a@example.test` به [صف غربال](http://127.0.0.1:8052/fa/events/6/screening) بروید. نتیجه غربال را برای نسخه جاری ثبت کنید و پنهان بودن فهرست نویسندگان را بسنجید. برای آزمون کنترل مورد مشکوک، «گزارش احتمال افشا» را با دلیل ذخیره کنید و توقف عبور و ثبت دلیل بررسی فایل را بررسی کنید.
+4. با `organizer.b@example.test` تلاش کنید نشانی خصوصی مقاله، PDF و صف غربال کنفرانس ۶ را باز کنید؛ دسترسی باید رد شود. رمز حساب‌ها `LocalDemo!051` است.
+
+فایل‌ها در `src/storage/app/papers` می‌مانند. از این دیسک پیوند عمومی ساخته نمی‌شود. رسانه و پایگاه هم‌زمان در نسخه پشتیبان کنترل‌شده حفظ می‌شوند. استقرار مقصد، فرایند نگهداری و حذف و کنترل عملیاتی در وظایف مربوط پیگیری می‌شوند.
+
+در Windows و MariaDB 10.11.18، migration توسعه و آزمون، ساخت Vite و ۲۸ آزمون PHPUnit با ۴۰۵ وارسی موفق بودند. PHP آزمون در محیط محدود با پوشه موقت قابل نوشتن اجرا شد. Edge روی فرم فارسی موبایل ۳۹۰ پیکسل، دانلود خصوصی و غربال انگلیسی دسکتاپ ۱۴۴۰ پیکسل بدون خطای JavaScript اجرا شد. [تصویر مسیر واقعی نویسنده](../13-evaluation/evidence/t061-author-fa.png) · [شواهد و آزمون‌های باز](../tests/README.md)
 "><td><a href="docs/12-deployment--dev-run.html">اجرای محلی محصول</a></td><td><span class="ltr">12-deployment/dev-run.md</span></td><td><a href="../12-deployment/dev-run.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>13-evaluation</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="ارزیابی آموزشی و پژوهشی 13-evaluation/README.md 13-evaluation # ارزیابی آموزشی و پژوهشی
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
@@ -8469,14 +8587,14 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 **زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-14**
 
-**وضعیت محصول:** زیربنای اجرایی مصوب و برش مدیریت کنفرانس آماده آغاز است
+**وضعیت محصول:** مدیریت کنفرانس ادغام شده و ثبت، نسخه‌بندی و غربال مقاله برای بازبینی آماده است
 
 **اختیار:** G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است.
 
 ## اقدام پیشنهادی جاری
-**T-061 — برش ارسال مقاله و نسخه‌ها** | آماده پیشنهاد شروع | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 10–20
+**T-061 — برش ارسال مقاله و نسخه‌ها** | در بازبینی | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 10–20
 
-کنترل یکپارچه AC-FR-CON-003-01/02 در ثبت مقاله و نسخه نهایی: آغاز شامل، پایان غیرشامل، ثبت نسخه سیاست همان کنفرانس و حفظ شواهد قبلی پس از تمدید. جزئیات در tests/README.md؛ اجرا نشده.
+نسخه اجرایی ارسال، تاریخچه، دانلود خصوصی و غربال آماده بازبینی است. آزمون بازه ارسال موفق بود. مرور انسانی، آزمون جریان تخصیص و اتصال تصمیم باقی‌اند.
 
 معیار تکمیل: گردش وضعیت، مهلت و فایل امن؛ تست منفی مالکیت و مهلت و ردیابی
 
@@ -8491,7 +8609,7 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش |
 | P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی |
 | P-05 طراحی برش و زیربنای اجرایی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۳؛ بعد از G0/G2 |
-| P-06 توسعه مسیر علمی | آماده اقدام | تکرار ۴–۶؛ افزایشی |
+| P-06 توسعه مسیر علمی | در جریان | تکرار ۴–۶؛ افزایشی |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها |
 | P-09 استقرار و انتقال | برنامه آینده | تکرار ۱۰؛ پس از آمادگی انتشار |
@@ -8499,7 +8617,6 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 ## کارهای آماده از نظر وابستگی
 - T-012 تطبیق شماره‌گذاری گیت‌های سند مادر با رجیستری جاری
-- T-061 برش ارسال مقاله و نسخه‌ها
 
 ## دروازه‌ها
 4 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
@@ -8570,7 +8687,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | P-03 نمونه‌سازی و اعتبارسنجی UX | تحویل‌شده (نه الزاماً مصوب) | تکرار ۱–۲؛ موازی با پالایش | نمونه تعاملی، بازخورد، CR و G1 |
 | P-04 معماری و ریسک‌های فنی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۲؛ پس از محرک‌های کافی | SAD، ADR، PoC، مدل تهدید، G2 |
 | P-05 طراحی برش و زیربنای اجرایی | تحویل‌شده (نه الزاماً مصوب) | تکرار ۳؛ بعد از G0/G2 | spec، طراحی، CI، زیرساخت اجرایی و G3 |
-| P-06 توسعه مسیر علمی | آماده اقدام | تکرار ۴–۶؛ افزایشی | برش کنفرانس، ارسال، داوری و تصمیم با آزمون G4/G5 |
+| P-06 توسعه مسیر علمی | در جریان | تکرار ۴–۶؛ افزایشی | برش کنفرانس، ارسال، داوری و تصمیم با آزمون G4/G5 |
 | P-07 ثبت‌نام، برنامه و امکانات مکمل | برنامه آینده | تکرار ۷–۸؛ وابسته به ظرفیت | ثبت‌نام و برنامه؛ امکانات Should فقط با تصمیم |
 | P-08 آزمون سراسری و پذیرش پایلوت | برنامه آینده | تکرار ۹؛ پس از برش‌ها | گزارش آزمون، ریسک باقیمانده، G6 |
 | P-09 استقرار و انتقال | برنامه آینده | تکرار ۱۰؛ پس از آمادگی انتشار | راهنمای اجرا/استقرار و شواهد بازیابی |
@@ -8640,7 +8757,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 | وظیفه | وضعیت | نفرساعت | وابستگی | گیت |
 | --- | --- | --- | --- | --- |
 | T-060 برش مدیریت کنفرانس و فراخوان | تحویل‌شده | 8–16 | T-051 | G3 |
-| T-061 برش ارسال مقاله و نسخه‌ها | آماده پیشنهاد شروع | 10–20 | T-060 | G3 |
+| T-061 برش ارسال مقاله و نسخه‌ها | در بازبینی | 10–20 | T-060 | G3 |
 | T-062 برش داوری و تعارض منافع | در انتظار پیش‌نیاز | 14–28 | T-061 | G3 |
 | T-063 برش تصمیم علمی و اعلان | در انتظار پیش‌نیاز | 8–16 | T-062 | G3 |
 
@@ -9145,7 +9262,7 @@ F01/F02/F08 و مفهوم F10 و راهنمای رسمی Claude در بررسی 
 `git log --oneline --decorate --graph --all`، `git show v0.1.0-requirements-draft:README.md`، `git diff v0.1.0-requirements-draft v0.2.0-engineering-foundation --stat` و `git diff v0.2.0-engineering-foundation v0.3.0-github-ready --stat` مسیر بررسی‌اند. Tag را پس از انتشار تغییر ندهید؛ هر اصلاح انتشار tag جدید. تاریخچه رویداد و دلیل تصمیم‌ها کنار Git نگهداری می‌شود، زیرا diff توضیح معنایی کامل نیست.
 "><td><a href="docs/history--git-history.html">تاریخچه Git و منشأ نسخه‌ها</a></td><td><span class="ltr">history/git-history.md</span></td><td><a href="../history/git-history.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | HO-004 history/handover.md history # آخرین تحویل کار | HO-004
 
-**تاریخ** 2026-12-14 · **وظیفه جاری** `T-060`
+**تاریخ** 2026-12-14 · **وظیفه جاری** `T-061`
 
 T-050 و G3 در EVT-050 تکمیل شدند. زیربنای اجرایی T-051 در EVT-051 برای بازبینی ثبت شد. ورود، خروج، اختیار سازمانی و مشاهده خصوصی پیش‌نویس روی MariaDB اجرا و آزموده شدند. پس از بازبینی T-051، تکمیل ایجاد و مدیریت فراخوان در T-060 ادامه دارد. [تحویل جاری](handovers/HO-004-first-prototype.md) · [اجرای محلی و نتایج](../12-deployment/dev-run.md) · [بسته تصمیم G3](../10-specifications/conference/create-conference.md)
 
@@ -9158,6 +9275,8 @@ T-060 در EVT-056 برای بازبینی مالک آماده شد. مالک ن
 [جمع‌بندی نهایی ممیزی و مسیر پیگیری](../04-requirements/audit-closeout-review.md)
 
 PR شماره ۱۲ با تأیید مالک و حفظ هر چهار کامیت در `d3eedb3` ادغام شد. T-060 طبق EVT-059 تکمیل شد. معیارهای کل G4 و آزمون‌های مصرف سیاست در برش‌های مربوط پیگیری می‌شوند.
+
+T-061 از همان `main` آغاز و در EVT-060 برای بازبینی ارائه شد. ثبت، نسخه‌ها، کنترل مهلت ارسال، فایل خصوصی و غربال براساس مجوز روی محصول محلی قابل بررسی هستند. G4 در انتظار است. کنترل بازهٔ داوری و لغو تخصیص در T-062 و اتصال انتشار تصمیم به نسخه نهایی در T-063 دنبال می‌شوند. [اجرای محلی و سناریوها](../12-deployment/dev-run.md) · [طراحی مقاله](../09-design/submission/management.md)
 "><td><a href="docs/history--handover.html">آخرین تحویل کار | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handover.md</span></td><td><a href="../history/handover.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | Handover history/handovers/HO-001-v0.2.md history # آخرین تحویل کار | Handover
 
 **نسخه زیرساخت:** 0.2 | **تاریخ تدوین:** 2026-12-03
@@ -9898,6 +10017,13 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک پس از گزارش بازبینی مستقل PR شماره ۱۲ و کنترل‌های CI، قرارداد، قواعد ابزار طراحی و رجیستری گیت‌ها، ادغام نسخه دقیق 58ddb25 را تأیید کرد. ادغام d3eedb3 هر چهار کامیت را حفظ کرد. تأیید کیفی به برش مدیریت کنفرانس مربوط است. G4 در انتظار شواهد سایر برش‌هاست.
 
 **کار:** T-060، T-061 | **شواهد:** [history/handover.md](handover.md)، [tests/README.md](../tests/README.md)، [agents/README.md](../agents/README.md)
+
+## EVT-060 | 2026-12-14 | ثبت و نسخه‌بندی مقاله و غربال اولیه در محصول
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و اجراکنندهٔ کنترل؛ بازبینی مالک در انتظار | **وضعیت:** observed
+
+۲۸ آزمون PHPUnit و ۴۰۵ وارسی با MariaDB موفق شدند. مصرف واقعی بازه ارسال، رد پایان دقیق و تمدید، مرز فایل، کنترل مالکیت، برگشت ثبت و غربال بررسی شدند. Edge ثبت فارسی موبایل، دانلود خصوصی و غربال انگلیسی دسکتاپ را اجرا کرد. تخصیص داور، اتصال پذیرش و آزمون انسانی باقی‌اند.
+
+**کار:** T-061، T-100، T-102 | **شواهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [13-evaluation/evidence/t061-author-fa.png](../13-evaluation/evidence/t061-author-fa.png)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -10001,7 +10127,7 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 | T-050 | طراحی و مشخصات برش ایجاد کنفرانس | طراح/توسعه‌دهنده | تحویل‌شده | 4–8 |
 | T-051 | Walking Skeleton و زیرساخت CI | توسعه‌دهنده | تحویل‌شده | 8–16 |
 | T-060 | برش مدیریت کنفرانس و فراخوان | توسعه‌دهنده | تحویل‌شده | 8–16 |
-| T-061 | برش ارسال مقاله و نسخه‌ها | توسعه‌دهنده | آماده پیشنهاد شروع | 10–20 |
+| T-061 | برش ارسال مقاله و نسخه‌ها | توسعه‌دهنده | در بازبینی | 10–20 |
 | T-062 | برش داوری و تعارض منافع | توسعه‌دهنده/امنیت | در انتظار پیش‌نیاز | 14–28 |
 | T-063 | برش تصمیم علمی و اعلان | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–16 |
 | T-070 | ثبت‌نام و پرداخت آزمایشی | توسعه‌دهنده | در انتظار پیش‌نیاز | 8–18 |
@@ -10271,7 +10397,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 برش و کیفیت محلی آن با شواهد CI و بازبینی نسخه نهایی تأیید شد. آزمون مصرف سیاست در T-061 و T-062 پیگیری می‌شود.
 
 ## T-061 | برش ارسال مقاله و نسخه‌ها
-**مرحله:** P-06 | **وضعیت:** آماده پیشنهاد شروع | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 10–20 نفرساعت
+**مرحله:** P-06 | **وضعیت:** در بازبینی | **نقش:** توسعه‌دهنده | **فرد:** Codex | **برآورد:** 10–20 نفرساعت
 
 **پیش‌نیاز:** T-060 | **گیت لازم:** G3
 
@@ -10281,11 +10407,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** گردش وضعیت، مهلت و فایل امن؛ تست منفی مالکیت و مهلت و ردیابی
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** —
+**تاریخ واقعی:** 2026-12-14 تا نامشخص | **بازبین:** مالک محصول | **رخداد:** EVT-060
 
-**شاهد:** هنوز ثبت نشده
+**شاهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
 
-کنترل یکپارچه AC-FR-CON-003-01/02 در ثبت مقاله و نسخه نهایی: آغاز شامل، پایان غیرشامل، ثبت نسخه سیاست همان کنفرانس و حفظ شواهد قبلی پس از تمدید. جزئیات در tests/README.md؛ اجرا نشده.
+نسخه اجرایی ارسال، تاریخچه، دانلود خصوصی و غربال آماده بازبینی است. آزمون بازه ارسال موفق بود. مرور انسانی، آزمون جریان تخصیص و اتصال تصمیم باقی‌اند.
 
 ## T-062 | برش داوری و تعارض منافع
 **مرحله:** P-06 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** توسعه‌دهنده/امنیت | **فرد:** تخصیص‌نیافته | **برآورد:** 14–28 نفرساعت
@@ -10302,7 +10428,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **شاهد:** هنوز ثبت نشده
 
-کنترل یکپارچه AC-FR-CON-003-01/02 در ثبت داوری: آغاز شامل، پایان غیرشامل، رد سیاست کنفرانس دیگر و ردیابی نسخه اعمال‌شده پس از تمدید. جزئیات در tests/README.md؛ اجرا نشده.
+کنترل یکپارچه AC-FR-CON-003-01/02 در ثبت داوری: آغاز شامل، پایان غیرشامل، رد سیاست کنفرانس دیگر و ردیابی نسخه اعمال‌شده پس از تمدید. جزئیات در tests/README.md؛ اجرا نشده. در اتصال Review، انصراف از اثر در داوری و لغو اتمی تخصیص‌ها و قفل نسخهٔ غربال‌شده در زمان تخصیص بررسی شوند.
 
 ## T-063 | برش تصمیم علمی و اعلان
 **مرحله:** P-06 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
@@ -10319,7 +10445,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **شاهد:** هنوز ثبت نشده
 
-
+در اتصال تصمیم منتشرشده، پذیرش و پنجره نسخه نهایی و مسیر ارجاع انصراف پس از تصمیم آزموده شوند.
 
 ## T-070 | ثبت‌نام و پرداخت آزمایشی
 **مرحله:** P-07 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–18 نفرساعت
@@ -11143,27 +11269,32 @@ git push origin --tags
 [راه‌اندازی محلی در Windows و حساب‌های ساختگی](../12-deployment/dev-run.md) · [آزمون‌ها](../tests/README.md) · [مدل و مرز ماژول‌ها](../09-design/conference/create-conference.md)
 
 ریشه عمومی زمان اجرا فقط `src/public` است. درگاه ایستای مهندسی، کد و دارایی‌های برنامه اجرایی را همراه خودش منتشر نمی‌کند.
+
+برش T-061 ثبت و مدیریت نسخه‌های مقاله، دانلود خصوصی و غربال اولیه را فراهم می‌کند. [طراحی مقاله](../09-design/submission/management.md) · [مسیرها و قرارداد اجرایی](../10-specifications/submission/management.md)
 "><td><a href="docs/src--README.html">برنامه محصول ConferenceSE Lab</a></td><td><span class="ltr">src/README.md</span></td><td><a href="../src/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>tests</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="آزمون‌های اجرایی محصول tests/README.md tests # آزمون‌های اجرایی محصول
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
-آزمون‌های زیربنای T-051 و مدیریت کنفرانس T-060 در `src/tests` قرار دارند و از پوشه `src` با `composer test` اجرا می‌شوند. [راه‌اندازی پایگاه آزمون](../12-deployment/dev-run.md)
+آزمون‌های زیربنای T-051، مدیریت کنفرانس T-060 و ارسال مقاله T-061 در `src/tests` قرار دارند و از پوشه `src` با `composer test` اجرا می‌شوند. [راه‌اندازی پایگاه آزمون](../12-deployment/dev-run.md)
 
 | نیازمندی | کنترل در `ConferenceManagementTest` |
 | --- | --- |
 | FR-CON-001 | فرم و ثبت پیش‌نویس، تکرار همان داده، تعارض کلید، ورودی نامعتبر، پارامترهای غیرمجاز و نبود اختیار سازمانی |
 | FR-CON-002 | الزام تنظیمات، بازه و محور فعال همان کنفرانس، جداسازی کنفرانس‌ها، لغو عضویت، برگشت تراکنش در شکست انتشار |
-| FR-CON-003 | تبدیل زمان محلی به UTC، مرزهای شروع و پایان، پاسخ اختیاری و ثبت علت و نسخه تمدید. آزمون‌های یکپارچه پایین باید از مسیرهای واقعی ارسال و داوری اجرا شوند. |
+| FR-CON-003 | تبدیل زمان محلی به UTC، مرزهای شروع و پایان، پاسخ اختیاری و ثبت علت و نسخه تمدید. شاهد مسیر ارسال در جدول پایین آمده است. |
 | FR-CON-004 | دسترسی مهمان به نسخه عمومی، پنهان‌بودن پیش‌نویس، خروجی ایمن متن و حفظ نسخه منتشرشده تا انتشار مجدد |
 
 مسیر فایل آزمون در مخزن `src/tests/Feature/ConferenceManagementTest.php` است.
 
-| مقصد | آزمون یکپارچه باقی‌مانده | معیار موفقیت |
-| --- | --- | --- |
-| T-061 | `AC-FR-CON-003-01/02` از مسیر ثبت مقاله و نسخه نهایی | ثبت در آغاز بازهٔ فعال همراه با شناسه نسخه سیاست همان کنفرانس؛ رد ثبت در لحظه پایان و برای سیاست متعلق به کنفرانس دیگر؛ حفظ نسخه اعمال‌شده در سوابق قبلی پس از تمدید. |
-| T-062 | `AC-FR-CON-003-01/02` از مسیر ثبت داوری | کنترل بازهٔ داوری و نسخه منتشرشده همان کنفرانس؛ رد اقدام در پایان بازه؛ حفظ نسخه اعمال‌شده در سوابق قبلی پس از تمدید. |
+| شناسه آزمون | کنترل و نتیجه |
+| --- | --- |
+| TC-T061-WINDOW | آزمون یکپارچه `AC-FR-CON-003-01/02` از مسیر ایجاد و اصلاح مقاله موفق بود. شروع پذیرفته شد، پایان دقیق رد شد و تمدید فقط پس از انتشار مجدد اثر داشت. شناسه سیاست قبلی در تاریخچه ثابت ماند و پیوند به سیاست کنفرانس دیگر در DB رد شد. |
+| TC-T061-REGISTER | ثبت کامل، شناسه و نسخه اول، رد ثبت بدون حساب یا تأیید ناشناس‌سازی، فایل و محور نامعتبر و بازگشت اتمی رکورد و فایل در شکست ثبت. |
+| TC-T061-REVISE | تکرار همان درخواست، تعارض کلید با داده متفاوت، حفظ دانلود نسخه قبل و منع تغییر نویسنده غیرمسئول یا خارج از پنجره. |
+| TC-T061-SCREEN | غربال نسخه جاری با دبیر همان محور، رد نسخه کهنه یا مشکوک، نقش متفاوت، رد اولیه با دلیل و تعیین صلاحیت تخصیص در قرارداد داخلی. |
+| TC-T061-PDF | پذیرش PDF معتبر ۲۰۹۷۱۵۲۰ بایتی، رد ۲۰۹۷۱۵۲۱ بایت و نوع غیرمجاز، و رد دانلود حساب دیگر. |
 
-وضعیت اجرای این دو آزمون یکپارچه `not_executed` است.
+آزمون‌های T-061 در `src/tests/Feature/PapersTest.php` اجرا شدند. آزمون یکپارچه ثبت داوری و انصراف همراه با لغو تخصیص در T-062 هنوز اجرا نشده‌اند. نسخه نهایی پس از پذیرش منتشرشده و ارجاع عملی درخواست پس از تصمیم وابسته به T-063 هستند. نمایش وضعیت «در داوری» در این برش با وضعیت مصنوعی ذخیره‌شده بررسی شد.
 
 ## تحویل‌های مورد انتظار
 آزمون واحد، مؤلفه، integration، E2E و امنیت با شناسه TC؛ آزمون مستندات در engineering-tools و 05-validation جداست.

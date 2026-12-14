@@ -4,6 +4,7 @@ use App\Modules\Conference\Http\WorkspaceController;
 use App\Modules\Conference\Http\ConferenceController;
 use App\Modules\Identity\Http\EnsureActiveAccount;
 use App\Modules\Identity\Http\SessionController;
+use App\Modules\Submission\Http\PaperController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/fa');
@@ -18,6 +19,21 @@ Route::prefix('{locale}')->group(function (): void {
     });
 
     Route::middleware(['auth', EnsureActiveAccount::class])->group(function (): void {
+        Route::get('/papers', [PaperController::class, 'index'])->name('papers.index');
+        Route::prefix('/papers/{paper}')->whereNumber('paper')->group(function (): void {
+            Route::get('/', [PaperController::class, 'show'])->name('papers.show');
+            Route::post('/versions', [PaperController::class, 'revise'])->name('papers.revise');
+            Route::get('/files/{version}', [PaperController::class, 'file'])->whereNumber('version')->name('papers.file');
+            Route::post('/withdrawal', [PaperController::class, 'withdraw'])->name('papers.withdraw');
+        });
+        Route::prefix('/events/{conference}')->whereNumber('conference')->group(function (): void {
+            Route::get('/papers', [PaperController::class, 'create'])->name('papers.create');
+            Route::post('/papers', [PaperController::class, 'store'])->name('papers.store');
+            Route::get('/screening', [PaperController::class, 'queue'])->name('papers.queue');
+            Route::get('/screening/{paper}', [PaperController::class, 'screening'])->whereNumber('paper')->name('papers.screening');
+            Route::post('/screening/{paper}', [PaperController::class, 'screen'])->whereNumber('paper')->name('papers.screen');
+            Route::post('/screening/{paper}/inspect', [PaperController::class, 'inspect'])->whereNumber('paper')->name('papers.inspect');
+        });
         Route::get('/', [WorkspaceController::class, 'index'])->name('workspace');
         Route::get('/conferences/{conference}', [WorkspaceController::class, 'show'])->whereNumber('conference')->name('conferences.show');
         Route::get('/conferences/create', [ConferenceController::class, 'create'])->name('conferences.create');

@@ -417,3 +417,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک پس از گزارش بازبینی مستقل PR شماره ۱۲ و کنترل‌های CI، قرارداد، قواعد ابزار طراحی و رجیستری گیت‌ها، ادغام نسخه دقیق 58ddb25 را تأیید کرد. ادغام d3eedb3 هر چهار کامیت را حفظ کرد. تأیید کیفی به برش مدیریت کنفرانس مربوط است. G4 در انتظار شواهد سایر برش‌هاست.
 
 **کار:** T-060، T-061 | **شواهد:** [history/handover.md](handover.md)، [tests/README.md](../tests/README.md)، [agents/README.md](../agents/README.md)
+
+## EVT-060 | 2026-12-14 | ثبت و نسخه‌بندی مقاله و غربال اولیه در محصول
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و اجراکنندهٔ کنترل؛ بازبینی مالک در انتظار | **وضعیت:** observed
+
+۲۸ آزمون PHPUnit و ۴۰۵ وارسی با MariaDB موفق شدند. مصرف واقعی بازه ارسال، رد پایان دقیق و تمدید، مرز فایل، کنترل مالکیت، برگشت ثبت و غربال بررسی شدند. Edge ثبت فارسی موبایل، دانلود خصوصی و غربال انگلیسی دسکتاپ را اجرا کرد. تخصیص داور، اتصال پذیرش و آزمون انسانی باقی‌اند.
+
+**کار:** T-061، T-100، T-102 | **شواهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [13-evaluation/evidence/t061-author-fa.png](../13-evaluation/evidence/t061-author-fa.png)

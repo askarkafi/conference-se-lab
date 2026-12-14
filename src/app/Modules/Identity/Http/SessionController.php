@@ -30,7 +30,7 @@ final class SessionController
 
         $request->session()->regenerate();
 
-        return redirect()->route('workspace', app()->getLocale(), 303);
+        return redirect()->intended(route('workspace', app()->getLocale()), 303);
     }
 
     public function destroy(Request $request): RedirectResponse

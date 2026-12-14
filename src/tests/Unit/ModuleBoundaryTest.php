@@ -24,7 +24,11 @@ final class ModuleBoundaryTest extends TestCase
             preg_match_all('/^use App\\\\Modules\\\\([A-Za-z]+)\\\\([^;]+);/m', $source, $imports, PREG_SET_ORDER);
             foreach ($imports as [, $target, $name]) {
                 $this->assertTrue(
-                    $module === $target || ($module === 'Conference' && $target === 'Identity' && str_starts_with($name, 'Contracts\\')),
+                    $module === $target || (str_starts_with($name, 'Contracts\\') && match ($module) {
+                        'Conference' => $target === 'Identity',
+                        'Submission' => in_array($target, ['Identity', 'Conference'], true),
+                        default => false,
+                    }),
                     "$module cannot import $target\\$name",
                 );
             }
