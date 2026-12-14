@@ -1,0 +1,54 @@
+@extends('layouts.app')
+
+@section('title'){{ $current->title }}@endsection
+@section('context', __('papers.papers'))
+
+@section('content')
+    @php $params = [app()->getLocale(), $paper->id]; @endphp
+    <a class="back-link" href="{{ route('papers.index', app()->getLocale()) }}">{{ __('papers.papers') }}</a>
+    <div class="page-heading">
+        <span class="status-tag">{{ __('papers.state.'.$paper->authorStatus()) }}</span>
+        <h1 dir="auto">{{ $current->title }}</h1>
+        <p>{{ __('papers.reference') }} <bdi>#{{ $paper->id }}</bdi></p>
+        @if ($flagged && in_array($paper->status, ['submitted', 'screened'], true))
+            <p class="notice">{{ __('papers.flagged_requires_revision') }}</p>
+        @endif
+    </div>
+    <div class="conference-management">
+        <x-panel heading-id="paper-summary" :heading="__('papers.abstract')">
+            <p class="conference-call-text" dir="auto">{{ $current->abstract }}</p>
+            <dl class="conference-facts"><div>
+                <dt>{{ __('papers.authors') }}</dt>
+                @foreach ($authors as $author)
+                    <dd><bdi>{{ $author }}</bdi>@if ($loop->first) · {{ __('papers.corresponding') }} @endif</dd>
+                @endforeach
+            </div></dl>
+        </x-panel>
+        <x-panel heading-id="versions" :heading="__('papers.versions')">
+            <ul class="conference-list">
+                @foreach ($versions as $version)
+                    <li class="paper-row">
+                        <span>{{ __('papers.version', ['number' => $version->number]) }}</span>
+                        <bdi>{{ $version->title }}</bdi>
+                        <a class="back-link" href="{{ route('papers.file', [...$params, $version->id]) }}">{{ __('papers.download') }}</a>
+                    </li>
+                @endforeach
+            </ul>
+            {{ $versions->links() }}
+        </x-panel>
+        @if (in_array($paper->status, ['submitted', 'screened'], true))
+            @if ($call['allowed'])
+                <x-panel heading-id="revision" :heading="__('papers.revise')">
+                    <form class="conference-form paper-form" method="post" enctype="multipart/form-data" action="{{ route('papers.revise', $params) }}">
+                        @csrf
+                        <x-paper-fields :version="$current" :action-label="__('papers.revise')" />
+                    </form>
+                </x-panel>
+            @endif
+            <form method="post" action="{{ route('papers.withdraw', $params) }}">
+                @csrf
+                <button class="secondary-button" type="submit">{{ __('papers.withdraw') }}</button>
+            </form>
+        @endif
+    </div>
+@endsection

@@ -125,8 +125,8 @@ final readonly class ConferenceManagement
                 $this->invalid('publication', 'publish_submission');
             }
 
-            $tracks = $conference->tracks()->where('active', true)->orderBy('id')->lockForUpdate()->pluck('title')->all();
-            if ($tracks === []) {
+            $tracks = $conference->tracks()->where('active', true)->orderBy('id')->lockForUpdate()->get(['id', 'title']);
+            if ($tracks->isEmpty()) {
                 $this->invalid('publication', 'publish_tracks');
             }
 
@@ -142,7 +142,8 @@ final readonly class ConferenceManagement
                 'contact_email' => $conference->contact_email,
                 'event_start' => $conference->event_starts_at->format(DATE_ATOM),
                 'event_end' => $conference->event_ends_at->format(DATE_ATOM),
-                'tracks' => $tracks,
+                'tracks' => $tracks->pluck('title')->all(),
+                'track_options' => $tracks->map(fn ($track) => ['id' => $track->id, 'title' => $track->title])->all(),
                 'submission' => $submission,
             ];
 

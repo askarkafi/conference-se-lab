@@ -318,6 +318,18 @@ fieldset.conference-form-grid {
 .conference-call-text { white-space: pre-wrap; padding: 1rem 1.1rem; }
 .public-conference-grid h3 { padding-inline: 1.1rem; font-weight: 700; }
 .public-tracks { margin: 0; padding: .5rem 2.25rem 1.2rem; list-style: disc; }
+.paper-form { max-width: 58rem; }
+.paper-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+    padding: .9rem 1.1rem;
+    overflow-wrap: anywhere;
+}
+a.paper-row:hover { background: var(--ds-selection); }
+.paper-confirm { display: flex; align-items: flex-start; gap: .65rem; }
+.paper-confirm input { flex: none; width: 1rem; height: 1rem; margin-block-start: .25rem; accent-color: var(--ds-action); }
 @media (max-width: 40rem) {
     .conference-form-grid, .public-conference-grid { grid-template-columns: minmax(0, 1fr); }
 }

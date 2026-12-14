@@ -8,6 +8,11 @@
     @endphp
     <div class="page-heading">
         <h1 dir="auto">{{ $snapshot['title'] }}</h1>
+        @if ($open && ! empty($snapshot['track_options']))
+            <div class="conference-actions">
+                <a class="primary-button" href="{{ route('papers.create', [app()->getLocale(), request()->route('conference')]) }}">{{ __('papers.submit') }}</a>
+            </div>
+        @endif
     </div>
     <div class="public-conference-grid">
         <x-panel heading-id="public-call" :heading="__('conference.call_text')">

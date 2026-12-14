@@ -5,3 +5,5 @@
 [راه‌اندازی محلی در Windows و حساب‌های ساختگی](../12-deployment/dev-run.md) · [آزمون‌ها](../tests/README.md) · [مدل و مرز ماژول‌ها](../09-design/conference/create-conference.md)
 
 ریشه عمومی زمان اجرا فقط `src/public` است. درگاه ایستای مهندسی، کد و دارایی‌های برنامه اجرایی را همراه خودش منتشر نمی‌کند.
+
+برش T-061 ثبت و مدیریت نسخه‌های مقاله، دانلود خصوصی و غربال اولیه را فراهم می‌کند. [طراحی مقاله](../09-design/submission/management.md) · [مسیرها و قرارداد اجرایی](../10-specifications/submission/management.md)

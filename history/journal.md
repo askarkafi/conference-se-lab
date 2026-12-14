@@ -410,3 +410,24 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 موافقت انسانی به c4d003c و ادامه توسعه مربوط است. در اصلاح پیش از PR، آیکون محلی با پاسخ ۲۰۰ و تطبیق هش پاسخ با فایل تأیید شد. ۲۰ آزمون PHPUnit و ۲۶۷ وارسی موفق بودند. بازبینی نسخه نهایی PR و G4 هنوز در انتظارند. آزمون‌های مصرف واقعی سیاست در T-061 و T-062 اجرا نشده‌اند.
 
 **کار:** T-060، T-061، T-062 | **شواهد:** [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [tests/README.md](../tests/README.md)، [history/handover.md](handover.md)
+
+## EVT-059 | 2026-12-14 | ادغام و تکمیل برش مدیریت کنفرانس T-060
+**نوع:** decision | **فاعل:** مالک محصول، گزارش‌دهندهٔ بازبینی مستقل ChatGPT و تأییدکنندهٔ نسخه نهایی | **وضعیت:** observed
+
+مالک پس از گزارش بازبینی مستقل PR شماره ۱۲ و کنترل‌های CI، قرارداد، قواعد ابزار طراحی و رجیستری گیت‌ها، ادغام نسخه دقیق 58ddb25 را تأیید کرد. ادغام d3eedb3 هر چهار کامیت را حفظ کرد. تأیید کیفی به برش مدیریت کنفرانس مربوط است. G4 در انتظار شواهد سایر برش‌هاست.
+
+**کار:** T-060، T-061 | **شواهد:** [history/handover.md](handover.md)، [tests/README.md](../tests/README.md)، [agents/README.md](../agents/README.md)
+
+## EVT-060 | 2026-12-14 | ثبت و نسخه‌بندی مقاله و غربال اولیه در محصول
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و اجراکنندهٔ کنترل؛ بازبینی مالک در انتظار | **وضعیت:** observed
+
+۲۸ آزمون PHPUnit و ۴۰۵ وارسی با MariaDB موفق شدند. مصرف واقعی بازه ارسال، رد پایان دقیق و تمدید، مرز فایل، کنترل مالکیت، برگشت ثبت و غربال بررسی شدند. Edge ثبت فارسی موبایل، دانلود خصوصی و غربال انگلیسی دسکتاپ را اجرا کرد. تخصیص داور، اتصال پذیرش و آزمون انسانی باقی‌اند.
+
+**کار:** T-061، T-100، T-102 | **شواهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)، [13-evaluation/evidence/t061-author-fa.png](../13-evaluation/evidence/t061-author-fa.png)
+
+## EVT-061 | 2026-12-14 | رفع دو یافته بازبینی مستقل غربال T-061
+**نوع:** review | **فاعل:** مالک محصول، گزارش‌دهندهٔ بازبینی مستقل ChatGPT؛ Codex، اجراکنندهٔ اصلاح و آزمون | **وضعیت:** observed
+
+دانلود نسخهٔ جاریِ بدون علامت به مجوز همان کنفرانس یا محور محدود شد. گزارش هویت مسیر عادی را می‌بندد و بررسی استثنایی دلیل و شاهد ممیزی دارد. اصلاح مقالهٔ غربال‌شده وضعیت را در همان تراکنش به صف غربال بازمی‌گرداند. مهاجرت داده رکوردهای قدیمی ناسازگار را اصلاح می‌کند. ۳۲ آزمون با ۴۸۳ وارسی و اجرای واقعی HTTP موفق بودند. تأیید مالک برای نسخهٔ اصلاح‌شده در انتظار است.
+
+**کار:** T-061، T-100 | **شواهد:** [09-design/submission/management.md](../09-design/submission/management.md)، [10-specifications/submission/management.md](../10-specifications/submission/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)

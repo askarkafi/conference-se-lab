@@ -28,14 +28,16 @@
   requirement: FR-CON-003
   scenario_type: normal
   scenario: درخواست در آغاز پنجره معتبر پذیرفته و نسخه سیاست اعمال‌شده ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-WINDOW
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest::test_versioned_submission_window_inclusive_start_exclusive_end_and_extension"
 - id: AC-FR-CON-003-02
   requirement: FR-CON-003
   scenario_type: negative_or_boundary
   scenario: در لحظه پایان پنجره درخواست جدید رد می‌شود؛ تمدید تنها با مجوز و ثبت علت اثر دارد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-WINDOW
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest::test_versioned_submission_window_inclusive_start_exclusive_end_and_extension; ConferenceManagementTest::test_schedule_versions_use_utc_boundaries_and_audited_extensions"
 - id: AC-FR-CON-004-01
   requirement: FR-CON-004
   scenario_type: normal
@@ -108,26 +110,30 @@
   requirement: FR-SUB-001
   scenario_type: normal
   scenario: ارسال کامل در پنجره باز شناسه اثر و نسخه اول ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REGISTER
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest::test_registered_paper_replays_and_private_files_are_bound_to_owner_and_version"
 - id: AC-FR-SUB-001-02
   requirement: FR-SUB-001
   scenario_type: negative_or_boundary
   scenario: با نبود نویسنده مسئول، فایل نامعتبر یا پایان مهلت، اثر ثبت‌شده جدید ایجاد نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REGISTER
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest: guest and invalid PDF; exact closing second; conference and inactive-track denial"
 - id: AC-FR-SUB-002-01
   requirement: FR-SUB-002
   scenario_type: normal
   scenario: نویسنده مسئول فایل اصلاح‌شده را ثبت می‌کند؛ نسخه قبلی حفظ می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REVISE
+  execution_evidence: "EVT-060 and EVT-061, TC-T061-REVISE in tests/README.md. PapersTest covers preserved versions, requeue and rollback."
 - id: AC-FR-SUB-002-02
   requirement: FR-SUB-002
   scenario_type: negative_or_boundary
   scenario: نویسنده غیرمسئول یا درخواست خارج از پنجره نمی‌تواند نسخه را تغییر دهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-REVISE
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest: non-owner revision and closed-window revision"
 - id: AC-FR-SUB-003-01
   requirement: FR-SUB-003
   scenario_type: normal
@@ -144,14 +150,16 @@
   requirement: FR-SUB-004
   scenario_type: normal
   scenario: دبیر محور اثر کامل را واجد تخصیص می‌کند؛ وضعیت به غربال‌شده تغییر می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-SCREEN
+  execution_evidence: "EVT-060 and EVT-061, TC-T061-SCREEN in tests/README.md. PapersTest covers scoped download and approval of the current version."
 - id: AC-FR-SUB-004-02
   requirement: FR-SUB-004
   scenario_type: negative_or_boundary
   scenario: اثر رد اولیه یا غربال‌نشده برای تخصیص داور واجد شرایط نیست.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-SCREEN
+  execution_evidence: "EVT-060 and EVT-061, TC-T061-SCREEN in tests/README.md. PapersTest covers initial rejection, requeue and denial of assignment eligibility."
 - id: AC-FR-SUB-005-01
   requirement: FR-SUB-005
   scenario_type: normal
@@ -560,14 +568,16 @@
   requirement: NFR-SEC-003
   scenario_type: normal
   scenario: PDF معتبر دقیقاً در مرز ۲۰ MiB معادل ۲۰۹۷۱۵۲۰ بایت پذیرفته می‌شود و فقط با مجوز قابل دریافت است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-PDF
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest::test_real_pdf_bytes_enforce_size_type_and_anonymity_acknowledgement"
 - id: AC-NFR-SEC-003-02
   requirement: NFR-SEC-003
   scenario_type: negative_or_boundary
   scenario: فایل غیر PDF، PDF با ۲۰۹۷۱۵۲۱ بایت یا بیشتر و دریافت بدون مجوز رد می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T061-PDF
+  execution_evidence: "EVT-060 and tests/README.md; PapersTest::test_real_pdf_bytes_enforce_size_type_and_anonymity_acknowledgement"
 - id: AC-NFR-PER-001-01
   requirement: NFR-PER-001
   scenario_type: normal
