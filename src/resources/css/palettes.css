@@ -1,0 +1,117 @@
+/* ConferenceSE Lab design tokens. Palette scopes define values independently of layout. */
+:where([data-palette]) {
+    --ds-background: var(--palette-background);
+    --ds-surface: var(--palette-surface);
+    --ds-text: var(--palette-text);
+    --ds-text-muted: var(--palette-text-muted);
+    --ds-divider: var(--palette-divider);
+    --ds-control-border: var(--palette-control-border);
+    --ds-action: var(--palette-action);
+    --ds-action-hover: var(--palette-action-hover);
+    --ds-on-action: #ffffff;
+    --ds-selection: var(--palette-selection);
+    --ds-focus: var(--palette-focus);
+    --ds-nav: var(--palette-nav);
+    --ds-on-nav: #ffffff;
+    --ds-on-nav-muted: var(--palette-on-nav-muted);
+    --ds-focus-on-nav: #ffffff;
+    --ds-accent: var(--palette-accent);
+    --ds-accent-on-nav: var(--palette-accent-on-nav);
+
+    --ds-info-surface: #e9edf3;
+    --ds-info-text: #314360;
+    --ds-success-surface: #e0eee4;
+    --ds-success-text: #174e39;
+    --ds-neutral-surface: #f0e4d7;
+    --ds-neutral-text: #664115;
+    --ds-error-surface: #fbe9e9;
+    --ds-error-text: #902737;
+    --ds-error-border: #b04052;
+    --ds-warning-surface: #fff0cf;
+    --ds-warning-text: #603b0f;
+}
+
+[data-palette="navy-gold"] {
+    --palette-background: #f6f2e8;
+    --palette-surface: #fffdf8;
+    --palette-text: #192437;
+    --palette-text-muted: #4a5669;
+    --palette-divider: #ded8cb;
+    --palette-control-border: #7c8798;
+    --palette-action: #274c7a;
+    --palette-action-hover: #1d385b;
+    --palette-selection: #eee2c9;
+    --palette-focus: #254c83;
+    --palette-nav: #142642;
+    --palette-on-nav-muted: #edebdf;
+    --palette-accent: #90621c;
+    --palette-accent-on-nav: #e7bd72;
+}
+
+[data-palette="university-blue"] {
+    --palette-background: #eef4fa;
+    --palette-surface: #ffffff;
+    --palette-text: #142d48;
+    --palette-text-muted: #415975;
+    --palette-divider: #d3e0ee;
+    --palette-control-border: #70869e;
+    --palette-action: #15557e;
+    --palette-action-hover: #10405f;
+    --palette-selection: #deedf7;
+    --palette-focus: #235d87;
+    --palette-nav: #123857;
+    --palette-on-nav-muted: #daedf8;
+    --palette-accent: #2f719a;
+    --palette-accent-on-nav: #96d0ef;
+}
+
+[data-palette="charcoal-silver"] {
+    --palette-background: #f0f2f4;
+    --palette-surface: #fcfdff;
+    --palette-text: #202b35;
+    --palette-text-muted: #4c5964;
+    --palette-divider: #d9e0e5;
+    --palette-control-border: #7a8792;
+    --palette-action: #435360;
+    --palette-action-hover: #32404a;
+    --palette-selection: #e1e7ec;
+    --palette-focus: #435e76;
+    --palette-nav: #26313b;
+    --palette-on-nav-muted: #e1e7ec;
+    --palette-accent: #5b6e7c;
+    --palette-accent-on-nav: #b8cbd8;
+}
+
+[data-palette="burgundy-cream"] {
+    --palette-background: #f8efe4;
+    --palette-surface: #fffdf7;
+    --palette-text: #36222b;
+    --palette-text-muted: #644e59;
+    --palette-divider: #e5d7cf;
+    --palette-control-border: #907983;
+    --palette-action: #7d3048;
+    --palette-action-hover: #5e2337;
+    --palette-selection: #f2e0e4;
+    --palette-focus: #7d3048;
+    --palette-nav: #4f2030;
+    --palette-on-nav-muted: #f5e3dd;
+    --palette-accent: #94574b;
+    --palette-accent-on-nav: #edbbad;
+}
+
+[data-palette="forest"] {
+    --palette-background: #f5f0e5;
+    --palette-surface: #fffdf6;
+    --palette-text: #202b22;
+    --palette-text-muted: #4c5c50;
+    --palette-divider: #d9d4c6;
+    --palette-control-border: #818d80;
+    --palette-action: #205743;
+    --palette-action-hover: #163d30;
+    --palette-selection: #e1ece0;
+    --palette-focus: #1c624a;
+    --palette-nav: #17392c;
+    --palette-on-nav-muted: #e0ebdc;
+    --palette-accent: #9b6b22;
+    --palette-accent-on-nav: #efd491;
+}

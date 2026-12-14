@@ -18,7 +18,9 @@ def stage(root, output):
         rel = Path(name.decode('utf-8'))
         if kind != 'blob' or mode == '120000' or rel.is_absolute() or '..' in rel.parts:
             raise ValueError(f'Unsupported tracked entry: {rel}')
-        if any(part in {'.git', '.github', '.cursor', 'private-data', 'secrets', '.venv', '__pycache__'} or part.startswith('.env') for part in rel.parts):
+        if any(part in {'.git', '.github', '.agents', '.cursor', 'private-data', 'secrets', '.venv', '__pycache__'} or part.startswith('.env') for part in rel.parts):
+            continue
+        if rel.parts[0] == 'src' and rel != Path('src/README.md'):
             continue
         dest = output / rel
         dest.parent.mkdir(parents=True, exist_ok=True)

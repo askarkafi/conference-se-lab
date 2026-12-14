@@ -1,0 +1,60 @@
+name: Product foundation checks
+on:
+  pull_request:
+    paths: ['src/**', '.github/workflows/product-check.yml']
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/product-check.yml']
+permissions:
+  contents: read
+jobs:
+  laravel-mariadb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: src
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: conferencese_test
+          MARIADB_ROOT_PASSWORD: ci-service-root
+          MARIADB_USER: conferencese_ci
+          MARIADB_PASSWORD: ci-service-user
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: conferencese_test
+      DB_USERNAME: conferencese_ci
+      DB_PASSWORD: ci-service-user
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, intl
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - run: composer validate --no-check-publish
+      - run: composer install --prefer-dist --no-interaction
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - env:
+          DB_PORT: ${{ job.services.mariadb.ports[3306] }}
+        run: |
+          cp .env.example .env.testing
+          php artisan key:generate --env=testing
+          composer test
