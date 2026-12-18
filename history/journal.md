@@ -445,3 +445,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 شش معیار دارای شاهد آزمون موجود به ردیابی افزوده شدند. موارد پوشش جزئی همچنان بازند. تطبیق گیت‌های تاریخی و فعلی آماده بازبینی شد. T-064 برای قابلیت‌های باقی‌مانده هویت، ممیزی و حفاظت داده پیشنهاد و پیش از G4 در نقشه راه ثبت شد. طرح اجرایی ارزیابی مقایسه‌ای پیشنهاد شد.
 
 **کار:** T-012، T-064، T-100 | **شواهد:** [00-guide/gate-crosswalk.md](../00-guide/gate-crosswalk.md)، [tests/README.md](../tests/README.md)، [05-validation/evaluation-plan.md](../05-validation/evaluation-plan.md)، [management/project.json](../management/project.json)
+
+## EVT-064 | 2026-12-18 | ادغام تطبیق ردیابی و آغاز برش داوری
+**نوع:** delivery | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک نسخه 0b6ddcc را برای ادغام تأیید کرد و آغاز T-062 را خواست. ادغام 222e6de با دو والد و CI مستندات و انتشار Pages موفق بررسی شد. طراحی اولیه داوری بر همان مبنا آغاز شد.
+
+**کار:** T-012، T-062، T-064 | **شواهد:** [00-guide/gate-crosswalk.md](../00-guide/gate-crosswalk.md)، [09-design/review/management.md](../09-design/review/management.md)، [10-specifications/review/management.md](../10-specifications/review/management.md)
