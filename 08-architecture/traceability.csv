@@ -3,8 +3,8 @@ FR-CON-001,Must,Conference,SAD-2/4,,AC-FR-CON-001-01;AC-FR-CON-001-02,T-050/T-06
 FR-CON-002,Must,Conference,SAD-2/4,,AC-FR-CON-002-01;AC-FR-CON-002-02,T-050/T-060,اختیار سازمان و وضعیت نشست یا فراخوان با داده ساختگی
 FR-CON-003,Must,Conference,SAD-2/4,,AC-FR-CON-003-01;AC-FR-CON-003-02,T-050/T-060,اختیار سازمان و وضعیت نشست یا فراخوان با داده ساختگی
 FR-CON-004,Must,Conference,SAD-2/4,,AC-FR-CON-004-01;AC-FR-CON-004-02,T-050/T-060,اختیار سازمان و وضعیت نشست یا فراخوان با داده ساختگی
-FR-IAM-001,Must,Identity,TH-01/02/07,,AC-FR-IAM-001-01;AC-FR-IAM-001-02;AC-FR-IAM-001-03;AC-FR-IAM-001-04,T-051/T-081,احراز هویت، بازیابی، خوداعطایی و محدوده نقش
-FR-IAM-002,Must,Identity,TH-01/02/07,1,AC-FR-IAM-002-01;AC-FR-IAM-002-02;AC-FR-IAM-002-03,T-051/T-081,احراز هویت، بازیابی، خوداعطایی و محدوده نقش
+FR-IAM-001,Must,Identity,TH-01/02/07,,AC-FR-IAM-001-01;AC-FR-IAM-001-02;AC-FR-IAM-001-03;AC-FR-IAM-001-04,T-051/T-062/T-064/T-081,احراز هویت، بازیابی، خوداعطایی و محدوده نقش
+FR-IAM-002,Must,Identity,TH-01/02/07,1,AC-FR-IAM-002-01;AC-FR-IAM-002-02;AC-FR-IAM-002-03,T-051/T-062/T-064/T-081,احراز هویت، بازیابی، خوداعطایی و محدوده نقش
 FR-IAM-003,Must,Identity,TH-01/02/07,1,AC-FR-IAM-003-01;AC-FR-IAM-003-02,T-051/T-081,احراز هویت، بازیابی، خوداعطایی و محدوده نقش
 FR-SUB-001,Must,Submission,SAD-2/3,,AC-FR-SUB-001-01;AC-FR-SUB-001-02,T-061,پنجره، مالک اثر، نسخه فایل و گردش غربال
 FR-SUB-002,Must,Submission,SAD-2/3,,AC-FR-SUB-002-01;AC-FR-SUB-002-02,T-061,پنجره، مالک اثر، نسخه فایل و گردش غربال
@@ -37,15 +37,15 @@ FR-SCH-003,Must,Program,SAD-2,,AC-FR-SCH-003-01;AC-FR-SCH-003-02,T-071,عدم ت
 FR-ATT-001,Should,Attendance,SAD-2,,AC-FR-ATT-001-01;AC-FR-ATT-001-02,T-072,حضور ثبت‌نام معتبر و صدور کنترل‌شده گواهی
 FR-ATT-002,Should,Attendance,SAD-2,,AC-FR-ATT-002-01;AC-FR-ATT-002-02,T-072,حضور ثبت‌نام معتبر و صدور کنترل‌شده گواهی
 FR-NTF-001,Must,Notification,TH-04/08,3,AC-FR-NTF-001-01;AC-FR-NTF-001-02,T-063/T-071/T-081,ثبت intent، تکرار و استقلال نتیجه از ارسال
-FR-AUD-001,Must,Audit,TH-01/07,1,AC-FR-AUD-001-01;AC-FR-AUD-001-02,T-081,رخداد قابل ردیابی و صادرات با فیلد مجاز
-FR-AUD-002,Must,Audit,TH-01/07,,AC-FR-AUD-002-01;AC-FR-AUD-002-02,T-081,رخداد قابل ردیابی و صادرات با فیلد مجاز
+FR-AUD-001,Must,Audit,TH-01/07,1,AC-FR-AUD-001-01;AC-FR-AUD-001-02,T-063/T-064/T-081,رخداد قابل ردیابی و صادرات با فیلد مجاز
+FR-AUD-002,Must,Audit,TH-01/07,,AC-FR-AUD-002-01;AC-FR-AUD-002-02,T-063/T-064/T-081,رخداد قابل ردیابی و صادرات با فیلد مجاز
 FR-WKS-001,Could,Registration,TH-05,,AC-FR-WKS-001-01;AC-FR-WKS-001-02,T-072,ظرفیت مستقل کارگاه و عضویت معتبر
 NFR-SEC-001,Must,Identity,TH-01/03,1,AC-NFR-SEC-001-01;AC-NFR-SEC-001-02,T-081,جداسازی دو کنفرانس در مسیرهای تعریف‌شده
 NFR-SEC-002,Must,Identity/Operations,TH-07,,AC-NFR-SEC-002-01;AC-NFR-SEC-002-02,T-081/T-090,TLS و حفاظت اعتبارنامه در محیط هدف
 NFR-SEC-003,Must,Submission,TH-03,2,AC-NFR-SEC-003-01;AC-NFR-SEC-003-02,T-061/T-081,حد بایتی، نوع واقعی فایل و مجوز دریافت
 NFR-PER-001,Should,Operations,SAD-5,5,AC-NFR-PER-001-01;AC-NFR-PER-001-02,T-081,پروفایل Q-005 و حدود p95 و خطای سرور
 NFR-REL-001,Must,Review/Registration,TH-04/05,4,AC-NFR-REL-001-01;AC-NFR-REL-001-02,T-062/T-070/T-081,۲۰ درخواست هم‌زمان و حفظ یکتایی و ظرفیت
-NFR-REL-002,Should,Operations,TH-06,5,AC-NFR-REL-002-01;AC-NFR-REL-002-02,T-081/T-090,RPO/RTO و اعمال حذف قبل از بازگشایی محیط
+NFR-REL-002,Should,Operations,TH-06,5,AC-NFR-REL-002-01;AC-NFR-REL-002-02,T-064/T-081/T-090,RPO/RTO و اعمال حذف قبل از بازگشایی محیط
 NFR-USA-001,Should,Web,SAD-1,,AC-NFR-USA-001-01;AC-NFR-USA-001-02,T-082,سنجش انسانی سه وظیفه با مخرج تعداد افراد
 NFR-LOC-001,Must,Web/Conference,SAD-2/4,,AC-NFR-LOC-001-01;AC-NFR-LOC-001-02,T-081,فارسی و انگلیسی و زمان محلی رویداد
 NFR-ACC-001,Should,Web,SAD-4,,AC-NFR-ACC-001-01;AC-NFR-ACC-001-02,T-081,صفحه‌کلید، برچسب، تمرکز و پیام خطا در مسیر منتخب

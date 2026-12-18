@@ -2,21 +2,24 @@
   requirement: FR-CON-001
   scenario_type: normal
   scenario: برگزارکننده مجاز با داده معتبر کنفرانس مستقل ایجاد می‌کند و شناسه دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T060-CREATE
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ConferenceManagementTest::test_create_form_and_replay_return_one_private_draft_even_after_editing"
 - id: AC-FR-CON-001-02
   requirement: FR-CON-001
   scenario_type: negative_or_boundary
   scenario: کاربر بدون اختیار ایجاد، درخواست می‌دهد؛ هیچ کنفرانسی ساخته نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T060-CREATE
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ConferenceManagementTest::test_create_rejects_invalid_and_unauthorized_requests"
 - id: AC-FR-CON-002-01
   requirement: FR-CON-002
   scenario_type: normal
   scenario: کنفرانس دارای دست‌کم یک محور معتبر متعلق به خودش و بازه معتبر از پیش‌نویس به منتشرشده می‌رود و صفحه
     فراخوان قابل مشاهده است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T060-PUBLISH
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ConferenceManagementTest::test_publish_requires_saved_settings_a_valid_window_and_an_active_owned_track and test_publication_exposes_only_the_escaped_public_snapshot_and_requires_republication"
 - id: AC-FR-CON-002-02
   requirement: FR-CON-002
   scenario_type: negative_or_boundary
@@ -42,20 +45,23 @@
   requirement: FR-CON-004
   scenario_type: normal
   scenario: بازدیدکننده ناشناس صفحه منتشرشده با داده عمومی را می‌بیند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T060-PUBLIC
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ConferenceManagementTest::test_publication_exposes_only_the_escaped_public_snapshot_and_requires_republication"
 - id: AC-FR-CON-004-02
   requirement: FR-CON-004
   scenario_type: negative_or_boundary
   scenario: بازدیدکننده برای رویداد پیش‌نویس یا داده خصوصی درخواست می‌دهد؛ محتوا افشا نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T060-PUBLIC
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ConferenceManagementTest and actual guest HTTP 404 before publication recorded in EVT-056"
 - id: AC-FR-IAM-001-01
   requirement: FR-IAM-001
   scenario_type: normal
   scenario: حساب معتبر با اعتبارنامه صحیح وارد و پس از خروج نشست پایان می‌یابد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T051-SESSION
+  execution_evidence: "EVT-063, historical evidence EVT-055/056/061 and ProductFoundationTest::test_active_account_can_login_see_its_workspace_and_logout"
 - id: AC-FR-IAM-001-02
   requirement: FR-IAM-001
   scenario_type: negative_or_boundary
