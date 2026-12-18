@@ -76,7 +76,7 @@ final readonly class ConferenceController
 
     public function schedule(Request $request, string $locale, int $conference): RedirectResponse
     {
-        $rules = ['reason' => ['nullable', 'string', 'max:500']];
+        $rules = ['reason' => ['nullable', 'string', 'max:500'], 'conflict_months' => ['sometimes', 'integer', 'between:1,65535']];
         foreach (ConferencePolicyVersion::STAGES as $stage) {
             $rules[$stage.'_start'] = ['nullable', 'string', 'size:16'];
             $rules[$stage.'_end'] = ['nullable', 'string', 'size:16'];

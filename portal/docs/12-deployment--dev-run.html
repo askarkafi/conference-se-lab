@@ -81,4 +81,13 @@ php -d upload_max_filesize=22M -d post_max_size=24M -S 127.0.0.1:8052 -t public
 </ol>
 <p>فایل‌ها در <code><bdi dir="ltr">src/storage/app/papers</bdi></code> می‌مانند. از این دیسک پیوند عمومی ساخته نمی‌شود. رسانه و پایگاه هم‌زمان در نسخه پشتیبان کنترل‌شده حفظ می‌شوند. استقرار مقصد، فرایند نگهداری و حذف و کنترل عملیاتی در وظایف مربوط پیگیری می‌شوند.</p>
 <p>در Windows و MariaDB 10.11.18، migration توسعه و آزمون، ساخت Vite و ۲۸ آزمون PHPUnit با ۴۰۵ وارسی موفق بودند. PHP آزمون در محیط محدود با پوشه موقت قابل نوشتن اجرا شد. Edge روی فرم فارسی موبایل ۳۹۰ پیکسل، دانلود خصوصی و غربال انگلیسی دسکتاپ ۱۴۴۰ پیکسل بدون خطای JavaScript اجرا شد. <a href="../../13-evaluation/evidence/t061-author-fa.png">تصویر مسیر واقعی نویسنده</a> · <a href="tests--README.html">شواهد و آزمون‌های باز</a></p>
+<h2>مرور محلی <bdi dir="ltr">T-062</bdi></h2>
+<p>روی پایگاه توسعه اختصاصی موجود، از <code>src</code> اجرا کنید.</p>
+<pre><code class="language-powershell">php artisan migrate
+php artisan db:seed --class=ReviewDemoSeeder
+npm.cmd run build
+php artisan serve --host=127.0.0.1 --port=8051
+</code></pre>
+<p>Seed فقط کنفرانس مصنوعی موجود را برای داوری آماده می‌کند و مسیر دبیر و شناسه عضویت داور را چاپ می‌کند. در اجرای واقعی، <code>/<bdi dir="ltr">fa/events/6/review/3</bdi></code> و عضویت <code>1</code> چاپ شد. با <code>organizer.a@example.test</code> به صفحه دبیر وارد شوید، وضعیت و هویت موردی با دلیل را بررسی کنید، سه رابطه هویتی و وابستگی و همکاری را بر اساس داده مصنوعی ثبت و دعوت را ایجاد کنید. سپس با <code>organizer.b@example.test</code> در <code>/<bdi dir="ltr">fa/reviews</bdi></code> دعوت را بپذیرید، PDF را دریافت، فرم را ثبت و تعارض دیرهنگام را گزارش کنید. با <code>member@example.test</code> مطمئن شوید مسیر مستقیم PDF داوری و هویت دیگران مسدود است. گذرواژه آزمایشی هر سه <code>LocalDemo!051</code> است. مسیر انگلیسی با جایگزینی <code>en</code> فعال است. پس از گزارش تعارض، شمار معتبر کم می‌شود و دبیر باید رفع مستند تعارض را ثبت کند. داده توسعه موجود حفظ می‌شود. از پایگاه آزمون برای این مرور استفاده نشود.</p>
+<p>آزمون هم‌زمانی از <code>src</code> با <code>php <bdi dir="ltr">tests/Integration/review-race.php</bdi> run</code> فقط روی <code>conferencese_test</code> قابل اجراست و همان پایگاه آزمون قابل بازسازی را تازه‌سازی می‌کند.</p>
 </article></main><footer><a href="../../12-deployment/dev-run.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-18</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

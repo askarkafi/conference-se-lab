@@ -6,6 +6,7 @@ use App\Modules\Conference\Contracts\SubmissionConference;
 use App\Modules\Identity\Contracts\ScientificAccess;
 use App\Modules\Submission\Infrastructure\Paper;
 use App\Modules\Submission\Infrastructure\PaperVersion;
+use App\Modules\Submission\Contracts\PaperWithdrawn;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
@@ -90,15 +91,18 @@ final readonly class PaperWorkflow
     public function withdraw(int $actor, int $id): void
     {
         DB::transaction(function () use ($actor, $id): void {
+            $owned = $this->owned($actor, $id);
+            $this->conference->published($owned->conference_id, true);
             $this->access->lockActiveName($actor);
             $paper = Paper::query()->where('corresponding_id', $actor)->lockForUpdate()->findOrFail($id);
             if ($paper->status === 'withdrawn') {
                 return;
             }
-            abort_unless(in_array($paper->status, ['submitted', 'screened'], true), 409, __('papers.withdraw_unavailable'));
+            abort_unless(in_array($paper->status, ['submitted', 'screened', 'under_review'], true), 409, __('papers.withdraw_unavailable'));
             $paper->status = 'withdrawn';
             $paper->withdrawn_at = now();
             $paper->save();
+            event(new PaperWithdrawn($paper->conference_id, $paper->id, $actor));
         });
     }
 

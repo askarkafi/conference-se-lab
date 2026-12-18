@@ -19,6 +19,7 @@
             <a href="{{ route('papers.index', app()->getLocale()) }}" @if(request()->routeIs('papers.index', 'papers.show')) aria-current="page" @endif>
                 {{ __('papers.papers') }}
             </a>
+            <a href="{{ route('reviews.inbox', app()->getLocale()) }}" @if(request()->routeIs('reviews.inbox', 'reviews.show')) aria-current="page" @endif>{{ __('reviews.title') }}</a>
         </nav>
     </aside>
 

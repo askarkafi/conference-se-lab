@@ -50,5 +50,8 @@
                 <button class="secondary-button" type="submit">{{ __('papers.withdraw') }}</button>
             </form>
         @endif
+        @if ($paper->status === 'under_review')
+            <form method="post" action="{{ route('papers.withdraw', $params) }}">@csrf<button class="secondary-button">{{ __('papers.withdraw') }}</button></form>
+        @endif
     </div>
 @endsection

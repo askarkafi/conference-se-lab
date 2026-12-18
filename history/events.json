@@ -1933,5 +1933,54 @@
         "EVT-062"
       ]
     }
+  },
+  {
+    "id": "EVT-064",
+    "date": "2026-12-18",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "ادغام تطبیق ردیابی و آغاز برش داوری",
+    "detail": "مالک نسخه 0b6ddcc را برای ادغام تأیید کرد و آغاز T-062 را خواست. ادغام 222e6de با دو والد و CI مستندات و انتشار Pages موفق بررسی شد. طراحی اولیه داوری بر همان مبنا آغاز شد.",
+    "tasks": [
+      "T-012",
+      "T-062",
+      "T-064"
+    ],
+    "evidence": [
+      "00-guide/gate-crosswalk.md",
+      "09-design/review/management.md",
+      "10-specifications/review/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-063"
+      ]
+    }
+  },
+  {
+    "id": "EVT-065",
+    "date": "2026-12-18",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "Codex، توسعه‌دهنده و آزمون‌گر",
+    "title": "برش اجرایی داوری و شواهد آزمون واقعی",
+    "detail": "پیاده‌سازی نقش داور، تعارض مستند، دعوت، فرم داوری، شمار معتبر، کنترل فایل و لغو هماهنگ انصراف. ۴۰ آزمون با ۵۷۳ وارسی موفق و چهار مسابقه واقعی ظرفیت، انصراف، تغییر نسخه و گزارش افشا موفق شدند. بازبینی انسانی اجرا نشده است.",
+    "tasks": [
+      "T-062",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "tests/README.md",
+      "09-design/review/management.md",
+      "10-specifications/review/management.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-064"
+      ]
+    }
   }
 ]

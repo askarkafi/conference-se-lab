@@ -27,6 +27,7 @@ final class ModuleBoundaryTest extends TestCase
                     $module === $target || (str_starts_with($name, 'Contracts\\') && match ($module) {
                         'Conference' => $target === 'Identity',
                         'Submission' => in_array($target, ['Identity', 'Conference'], true),
+                        'Review' => in_array($target, ['Identity', 'Conference', 'Submission'], true),
                         default => false,
                     }),
                     "$module cannot import $target\\$name",

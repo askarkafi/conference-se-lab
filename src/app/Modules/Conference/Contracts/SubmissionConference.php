@@ -9,7 +9,7 @@ use LogicException;
 
 final class SubmissionConference
 {
-    public function published(int $id, bool $locked = false): array
+    public function published(int $id, bool $locked = false, string $stage = 'submission'): array
     {
         if ($locked && DB::transactionLevel() === 0) {
             throw new LogicException('Conference scheduling requires a transaction.');
@@ -26,7 +26,8 @@ final class SubmissionConference
             'title' => $snapshot['title'],
             'timezone' => $snapshot['timezone'],
             'tracks' => $tracks,
-            ...$publication->policy->windowDecision('submission', now()),
+            'conflict_months' => (int) $publication->policy->conflict_months,
+            ...$publication->policy->windowDecision($stage, now()),
         ];
     }
 }

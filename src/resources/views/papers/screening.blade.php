@@ -11,6 +11,7 @@
         <h1 dir="auto">{{ $version->title }}</h1>
         <p>{{ __('papers.version', ['number' => $version->number]) }} · {{ __('papers.'.($eligible ? 'eligible' : 'ineligible')) }}</p>
     </div>
+    @if ($eligible)<a class="secondary-button" href="{{ route('reviews.chair', $params) }}">{{ __('reviews.title') }}</a>@endif
     <div class="conference-management">
         <x-panel heading-id="anonymous-summary" :heading="__('papers.abstract')">
             <p class="conference-call-text" dir="auto">{{ $version->abstract }}</p>

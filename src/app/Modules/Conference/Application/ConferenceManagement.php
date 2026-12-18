@@ -87,7 +87,11 @@ final readonly class ConferenceManagement
             }
 
             $latest = $this->latestVersion($conference);
-            if ($latest?->windows === $windows) {
+            $months = (int) ($data['conflict_months'] ?? $latest?->conflict_months ?? 36);
+            if ($months < 1 || $months > 65535) {
+                $this->invalid('conflict_months', 'invalid_date');
+            }
+            if ($latest?->windows === $windows && (int) $latest->conflict_months === $months) {
                 return;
             }
 
@@ -110,6 +114,7 @@ final readonly class ConferenceManagement
             $conference->versions()->create([
                 'version' => ($latest?->version ?? 0) + 1,
                 'windows' => $windows,
+                'conflict_months' => $months,
                 'changed_by' => $actor,
                 'reason' => $reason,
             ]);

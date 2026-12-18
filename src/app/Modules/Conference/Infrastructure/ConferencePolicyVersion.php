@@ -10,7 +10,7 @@ final class ConferencePolicyVersion extends Model
 {
     public const STAGES = ['submission', 'review', 'response', 'final'];
 
-    protected $fillable = ['version', 'windows', 'changed_by', 'reason'];
+    protected $fillable = ['version', 'windows', 'changed_by', 'reason', 'conflict_months'];
 
     protected $casts = ['windows' => 'array'];
 
