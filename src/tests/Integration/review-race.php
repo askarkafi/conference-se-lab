@@ -27,7 +27,7 @@ if ($connection->getDatabaseName() !== 'conferencese_test' ||
 Carbon::setTestNow(Carbon::parse('2027-01-02T05:30:00Z'));
 \Illuminate\Support\Facades\Storage::fake('papers');
 $workflow = app(ReviewWorkflow::class);
-if (in_array($argv[1] ?? '', ['worker', 'withdraw'], true)) {
+if (in_array($argv[1] ?? '', ['worker', 'withdraw', 'submit', 'report', 'revise'], true)) {
     [$script, $mode, $actor, $conference, $paper, $reviewer, $hold] = $argv;
     if ($hold === 'yes') {
         DB::beginTransaction();
@@ -38,6 +38,26 @@ if (in_array($argv[1] ?? '', ['worker', 'withdraw'], true)) {
         if ($mode === 'withdraw') {
             app(PaperWorkflow::class)->withdraw((int) $actor, (int) $paper);
             echo 'WITHDRAWN'.PHP_EOL;
+            exit;
+        }
+        if ($mode === 'revise') {
+            app(PaperWorkflow::class)->revise((int) $actor, (int) $paper, ['title' => 'Concurrent revision', 'abstract' => 'Synthetic', 'request_key' => (string) Str::uuid()],
+                new UploadedFile(__DIR__.'/../Fixtures/anonymous-paper.pdf', 'anonymous.pdf', 'application/pdf', UPLOAD_ERR_OK, true));
+            echo 'REVISED'.PHP_EOL;
+            exit;
+        }
+        if ($mode === 'submit') {
+            $workflow->submit((int) $actor, (int) $paper, ['quality' => 3, 'originality' => 4, 'comment' => 'Synthetic review']);
+            echo 'SUBMITTED'.PHP_EOL;
+            if ($hold === 'yes') {
+                fgets(STDIN);
+                DB::commit();
+            }
+            exit;
+        }
+        if ($mode === 'report') {
+            $workflow->report((int) $actor, (int) $paper, 'disclosure', 'Synthetic identity report');
+            echo 'REPORTED'.PHP_EOL;
             exit;
         }
         $id = $workflow->invite((int) $actor, (int) $conference, (int) $paper, (int) $reviewer, '2027-01-05T00:00:00Z');
@@ -129,3 +149,44 @@ if (! str_starts_with($resultA, 'INVITED ') || $resultB !== 'WITHDRAWN' || $stat
     throw new RuntimeException("Unexpected withdrawal race: $resultA; $resultB; $state");
 }
 echo "PASS withdrawal race: $resultA; $resultB; final assignment $state".PHP_EOL;
+
+// A fresh invitation pins the current version while a concurrent author revision waits.
+[$invite, $a] = startWorker($chair->id, $con->id, $papers[0], $member, 'yes');
+[$revise, $b] = startWorker($author->id, $con->id, $papers[0], $member, 'no', 'revise');
+fwrite($a[0], "go\n");
+$resultA = trim(fgets($a[1]));
+fwrite($b[0], "go\n");
+usleep(300000);
+fwrite($a[0], "commit\n");
+$resultB = trim(fgets($b[1]));
+foreach ([$a, $b] as $streams) {
+    foreach ($streams as $stream) { fclose($stream); }
+}
+$inviteExit = proc_close($invite);
+$reviseExit = proc_close($revise);
+$versions = DB::table('paper_versions')->where('paper_id', $papers[0])->count();
+if (! str_starts_with($resultA, 'INVITED ') || $resultB !== 'HTTP 409' || $versions !== 1 || $inviteExit !== 0 || $reviseExit !== 0) {
+    throw new RuntimeException("Unexpected revision race: $resultA; $resultB; versions $versions");
+}
+$id = (int) substr($resultA, strlen('INVITED '));
+echo "PASS version race: $resultA; $resultB; committed versions $versions".PHP_EOL;
+$workflow->respond($reviewer->id, $id, true);
+[$submit, $a] = startWorker($reviewer->id, $con->id, $id, $member, 'yes', 'submit');
+[$report, $b] = startWorker($reviewer->id, $con->id, $id, $member, 'no', 'report');
+fwrite($a[0], "go\n");
+$resultA = trim(fgets($a[1]));
+fwrite($b[0], "go\n");
+usleep(300000);
+fwrite($a[0], "commit\n");
+$resultB = trim(fgets($b[1]));
+foreach ([$a, $b] as $streams) {
+    foreach ($streams as $stream) { fclose($stream); }
+}
+$submitExit = proc_close($submit);
+$reportExit = proc_close($report);
+$state = DB::table('review_assignments')->where('id', $id)->value('state');
+$valid = DB::transaction(fn () => app(\App\Modules\Review\Contracts\ValidReviewCount::class)->forPaper($con->id, $papers[0]));
+if ($resultA !== 'SUBMITTED' || $resultB !== 'REPORTED' || $state !== 'cancelled' || $valid !== 0 || $submitExit !== 0 || $reportExit !== 0) {
+    throw new RuntimeException("Unexpected disclosure race: $resultA; $resultB; $state; valid $valid");
+}
+echo "PASS disclosure race: $resultA; $resultB; final assignment $state; valid $valid".PHP_EOL;

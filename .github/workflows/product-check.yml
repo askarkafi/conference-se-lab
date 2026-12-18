@@ -58,3 +58,4 @@ jobs:
           cp .env.example .env.testing
           php artisan key:generate --env=testing
           composer test
+          php tests/Integration/review-race.php run
