@@ -459,3 +459,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 پیاده‌سازی نقش داور، تعارض مستند، دعوت، فرم داوری، شمار معتبر، کنترل فایل و لغو هماهنگ انصراف. ۴۰ آزمون با ۵۷۳ وارسی موفق و چهار مسابقه واقعی ظرفیت، انصراف، تغییر نسخه و گزارش افشا موفق شدند. بازبینی انسانی اجرا نشده است.
 
 **کار:** T-062، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/review/management.md](../09-design/review/management.md)، [10-specifications/review/management.md](../10-specifications/review/management.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)
+
+## EVT-066 | 2026-12-18 | ادغام داوری و آغاز تصمیم علمی
+**نوع:** delivery | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک ادغام 2926932 را تأیید کرد. PR15 در ef05af4 با سه کامیت ادغام شد و CI و سه صفحه درگاه تأیید شدند. طراحی برش تصمیم آغاز شد.
+
+**کار:** T-062، T-063 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/decision/management.md](../09-design/decision/management.md)، [10-specifications/decision/management.md](../10-specifications/decision/management.md)

@@ -1982,5 +1982,28 @@
         "EVT-064"
       ]
     }
+  },
+  {
+    "id": "EVT-066",
+    "date": "2026-12-18",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "ادغام داوری و آغاز تصمیم علمی",
+    "detail": "مالک ادغام 2926932 را تأیید کرد. PR15 در ef05af4 با سه کامیت ادغام شد و CI و سه صفحه درگاه تأیید شدند. طراحی برش تصمیم آغاز شد.",
+    "tasks": [
+      "T-062",
+      "T-063"
+    ],
+    "evidence": [
+      "tests/README.md",
+      "09-design/decision/management.md",
+      "10-specifications/decision/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-065"
+      ]
+    }
   }
 ]
