@@ -5,6 +5,7 @@ use App\Modules\Conference\Http\ConferenceController;
 use App\Modules\Identity\Http\EnsureActiveAccount;
 use App\Modules\Identity\Http\SessionController;
 use App\Modules\Submission\Http\PaperController;
+use App\Modules\Review\Http\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/fa');
@@ -19,6 +20,24 @@ Route::prefix('{locale}')->group(function (): void {
     });
 
     Route::middleware(['auth', EnsureActiveAccount::class])->group(function (): void {
+        Route::get('/reviews', [ReviewController::class, 'inbox'])->name('reviews.inbox');
+        Route::prefix('/reviews/{assignment}')->whereNumber('assignment')->group(function (): void {
+            Route::get('/', [ReviewController::class, 'show'])->name('reviews.show');
+            Route::post('/response', [ReviewController::class, 'respond'])->name('reviews.respond');
+            Route::get('/file', [ReviewController::class, 'download'])->name('reviews.file');
+            Route::post('/submit', [ReviewController::class, 'submit'])->name('reviews.submit');
+            Route::post('/report', [ReviewController::class, 'report'])->name('reviews.report');
+        });
+        Route::prefix('/events/{conference}/review/{paper}')->whereNumber(['conference', 'paper'])->group(function (): void {
+            Route::get('/', [ReviewController::class, 'chair'])->name('reviews.chair');
+            Route::post('/grant', [ReviewController::class, 'grant'])->name('reviews.grant');
+            Route::post('/assess', [ReviewController::class, 'assess'])->name('reviews.assess');
+            Route::post('/invite', [ReviewController::class, 'invite'])->name('reviews.invite');
+            Route::post('/identities', [ReviewController::class, 'identities'])->name('reviews.identities');
+            Route::post('/revoke', [ReviewController::class, 'revoke'])->name('reviews.revoke');
+            Route::post('/{assignment}/resume', [ReviewController::class, 'resume'])->whereNumber('assignment')->name('reviews.resume');
+            Route::post('/{assignment}/cancel', [ReviewController::class, 'cancel'])->whereNumber('assignment')->name('reviews.cancel');
+        });
         Route::get('/papers', [PaperController::class, 'index'])->name('papers.index');
         Route::prefix('/papers/{paper}')->whereNumber('paper')->group(function (): void {
             Route::get('/', [PaperController::class, 'show'])->name('papers.show');

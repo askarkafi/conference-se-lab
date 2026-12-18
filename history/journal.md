@@ -452,3 +452,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک نسخه 0b6ddcc را برای ادغام تأیید کرد و آغاز T-062 را خواست. ادغام 222e6de با دو والد و CI مستندات و انتشار Pages موفق بررسی شد. طراحی اولیه داوری بر همان مبنا آغاز شد.
 
 **کار:** T-012، T-062، T-064 | **شواهد:** [00-guide/gate-crosswalk.md](../00-guide/gate-crosswalk.md)، [09-design/review/management.md](../09-design/review/management.md)، [10-specifications/review/management.md](../10-specifications/review/management.md)
+
+## EVT-065 | 2026-12-18 | برش اجرایی داوری و شواهد آزمون واقعی
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+پیاده‌سازی نقش داور، تعارض مستند، دعوت، فرم داوری، شمار معتبر، کنترل فایل و لغو هماهنگ انصراف. ۴۰ آزمون با ۵۷۳ وارسی موفق و دو مسابقه واقعی ظرفیت و انصراف موفق شدند. بازبینی انسانی اجرا نشده است.
+
+**کار:** T-062، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/review/management.md](../09-design/review/management.md)، [10-specifications/review/management.md](../10-specifications/review/management.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

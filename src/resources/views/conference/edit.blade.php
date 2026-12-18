@@ -96,6 +96,7 @@
                         @endforeach
                     </fieldset>
                 @endforeach
+                <x-field name="conflict_months" :label="__('reviews.conflict_months')"><input id="conflict_months" name="conflict_months" type="number" min="1" max="65535" value="{{ old('conflict_months', $policy?->conflict_months ?? 36) }}" required></x-field>
                 <x-conference-input name="reason" :label="__('conference.reason')" dir="auto" maxlength="500" />
                 <div><button class="primary-button" type="submit">{{ __('conference.save_schedule') }}</button></div>
             </form>

@@ -182,8 +182,9 @@
   requirement: FR-REV-001
   scenario_type: normal
   scenario: داور واجد شرایط با ظرفیت آزاد تخصیص فعال و دعوت دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-INVITE
+  execution_evidence: "EVT-065, ReviewTest::test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-001-02
   requirement: FR-REV-001
   scenario_type: negative_or_boundary
@@ -194,45 +195,52 @@
   requirement: FR-REV-002
   scenario_type: normal
   scenario: در صورت نبود تعارض و تحقق سایر قیود، تخصیص مجاز است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-INVITE
+  execution_evidence: "EVT-065, ReviewTest::test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-002-02
   requirement: FR-REV-002
   scenario_type: negative_or_boundary
   scenario: تعارض فعال حتی با ظرفیت خالی تخصیص را رد می‌کند؛ علت برای نقش مجاز قابل مشاهده است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-CONFLICT
+  execution_evidence: "EVT-065, ReviewTest::test_missing_evidence_and_active_conflict_block_invitation"
 - id: AC-FR-REV-002-03
   requirement: FR-REV-002
   scenario_type: negative_or_boundary
   scenario: در مورد مشکوک به تعارض، حتی با ظرفیت آزاد، تا تعیین تکلیف مستند نقش علمی مجاز تخصیص یا دعوت ایجاد نمی‌شود.
     پس از تعیین تکلیف، سایر قیود دوباره بررسی می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-CONFLICT
+  execution_evidence: "EVT-065, ReviewTest::test_missing_evidence_and_active_conflict_block_invitation"
 - id: AC-FR-REV-003-01
   requirement: FR-REV-003
   scenario_type: normal
   scenario: اظهار تعارض پس از داوری، تخصیص را معلق و شمار داوری معتبر را کم می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-LATE-COI
+  execution_evidence: "EVT-065, ReviewTest::test_late_conflict_removes_valid_count_and_requires_documented_resolution"
 - id: AC-FR-REV-003-02
   requirement: FR-REV-003
   scenario_type: negative_or_boundary
   scenario: بدون رفع تعارض مستند، داوری معلق دوباره معتبر نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-LATE-COI
+  execution_evidence: "EVT-065, ReviewTest::test_late_conflict_removes_valid_count_and_requires_documented_resolution"
 - id: AC-FR-REV-004-01
   requirement: FR-REV-004
   scenario_type: normal
   scenario: داور دعوت را می‌پذیرد و در پنجره باز به اثر مجاز دسترسی پیدا می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-INVITE
+  execution_evidence: "EVT-065, ReviewTest::test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-004-02
   requirement: FR-REV-004
   scenario_type: negative_or_boundary
   scenario: رد یا انقضای دعوت ظرفیت مربوط را آزاد می‌کند و دسترسی داوری را برقرار نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-RESPONSE
+  execution_evidence: "EVT-065, ReviewTest::test_capacity_duplicates_expiry_and_conference_scope; test_two_valid_reviews_survive_window_close_and_declined_invitation_releases_capacity"
 - id: AC-FR-REV-005-01
   requirement: FR-REV-005
   scenario_type: normal
@@ -252,32 +260,37 @@
   scenario_type: normal
   scenario: دبیر علمی مجاز همان کنفرانس برای بررسی تعارض یا فایل مشکوک تنها در محدوده Q-008 به هویت لازم دسترسی می‌یابد
     و علت دسترسی ثبت می‌شود. این دسترسی هویت را برای نویسنده یا داور افشا نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-IDENTITY
+  execution_evidence: "EVT-065, ReviewTest::test_author_and_reviewer_cannot_access_exceptional_identity_inspection"
 - id: AC-FR-REV-006-01
   requirement: FR-REV-006
   scenario_type: normal
   scenario: داور با فرم کامل داوری معتبر ثبت می‌کند و تاریخ ثبت قابل پیگیری است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-INVITE
+  execution_evidence: "EVT-065, ReviewTest::test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-006-02
   requirement: FR-REV-006
   scenario_type: negative_or_boundary
   scenario: فرم ناقص، دعوت ردشده یا پنجره بسته داوری معتبر تولید نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-REVIEW-FORM
+  execution_evidence: "EVT-065, ReviewTest::test_review_private_invitation_submission_and_withdrawal; test_review_policy_boundary_and_extension_use_published_version; test_two_valid_reviews_survive_window_close_and_declined_invitation_releases_capacity"
 - id: AC-FR-REV-007-01
   requirement: FR-REV-007
   scenario_type: normal
   scenario: دو داوری کامل، به‌موقع و غیرمعلق، پس از بسته‌شدن پنجره نیز شمار معتبر دو را نشان می‌دهند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-RESPONSE
+  execution_evidence: "EVT-065, ReviewTest::test_two_valid_reviews_survive_window_close_and_declined_invitation_releases_capacity"
 - id: AC-FR-REV-007-02
   requirement: FR-REV-007
   scenario_type: negative_or_boundary
   scenario: داوری معلق یا ناقص در شمار معتبر لحاظ نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T062-LATE-COI
+  execution_evidence: "EVT-065, ReviewTest::test_late_conflict_removes_valid_count_and_requires_documented_resolution; test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-008-01
   requirement: FR-REV-008
   scenario_type: normal
