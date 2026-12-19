@@ -20,6 +20,7 @@
                 {{ __('papers.papers') }}
             </a>
             <a href="{{ route('reviews.inbox', app()->getLocale()) }}" @if(request()->routeIs('reviews.inbox', 'reviews.show')) aria-current="page" @endif>{{ __('reviews.title') }}</a>
+            <a href="{{ route('decisions.inbox',app()->getLocale()) }}">{{ __('decisions.notifications') }}</a>
         </nav>
     </aside>
 

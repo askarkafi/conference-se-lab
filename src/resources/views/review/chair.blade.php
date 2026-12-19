@@ -4,6 +4,7 @@
 @section('content')
 @php $params = [app()->getLocale(), $conference, $paper]; @endphp
 <div class="page-heading"><h1 dir="auto">{{ $data['title'] }}</h1><p>{{ __('reviews.valid') }}: {{ $data['valid'] }}</p></div>
+<a class="secondary-button" href="{{ route('decisions.chair',$params) }}">{{ __('decisions.title') }}</a>
 <div class="conference-management">
 <x-panel heading-id="grant" :heading="__('reviews.grant')"><form class="conference-form" method="post" action="{{ route('reviews.grant',$params) }}">@csrf
 <x-field name="user_id" :label="__('reviews.user_id')"><input id="user_id" name="user_id" type="number" min="1" required></x-field><x-field name="capacity" :label="__('reviews.capacity')"><input id="capacity" name="capacity" type="number" min="1" max="65535" required></x-field><label>{{ __('papers.reason') }}<input name="reason" maxlength="500"></label><button class="primary-button">{{ __('reviews.grant') }}</button></form></x-panel>

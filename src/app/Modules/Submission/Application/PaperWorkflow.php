@@ -88,22 +88,56 @@ final readonly class PaperWorkflow
         });
     }
 
-    public function withdraw(int $actor, int $id): void
+    public function withdraw(int $actor, int $id): bool
     {
-        DB::transaction(function () use ($actor, $id): void {
+        return DB::transaction(function () use ($actor, $id): bool {
             $owned = $this->owned($actor, $id);
             $this->conference->published($owned->conference_id, true);
             $this->access->lockActiveName($actor);
             $paper = Paper::query()->where('corresponding_id', $actor)->lockForUpdate()->findOrFail($id);
             if ($paper->status === 'withdrawn') {
-                return;
+                return true;
+            }
+            if (in_array($paper->status, ['decision_pending','accepted','rejected','final_submitted','archived'], true)) {
+                DB::table('paper_withdrawal_requests')->insertOrIgnore(['conference_id'=>$paper->conference_id,'paper_id'=>$paper->id,'actor_id'=>$actor,'state'=>'pending','created_at'=>now()]);
+                return false;
             }
             abort_unless(in_array($paper->status, ['submitted', 'screened', 'under_review'], true), 409, __('papers.withdraw_unavailable'));
             $paper->status = 'withdrawn';
             $paper->withdrawn_at = now();
             $paper->save();
             event(new PaperWithdrawn($paper->conference_id, $paper->id, $actor));
+            return true;
         });
+    }
+
+    public function finalUpload(int $actor,int $id,string $key,UploadedFile $file): void
+    {
+        $owned=$this->owned($actor,$id);
+        $scan=PrivatePdf::inspect($file);
+        $this->transactionWithFile(function (Closure $save) use ($actor,$owned,$key,$file,$scan): void {
+            $this->access->lockActiveName($actor);
+            $policy=$this->conference->published($owned->conference_id,true,'final');
+            $paper=Paper::where('corresponding_id',$actor)->lockForUpdate()->findOrFail($owned->id);
+            $previous=DB::table('final_paper_versions')->where('paper_id',$paper->id)->where('request_key',$key)->first();
+            if ($previous) {
+                abort_unless(hash_equals($previous->file_sha256,$scan['file_sha256']),409);
+                return;
+            }
+            abort_unless(in_array($paper->status,['accepted','final_submitted'],true) && $policy['allowed'],409);
+            DB::table('final_paper_versions')->insert(['conference_id'=>$paper->conference_id,'paper_id'=>$paper->id,
+                'policy_version_id'=>$policy['policy_version_id'],'number'=>(int) DB::table('final_paper_versions')->where('paper_id',$paper->id)->max('number')+1,
+                'request_key'=>$key,'file_sha256'=>$scan['file_sha256'],'bytes'=>$scan['bytes'],'private_path'=>$save($file),'created_at'=>now(),'updated_at'=>now()]);
+            $paper->update(['status'=>'final_submitted']);
+        });
+    }
+
+    public function finalDownload(int $actor,int $id,int $version): \Symfony\Component\HttpFoundation\StreamedResponse
+    {
+        $paper=$this->owned($actor,$id);
+        $record=DB::table('final_paper_versions')->where('conference_id',$paper->conference_id)->where('paper_id',$id)->find($version);
+        abort_unless($record,404);
+        return PrivatePdf::download($record->private_path,$record->number);
     }
 
     public function screeningPapers(int $actor, int $conference): Builder
@@ -243,7 +277,7 @@ final readonly class PaperWorkflow
             if ($path !== null) {
                 try {
                     // Keep the file if commit outcome cannot be confirmed or the row exists.
-                    if (! PaperVersion::query()->where('private_path', $path)->exists()) {
+                    if (! PaperVersion::query()->where('private_path', $path)->exists() && ! DB::table('final_paper_versions')->where('private_path',$path)->exists()) {
                         Storage::disk('papers')->delete($path);
                     }
                 } catch (Throwable) {

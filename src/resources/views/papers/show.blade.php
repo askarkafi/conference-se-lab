@@ -50,7 +50,15 @@
                 <button class="secondary-button" type="submit">{{ __('papers.withdraw') }}</button>
             </form>
         @endif
-        @if ($paper->status === 'under_review')
+        <a class="secondary-button" href="{{ route('responses.show',[app()->getLocale(),$paper->conference_id,$paper->id]) }}">{{ __('decisions.responses') }}</a>
+        <a class="secondary-button" href="{{ route('decisions.author',[app()->getLocale(),$paper->conference_id,$paper->id]) }}">{{ __('decisions.title') }}</a>
+        @if(in_array($paper->status,['accepted','final_submitted'],true))
+        <x-panel heading-id="final-versions" :heading="__('decisions.final')">
+        @foreach($finalVersions as $version)<p><a href="{{ route('papers.final.file',[...$params,$version->id]) }}">{{ __('papers.version',['number'=>$version->number]) }}</a></p>@endforeach
+        @if($finalWindow)<form class="conference-form" method="post" enctype="multipart/form-data" action="{{ route('papers.final',$params) }}">@csrf<input type="hidden" name="request_key" value="{{ old('request_key',(string) \Illuminate\Support\Str::uuid()) }}"><x-field name="pdf" :label="__('reviews.pdf')"><input id="final-pdf" name="pdf" type="file" accept="application/pdf" required></x-field><button class="primary-button">{{ __('decisions.final') }}</button></form>@endif
+        </x-panel>@endif
+        @if($withdrawalPending)<p class="notice">{{ __('decisions.withdrawal_requested') }}</p>@endif
+        @if (in_array($paper->status,['under_review','decision_pending','accepted','rejected','final_submitted'],true) && !$withdrawalPending)
             <form method="post" action="{{ route('papers.withdraw', $params) }}">@csrf<button class="secondary-button">{{ __('papers.withdraw') }}</button></form>
         @endif
     </div>

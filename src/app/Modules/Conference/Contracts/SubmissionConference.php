@@ -27,6 +27,8 @@ final class SubmissionConference
             'timezone' => $snapshot['timezone'],
             'tracks' => $tracks,
             'conflict_months' => (int) $publication->policy->conflict_months,
+            'minimum_reviews' => (int) $publication->policy->minimum_reviews,
+            'response_enabled' => $publication->policy->windows['response'] !== null,
             ...$publication->policy->windowDecision($stage, now()),
         ];
     }

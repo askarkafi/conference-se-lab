@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-18**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-19**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -466,3 +466,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک ادغام 2926932 را تأیید کرد. PR15 در ef05af4 با سه کامیت ادغام شد و CI و سه صفحه درگاه تأیید شدند. طراحی برش تصمیم آغاز شد.
 
 **کار:** T-062، T-063 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/decision/management.md](../09-design/decision/management.md)، [10-specifications/decision/management.md](../10-specifications/decision/management.md)
+
+## EVT-067 | 2026-12-19 | برش اجرایی تصمیم و اعلان و آزمون گردش علمی
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+ثبت و انتشار مجزا، بازشماری اعتبار، اصلاح نسخه‌دار، اعلان در صندوق داخلی، نسخه نهایی و درخواست انصراف انجام شدند. ۴۶ آزمون با ۶۷۸ وارسی و مسابقه دو پردازه انتشار موفق بودند. دو خطای قالب Blade در اجرای تکمیلی اصلاح شدند. بازبینی انسانی اجرا نشده است.
+
+**کار:** T-063، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/decision/management.md](../09-design/decision/management.md)، [10-specifications/decision/management.md](../10-specifications/decision/management.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)

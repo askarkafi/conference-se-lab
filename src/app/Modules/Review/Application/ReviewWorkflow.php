@@ -3,6 +3,7 @@
 namespace App\Modules\Review\Application;
 
 use App\Modules\Conference\Contracts\SubmissionConference;
+use App\Modules\Conference\Contracts\ReviewMinimumChanging;
 use App\Modules\Identity\Contracts\ScientificAccess;
 use App\Modules\Submission\Contracts\AssignmentCandidate;
 use App\Modules\Submission\Contracts\PaperWithdrawn;
@@ -14,6 +15,11 @@ final readonly class ReviewWorkflow
 {
     public function __construct(private SubmissionConference $conference, private ScientificAccess $identity,
         private AssignmentCandidate $papers) {}
+
+    public function guardMinimum(ReviewMinimumChanging $event): void
+    {
+        abort_if(DB::table('review_assignments')->where('conference_id',$event->conference)->exists(),409);
+    }
 
     public function grant(int $actor, int $conference, int $user, int $capacity, ?string $reason = null): int
     {
@@ -73,6 +79,7 @@ final readonly class ReviewWorkflow
         return DB::transaction(function () use ($actor, $conference, $paper, $reviewer, $expiration): int {
             $policy = $this->conference->published($conference, true, 'review');
             $candidate = $this->chairCandidate($actor, $conference, $paper);
+            abort_unless(in_array($candidate['status'], ['screened','under_review','decision_pending'], true), 409);
             $member = $this->identity->reviewer($conference, $reviewer, true);
             abort_if($member->user_id === $candidate['corresponding_id'] || $member->user_id === $actor ||
                 $this->identity->sharesActiveOrganization($member->user_id, $candidate['corresponding_id']), 409);

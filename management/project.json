@@ -2,9 +2,9 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.2-rc1",
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "برش تصمیم علمی در جریان طراحی و توسعه است.",
+    "product_status": "برش تصمیم علمی و اعلان T-063 آماده بازبینی انسانی است.",
     "focus_task": "T-063",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
@@ -1020,16 +1020,18 @@
       "definition_of_done": [
         "اختیار تصمیم، حالت استثنا، انتشار و ممیزی؛ آزمون و ردیابی"
       ],
-      "status": "in_progress",
+      "status": "in_review",
       "actual_start": "2026-12-18",
       "actual_end": null,
       "reviewer": "مالک محصول و بازبین مستقل",
       "evidence": [
         "09-design/decision/management.md",
-        "10-specifications/decision/management.md"
+        "10-specifications/decision/management.md",
+        "tests/README.md",
+        "12-deployment/dev-run.md"
       ],
-      "event": "EVT-066",
-      "note": "در اتصال تصمیم منتشرشده، پذیرش و پنجره نسخه نهایی و مسیر ارجاع انصراف پس از تصمیم آزموده شوند."
+      "event": "EVT-067",
+      "note": "گردش علمی و تصمیم تا اعلان داخلی و نسخه نهایی پیاده و آزموده شده، بازبینی انسانی باقی است. اصلاح منتشرشده پس از نسخه نهایی به رسیدگی دبیر ارجاع می‌شود. صادرات، اعلان بیرونی و آزمون جامع محرمانگی و ظرفیت در وظایف مربوط بازند."
     },
     {
       "id": "T-064",

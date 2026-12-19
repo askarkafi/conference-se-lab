@@ -176,8 +176,9 @@
   requirement: FR-SUB-005
   scenario_type: negative_or_boundary
   scenario: بعد از تصمیم، انصراف مستقیم انجام نمی‌شود؛ درخواست بررسی به دبیر ارجاع می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-WITHDRAW
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-REV-001-01
   requirement: FR-REV-001
   scenario_type: normal
@@ -246,8 +247,9 @@
   scenario_type: normal
   scenario: نویسنده مسئولیت ناشناس‌سازی را تأیید می‌کند. پس از کنترل فراداده و تعیین تکلیف موارد مشکوک، داور مجاز
     نسخه ناشناس و نویسنده نظر مجاز بدون هویت داور را می‌بیند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-RESPONSE
+  execution_evidence: "EVT-067, DecisionTest::test_optional_response_and_minimum_locked_after_invitation; EVT-065 ReviewTest::test_review_private_invitation_submission_and_withdrawal"
 - id: AC-FR-REV-005-02
   requirement: FR-REV-005
   scenario_type: negative_or_boundary
@@ -295,15 +297,17 @@
   requirement: FR-REV-008
   scenario_type: normal
   scenario: نویسنده در پنجره پاسخ فعال پاسخ مرتبط ثبت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-RESPONSE
+  execution_evidence: "EVT-067, DecisionTest::test_optional_response_and_minimum_locked_after_invitation"
 - id: AC-FR-REV-008-02
   requirement: FR-REV-008
   scenario_type: negative_or_boundary
   scenario: در صورت غیرفعال بودن سیاست پاسخ همان کنفرانس، گردش علمی بدون پاسخ به تصمیم می‌رسد. پنجره بسته یا نظر
     منتشرنشده نیز ثبت پاسخ را رد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-RESPONSE
+  execution_evidence: "EVT-067, DecisionTest::test_optional_response_and_minimum_locked_after_invitation; test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-REV-009-01
   requirement: FR-REV-009
   scenario_type: normal
@@ -332,52 +336,60 @@
   requirement: FR-DEC-001
   scenario_type: normal
   scenario: با حداقل دو داوری معتبر و سیاست پیش‌فرض، تصمیم داخلی ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-DECISION
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-DEC-001-02
   requirement: FR-DEC-001
   scenario_type: negative_or_boundary
   scenario: با یک داوری معتبر یا نقش غیرمجاز، تصمیم عادی ثبت نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-DECISION
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final; test_one_valid_review_blocks_internal_decision"
 - id: AC-FR-DEC-002-01
   requirement: FR-DEC-002
   scenario_type: normal
   scenario: دبیر مجاز با برقرار بودن حداقل مصوب منتشر می‌کند. نویسنده نتیجه را می‌بیند و یک اعلان در صف قرار
     می‌گیرد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-PUBLISH
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-DEC-002-02
   requirement: FR-DEC-002
   scenario_type: negative_or_boundary
   scenario: با افت شمار معتبر پس از ثبت داخلی، انتشار رد می‌شود، تصمیم داخلی برای بازبینی می‌ماند و نتیجه یا اعلان
     برای نویسنده ایجاد نمی‌شود. نتیجه پیش از انتشار پنهان است و تکرار انتشار موفق اعلان دوم ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-PUBLISH
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final; test_publication_rechecks_conflict_and_preserves_internal_decision; decision-race.php"
 - id: AC-FR-DEC-003-01
   requirement: FR-DEC-003
   scenario_type: normal
   scenario: تغییر مجاز نسخه جدید، تاریخچه و اعلان تغییر ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-CORRECT
+  execution_evidence: "EVT-067, DecisionTest::test_correction_is_versioned_and_final_is_denied_for_rejected_or_unpublished"
 - id: AC-FR-DEC-003-02
   requirement: FR-DEC-003
   scenario_type: negative_or_boundary
   scenario: بدون علت یا نقش مجاز، تصمیم منتشرشده بدون تغییر می‌ماند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-CORRECT
+  execution_evidence: "EVT-067, DecisionTest::test_correction_is_versioned_and_final_is_denied_for_rejected_or_unpublished"
 - id: AC-FR-PUB-001-01
   requirement: FR-PUB-001
   scenario_type: normal
   scenario: نویسنده اثر پذیرفته فایل معتبر را ثبت می‌کند و تاریخچه حفظ می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-FINAL
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-PUB-001-02
   requirement: FR-PUB-001
   scenario_type: negative_or_boundary
   scenario: اثر ردشده یا پذیرش منتشرنشده نمی‌تواند نسخه نهایی ارسال کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-FINAL
+  execution_evidence: "EVT-067, DecisionTest::test_correction_is_versioned_and_final_is_denied_for_rejected_or_unpublished"
 - id: AC-FR-PUB-002-01
   requirement: FR-PUB-002
   scenario_type: normal
@@ -515,14 +527,16 @@
   requirement: FR-NTF-001
   scenario_type: normal
   scenario: اعلان آزمایشی برای مخاطب مجاز ایجاد و وضعیت تحویل یا شکست ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-NOTICE
+  execution_evidence: "EVT-067, DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final"
 - id: AC-FR-NTF-001-02
   requirement: FR-NTF-001
   scenario_type: negative_or_boundary
   scenario: خطای سرویس اعلان تصمیم را برنمی‌گرداند و پیام تکراری منطقی ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T063-NOTICE
+  execution_evidence: "EVT-067, DecisionTest::test_notification_failure_does_not_reverse_decision_and_retry_is_unique"
 - id: AC-FR-AUD-001-01
   requirement: FR-AUD-001
   scenario_type: normal

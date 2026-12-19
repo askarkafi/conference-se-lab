@@ -15,7 +15,7 @@ final readonly class AssignmentCandidate
     /** Review must authorize its own actor before reading this projection. */
     public function forConference(int $conference, int $id, bool $locked = false): ?array
     {
-        $query = Paper::where('conference_id', $conference)->whereIn('status', ['screened', 'under_review']);
+        $query = Paper::where('conference_id', $conference)->whereIn('status', ['screened', 'under_review', 'decision_pending', 'accepted', 'rejected', 'final_submitted']);
         $paper = ($locked ? $query->lockForUpdate() : $query)->with('currentVersion')->find($id);
         $version = $paper?->currentVersion;
         if ($version === null || $this->workflow->flagged($version) ||
@@ -24,7 +24,7 @@ final readonly class AssignmentCandidate
         }
 
         return ['paper_id' => $paper->id, 'version_id' => $version->id, 'track_id' => $paper->track_id, 'corresponding_id' => $paper->corresponding_id,
-            'title' => $version->title, 'abstract' => $version->abstract];
+            'status' => $paper->status, 'title' => $version->title, 'abstract' => $version->abstract];
     }
     public function beginReview(int $conference, int $id): void
     {
@@ -43,7 +43,9 @@ final readonly class AssignmentCandidate
         abort_unless($record->currentVersion()->firstOrFail()->id === $version, 409);
         DB::table('paper_screenings')->insert(['paper_id' => $paper, 'version_id' => $version,
             'actor_id' => $actor, 'outcome' => 'flag', 'reason' => mb_substr($reason, 0, 500), 'created_at' => now()]);
-        $record->update(['status' => 'submitted']);
+        if (in_array($record->status, ['screened','under_review','submitted','decision_pending'],true)) {
+            $record->update(['status' => 'submitted']);
+        }
     }
 
     public function download(int $conference, int $id, int $version): StreamedResponse

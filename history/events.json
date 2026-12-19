@@ -2005,5 +2005,30 @@
         "EVT-065"
       ]
     }
+  },
+  {
+    "id": "EVT-067",
+    "date": "2026-12-19",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "Codex، توسعه‌دهنده و آزمون‌گر",
+    "title": "برش اجرایی تصمیم و اعلان و آزمون گردش علمی",
+    "detail": "ثبت و انتشار مجزا، بازشماری اعتبار، اصلاح نسخه‌دار، اعلان در صندوق داخلی، نسخه نهایی و درخواست انصراف انجام شدند. ۴۶ آزمون با ۶۷۸ وارسی و مسابقه دو پردازه انتشار موفق بودند. دو خطای قالب Blade در اجرای تکمیلی اصلاح شدند. بازبینی انسانی اجرا نشده است.",
+    "tasks": [
+      "T-063",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "tests/README.md",
+      "09-design/decision/management.md",
+      "10-specifications/decision/management.md",
+      "13-evaluation/observations.csv"
+    ],
+    "relations": {
+      "after": [
+        "EVT-066"
+      ]
+    }
   }
 ]
