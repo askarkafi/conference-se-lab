@@ -63,6 +63,9 @@ final readonly class PaperController
             'paper' => $paper, 'versions' => $versions, 'current' => $current,
             'call' => $this->conference->published($paper->conference_id), 'authors' => $authors,
             'flagged' => $this->workflow->flagged($current),
+            'finalVersions' => DB::table('final_paper_versions')->where('paper_id',$paper->id)->get(['id','number']),
+            'finalWindow' => $this->conference->published($paper->conference_id,false,'final')['allowed'],
+            'withdrawalPending' => DB::table('paper_withdrawal_requests')->where('paper_id',$paper->id)->exists(),
         ]);
     }
 
@@ -84,9 +87,20 @@ final readonly class PaperController
 
     public function withdraw(Request $request, string $locale, int $paper): RedirectResponse
     {
-        $this->workflow->withdraw($this->actor($request), $paper);
+        $withdrawn=$this->workflow->withdraw($this->actor($request), $paper);
 
-        return $this->toPaper($locale, $paper, 'withdrawn');
+        return $this->toPaper($locale, $paper, $withdrawn ? 'withdrawn' : 'withdrawal_requested');
+    }
+
+    public function finalUpload(Request $request,string $locale,int $paper): RedirectResponse
+    {
+        $data=$request->validate(['request_key'=>['required','uuid'],'pdf'=>['required','file']]);
+        $this->workflow->finalUpload($this->actor($request),$paper,$data['request_key'],$request->file('pdf'));
+        return $this->toPaper($locale,$paper,'registered');
+    }
+    public function finalFile(Request $request,string $locale,int $paper,int $version): StreamedResponse
+    {
+        return $this->workflow->finalDownload($this->actor($request),$paper,$version);
     }
 
     public function queue(Request $request, string $locale, int $conference): View

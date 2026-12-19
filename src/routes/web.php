@@ -6,6 +6,8 @@ use App\Modules\Identity\Http\EnsureActiveAccount;
 use App\Modules\Identity\Http\SessionController;
 use App\Modules\Submission\Http\PaperController;
 use App\Modules\Review\Http\ReviewController;
+use App\Modules\Review\Http\ResponseController;
+use App\Modules\Decision\Http\DecisionController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/fa');
@@ -20,6 +22,18 @@ Route::prefix('{locale}')->group(function (): void {
     });
 
     Route::middleware(['auth', EnsureActiveAccount::class])->group(function (): void {
+        Route::get('/events/{conference}/responses/{paper}',[ResponseController::class,'show'])->whereNumber(['conference','paper'])->name('responses.show');
+        Route::post('/events/{conference}/responses/{paper}/{publication}',[ResponseController::class,'respond'])->whereNumber(['conference','paper','publication'])->name('responses.respond');
+        Route::post('/events/{conference}/decision/{paper}/comments/{assignment}',[ResponseController::class,'release'])->whereNumber(['conference','paper','assignment'])->name('responses.release');
+        Route::get('/notifications',[DecisionController::class,'inbox'])->name('decisions.inbox');
+        Route::get('/events/{conference}/result/{paper}',[DecisionController::class,'author'])->whereNumber(['conference','paper'])->name('decisions.author');
+        Route::prefix('/events/{conference}/decision/{paper}')->whereNumber(['conference','paper'])->group(function (): void {
+            Route::get('/',[DecisionController::class,'chair'])->name('decisions.chair');
+            Route::post('/record',[DecisionController::class,'record'])->name('decisions.record');
+            Route::post('/publish',[DecisionController::class,'publish'])->name('decisions.publish');
+            Route::post('/correct',[DecisionController::class,'correct'])->name('decisions.correct');
+            Route::post('/retry',[DecisionController::class,'retry'])->name('decisions.retry');
+        });
         Route::get('/reviews', [ReviewController::class, 'inbox'])->name('reviews.inbox');
         Route::prefix('/reviews/{assignment}')->whereNumber('assignment')->group(function (): void {
             Route::get('/', [ReviewController::class, 'show'])->name('reviews.show');
@@ -43,6 +57,8 @@ Route::prefix('{locale}')->group(function (): void {
             Route::get('/', [PaperController::class, 'show'])->name('papers.show');
             Route::post('/versions', [PaperController::class, 'revise'])->name('papers.revise');
             Route::get('/files/{version}', [PaperController::class, 'file'])->whereNumber('version')->name('papers.file');
+            Route::post('/final',[PaperController::class,'finalUpload'])->name('papers.final');
+            Route::get('/final/{version}',[PaperController::class,'finalFile'])->whereNumber('version')->name('papers.final.file');
             Route::post('/withdrawal', [PaperController::class, 'withdraw'])->name('papers.withdraw');
         });
         Route::prefix('/events/{conference}')->whereNumber('conference')->group(function (): void {

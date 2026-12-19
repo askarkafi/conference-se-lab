@@ -90,4 +90,20 @@ php artisan serve --host=127.0.0.1 --port=8051
 </code></pre>
 <p>Seed فقط کنفرانس مصنوعی موجود را برای داوری آماده می‌کند و مسیر دبیر و شناسه عضویت داور را چاپ می‌کند. در اجرای واقعی، <code>/<bdi dir="ltr">fa/events/6/review/3</bdi></code> و عضویت <code>1</code> چاپ شد. با <code>organizer.a@example.test</code> به صفحه دبیر وارد شوید، وضعیت و هویت موردی با دلیل را بررسی کنید، سه رابطه هویتی و وابستگی و همکاری را بر اساس داده مصنوعی ثبت و دعوت را ایجاد کنید. سپس با <code>organizer.b@example.test</code> در <code>/<bdi dir="ltr">fa/reviews</bdi></code> دعوت را بپذیرید، PDF را دریافت، فرم را ثبت و تعارض دیرهنگام را گزارش کنید. با <code>member@example.test</code> مطمئن شوید مسیر مستقیم PDF داوری و هویت دیگران مسدود است. گذرواژه آزمایشی هر سه <code>LocalDemo!051</code> است. مسیر انگلیسی با جایگزینی <code>en</code> فعال است. پس از گزارش تعارض، شمار معتبر کم می‌شود و دبیر باید رفع مستند تعارض را ثبت کند. داده توسعه موجود حفظ می‌شود. از پایگاه آزمون برای این مرور استفاده نشود.</p>
 <p>آزمون هم‌زمانی از <code>src</code> با <code>php <bdi dir="ltr">tests/Integration/review-race.php</bdi> run</code> فقط روی <code>conferencese_test</code> قابل اجراست و همان پایگاه آزمون قابل بازسازی را تازه‌سازی می‌کند.</p>
-</article></main><footer><a href="../../12-deployment/dev-run.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-18</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>
+<h2>دمو سرتاسری <bdi dir="ltr">T-063</bdi></h2>
+<p>پایگاه توسعه اختصاصی MariaDB را فعال کنید. از <code>src</code>:</p>
+<pre><code class="language-powershell">php artisan migrate
+php artisan db:seed --class=DecisionDemoSeeder
+npm.cmd run build
+php artisan serve --host=127.0.0.1 --port=8051
+</code></pre>
+<p>Seed فقط داده مصنوعی افزایشی ایجاد می‌کند. اجرای واقعی مسیرهای <code>/<bdi dir="ltr">fa/events/6/review/4</bdi></code>، <code>/<bdi dir="ltr">fa/events/6/decision/4</bdi></code> و <code>/<bdi dir="ltr">fa/events/6/result/4</bdi></code> و عضویت‌های داور <code>1</code> و <code>2</code> را چاپ کرد. شناسه‌های چاپ‌شده در محیط خود را استفاده کنید. در پردازه جداگانه <code>php artisan queue:work database --stop-when-empty</code> را پس از انتشار اجرا کنید.</p>
+<ol>
+<li>با <code>organizer.a@example.test</code> فراخوان و پنجره‌ها را در کنفرانس مصنوعی مرور کنید. برای گردش از صفر، مسیر ایجاد کنفرانس و غربال <bdi dir="ltr">T-060/T-061</bdi> را نیز انجام دهید. Seed مسیر آماده برای بازبینی سریع است.</li>
+<li>با همان دبیر، در صفحه داوری دو بررسی تعارض مستند ساختگی ثبت و برای هر دو عضویت دعوت صادر کنید. با <code>organizer.b@example.test</code> و <code>reviewer.two@example.test</code> در <code>/<bdi dir="ltr">fa/reviews</bdi></code> جداگانه دعوت را بپذیرید، PDF ناشناس را دریافت و فرم را ثبت کنید.</li>
+<li>دبیر در صفحه تصمیم، دو داوری و شمار را می‌بیند و تصمیم داخلی را همراه دلیل ثبت می‌کند. با <code>member@example.test</code> در مسیر نتیجه بررسی کنید که هنوز نتیجه منتشر نشده است.</li>
+<li>آزمون افت اعتبار: یکی از داوران تعارض پس از داوری گزارش کند. انتشار باید متوقف شود و تصمیم داخلی محفوظ بماند. دبیر با بررسی مستند، رفع تعارض و بازگردانی تخصیص را انجام دهد. سپس انتشار ممکن است. تکرار انتشار نسخه و اعلان جدید ایجاد نمی‌کند.</li>
+<li>پس از انتشار و اجرای کارگر صف، نویسنده نتیجه را در صفحه نتیجه و <code>/<bdi dir="ltr">fa/notifications</bdi></code> می‌بیند. در صورت پذیرش، نسخه PDF نهایی را از صفحه مقاله ارسال و تاریخچه را بررسی کند. انصراف پس از تصمیم به درخواست رسیدگی دبیر تبدیل می‌شود. اصلاح منتشرشده پیش از نسخه نهایی با علت و نسخه انجام می‌شود.</li>
+</ol>
+<p>همه حساب‌های مصنوعی گذرواژه <code>LocalDemo!051</code> دارند. فارسی و انگلیسی با جایگزینی <code>fa</code> و <code>en</code> عرضه می‌شوند. در این برش، صندوق داخلی مقصد آزمایشی اعلان است. برای مرور انسانی لازم است MariaDB اختصاصی و وب محلی در حال اجرا باشند.</p>
+</article></main><footer><a href="../../12-deployment/dev-run.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-19</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

@@ -29,6 +29,7 @@ return [
     'screening_pdf' => 'Download current PDF for screening',
     'revise' => 'Submit a revised version',
     'withdraw' => 'Withdraw paper',
+    'withdrawal_requested' => 'Withdrawal request referred to the scientific chair.',
     'withdrawn' => 'The paper was withdrawn.',
     'withdraw_unavailable' => 'Direct withdrawal is unavailable at this stage. Contact the scientific chair if a decision exists.',
     'screen' => 'Initial screening',
