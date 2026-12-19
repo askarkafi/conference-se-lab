@@ -3,6 +3,7 @@
 namespace App\Modules\Conference\Application;
 
 use App\Modules\Conference\Infrastructure\Conference;
+use App\Modules\Conference\Contracts\ReviewMinimumChanging;
 use App\Modules\Conference\Infrastructure\ConferencePolicyVersion;
 use App\Modules\Identity\Contracts\OrganizationAccess;
 use Closure;
@@ -91,7 +92,12 @@ final readonly class ConferenceManagement
             if ($months < 1 || $months > 65535) {
                 $this->invalid('conflict_months', 'invalid_date');
             }
-            if ($latest?->windows === $windows && (int) $latest->conflict_months === $months) {
+            $minimum = (int) ($data['minimum_reviews'] ?? $latest?->minimum_reviews ?? 2);
+            abort_unless($minimum >= 1 && $minimum <= 65535, 422);
+            if ($latest !== null && (int) $latest->minimum_reviews !== $minimum) {
+                event(new ReviewMinimumChanging($conference->id));
+            }
+            if ($latest?->windows === $windows && (int) $latest->conflict_months === $months && (int) $latest->minimum_reviews === $minimum) {
                 return;
             }
 
@@ -114,7 +120,7 @@ final readonly class ConferenceManagement
             $conference->versions()->create([
                 'version' => ($latest?->version ?? 0) + 1,
                 'windows' => $windows,
-                'conflict_months' => $months,
+                'conflict_months' => $months, 'minimum_reviews' => $minimum,
                 'changed_by' => $actor,
                 'reason' => $reason,
             ]);

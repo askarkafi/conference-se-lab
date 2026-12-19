@@ -9,3 +9,5 @@
 برش T-061 ثبت و مدیریت نسخه‌های مقاله، دانلود خصوصی و غربال اولیه را فراهم می‌کند. [طراحی مقاله](../09-design/submission/management.md) · [مسیرها و قرارداد اجرایی](../10-specifications/submission/management.md)
 
 [طراحی داوری T-062](../09-design/review/management.md) · [قرارداد اجرایی](../10-specifications/review/management.md) · [مرور محلی داوری](../12-deployment/dev-run.md)
+
+[طراحی تصمیم T-063](../09-design/decision/management.md) · [قرارداد اجرایی](../10-specifications/decision/management.md) · [دموی محلی](../12-deployment/dev-run.md)

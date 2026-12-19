@@ -123,7 +123,8 @@ final class PapersTest extends TestCase
         $this->get('/en/papers/'.$paper->id)->assertSee('Corrected paper')->assertSee('Synthetic coauthor');
         $paper->update(['status' => 'decision_pending']);
         $this->get('/en/papers/'.$paper->id)->assertSee('Under review')->assertDontSee('decision_pending');
-        $this->post('/en/papers/'.$paper->id.'/withdrawal')->assertConflict();
+        $this->post('/en/papers/'.$paper->id.'/withdrawal')->assertStatus(303);
+        $this->assertDatabaseHas('paper_withdrawal_requests',['paper_id'=>$paper->id,'state'=>'pending']);
     }
 
     public function test_unpublished_inactive_or_other_conference_track_cannot_be_used(): void

@@ -59,3 +59,4 @@ jobs:
           php artisan key:generate --env=testing
           composer test
           php tests/Integration/review-race.php run
+          php tests/Integration/decision-race.php run
