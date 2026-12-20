@@ -31,5 +31,6 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
         </form>
+        <a class="secondary-button" href="{{ route('recovery.show',app()->getLocale()) }}">{{ __('auth.recovery_title') }}</a>
     </div>
 @endsection

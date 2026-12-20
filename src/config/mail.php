@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'recovery_mailer' => env('RECOVERY_MAILER', 'array'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

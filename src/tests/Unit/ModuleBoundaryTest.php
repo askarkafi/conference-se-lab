@@ -29,6 +29,7 @@ final class ModuleBoundaryTest extends TestCase
                         'Submission' => in_array($target, ['Identity', 'Conference'], true),
                         'Review' => in_array($target, ['Identity', 'Conference', 'Submission'], true),
                         'Decision' => in_array($target, ['Identity','Conference','Submission','Review','Notification'], true),
+                        'Audit' => in_array($target, ['Identity','Conference','Submission','Review','Decision'], true),
                         default => false,
                     }),
                     "$module cannot import $target\\$name",

@@ -15,6 +15,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'restore_pending' => env('APP_RESTORE_PENDING', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
