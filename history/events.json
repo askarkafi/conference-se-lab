@@ -2030,5 +2030,28 @@
         "EVT-066"
       ]
     }
+  },
+  {
+    "id": "EVT-068",
+    "date": "2026-12-20",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "ادغام تصمیم علمی و آغاز تکمیل هویت و حفاظت داده",
+    "detail": "مالک پس از بازبینی مستقل ادغام 0c664ce را تأیید کرد. PR16 در ba7f8f5 با دو کامیت ادغام شد و CI و سه صفحه درگاه تأیید شدند. بهبود پیام حداقل داوری در Issue17 ثبت شد. طراحی T-064 آغاز شد.",
+    "tasks": [
+      "T-063",
+      "T-064",
+      "T-080"
+    ],
+    "evidence": [
+      "tests/README.md",
+      "09-design/identity-privacy/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-067"
+      ]
+    }
   }
 ]
