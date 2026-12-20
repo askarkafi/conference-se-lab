@@ -501,3 +501,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 گزارش مستقل ۵۱ آزمون محصول با ۷۸۳ بررسی، ۵ آزمون هم‌زمانی، ۱۳ آزمون مهندسی، ساخت Vite و ۲۲۰ نما را تأیید کرد. آزمون وب نقش، ممیزی و CSV موفق بود. ایراد غیرمسدودکننده UX-001 ثبت شد. ایمیل واقعی و بازیابی بکاپ واقعی آزموده نشدند.
 
 **کار:** T-064، T-080 | **شواهد:** [tests/README.md](../tests/README.md)، [management/issues.json](../management/issues.json)
+
+## EVT-072 | 2026-12-20 | ادغام حفاظت داده و آغاز ثبت‌نام آزمایشی
+**نوع:** delivery | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک ادغام PR18 روی cec81ee را تأیید کرد. ادغام e01d5c0 با چهار کامیت، CI و سه صفحه درگاه تأیید شد. T-070 بر مبنای Q-004 آغاز شد.
+
+**کار:** T-064، T-070 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)
