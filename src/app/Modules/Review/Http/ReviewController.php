@@ -110,6 +110,19 @@ final readonly class ReviewController
         return $this->back($locale, $conference, $paper);
     }
 
+    public function administerReviewer(Request $request,string $locale,int $conference): RedirectResponse
+    {
+        $data=$request->validate(['user_id'=>['required','integer','min:1'],'capacity'=>['required','integer','between:1,65535'],'reason'=>['nullable','string','max:500']]);
+        $this->workflow->grant($this->actor($request),$conference,(int)$data['user_id'],(int)$data['capacity'],$data['reason']??null);
+        return redirect()->route('conferences.access',[$locale,$conference],303);
+    }
+
+    public function revokeReviewer(Request $request,string $locale,int $conference,int $reviewer): RedirectResponse
+    {
+        $this->workflow->revoke($this->actor($request),$conference,$reviewer);
+        return redirect()->route('conferences.access',[$locale,$conference],303);
+    }
+
     private function actor(Request $request): int { return (int) $request->user()->getAuthIdentifier(); }
 
     private function back(string $locale, int $conference, int $paper): RedirectResponse

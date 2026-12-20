@@ -12,6 +12,12 @@
         <x-status-badge :status="$conference->status" />
         <h1 dir="auto">{{ $conference->title }}</h1>
         <div class="conference-actions">
+            @if(app(\App\Modules\Identity\Contracts\ConferencePermissions::class)->has(auth()->id(),$conference->id,'audit') || app(\App\Modules\Identity\Contracts\ScientificAccess::class)->scopes(auth()->id(),$conference->id)->containsStrict(null))
+                <a class="secondary-button" href="{{ route('conferences.audit',[app()->getLocale(),$conference->id]) }}">{{ __('access.audit') }}</a>
+            @endif
+            @if(app(\App\Modules\Identity\Contracts\ConferencePermissions::class)->has(auth()->id(),$conference->id,'delegate'))
+                <a class="secondary-button" href="{{ route('conferences.access',[app()->getLocale(),$conference->id]) }}">{{ __('access.title') }}</a>
+            @endif
             @if (app(\App\Modules\Identity\Contracts\ScientificAccess::class)->scopes(auth()->id(), $conference->id)->isNotEmpty())
                 <a class="secondary-button" href="{{ route('papers.queue', [app()->getLocale(), $conference->id]) }}">{{ __('papers.view_screen') }}</a>
             @endif

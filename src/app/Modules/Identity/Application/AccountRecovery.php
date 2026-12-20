@@ -3,6 +3,7 @@
 namespace App\Modules\Identity\Application;
 
 use App\Modules\Identity\Infrastructure\User;
+use App\Modules\Identity\Contracts\ConferencePermissions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -57,6 +58,7 @@ final class AccountRecovery
             $user->save();
             DB::table('account_recoveries')->where('user_id', $user->id)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();
+            app(ConferencePermissions::class)->audit($user->id,null,'account_recovered','success',$user->id);
         }, 3);
     }
 }

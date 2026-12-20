@@ -66,11 +66,15 @@ final class AccountRecoveryTest extends TestCase
         Mail::assertNothingSent();
         $code=$this->requestCode($user);
         $old=$user->password;
+        DB::table('sessions')->insert(['id'=>'synthetic-unchanged-session','user_id'=>$user->id,'payload'=>'synthetic','last_activity'=>time()]);
+        $memberships=DB::table('organization_memberships')->where('user_id',$user->id)->get()->toArray();
         $payload=['email'=>$user->email,'code'=>str_repeat('x',64),'password'=>'NewSynthetic!123','password_confirmation'=>'NewSynthetic!123'];
         $this->postJson('/en/recovery/reset',$payload)->assertUnprocessable();
         $this->travel(31)->minutes();
         $this->postJson('/en/recovery/reset',[...$payload,'code'=>$code])->assertUnprocessable();
         $this->assertSame($old,$user->fresh()->password);
         $this->assertSame(0,$user->fresh()->session_version);
+        $this->assertDatabaseHas('sessions',['id'=>'synthetic-unchanged-session']);
+        $this->assertEquals($memberships,DB::table('organization_memberships')->where('user_id',$user->id)->get()->toArray());
     }
 }

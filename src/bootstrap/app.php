@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Identity\Http\SetLocale;
+use App\Modules\Identity\Http\EnsureRestoredData;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(prepend: [SetLocale::class]);
+        $middleware->web(prepend: [SetLocale::class, EnsureRestoredData::class]);
         $middleware->redirectGuestsTo(fn (Request $request) => route('login', app()->getLocale()));
         $middleware->redirectUsersTo(fn (Request $request) => route('workspace', app()->getLocale()));
     })

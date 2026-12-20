@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 final class ScientificAccess
 {
+    public function __construct(private readonly ConferencePermissions $permissions) {}
     public function lockActiveName(int $id): string
     {
         return User::query()->where('active', true)->sharedLock()->findOrFail($id)->name;
@@ -25,7 +26,7 @@ final class ScientificAccess
     {
         $this->lockActiveName($actor);
         $this->lockActiveName($user);
-        abort_unless($actor !== $user && $this->scopes($actor, $conference, true)->containsStrict(null), 404);
+        abort_unless($actor !== $user && ($this->scopes($actor, $conference, true)->containsStrict(null) || $this->permissions->has($actor,$conference,'delegate',true)), 404);
         abort_unless($capacity > 0 && $capacity <= 65535, 422);
         $existing = DB::table('conference_reviewers')->where('conference_id', $conference)->where('user_id', $user)->lockForUpdate()->first();
         if ($existing !== null) {
@@ -56,7 +57,7 @@ final class ScientificAccess
     {
         $this->lockActiveName($actor);
         $member = $this->reviewer($conference, $reviewer, true);
-        abort_unless($actor !== $member->user_id && $this->scopes($actor, $conference, true)->containsStrict(null), 404);
+        abort_unless($actor !== $member->user_id && ($this->scopes($actor, $conference, true)->containsStrict(null) || $this->permissions->has($actor,$conference,'delegate',true)), 404);
         DB::table('conference_reviewers')->where('id', $reviewer)->update(['revoked_at' => now()]);
     }
 

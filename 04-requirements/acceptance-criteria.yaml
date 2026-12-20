@@ -66,8 +66,9 @@
   requirement: FR-IAM-001
   scenario_type: negative_or_boundary
   scenario: اعتبارنامه نامعتبر یا نشست خاتمه‌یافته دسترسی به منبع خصوصی ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-SESSION
+  execution_evidence: "EVT-070, AccountRecoveryTest::test_recovery_is_single_use_and_revokes_old_sessions; ProductFoundationTest::test_invalid_password_and_inactive_accounts_are_denied"
 - id: AC-FR-IAM-001-04
   requirement: FR-IAM-001
   scenario_type: negative_or_boundary
@@ -87,33 +88,38 @@
   requirement: FR-IAM-002
   scenario_type: normal
   scenario: مدیر کنفرانس نقش داور را در همان کنفرانس اعطا می‌کند و رویداد ممیزی ایجاد می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-ROLE
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited"
 - id: AC-FR-IAM-002-02
   requirement: FR-IAM-002
   scenario_type: negative_or_boundary
   scenario: مدیر کنفرانس A نمی‌تواند نقش کنفرانس B را تغییر دهد؛ عضویت بدون تغییر می‌ماند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-ROLE
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited"
 - id: AC-FR-IAM-002-03
   requirement: FR-IAM-002
   scenario_type: negative_or_boundary
   scenario: درخواست اعطای اختیار به حساب خود یا اعطای نقش خارج از اختیار تفویض، از هر کانال رد می‌شود و عضویت و مجوزها
     بدون تغییر می‌مانند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-ROLE
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited"
 - id: AC-FR-IAM-003-01
   requirement: FR-IAM-003
   scenario_type: normal
   scenario: دبیر محور مجاز فهرست آثار محور خود را دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-TRACK
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited"
 - id: AC-FR-IAM-003-02
   requirement: FR-IAM-003
   scenario_type: negative_or_boundary
   scenario: با تغییر مستقیم شناسه اثر به محور یا کنفرانس غیرمجاز، درخواست رد می‌شود و داده‌ای افشا نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-TRACK
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited; PapersTest scope checks"
 - id: AC-FR-SUB-001-01
   requirement: FR-SUB-001
   scenario_type: normal
@@ -543,26 +549,30 @@
   requirement: FR-AUD-001
   scenario_type: normal
   scenario: تغییر نقش یا تصمیم یک رخداد با شناسه و زمان تولید می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-AUDIT
+  execution_evidence: "EVT-070, AccessAuditTest::test_delegation_is_scoped_and_audited; EVT-067 DecisionTest"
 - id: AC-FR-AUD-001-02
   requirement: FR-AUD-001
   scenario_type: negative_or_boundary
   scenario: کاربر عادی امکان تغییر یا حذف رخداد ممیزی ندارد؛ متن مقاله و اسرار در رخداد ثبت نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-AUDIT
+  execution_evidence: "EVT-070, AccessAuditTest::test_audit_and_personal_export_are_scoped_minimal_and_recorded"
 - id: AC-FR-AUD-002-01
   requirement: FR-AUD-002
   scenario_type: normal
   scenario: صادرات مجاز داده محدود به کنفرانس جاری و فیلدهای مجاز است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-EXPORT
+  execution_evidence: "EVT-070, AccessAuditTest::test_audit_and_personal_export_are_scoped_minimal_and_recorded"
 - id: AC-FR-AUD-002-02
   requirement: FR-AUD-002
   scenario_type: negative_or_boundary
   scenario: صادرات غیرمجاز یا فیلدهای ممنوع رد یا حذف می‌شود و رویداد مربوط ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-EXPORT
+  execution_evidence: "EVT-070, AccessAuditTest::test_audit_and_personal_export_are_scoped_minimal_and_recorded"
 - id: AC-FR-WKS-001-01
   requirement: FR-WKS-001
   scenario_type: normal
