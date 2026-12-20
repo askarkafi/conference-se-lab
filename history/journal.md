@@ -480,3 +480,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک پس از بازبینی مستقل ادغام 0c664ce را تأیید کرد. PR16 در ba7f8f5 با دو کامیت ادغام شد و CI و سه صفحه درگاه تأیید شدند. بهبود پیام حداقل داوری در Issue17 ثبت شد. طراحی T-064 آغاز شد.
 
 **کار:** T-063، T-064، T-080 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/identity-privacy/management.md](../09-design/identity-privacy/management.md)
+
+## EVT-069 | 2026-12-20 | واحد اجرایی بازیابی حساب
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+کد یک‌بارمصرف هش‌شده، انقضا، جلوگیری از استفاده مجدد، تغییر نسخه نشست و حذف نشست‌های پیشین پیاده شد. ۴۸ آزمون با ۷۰۳ وارسی روی MariaDB واقعی موفق شدند. کانال ایمیل در آزمون شبیه‌سازی شد.
+
+**کار:** T-064، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/identity-privacy/management.md](../09-design/identity-privacy/management.md)

@@ -29,6 +29,7 @@ final class SessionController
         }
 
         $request->session()->regenerate();
+        $request->session()->put('account_session_version', (int) Auth::user()->session_version);
 
         return redirect()->intended(route('workspace', app()->getLocale()), 303);
     }

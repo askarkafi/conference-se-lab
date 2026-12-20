@@ -11,7 +11,7 @@ final class EnsureActiveAccount
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()->active) {
+        if ($request->user()->active && (int) $request->user()->session_version === (int) $request->session()->get('account_session_version', 0)) {
             return $next($request);
         }
 

@@ -72,15 +72,17 @@
   requirement: FR-IAM-001
   scenario_type: negative_or_boundary
   scenario: درخواست بازیابی نامعتبر یا منقضی رد می‌شود و اعتبارنامه، نشست‌ها و مجوزهای حساب تغییر نمی‌کنند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-RECOVERY-INVALID
+  execution_evidence: EVT-069 AccountRecoveryTest::test_unknown_invalid_and_expired_recovery_changes_no_credentials
 - id: AC-FR-IAM-001-03
   requirement: FR-IAM-001
   scenario_type: normal
   scenario: دارنده حساب پس از احراز هویت با درخواست بازیابی معتبر دسترسی را بازمی‌یابد. درخواست مصرف‌شده دوباره قابل
     استفاده نیست و نشست‌های پیش از بازیابی پایان می‌یابند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T064-RECOVERY
+  execution_evidence: EVT-069 AccountRecoveryTest::test_recovery_is_single_use_and_revokes_old_sessions
 - id: AC-FR-IAM-002-01
   requirement: FR-IAM-002
   scenario_type: normal

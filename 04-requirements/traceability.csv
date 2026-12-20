@@ -9,8 +9,8 @@ FR-CON-004,STK-001;STK-013,FEAT-008;FEAT-009,BR-020,AC-FR-CON-004-01,Must,implem
 FR-CON-004,STK-001;STK-013,FEAT-008;FEAT-009,BR-020,AC-FR-CON-004-02,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T060-PUBLIC
 FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-01,Must,implemented,passed,src/README.md,src/app/Modules/Identity,TC-T051-SESSION
 FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-02,Must,not_implemented,not_executed,,,
-FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-03,Must,not_implemented,not_executed,,,
-FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-04,Must,not_implemented,not_executed,,,
+FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-03,Must,implemented,passed,09-design/identity-privacy/management.md,src/app/Modules/Identity,TC-T064-RECOVERY
+FR-IAM-001,STK-011;STK-002,FEAT-005,BR-001,AC-FR-IAM-001-04,Must,implemented,passed,09-design/identity-privacy/management.md,src/app/Modules/Identity,TC-T064-RECOVERY-INVALID
 FR-IAM-002,STK-001;STK-003;STK-011,FEAT-006;FEAT-007,BR-001;BR-024,AC-FR-IAM-002-01,Must,not_implemented,not_executed,,,
 FR-IAM-002,STK-001;STK-003;STK-011,FEAT-006;FEAT-007,BR-001;BR-024,AC-FR-IAM-002-02,Must,not_implemented,not_executed,,,
 FR-IAM-002,STK-001;STK-003;STK-011,FEAT-006;FEAT-007,BR-001;BR-024,AC-FR-IAM-002-03,Must,not_implemented,not_executed,,,

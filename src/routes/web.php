@@ -4,6 +4,7 @@ use App\Modules\Conference\Http\WorkspaceController;
 use App\Modules\Conference\Http\ConferenceController;
 use App\Modules\Identity\Http\EnsureActiveAccount;
 use App\Modules\Identity\Http\SessionController;
+use App\Modules\Identity\Http\RecoveryController;
 use App\Modules\Submission\Http\PaperController;
 use App\Modules\Review\Http\ReviewController;
 use App\Modules\Review\Http\ResponseController;
@@ -17,6 +18,9 @@ Route::prefix('{locale}')->group(function (): void {
     Route::get('/events/{conference}', [ConferenceController::class, 'showPublic'])
         ->whereNumber('conference')->name('conferences.public');
     Route::middleware('guest')->group(function (): void {
+        Route::get('/recovery', [RecoveryController::class, 'show'])->name('recovery.show');
+        Route::post('/recovery', [RecoveryController::class, 'request'])->middleware('throttle:5,1')->name('recovery.request');
+        Route::post('/recovery/reset', [RecoveryController::class, 'reset'])->middleware('throttle:5,1')->name('recovery.reset');
         Route::get('/login', [SessionController::class, 'create'])->name('login');
         Route::post('/login', [SessionController::class, 'store'])->middleware('throttle:login')->name('login.store');
     });
