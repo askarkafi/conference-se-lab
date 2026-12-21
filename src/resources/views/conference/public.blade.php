@@ -8,6 +8,9 @@
     @endphp
     <div class="page-heading">
         <h1 dir="auto">{{ $snapshot['title'] }}</h1>
+        @if (app(\App\Modules\Program\Contracts\PublicProgram::class)->exists((int)request()->route('conference')))
+            <a class="secondary-button" href="{{ route('program.public',[app()->getLocale(),request()->route('conference')]) }}">{{ __('program.title') }}</a>
+        @endif
         <a class="secondary-button" href="{{ route('registration.index',[app()->getLocale(),request()->route('conference')]) }}">{{ __('registration.title') }}</a>
         @if ($open && ! empty($snapshot['track_options']))
             <div class="conference-actions">

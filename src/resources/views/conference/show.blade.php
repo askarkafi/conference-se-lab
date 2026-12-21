@@ -12,6 +12,7 @@
         <x-status-badge :status="$conference->status" />
         <h1 dir="auto">{{ $conference->title }}</h1>
         <div class="conference-actions">
+            @if ($conference->status === 'published')<a class="secondary-button" href="{{ route('program.workspace',[app()->getLocale(),$conference->id]) }}">{{ __('program.title') }}</a>@endif
             <a class="secondary-button" href="{{ route('registration.settings',[app()->getLocale(),$conference->id]) }}">{{ __('registration.settings') }}</a>
             @if(app(\App\Modules\Identity\Contracts\ConferencePermissions::class)->has(auth()->id(),$conference->id,'finance'))
                 <a class="secondary-button" href="{{ route('registration.finance',[app()->getLocale(),$conference->id]) }}">{{ __('registration.finance') }}</a>

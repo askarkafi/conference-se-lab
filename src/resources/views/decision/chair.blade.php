@@ -4,6 +4,7 @@
 @section('content')
 @php $params=[app()->getLocale(),$conference,$paper]; @endphp
 <div class="page-heading"><h1 dir="auto">{{ $data['paper']['title'] }}</h1><p>{{ __('decisions.valid') }} {{ $data['valid'] }} / {{ $data['minimum'] }}</p></div>
+<a class="secondary-button" href="{{ route('program.workspace',[app()->getLocale(),$conference]) }}">{{ __('program.title') }}</a>
 <div class="conference-management">
 <x-panel heading-id="review-results" :heading="__('decisions.reviews')">
 @forelse($data['reviews'] as $review)<p>{{ __('reviews.quality') }}: {{ $review->quality }} · {{ __('reviews.originality') }}: {{ $review->originality }}</p><p dir="auto">{{ $review->comment }}</p>@if($review->response)<p dir="auto">{{ __('decisions.responses') }}: {{ $review->response }}</p>@endif

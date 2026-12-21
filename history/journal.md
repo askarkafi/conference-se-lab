@@ -529,3 +529,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مبنای main نسخه 50be699 و پیش‌نیاز T-063 و G3 احراز شد. طرح مکان و نشست، بازه نیمه‌باز، پذیرش منتشرشده، کنترل هم‌زمانی و snapshot نسخه عمومی برای FR-SCH-001 تا FR-SCH-003 ثبت شد. اجرای آزمون این برش هنوز شروع نشده است.
 
 **کار:** T-071، T-102 | **شواهد:** [09-design/scheduling/management.md](../09-design/scheduling/management.md)
+
+## EVT-076 | 2026-12-21 | برش اجرایی برنامه علمی و انتشار نسخه
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+مکان، نشست، انتساب اثر پذیرفته و کنترل تداخل در تراکنش پیاده شدند. ۵۹ آزمون با ۹۴۴ وارسی، سه رقابت محل، ارائه‌دهنده و انتشار موفق بودند. گردش تصمیم تا انتشار برنامه در آزمون محصول ادامه یافت. Migration و seed محیط مصنوعی موفق بودند؛ بازبینی انسانی باقی است.
+
+**کار:** T-071، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/scheduling/management.md](../09-design/scheduling/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)

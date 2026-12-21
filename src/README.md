@@ -15,3 +15,5 @@
 [طراحی تکمیلی هویت و حفاظت داده](../09-design/identity-privacy/management.md) · [دموی محلی](../12-deployment/dev-run.md)
 
 [طراحی ثبت‌نام T-070](../09-design/registration/management.md) · [دموی محلی](../12-deployment/dev-run.md)
+
+[طراحی برنامه علمی T-071](../09-design/scheduling/management.md) · [اجرای محلی](../12-deployment/dev-run.md)
