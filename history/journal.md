@@ -515,3 +515,17 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 ثبت‌نام، ظرفیت، رزرو، پاسخ پرداخت، رسید، لغو و گزارش مالی محدود پیاده و آزموده شدند. ۵۵ آزمون با ۸۴۶ وارسی موفق و دو مسابقه مستقل آخرین ظرفیت و پاسخ تکراری پرداخت موفق شدند. اصلاح خواندن تراکنشی پس از رقابت پاسخ پرداخت، یکتایی و پاسخ تکرارپذیر را تأیید کرد. بازبینی انسانی باقی است.
 
 **کار:** T-070، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
+
+## EVT-074 | 2026-12-21 | تأیید و ادغام ثبت‌نام و پرداخت آزمایشی
+**نوع:** delivery | **فاعل:** مالک محصول، بازبین مستقل ChatGPT و Codex | **وضعیت:** observed
+
+در بازبینی مستقل نسخه 84ca0575842886af09d7331d3907420a23694d80، کد و شواهد CI بررسی شدند؛ بازاجرای محلی مستقل انجام نشد. تأیید ادغام همان نسخه توسط مالک در گفت‌وگوی خصوصی اعلام و پیام آن به Codex منتقل شد. PR ۱۹ با merge commit 50be6993ecc0d22683d6fac952df4382ef5cabae ادغام شد. CI محصول و مستندات و انتشار Pages شاخه اصلی موفق بودند. پرداخت واقعی آزموده نشده و G4 باز است.
+
+**کار:** T-070 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)، [history/handover.md](handover.md)
+
+## EVT-075 | 2026-12-21 | آغاز طراحی برنامه علمی
+**نوع:** activity | **فاعل:** Codex، توسعه‌دهنده | **وضعیت:** observed
+
+مبنای main نسخه 50be699 و پیش‌نیاز T-063 و G3 احراز شد. طرح مکان و نشست، بازه نیمه‌باز، پذیرش منتشرشده، کنترل هم‌زمانی و snapshot نسخه عمومی برای FR-SCH-001 تا FR-SCH-003 ثبت شد. اجرای آزمون این برش هنوز شروع نشده است.
+
+**کار:** T-071، T-102 | **شواهد:** [09-design/scheduling/management.md](../09-design/scheduling/management.md)

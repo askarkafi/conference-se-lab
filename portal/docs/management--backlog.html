@@ -149,14 +149,14 @@
   <td><bdi dir="ltr">T-070</bdi></td>
   <td>ثبت‌نام و پرداخت آزمایشی</td>
   <td>توسعه‌دهنده</td>
-  <td>در بازبینی</td>
+  <td>تحویل‌شده</td>
   <td>8–18</td>
 </tr>
 <tr>
   <td><bdi dir="ltr">T-071</bdi></td>
   <td>برنامه علمی و جلوگیری از تداخل</td>
   <td>توسعه‌دهنده</td>
-  <td>آماده پیشنهاد شروع</td>
+  <td>در حال انجام</td>
   <td>8–16</td>
 </tr>
 <tr>
@@ -389,22 +389,23 @@
 <p><strong>شاهد:</strong> <a href="09-design--identity-privacy--management.html"><bdi dir="ltr">09-design/identity-privacy/management.md</bdi></a>، <a href="tests--README.html"><bdi dir="ltr">tests/README.md</bdi></a>، <a href="12-deployment--dev-run.html"><bdi dir="ltr">12-deployment/dev-run.md</bdi></a></p>
 <p>بازیابی حساب، تفویض علمی و نقش داور، ممیزی و صادرات محدود و نگهداری داده با آزمون‌های MariaDB و بازپخش شبیه‌سازی‌شده دفتر حذف آماده بازبینی انسانی است. تحویل خارجی واقعی ایمیل، آزمون بازیابی نسخه پشتیبان و حذف فایل پشتیبان واقعی در <bdi dir="ltr">T-081/T-090</bdi> باقی‌اند. سیاست نقش‌های اجرایی آینده در برش خود تکمیل می‌شود. بازبینی مستقل کامیت 0cde409 طبق گزارش مالک موفق بود و یافته غیرمسدودکننده <bdi dir="ltr">UX-001</bdi> برای <bdi dir="ltr">T-080</bdi> ثبت شد. تأیید مالک برای ادغام هنوز در انتظار است.</p>
 <h2><bdi dir="ltr">T-070</bdi> | ثبت‌نام و پرداخت آزمایشی</h2>
-<p><strong>مرحله:</strong> <bdi dir="ltr">P-07</bdi> | <strong>وضعیت:</strong> در بازبینی | <strong>نقش:</strong> توسعه‌دهنده | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 8–18 نفرساعت</p>
+<p><strong>مرحله:</strong> <bdi dir="ltr">P-07</bdi> | <strong>وضعیت:</strong> تحویل‌شده | <strong>نقش:</strong> توسعه‌دهنده | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 8–18 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-060</bdi>, <bdi dir="ltr">T-063</bdi> | <strong>گیت لازم:</strong> G3</p>
 <p><strong>ورودی:</strong> <a href="04-requirements--vision-and-scope.html"><bdi dir="ltr">04-requirements/vision-and-scope.md</bdi></a>، <a href="../../04-requirements/requirements.yaml"><bdi dir="ltr">04-requirements/requirements.yaml</bdi></a></p>
 <p><strong>مقصد خروجی:</strong> <code><bdi dir="ltr">09-design/registration</bdi></code>، <code>src</code>، <code>tests</code></p>
 <p><strong>معیار تکمیل:</strong> <bdi dir="ltr">Q-004</bdi> یا سیاست فرضی مصوب، idempotency و callback دیرهنگام؛ بدون پول واقعی</p>
-<p><strong>تاریخ واقعی:</strong> <bdi dir="ltr">2026-12-20</bdi> تا نامشخص | <strong>بازبین:</strong> مالک محصول و بازبین مستقل | <strong>رخداد:</strong> <bdi dir="ltr">EVT-073</bdi></p>
+<p><strong>تاریخ واقعی:</strong> <bdi dir="ltr">2026-12-20</bdi> تا <bdi dir="ltr">2026-12-21</bdi> | <strong>بازبین:</strong> بازبینی مستقل ChatGPT روی 84ca057 و تأیید مالک برای ادغام همین نسخه؛ گزارش تأیید مالک ۲۱ دسامبر | <strong>رخداد:</strong> <bdi dir="ltr">EVT-074</bdi></p>
 <p><strong>شاهد:</strong> <a href="09-design--registration--management.html"><bdi dir="ltr">09-design/registration/management.md</bdi></a>، <a href="tests--README.html"><bdi dir="ltr">tests/README.md</bdi></a>، <a href="12-deployment--dev-run.html"><bdi dir="ltr">12-deployment/dev-run.md</bdi></a></p>
-<p>ثبت‌نام رایگان و پولی آزمایشی، ظرفیت اتمی، رزرو ۱۵ دقیقه پیش‌فرض، پاسخ معتبر و دیرهنگام، رسید یکتا، لغو و گزارش مالی با آزمون واقعی آماده بازبینی انسانی است. درگاه و پول واقعی خارج از پایلوت‌اند.</p>
+<p>ثبت‌نام و پرداخت آزمایشی با شواهد <bdi dir="ltr">EVT-073</bdi> و بازبینی مستقل کد و CI پذیرفته شد. PR ۱۹ با حفظ تاریخچه ادغام شد. پرداخت واقعی خارج از پایلوت است. G4 باز است.</p>
 <h2><bdi dir="ltr">T-071</bdi> | برنامه علمی و جلوگیری از تداخل</h2>
-<p><strong>مرحله:</strong> <bdi dir="ltr">P-07</bdi> | <strong>وضعیت:</strong> آماده پیشنهاد شروع | <strong>نقش:</strong> توسعه‌دهنده | <strong>فرد:</strong> تخصیص‌نیافته | <strong>برآورد:</strong> 8–16 نفرساعت</p>
+<p><strong>مرحله:</strong> <bdi dir="ltr">P-07</bdi> | <strong>وضعیت:</strong> در حال انجام | <strong>نقش:</strong> توسعه‌دهنده | <strong>فرد:</strong> Codex | <strong>برآورد:</strong> 8–16 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-063</bdi> | <strong>گیت لازم:</strong> G3</p>
 <p><strong>ورودی:</strong> <a href="../../04-requirements/requirements.yaml"><bdi dir="ltr">04-requirements/requirements.yaml</bdi></a>، <a href="03-domain--domain-processes.html"><bdi dir="ltr">03-domain/domain-processes.md</bdi></a></p>
 <p><strong>مقصد خروجی:</strong> <code><bdi dir="ltr">09-design/scheduling</bdi></code>، <code>src</code>، <code>tests</code></p>
 <p><strong>معیار تکمیل:</strong> زمان‌بندی نشست و انتشار، تست مرزی زمان و تداخل</p>
-<p><strong>تاریخ واقعی:</strong> نامشخص تا نامشخص | <strong>بازبین:</strong> تعیین نشده | <strong>رخداد:</strong> —</p>
-<p><strong>شاهد:</strong> هنوز ثبت نشده</p>
+<p><strong>تاریخ واقعی:</strong> <bdi dir="ltr">2026-12-21</bdi> تا نامشخص | <strong>بازبین:</strong> مالک محصول و بازبین مستقل | <strong>رخداد:</strong> <bdi dir="ltr">EVT-075</bdi></p>
+<p><strong>شاهد:</strong> <a href="09-design--scheduling--management.html"><bdi dir="ltr">09-design/scheduling/management.md</bdi></a></p>
+<p>طراحی برش با <bdi dir="ltr">FR-SCH-001</bdi> تا <bdi dir="ltr">FR-SCH-003</bdi> و پشتیبانی نسخه منتشرشده آغاز شد؛ پیاده‌سازی و آزمون باقی است.</p>
 <h2><bdi dir="ltr">T-072</bdi> | امکانات تکمیلی در صورت ظرفیت</h2>
 <p><strong>مرحله:</strong> <bdi dir="ltr">P-07</bdi> | <strong>وضعیت:</strong> در انتظار پیش‌نیاز | <strong>نقش:</strong> راهبر/توسعه‌دهنده | <strong>فرد:</strong> تخصیص‌نیافته | <strong>برآورد:</strong> 6–24 نفرساعت</p>
 <p><strong>پیش‌نیاز:</strong> <bdi dir="ltr">T-070</bdi>, <bdi dir="ltr">T-071</bdi> | <strong>گیت لازم:</strong> G3</p>

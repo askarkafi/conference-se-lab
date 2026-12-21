@@ -2168,5 +2168,48 @@
         "EVT-072"
       ]
     }
+  },
+  {
+    "id": "EVT-074",
+    "date": "2026-12-21",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "مالک محصول، بازبین مستقل ChatGPT و Codex",
+    "title": "تأیید و ادغام ثبت‌نام و پرداخت آزمایشی",
+    "detail": "در بازبینی مستقل نسخه 84ca0575842886af09d7331d3907420a23694d80، کد و شواهد CI بررسی شدند؛ بازاجرای محلی مستقل انجام نشد. تأیید ادغام همان نسخه توسط مالک در گفت‌وگوی خصوصی اعلام و پیام آن به Codex منتقل شد. PR ۱۹ با merge commit 50be6993ecc0d22683d6fac952df4382ef5cabae ادغام شد. CI محصول و مستندات و انتشار Pages شاخه اصلی موفق بودند. پرداخت واقعی آزموده نشده و G4 باز است.",
+    "tasks": [
+      "T-070"
+    ],
+    "evidence": [
+      "tests/README.md",
+      "09-design/registration/management.md",
+      "history/handover.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-073"
+      ]
+    }
+  },
+  {
+    "id": "EVT-075",
+    "date": "2026-12-21",
+    "kind": "activity",
+    "status": "observed",
+    "actor": "Codex، توسعه‌دهنده",
+    "title": "آغاز طراحی برنامه علمی",
+    "detail": "مبنای main نسخه 50be699 و پیش‌نیاز T-063 و G3 احراز شد. طرح مکان و نشست، بازه نیمه‌باز، پذیرش منتشرشده، کنترل هم‌زمانی و snapshot نسخه عمومی برای FR-SCH-001 تا FR-SCH-003 ثبت شد. اجرای آزمون این برش هنوز شروع نشده است.",
+    "tasks": [
+      "T-071",
+      "T-102"
+    ],
+    "evidence": [
+      "09-design/scheduling/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-074"
+      ]
+    }
   }
 ]
