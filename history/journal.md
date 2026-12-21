@@ -550,3 +550,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک محصول در گفت‌وگو تعویق امکانات تکمیلی باقی‌مانده T-072 تا پس از G4/G5 و حفظ اولویت‌های مصوب را تصویب کرد. قابلیت‌های قبلاً پیاده‌شده حفظ شدند؛ باقیمانده در T-072 برنامه‌ریزی شده می‌ماند. گیت کیفیت برش‌ها و یکپارچگی مطابق معیارهای قبلی ادامه دارد.
 
 **کار:** T-072، T-080 | **شواهد:** [history/decisions.md](decisions.md)، [management/backlog.md](../management/backlog.md)، [04-requirements/vision-and-scope.md](../04-requirements/vision-and-scope.md)
+
+## EVT-079 | 2026-12-21 | تأیید و ادغام برنامه علمی و آغاز بازبینی کیفیت
+**نوع:** decision | **فاعل:** مالک محصول، Codex | **وضعیت:** observed
+
+مالک محصول در گفت‌وگو ادغام PR ۲۰ نسخه دقیق 32a974960ba61ca1939df2fb1c2f94ddd5d4603e و شروع T-080 را تأیید کرد. ادغام 595322cb0adfecb25eb55ed90cb88ab6ca345233 چهار کامیت را حفظ کرد. CI محصول و مستندات و انتشار Pages main موفق بودند. G4 همچنان در انتظار گزارش کیفیت و تأیید مجاز است.
+
+**کار:** T-071، T-080 | **شواهد:** [tests/README.md](../tests/README.md)، [history/handover.md](handover.md)، [09-design/scheduling/management.md](../09-design/scheduling/management.md)
