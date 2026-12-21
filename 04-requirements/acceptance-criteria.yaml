@@ -25,8 +25,9 @@
   scenario_type: negative_or_boundary
   scenario: با پایان قبل از آغاز یا بدون محور معتبر متعلق به همان کنفرانس، انتشار رد و وضعیت پیش‌نویس باقی
     می‌ماند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-CON
+  execution_evidence: EVT-080, ConferenceManagementTest::test_publish_requires_saved_settings_a_valid_window_and_an_active_owned_track; ConferenceManagementTest::test_invalid_and_ambiguous_local_dates_leave_policy_unchanged
 - id: AC-FR-CON-003-01
   requirement: FR-CON-003
   scenario_type: normal
@@ -152,14 +153,16 @@
   requirement: FR-SUB-003
   scenario_type: normal
   scenario: نویسنده اثر خود را با وضعیت در داوری مشاهده می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-SUB-VIEW
+  execution_evidence: EVT-080, ReviewTest::test_review_private_invitation_submission_and_withdrawal; DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final
 - id: AC-FR-SUB-003-02
   requirement: FR-SUB-003
   scenario_type: negative_or_boundary
   scenario: نویسنده دیگر یا درخواست نتیجه داخلی، اطلاعات ممنوع را نمی‌بیند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-SUB-VIEW
+  execution_evidence: EVT-080, PapersTest::test_registered_paper_replays_and_private_files_are_bound_to_owner_and_version; DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final
 - id: AC-FR-SUB-004-01
   requirement: FR-SUB-004
   scenario_type: normal
@@ -178,8 +181,9 @@
   requirement: FR-SUB-005
   scenario_type: normal
   scenario: انصراف اثر در داوری، وضعیت انصراف و لغو تخصیص فعال را ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-WITHDRAW
+  execution_evidence: EVT-080, ReviewTest::test_review_private_invitation_submission_and_withdrawal
 - id: AC-FR-SUB-005-02
   requirement: FR-SUB-005
   scenario_type: negative_or_boundary
@@ -198,8 +202,9 @@
   requirement: FR-REV-001
   scenario_type: negative_or_boundary
   scenario: تخصیص تکراری، ظرفیت تکمیل یا اثر نامعتبر هیچ تخصیص فعال جدیدی ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-ASSIGN
+  execution_evidence: EVT-080, ReviewTest::test_capacity_duplicates_expiry_and_conference_scope
 - id: AC-FR-REV-002-01
   requirement: FR-REV-002
   scenario_type: normal
@@ -263,8 +268,9 @@
   scenario_type: negative_or_boundary
   scenario: درخواست غیرمجاز هویت در کانال‌های مشمول رد می‌شود. در نمونه دارای فراداده هویتیِ مشمول کنترل یا گزارش
     فایل خودافشاگر، تحویل به داور متوقف می‌ماند تا بررسی انسانی مجاز ثبت و نسخه اصلاحی تأیید شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-BLIND
+  execution_evidence: EVT-080, PapersTest::test_screening_is_anonymous_scoped_and_stale_or_flagged_versions_cannot_pass; ReviewTest::test_author_and_reviewer_cannot_access_exceptional_identity_inspection; ReviewTest::test_disclosure_revokes_delivery_and_requires_a_new_screened_version; AccessAuditTest::test_audit_and_personal_export_are_scoped_minimal_and_recorded
 - id: AC-FR-REV-005-03
   requirement: FR-REV-005
   scenario_type: normal
@@ -717,14 +723,16 @@
   requirement: NFR-MNT-001
   scenario_type: normal
   scenario: بررسی مخزن برای همه Mustهای پیاده‌شده پیوند معتبر و نتیجه آزمون/بازبینی دارد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-TRACE
+  execution_evidence: EVT-080, FoundationChecks::test_implemented_must_evidence_links
 - id: AC-NFR-MNT-001-02
   requirement: NFR-MNT-001
   scenario_type: negative_or_boundary
   scenario: نیازمندی پیاده‌شده بدون پیوند معتبر یا ادعای پاس بدون نتیجه ثبت‌شده معیار را رد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T080-TRACE
+  execution_evidence: EVT-080, FoundationChecks::test_implemented_must_rejects_missing_link_or_execution_evidence
 - id: AC-NFR-PRI-001-01
   requirement: NFR-PRI-001
   scenario_type: normal

@@ -53,4 +53,5 @@ return [
     'shared' => 'Shared',
     'none' => 'Verified no collaboration',
     'previous' => 'Prior collaboration',
+    'capacity_reason_required' => 'A reason is required when changing an existing reviewer membership or capacity.',
 ];

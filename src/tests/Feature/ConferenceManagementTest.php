@@ -211,6 +211,9 @@ final class ConferenceManagementTest extends TestCase
         $this->putJson($this->url('/schedule'), $this->window(['submission_end' => '2027-01-01T09:00']))
             ->assertUnprocessable()->assertJsonValidationErrors('submission_end');
         $this->assertDatabaseCount('conference_policy_versions', 0);
+        $this->postJson($this->url('/publication'))->assertUnprocessable()->assertJsonValidationErrors('publication');
+        $this->assertSame('draft',$this->conference->fresh()->status);
+        $this->assertDatabaseCount('conference_publications',0);
         $this->put($this->url('/schedule'), $this->window())->assertStatus(303);
         $this->putJson($this->url('/settings'), $this->settings(['timezone' => 'UTC']))
             ->assertUnprocessable()->assertJsonValidationErrors('timezone');

@@ -21,4 +21,5 @@ return [
     'anonymous_verified' => 'Confidentiality reviewed',
     'release_comment' => 'Release anonymous comment',
     'responses' => 'Review responses',
+    'minimum_required' => 'At least :minimum valid reviews are required to record or publish a decision.',
 ];

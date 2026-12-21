@@ -91,12 +91,15 @@ final class ReviewTest extends TestCase
         $this->post($url.'/response', ['response' => 'accept'])->assertStatus(303);
         $this->get($url)->assertOk()->assertSee('Anonymous paper')->assertDontSee($this->author->name);
         $this->get($url.'/file')->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+        $this->actingAs($this->author)->get('/en/papers/'.$paper->id)->assertOk()->assertSee('Under review');
+        $this->actingAs($this->other);
         $this->postJson($url.'/submit', ['quality' => 3])->assertUnprocessable();
         $this->post($url.'/submit', ['quality' => 3, 'originality' => 4, 'comment' => 'Anonymous review'])->assertStatus(303);
         $this->assertSame(1, $workflow->chairView($this->chair->id, $this->conference->id, $paper->id)['valid']);
         $this->travelTo(Carbon::parse('2027-01-11T00:00:00Z'));
         $this->assertSame(1, $workflow->chairView($this->chair->id, $this->conference->id, $paper->id)['valid']);
         $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/withdrawal')->assertStatus(303);
+        $this->assertSame('withdrawn',$paper->fresh()->status);
         $this->actingAs($this->other)->get($url.'/file')->assertNotFound();
         $this->assertDatabaseHas('review_assignments', ['id' => $id, 'state' => 'cancelled']);
     }
@@ -148,9 +151,15 @@ final class ReviewTest extends TestCase
         $prefix = '/en/events/'.$this->conference->id.'/review/';
         $this->actingAs($this->chair)->post($prefix.$one->id.'/invite', $data)->assertConflict();
         $this->post($prefix.$two->id.'/invite', $data)->assertConflict();
-        $this->post($prefix.$one->id.'/grant', ['user_id' => $this->other->id, 'capacity' => 2])->assertUnprocessable();
+        $this->assertDatabaseCount('review_assignments',1);
+        $this->postJson($prefix.$one->id.'/grant', ['user_id' => $this->other->id, 'capacity' => 2])->assertUnprocessable()->assertJsonValidationErrors('reason');
+        $this->from($prefix.$one->id)->post($prefix.$one->id.'/grant', ['user_id' => $this->other->id, 'capacity' => 2])->assertRedirect($prefix.$one->id)->assertSessionHasErrorsIn('reviewerGrant',['reason']);
+        $this->get($prefix.$one->id)->assertOk()->assertSee(__('reviews.capacity_reason_required'));
         $this->post($prefix.$one->id.'/grant', ['user_id' => $this->other->id, 'capacity' => 2, 'reason' => 'Approved capacity'])->assertStatus(303);
         $this->assertDatabaseHas('conference_reviewers', ['id' => $member, 'capacity' => 2]);
+        $invalid=$this->actingAs($this->author)->submit(['title'=>'Unscreened manuscript']);
+        $this->actingAs($this->chair)->post($prefix.$invalid->id.'/invite',$data)->assertNotFound();
+        $this->assertDatabaseCount('review_assignments',1);
         $this->post($prefix.$one->id.'/grant', ['user_id' => $this->other->id, 'capacity' => 1, 'reason' => 'Return capacity'])->assertStatus(303);
         $this->actingAs($this->other)->get($prefix.$one->id)->assertNotFound();
         $this->travelTo(Carbon::parse('2027-01-03T00:00:00Z'));
@@ -172,6 +181,19 @@ final class ReviewTest extends TestCase
         $this->assertSame('submitted', $paper->fresh()->status);
         $this->assertNull(app(AssignmentCandidate::class)->forConference($this->conference->id, $paper->id));
         $this->assertDatabaseHas('review_events', ['assignment_id' => $id, 'operation' => 'disclosure_report']);
+        $prefix='/en/events/'.$this->conference->id;
+        $oldVersion=$paper->currentVersion()->firstOrFail()->id;
+        $this->actingAs($this->chair)->post($prefix.'/review/'.$paper->id.'/invite',['reviewer_id'=>$member,'expiration'=>'2027-01-04T00:00:00Z'])->assertNotFound();
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/versions',$this->payload(['title'=>'Corrected anonymous paper']))->assertStatus(303);
+        $next=$paper->currentVersion()->firstOrFail();self::assertNotSame($oldVersion,$next->id);
+        $this->actingAs($this->chair)->post($prefix.'/review/'.$paper->id.'/invite',['reviewer_id'=>$member,'expiration'=>'2027-01-04T00:00:00Z'])->assertNotFound();
+        $this->post($prefix.'/screening/'.$paper->id,['version_id'=>$next->id,'outcome'=>'pass','reviewed'=>'1'])->assertStatus(303);
+        $this->clearance($paper,$member);
+        $replacement=$workflow->invite($this->chair->id,$this->conference->id,$paper->id,$member,'2027-01-04T00:00:00Z');
+        $this->assertDatabaseHas('review_assignments',['id'=>$replacement,'version_id'=>$next->id]);
+        $workflow->respond($this->other->id,$replacement,true);
+        $this->actingAs($this->other)->get('/en/reviews/'.$replacement.'/file')->assertOk();
+        $this->get('/en/reviews/'.$id.'/file')->assertNotFound();
     }
 
     public function test_review_policy_boundary_and_extension_use_published_version(): void

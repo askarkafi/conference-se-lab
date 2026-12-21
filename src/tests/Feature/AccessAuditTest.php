@@ -90,6 +90,9 @@ final class AccessAuditTest extends TestCase
         $this->actingAs($this->other)->get($queue.'/'.$ownPaper->id)->assertNotFound();
         $this->actingAs($this->chair);
         $this->post($url.'/reviewer',['user_id'=>$this->other->id,'capacity'=>2])->assertStatus(303);
+        $this->from($url)->post($url.'/reviewer',['user_id'=>$this->other->id,'capacity'=>3])->assertRedirect($url)->assertSessionHasErrorsIn('reviewerGrant',['reason']);
+        $this->get($url)->assertOk()->assertSee(__('reviews.capacity_reason_required'));
+        $this->post($url.'/reviewer',['user_id'=>$this->other->id,'capacity'=>3,'reason'=>'Capacity change'])->assertStatus(303);
         $membership=DB::table('conference_reviewers')->where('conference_id',$this->conference->id)->where('user_id',$this->other->id)->sole();
         $this->assertDatabaseHas('review_events',['operation'=>'reviewer_granted','conference_id'=>$this->conference->id]);
         $this->post($url.'/reviewer/'.$membership->id.'/revoke')->assertStatus(303);
