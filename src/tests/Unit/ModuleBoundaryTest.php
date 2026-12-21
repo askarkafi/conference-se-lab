@@ -28,6 +28,7 @@ final class ModuleBoundaryTest extends TestCase
                         'Conference' => $target === 'Identity',
                         'Submission' => in_array($target, ['Identity', 'Conference'], true),
                         'Review' => in_array($target, ['Identity', 'Conference', 'Submission'], true),
+                        'Program' => in_array($target, ['Identity','Conference','Decision','Notification'], true),
                         'Registration' => in_array($target, ['Identity','Conference'], true),
                         'Decision' => in_array($target, ['Identity','Conference','Submission','Review','Notification'], true),
                         'Audit' => in_array($target, ['Identity','Conference','Submission','Review','Decision','Registration'], true),

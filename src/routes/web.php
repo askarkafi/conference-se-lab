@@ -3,6 +3,7 @@
 use App\Modules\Conference\Http\WorkspaceController;
 use App\Modules\Conference\Http\ConferenceController;
 use App\Modules\Registration\Http\RegistrationController;
+use App\Modules\Program\Http\ProgramController;
 use App\Modules\Conference\Http\AccessController;
 use App\Modules\Audit\Http\AuditController;
 use App\Modules\Identity\Http\EnsureActiveAccount;
@@ -20,6 +21,7 @@ Route::pattern('locale', 'fa|en');
 Route::prefix('{locale}')->group(function (): void {
     Route::get('/events/{conference}', [ConferenceController::class, 'showPublic'])
         ->whereNumber('conference')->name('conferences.public');
+    Route::get('/events/{conference}/program',[ProgramController::class,'publicProgram'])->whereNumber('conference')->name('program.public');
     Route::middleware('guest')->group(function (): void {
         Route::get('/recovery', [RecoveryController::class, 'show'])->name('recovery.show');
         Route::post('/recovery', [RecoveryController::class, 'request'])->middleware('throttle:5,1')->name('recovery.request');
@@ -34,6 +36,17 @@ Route::prefix('{locale}')->group(function (): void {
         Route::post('/events/{conference}/decision/{paper}/comments/{assignment}',[ResponseController::class,'release'])->whereNumber(['conference','paper','assignment'])->name('responses.release');
         Route::post('/conferences/{conference}/access/reviewer',[ReviewController::class,'administerReviewer'])->whereNumber('conference')->name('conferences.reviewer.grant');
         Route::post('/conferences/{conference}/access/reviewer/{reviewer}/revoke',[ReviewController::class,'revokeReviewer'])->whereNumber(['conference','reviewer'])->name('conferences.reviewer.revoke');
+        Route::prefix('/conferences/{conference}/program')->whereNumber('conference')->group(function (): void {
+            Route::get('/',[ProgramController::class,'index'])->name('program.workspace');
+            Route::post('/venues',[ProgramController::class,'venue'])->name('program.venue');
+            Route::post('/sessions',[ProgramController::class,'session'])->name('program.session');
+            Route::put('/sessions/{session}',[ProgramController::class,'session'])->whereNumber('session')->name('program.session.update');
+            Route::delete('/sessions/{session}',[ProgramController::class,'removeSession'])->whereNumber('session')->name('program.session.remove');
+            Route::post('/sessions/{session}/presentations',[ProgramController::class,'assign'])->whereNumber('session')->name('program.assign');
+            Route::delete('/presentations/{presentation}',[ProgramController::class,'removePresentation'])->whereNumber('presentation')->name('program.presentation.remove');
+            Route::post('/publication',[ProgramController::class,'publish'])->name('program.publish');
+            Route::post('/publications/{publication}/notices/retry',[ProgramController::class,'retryNotices'])->whereNumber('publication')->name('program.notices.retry');
+        });
         Route::get('/conferences/{conference}/registration-settings',[RegistrationController::class,'settings'])->whereNumber('conference')->name('registration.settings');
         Route::post('/conferences/{conference}/registration-settings',[RegistrationController::class,'save'])->whereNumber('conference')->name('registration.settings.save');
         Route::get('/finance',[RegistrationController::class,'financialConferences'])->name('registration.finance.index');

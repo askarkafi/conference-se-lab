@@ -13,4 +13,8 @@ class InboxDelivery
             'state' => 'delivered', 'delivered_at' => now(), 'updated_at' => now(),
         ]);
     }
+    public function deliverProgram(int $notice): void
+    {
+        DB::table('program_notifications')->where('id',$notice)->update(['state'=>'delivered','delivered_at'=>now()]);
+    }
 }

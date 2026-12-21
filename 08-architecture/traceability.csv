@@ -19,8 +19,8 @@ FR-REV-005,Must,Review,TH-03/04,2,AC-FR-REV-005-01;AC-FR-REV-005-02;AC-FR-REV-00
 FR-REV-006,Must,Review,TH-03/04,,AC-FR-REV-006-01;AC-FR-REV-006-02,T-062,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
 FR-REV-007,Must,Review,TH-03/04,,AC-FR-REV-007-01;AC-FR-REV-007-02,T-062,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
 FR-REV-008,Should,Review,TH-03/04,,AC-FR-REV-008-01;AC-FR-REV-008-02,T-062,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
-FR-REV-009,Could,Review,TH-03/04,,AC-FR-REV-009-01;AC-FR-REV-009-02,T-062,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
-FR-REV-010,Could,Review,TH-03/04,,AC-FR-REV-010-01;AC-FR-REV-010-02,T-062,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
+FR-REV-009,Could,Review,TH-03/04,,AC-FR-REV-009-01;AC-FR-REV-009-02,T-072,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
+FR-REV-010,Could,Review,TH-03/04,,AC-FR-REV-010-01;AC-FR-REV-010-02,T-072,دعوت، تعارض، اعتبار، پاسخ اختیاری و نمایش ناشناس
 FR-DEC-001,Must,Decision,TH-04,3,AC-FR-DEC-001-01;AC-FR-DEC-001-02,T-063,تراکنش انتشار، نسخه، حد معتبر و تکرار عملیات
 FR-DEC-002,Must,Decision,TH-04,3,AC-FR-DEC-002-01;AC-FR-DEC-002-02,T-063,تراکنش انتشار، نسخه، حد معتبر و تکرار عملیات
 FR-DEC-003,Must,Decision,TH-04,3,AC-FR-DEC-003-01;AC-FR-DEC-003-02,T-063,تراکنش انتشار، نسخه، حد معتبر و تکرار عملیات

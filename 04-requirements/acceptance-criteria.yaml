@@ -485,38 +485,44 @@
   requirement: FR-SCH-001
   scenario_type: normal
   scenario: دو نشست با پایان اول برابر آغاز دوم در یک محل پذیرفته می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-TIME
+  execution_evidence: EVT-076, ProgramTest::test_adjacent_sessions_allowed_and_overlapping_or_outside_sessions_rejected
 - id: AC-FR-SCH-001-02
   requirement: FR-SCH-001
   scenario_type: negative_or_boundary
   scenario: دو نشست هم‌پوشان در یک محل ثبت نمی‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-TIME
+  execution_evidence: EVT-076, ProgramTest::test_adjacent_sessions_allowed_and_overlapping_or_outside_sessions_rejected; program-race.php
 - id: AC-FR-SCH-002-01
   requirement: FR-SCH-002
   scenario_type: normal
   scenario: اثر پذیرفته و ارائه‌دهنده آزاد به نشست تخصیص می‌یابند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-ASSIGN
+  execution_evidence: EVT-076, ProgramTest::test_presenter_conflict_published_acceptance_and_scope; DecisionTest::test_scientific_workflow_internal_secrecy_publication_notice_and_final
 - id: AC-FR-SCH-002-02
   requirement: FR-SCH-002
   scenario_type: negative_or_boundary
   scenario: ارائه‌دهنده دارای ارائه هم‌زمان یا اثر ردشده به نشست تخصیص نمی‌یابد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-ASSIGN
+  execution_evidence: EVT-076, ProgramTest::test_presenter_conflict_published_acceptance_and_scope; EVT-077, ProgramTest::test_account_cannot_be_double_booked_across_conferences_without_disclosing_other_program; program-race.php
 - id: AC-FR-SCH-003-01
   requirement: FR-SCH-003
   scenario_type: normal
   scenario: با انتشار برنامه معتبر، بازدیدکننده نسخه عمومی را دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-PUBLISH
+  execution_evidence: EVT-076, ProgramTest::test_public_snapshot_changes_only_on_publication_and_notices_are_unique; program-race.php
 - id: AC-FR-SCH-003-02
   requirement: FR-SCH-003
   scenario_type: negative_or_boundary
   scenario: پیش‌نویس و تغییر منتشرنشده در صفحه عمومی ظاهر نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T071-PUBLISH
+  execution_evidence: EVT-076, ProgramTest::test_public_snapshot_changes_only_on_publication_and_notices_are_unique; ProgramTest::test_publication_rechecks_current_decision_and_preserves_previous_snapshot
 - id: AC-FR-ATT-001-01
   requirement: FR-ATT-001
   scenario_type: normal

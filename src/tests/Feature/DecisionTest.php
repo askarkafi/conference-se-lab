@@ -108,6 +108,15 @@ final class DecisionTest extends TestCase
         $this->get('/en/notifications')->assertDontSee('Accepted');
         $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
         $this->assertSame('final_submitted',$paper->fresh()->status);
+        $program='/en/conferences/'.$this->conference->id.'/program';
+        $this->actingAs($this->chair)->post($program.'/venues',['name'=>'Scientific hall'])->assertStatus(303);
+        $venue=DB::table('program_venues')->sole();
+        $this->post($program.'/sessions',['venue_id'=>$venue->id,'title'=>'Scientific session','starts_at'=>'2027-02-01T09:00','ends_at'=>'2027-02-01T10:00'])->assertStatus(303);
+        $session=DB::table('program_sessions')->sole();
+        $this->post($program.'/sessions/'.$session->id.'/presentations',['paper_id'=>$paper->id,'presenter_email'=>$this->author->email])->assertStatus(303);
+        $this->post($program.'/publication')->assertStatus(303);
+        $this->get('/en/events/'.$this->conference->id.'/program')->assertOk()->assertSee('Scientific session')->assertSee('Anonymous paper')->assertDontSee('Private chair reasoning');
+        $this->actingAs($this->author);
         $first=DB::table('final_paper_versions')->sole();
         $this->get('/en/papers/'.$paper->id.'/final/'.$first->id)->assertOk();
         $this->actingAs($this->other)->get('/en/papers/'.$paper->id.'/final/'.$first->id)->assertNotFound();
