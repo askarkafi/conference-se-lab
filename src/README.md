@@ -13,3 +13,5 @@
 [طراحی تصمیم T-063](../09-design/decision/management.md) · [قرارداد اجرایی](../10-specifications/decision/management.md) · [دموی محلی](../12-deployment/dev-run.md)
 
 [طراحی تکمیلی هویت و حفاظت داده](../09-design/identity-privacy/management.md) · [دموی محلی](../12-deployment/dev-run.md)
+
+[طراحی ثبت‌نام T-070](../09-design/registration/management.md) · [دموی محلی](../12-deployment/dev-run.md)

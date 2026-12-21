@@ -4907,63 +4907,73 @@ Scenario: Active conflict blocks assignment
   requirement: FR-REG-001
   scenario_type: normal
   scenario: ثبت‌نام رایگان معتبر با ظرفیت آزاد تأیید می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FREE
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_free_registration_is_idempotent_and_capacity_is_scoped&quot;
 - id: AC-FR-REG-001-02
   requirement: FR-REG-001
   scenario_type: negative_or_boundary
   scenario: ثبت‌نام فعال دوم یا ظرفیت تکمیل ثبت‌نام تأییدشده جدید ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CAPACITY
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_free_registration_is_idempotent_and_capacity_is_scoped; registration-race.php&quot;
 - id: AC-FR-REG-002-01
   requirement: FR-REG-002
   scenario_type: normal
   scenario: ثبت‌نام پولی معتبر با ظرفیت قابل رزرو به حالت انتظار پرداخت می‌رود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-PAY
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history&quot;
 - id: AC-FR-REG-002-02
   requirement: FR-REG-002
   scenario_type: negative_or_boundary
   scenario: تغییر مبلغ توسط مشتری یا رزرو ظرفیت نامعتبر موجب تأیید ثبت‌نام نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-PAY
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; registration-race.php&quot;
 - id: AC-FR-REG-003-01
   requirement: FR-REG-003
   scenario_type: normal
   scenario: پاسخ موفق معتبر ثبت‌نام را تأیید و یک رسید ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CALLBACK
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history&quot;
 - id: AC-FR-REG-003-02
   requirement: FR-REG-003
   scenario_type: negative_or_boundary
   scenario: پاسخ تکراری رسید تازه نمی‌سازد و مبلغ نادرست یا پاسخ نامعتبر تأیید ایجاد نمی‌کند. پاسخ موفق پس از
     انقضای رزرو به بررسی مالی می‌رود و رزرو را احیا نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CALLBACK
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; test_late_payment_does_not_restore_expired_reservation; registration-race.php&quot;
 - id: AC-FR-REG-004-01
   requirement: FR-REG-004
   scenario_type: normal
   scenario: لغو مجاز وضعیت لغوشده و برای پرداخت موفق درخواست بررسی ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CANCEL
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; test_registration_closed_and_cancellation_after_start_are_rejected&quot;
 - id: AC-FR-REG-004-02
   requirement: FR-REG-004
   scenario_type: negative_or_boundary
   scenario: لغو ثبت‌نام نباید تراکنش ثبت‌شده را حذف یا بازپرداخت خودکار ایجاد کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CANCEL
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history&quot;
 - id: AC-FR-REG-005-01
   requirement: FR-REG-005
   scenario_type: normal
   scenario: مدیر مالی مجموع پرداخت موفق را بدون دوباره‌شماری دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FINANCE
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history&quot;
 - id: AC-FR-REG-005-02
   requirement: FR-REG-005
   scenario_type: negative_or_boundary
   scenario: نقش غیرمالی یا مدیر مالی کنفرانس دیگر گزارش خصوصی را دریافت نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FINANCE
+  execution_evidence: &quot;EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history&quot;
 - id: AC-FR-SCH-001-01
   requirement: FR-SCH-001
   scenario_type: normal
@@ -8215,6 +8225,10 @@ stateDiagram-v2
 ده معیار FR-REG باید با MariaDB واقعی، نقش‌های مجاز و غیرمجاز، ثبت‌نام رایگان، ظرفیت آخر، پاسخ تکراری، مبلغ نادرست، رزرو منقضی، لغو و گزارش مالی بررسی شوند. آزمایش هم‌زمانی دو درخواست مستقل برای آخرین ظرفیت و پاسخ پرداخت لازم است. پرداخت واقعی خارج از پایلوت است. رابط رواق، فارسی و انگلیسی حفظ می‌شود.
 
 [سیاست Q-004](../../04-requirements/elicitation-records/T-021-decision-brief.md) · [نیازمندی‌ها](../../04-requirements/requirements.yaml)
+
+## تصمیم اجرایی و شواهد
+
+نسخه سیاست ثبت‌نام با ظرفیت، مبلغ صحیح در واحد آزمایشی، پنجره UTC و مدت رزرو ثبت می‌شود. تنظیمات جدید ظرفیت را کمتر از داده اشغال‌شده نمی‌کنند. قفل کنفرانس پیش از خواندن وضعیت پرداخت و قیدهای یکتا موجب می‌شوند هم‌زمانی پاسخ باعث شکست تکرار معتبر یا رسید مضاعف نشود. شبیه‌ساز امضای داخلی تولید و مبلغ و مرجع ثابت سرور را تطبیق می‌دهد. گزارش مالی پرداخت دریافتی و تأییدشده و موارد بررسی را جدا نمایش می‌دهد. ممیزی ثبت‌نام از قرارداد مالک به Audit ارائه و طبق دوره ممیزی حذف می‌شود. [شواهد آزمون](../../tests/README.md) · [دمو](../../12-deployment/dev-run.md).
 "><td><a href="docs/09-design--registration--management.html">طراحی برش ثبت‌نام و پرداخت آزمایشی <bdi dir="ltr">T-070</bdi></a></td><td><span class="ltr">09-design/registration/management.md</span></td><td><a href="../09-design/registration/management.md">فایل اصلی</a></td></tr><tr data-search="طراحی برش داوری T-062 09-design/review/management.md 09-design # طراحی برش داوری T-062
 
 **مبنا** `222e6de`، G3 و SAD مصوب. نقش تهیه‌کننده Codex، بازبین مالک و بازبین مستقل. وضعیت طراحی اولیه در جریان.
@@ -8674,6 +8688,21 @@ Seed فقط در محیط توسعه محلی و کنفرانس مصنوعی م�
 ### قرارداد بازیابی و حفاظت داده
 
 دفتر حذف امضاشده در فضای خصوصی `privacy-ledger` ذخیره می‌شود. در عملیات واقعی، نسخه مستقل دفترها خارج از نسخه پشتیبان پایگاه و فایل نگهداری شود و کلید برنامه معتبر حفظ گردد. قبل از بازیابی، `APP_RESTORE_PENDING=true` و توقف کارگر صف لازم است. پس از restore، همه دفترهای مربوط به حذف‌های بعد از نسخه پشتیبان با `php artisan privacy:apply {actor} {conference} --ledger=&lt;path&gt;` و دفتر سراسری با `privacy:global-audit {actor} --ledger=&lt;path&gt;` بازپخش و حذف‌های سررسیدشده دوباره اعمال شوند. پس از احراز شواهد عملی بازیابی، پرچم به وضعیت عادی بازگردد. آزمون واقعی پشتیبان و نگهداری فایل‌های واقعی پشتیبان در T-081/T-090 انجام می‌شود؛ قرارداد موجودی پشتیبان فقط تصمیم سررسید را فراهم می‌کند.
+
+## دموی T-070
+
+MariaDB اختصاصی توسعه را فعال کنید. از `src`:
+
+```powershell
+php artisan migrate
+php artisan db:seed --class=RegistrationDemoSeeder
+npm.cmd run build
+php artisan serve --host=127.0.0.1 --port=8051
+```
+
+Seed فقط کنفرانس مصنوعی موجود را با تنظیمات افزایشی ثبت‌نام (۲۰ ظرفیت، مبلغ آزمایشی ۱۵۰، رزرو ۱۵ دقیقه) آماده می‌کند. مسیرهای چاپ‌شده در اجرای واقعی `/fa/events/6/registration`، `/fa/conferences/6/registration-settings` و `/fa/conferences/6/finance` بودند. با `organizer.a@example.test` و گذرواژه `LocalDemo!051` تنظیمات و گزارش مالی را ببینید. با `member@example.test` ثبت‌نام کنید و پرداخت موفق یا ناموفق را با دکمه شبیه‌ساز امتحان کنید. لغو پرداخت‌شده به بررسی مالی می‌رود و تاریخچه محفوظ است. تکرار پاسخ موفق رسید تازه ایجاد نمی‌کند. برای آزمون پاسخ دیرهنگام، مهلت رزرو باید به پایان رسیده باشد؛ دکمه شبیه‌سازی قابل استفاده است و ثبت‌نام منقضی احیا نمی‌شود. مجوز مالی صریح در دمو توسط seed فراهم شده است. در مسیر انگلیسی `en` را جایگزین `fa` کنید. پرداخت واقعی وجود ندارد.
+
+آزمون هم‌زمانی فقط از `src` روی `conferencese_test` با `php tests/Integration/registration-race.php run` اجرا شود؛ این فرمان پایگاه آزمون قابل بازسازی را تازه‌سازی می‌کند.
 "><td><a href="docs/12-deployment--dev-run.html">اجرای محلی محصول</a></td><td><span class="ltr">12-deployment/dev-run.md</span></td><td><a href="../12-deployment/dev-run.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>13-evaluation</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="ارزیابی آموزشی و پژوهشی 13-evaluation/README.md 13-evaluation # ارزیابی آموزشی و پژوهشی
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
@@ -8940,14 +8969,14 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 
 **زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
 
-**وضعیت محصول:** برش ثبت‌نام، ظرفیت و پرداخت آزمایشی در جریان طراحی و توسعه است.
+**وضعیت محصول:** برش ثبت‌نام و پرداخت آزمایشی برای بازبینی انسانی آماده است.
 
 **اختیار:** G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است.
 
 ## اقدام پیشنهادی جاری
-**T-070 — ثبت‌نام و پرداخت آزمایشی** | در حال انجام | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 8–18
+**T-070 — ثبت‌نام و پرداخت آزمایشی** | در بازبینی | مالک نقش: توسعه‌دهنده | نفرساعت برآوردی: 8–18
 
-
+ثبت‌نام رایگان و پولی آزمایشی، ظرفیت اتمی، رزرو ۱۵ دقیقه پیش‌فرض، پاسخ معتبر و دیرهنگام، رسید یکتا، لغو و گزارش مالی با آزمون واقعی آماده بازبینی انسانی است. درگاه و پول واقعی خارج از پایلوت‌اند.
 
 معیار تکمیل: Q-004 یا سیاست فرضی مصوب، idempotency و callback دیرهنگام؛ بدون پول واقعی
 
@@ -9121,7 +9150,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 
 | وظیفه | وضعیت | نفرساعت | وابستگی | گیت |
 | --- | --- | --- | --- | --- |
-| T-070 ثبت‌نام و پرداخت آزمایشی | در حال انجام | 8–18 | T-060، T-063 | G3 |
+| T-070 ثبت‌نام و پرداخت آزمایشی | در بازبینی | 8–18 | T-060، T-063 | G3 |
 | T-071 برنامه علمی و جلوگیری از تداخل | آماده پیشنهاد شروع | 8–16 | T-063 | G3 |
 | T-072 امکانات تکمیلی در صورت ظرفیت | در انتظار پیش‌نیاز | 6–24 | T-070، T-071 | G3 |
 
@@ -9679,6 +9708,10 @@ PR شماره ۱۶ روی `ba7f8f5` ادغام و CI و انتشار درگاه 
 ## آغاز T-070
 
 PR شماره ۱۸ در `e01d5c0` ادغام شد. [طراحی ثبت‌نام](../09-design/registration/management.md) بر اساس Q-004 و مدل مصوب آغاز شده است. G4 باز است.
+
+## تحویل T-070 برای بازبینی انسانی
+
+برش ثبت‌نام و پرداخت آزمایشی با ۵۵ آزمون و ۸۴۶ وارسی موفق و دو مسابقه آخرین ظرفیت و callback آماده بازبینی است. [دموی محلی](../12-deployment/dev-run.md) و [شواهد](../tests/README.md). G4 باز است و T-071 تا تعیین تکلیف T-070 آغاز نمی‌شود.
 "><td><a href="docs/history--handover.html">آخرین تحویل کار | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handover.md</span></td><td><a href="../history/handover.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | Handover history/handovers/HO-001-v0.2.md history # آخرین تحویل کار | Handover
 
 **نسخه زیرساخت:** 0.2 | **تاریخ تدوین:** 2026-12-03
@@ -10510,6 +10543,13 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک ادغام PR18 روی cec81ee را تأیید کرد. ادغام e01d5c0 با چهار کامیت، CI و سه صفحه درگاه تأیید شد. T-070 بر مبنای Q-004 آغاز شد.
 
 **کار:** T-064، T-070 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)
+
+## EVT-073 | 2026-12-20 | برش اجرایی ثبت‌نام و پرداخت آزمایشی
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+ثبت‌نام، ظرفیت، رزرو، پاسخ پرداخت، رسید، لغو و گزارش مالی محدود پیاده و آزموده شدند. ۵۵ آزمون با ۸۴۶ وارسی موفق و دو مسابقه مستقل آخرین ظرفیت و پاسخ تکراری پرداخت موفق شدند. اصلاح خواندن تراکنشی پس از رقابت پاسخ پرداخت، یکتایی و پاسخ تکرارپذیر را تأیید کرد. بازبینی انسانی باقی است.
+
+**کار:** T-070، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -10617,7 +10657,7 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 | T-062 | برش داوری و تعارض منافع | توسعه‌دهنده/امنیت | تحویل‌شده | 14–28 |
 | T-063 | برش تصمیم علمی و اعلان | توسعه‌دهنده | تحویل‌شده | 8–16 |
 | T-064 | تکمیل هویت، ممیزی و حفاظت داده | توسعه‌دهنده/امنیت | تحویل‌شده | ثبت نشده |
-| T-070 | ثبت‌نام و پرداخت آزمایشی | توسعه‌دهنده | در حال انجام | 8–18 |
+| T-070 | ثبت‌نام و پرداخت آزمایشی | توسعه‌دهنده | در بازبینی | 8–18 |
 | T-071 | برنامه علمی و جلوگیری از تداخل | توسعه‌دهنده | آماده پیشنهاد شروع | 8–16 |
 | T-072 | امکانات تکمیلی در صورت ظرفیت | راهبر/توسعه‌دهنده | در انتظار پیش‌نیاز | 6–24 |
 | T-080 | بازبینی مجموعه برش‌ها و G4 | بازبین/آزمون | در انتظار پیش‌نیاز | 4–8 |
@@ -10952,7 +10992,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 بازیابی حساب، تفویض علمی و نقش داور، ممیزی و صادرات محدود و نگهداری داده با آزمون‌های MariaDB و بازپخش شبیه‌سازی‌شده دفتر حذف آماده بازبینی انسانی است. تحویل خارجی واقعی ایمیل، آزمون بازیابی نسخه پشتیبان و حذف فایل پشتیبان واقعی در T-081/T-090 باقی‌اند. سیاست نقش‌های اجرایی آینده در برش خود تکمیل می‌شود. بازبینی مستقل کامیت 0cde409 طبق گزارش مالک موفق بود و یافته غیرمسدودکننده UX-001 برای T-080 ثبت شد. تأیید مالک برای ادغام هنوز در انتظار است.
 
 ## T-070 | ثبت‌نام و پرداخت آزمایشی
-**مرحله:** P-07 | **وضعیت:** در حال انجام | **نقش:** توسعه‌دهنده | **فرد:** Codex | **برآورد:** 8–18 نفرساعت
+**مرحله:** P-07 | **وضعیت:** در بازبینی | **نقش:** توسعه‌دهنده | **فرد:** Codex | **برآورد:** 8–18 نفرساعت
 
 **پیش‌نیاز:** T-060, T-063 | **گیت لازم:** G3
 
@@ -10962,11 +11002,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** Q-004 یا سیاست فرضی مصوب، idempotency و callback دیرهنگام؛ بدون پول واقعی
 
-**تاریخ واقعی:** 2026-12-20 تا نامشخص | **بازبین:** مالک محصول و بازبین مستقل | **رخداد:** EVT-072
+**تاریخ واقعی:** 2026-12-20 تا نامشخص | **بازبین:** مالک محصول و بازبین مستقل | **رخداد:** EVT-073
 
-**شاهد:** [09-design/registration/management.md](../09-design/registration/management.md)
+**شاهد:** [09-design/registration/management.md](../09-design/registration/management.md)، [tests/README.md](../tests/README.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
 
-
+ثبت‌نام رایگان و پولی آزمایشی، ظرفیت اتمی، رزرو ۱۵ دقیقه پیش‌فرض، پاسخ معتبر و دیرهنگام، رسید یکتا، لغو و گزارش مالی با آزمون واقعی آماده بازبینی انسانی است. درگاه و پول واقعی خارج از پایلوت‌اند.
 
 ## T-071 | برنامه علمی و جلوگیری از تداخل
 **مرحله:** P-07 | **وضعیت:** آماده پیشنهاد شروع | **نقش:** توسعه‌دهنده | **فرد:** تخصیص‌نیافته | **برآورد:** 8–16 نفرساعت
@@ -11783,6 +11823,8 @@ git push origin --tags
 [طراحی تصمیم T-063](../09-design/decision/management.md) · [قرارداد اجرایی](../10-specifications/decision/management.md) · [دموی محلی](../12-deployment/dev-run.md)
 
 [طراحی تکمیلی هویت و حفاظت داده](../09-design/identity-privacy/management.md) · [دموی محلی](../12-deployment/dev-run.md)
+
+[طراحی ثبت‌نام T-070](../09-design/registration/management.md) · [دموی محلی](../12-deployment/dev-run.md)
 "><td><a href="docs/src--README.html">برنامه محصول ConferenceSE Lab</a></td><td><span class="ltr">src/README.md</span></td><td><a href="../src/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>tests</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="آزمون‌های اجرایی محصول tests/README.md tests # آزمون‌های اجرایی محصول
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
@@ -11857,4 +11899,12 @@ PHP 8.4.24، PHPUnit 12.5.48 و MariaDB 10.11.18، نتیجه نهایی ۵۱ آ
 در مرور وب، جداسازی دسترسی دو کنفرانس، اعطا و لغو نقش، ثبت رخداد ممیزی و خروجی CSV با ستون‌های انتخاب‌شده تأیید شد. آزمون خودکار یک‌بارمصرف بودن کد بازیابی، ابطال نشست قبلی و بازپخش حذف داده را تأیید کرد. ارسال واقعی ایمیل و بازیابی از بکاپ واقعی آزموده نشدند.
 
 مورد مسدودکننده گزارش نشد. یافته غیرمسدودکننده UX-001، نمایش پاسخ عمومی ۴۲۲ هنگام تغییر ظرفیت داور موجود بدون دلیل و نبود نشانه الزام شرطی در فرم بود. تغییر با دلیل موفق شد. معیار رفع و مالک در رجیستری مسائل ثبت شد. این شاهد برای کامیت دقیق فوق است و وضعیت T-064 همچنان در بازبینی قرار دارد.
+
+## T-070 — ثبت‌نام و پرداخت آزمایشی (EVT-073)
+
+PHP 8.4.24، PHPUnit 12.5.48 و MariaDB 10.11.18، نتیجه نهایی ۵۵ آزمون و ۸۴۶ وارسی موفق در ۲۱٫۳۰۵ ثانیه. `RegistrationTest` ثبت‌نام رایگان، ظرفیت و یکتایی حساب، منع مبلغ مشتری، رزرو پولی، امضای نامعتبر، پاسخ موفق و تکراری، پاسخ دیرهنگام بدون احیای رزرو، لغو پیش از شروع و منع بعد از آن، تاریخچه، گزارش مالی و جداسازی دو کنفرانس و نگهداری ممیزی را بررسی کرد. `php tests/Integration/registration-race.php run` روی پایگاه آزمون قابل بازسازی دو پردازه واقعی را اجرا کرد. آخرین ظرفیت، یک ثبت‌نام و یک HTTP 409؛ پاسخ هم‌زمان، دو پاسخ موفق منطقی و یک تراکنش و یک رسید در پایگاه. در اجرای اولیه رقابت پرداخت، خواندن وضعیت قبل از قفل تراکنشی موجب شکست درخواست دوم شد؛ پس از جابه‌جایی خواندن وضعیت به زیر قفل، مسابقه موفق بازتولید شد. آزمون مسابقه در CI محصول نیز تعریف شده است.
+
+دمو با migration افزایشی و داده مصنوعی در پایگاه توسعه مستقل آماده شد. مبلغ و پرداخت صرفاً آزمایشی‌اند. آزمون بار و پرداخت واقعی جزو شواهد این برش نیستند. بازبینی انسانی باقی است.
+
+ساخت Vite با `npm.cmd run build` و هر ۱۳ آزمون ابزار مهندسی (`python -m unittest discover -s engineering-tools -p &#x27;test_*.py&#x27;`) موفق بودند.
 "><td><a href="docs/tests--README.html">آزمون‌های اجرایی محصول</a></td><td><span class="ltr">tests/README.md</span></td><td><a href="../tests/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><script>const q=document.querySelector('#q');q.addEventListener('input',()=>{let s=q.value.toLocaleLowerCase().trim();document.querySelectorAll('tr[data-search]').forEach(r=>r.hidden=!r.dataset.search.toLocaleLowerCase().includes(s));document.querySelectorAll('.catalog-group').forEach(g=>g.hidden=!g.querySelector('tr[data-search]:not([hidden])'));});</script></main><footer>آخرین ثبت: <span class="ltr">2026-12-20</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

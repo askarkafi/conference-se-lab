@@ -4,7 +4,7 @@
     "requirements_version": "0.2-rc1",
     "updated": "2026-12-20",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "برش ثبت‌نام، ظرفیت و پرداخت آزمایشی در جریان طراحی و توسعه است.",
+    "product_status": "برش ثبت‌نام و پرداخت آزمایشی برای بازبینی انسانی آماده است.",
     "focus_task": "T-070",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
@@ -1099,15 +1099,17 @@
       "definition_of_done": [
         "Q-004 یا سیاست فرضی مصوب، idempotency و callback دیرهنگام؛ بدون پول واقعی"
       ],
-      "status": "in_progress",
+      "status": "in_review",
       "actual_start": "2026-12-20",
       "actual_end": null,
       "reviewer": "مالک محصول و بازبین مستقل",
       "evidence": [
-        "09-design/registration/management.md"
+        "09-design/registration/management.md",
+        "tests/README.md",
+        "12-deployment/dev-run.md"
       ],
-      "event": "EVT-072",
-      "note": ""
+      "event": "EVT-073",
+      "note": "ثبت‌نام رایگان و پولی آزمایشی، ظرفیت اتمی، رزرو ۱۵ دقیقه پیش‌فرض، پاسخ معتبر و دیرهنگام، رسید یکتا، لغو و گزارش مالی با آزمون واقعی آماده بازبینی انسانی است. درگاه و پول واقعی خارج از پایلوت‌اند."
     },
     {
       "id": "T-071",

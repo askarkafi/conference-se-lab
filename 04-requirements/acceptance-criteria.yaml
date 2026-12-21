@@ -414,63 +414,73 @@
   requirement: FR-REG-001
   scenario_type: normal
   scenario: ثبت‌نام رایگان معتبر با ظرفیت آزاد تأیید می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FREE
+  execution_evidence: "EVT-073, RegistrationTest::test_free_registration_is_idempotent_and_capacity_is_scoped"
 - id: AC-FR-REG-001-02
   requirement: FR-REG-001
   scenario_type: negative_or_boundary
   scenario: ثبت‌نام فعال دوم یا ظرفیت تکمیل ثبت‌نام تأییدشده جدید ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CAPACITY
+  execution_evidence: "EVT-073, RegistrationTest::test_free_registration_is_idempotent_and_capacity_is_scoped; registration-race.php"
 - id: AC-FR-REG-002-01
   requirement: FR-REG-002
   scenario_type: normal
   scenario: ثبت‌نام پولی معتبر با ظرفیت قابل رزرو به حالت انتظار پرداخت می‌رود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-PAY
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history"
 - id: AC-FR-REG-002-02
   requirement: FR-REG-002
   scenario_type: negative_or_boundary
   scenario: تغییر مبلغ توسط مشتری یا رزرو ظرفیت نامعتبر موجب تأیید ثبت‌نام نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-PAY
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; registration-race.php"
 - id: AC-FR-REG-003-01
   requirement: FR-REG-003
   scenario_type: normal
   scenario: پاسخ موفق معتبر ثبت‌نام را تأیید و یک رسید ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CALLBACK
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history"
 - id: AC-FR-REG-003-02
   requirement: FR-REG-003
   scenario_type: negative_or_boundary
   scenario: پاسخ تکراری رسید تازه نمی‌سازد و مبلغ نادرست یا پاسخ نامعتبر تأیید ایجاد نمی‌کند. پاسخ موفق پس از
     انقضای رزرو به بررسی مالی می‌رود و رزرو را احیا نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CALLBACK
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; test_late_payment_does_not_restore_expired_reservation; registration-race.php"
 - id: AC-FR-REG-004-01
   requirement: FR-REG-004
   scenario_type: normal
   scenario: لغو مجاز وضعیت لغوشده و برای پرداخت موفق درخواست بررسی ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CANCEL
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history; test_registration_closed_and_cancellation_after_start_are_rejected"
 - id: AC-FR-REG-004-02
   requirement: FR-REG-004
   scenario_type: negative_or_boundary
   scenario: لغو ثبت‌نام نباید تراکنش ثبت‌شده را حذف یا بازپرداخت خودکار ایجاد کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-CANCEL
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history"
 - id: AC-FR-REG-005-01
   requirement: FR-REG-005
   scenario_type: normal
   scenario: مدیر مالی مجموع پرداخت موفق را بدون دوباره‌شماری دریافت می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FINANCE
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history"
 - id: AC-FR-REG-005-02
   requirement: FR-REG-005
   scenario_type: negative_or_boundary
   scenario: نقش غیرمالی یا مدیر مالی کنفرانس دیگر گزارش خصوصی را دریافت نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T070-FINANCE
+  execution_evidence: "EVT-073, RegistrationTest::test_paid_success_is_unique_and_finance_cancellation_preserves_history"
 - id: AC-FR-SCH-001-01
   requirement: FR-SCH-001
   scenario_type: normal

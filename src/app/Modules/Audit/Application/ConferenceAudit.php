@@ -10,13 +10,14 @@ use App\Modules\Review\Contracts\AuditProjection as ReviewAudit;
 use App\Modules\Decision\Contracts\AuditProjection as DecisionAudit;
 use App\Modules\Submission\Contracts\AuditProjection as SubmissionAudit;
 use App\Modules\Submission\Contracts\PersonalExport;
+use App\Modules\Registration\Contracts\AuditProjection as RegistrationAudit;
 use Illuminate\Support\Facades\DB;
 
 final readonly class ConferenceAudit
 {
     public function __construct(private ConferencePermissions $permissions, private ScientificAccess $science,
         private IdentityAudit $identity, private PolicyAudit $policy, private ReviewAudit $review, private DecisionAudit $decision,
-        private SubmissionAudit $submission, private PersonalExport $export, private RetentionWorkflow $retention) {}
+        private SubmissionAudit $submission, private PersonalExport $export, private RetentionWorkflow $retention, private RegistrationAudit $registration) {}
 
     public function history(int $actor,int $conference): array
     {
@@ -24,7 +25,7 @@ final readonly class ConferenceAudit
         $scientific=$this->science->scopes($actor,$conference)->containsStrict(null);
         abort_unless($full || $scientific,404);
         $projections=['review'=>$this->review,'decision'=>$this->decision,'submission'=>$this->submission];
-        if ($full) { $projections+=['identity'=>$this->identity,'policy'=>$this->policy]; }
+        if ($full) { $projections+=['identity'=>$this->identity,'policy'=>$this->policy,'registration'=>$this->registration]; }
         $cutoff=now()->subDays($this->retention->policy($conference)['audit_days'])->toDateTimeString();
         $events=[];
         foreach ($projections as $module=>$projection) {

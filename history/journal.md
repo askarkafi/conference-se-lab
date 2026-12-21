@@ -508,3 +508,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 مالک ادغام PR18 روی cec81ee را تأیید کرد. ادغام e01d5c0 با چهار کامیت، CI و سه صفحه درگاه تأیید شد. T-070 بر مبنای Q-004 آغاز شد.
 
 **کار:** T-064، T-070 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)
+
+## EVT-073 | 2026-12-20 | برش اجرایی ثبت‌نام و پرداخت آزمایشی
+**نوع:** delivery | **فاعل:** Codex، توسعه‌دهنده و آزمون‌گر | **وضعیت:** observed
+
+ثبت‌نام، ظرفیت، رزرو، پاسخ پرداخت، رسید، لغو و گزارش مالی محدود پیاده و آزموده شدند. ۵۵ آزمون با ۸۴۶ وارسی موفق و دو مسابقه مستقل آخرین ظرفیت و پاسخ تکراری پرداخت موفق شدند. اصلاح خواندن تراکنشی پس از رقابت پاسخ پرداخت، یکتایی و پاسخ تکرارپذیر را تأیید کرد. بازبینی انسانی باقی است.
+
+**کار:** T-070، T-100، T-102 | **شواهد:** [tests/README.md](../tests/README.md)، [09-design/registration/management.md](../09-design/registration/management.md)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)
