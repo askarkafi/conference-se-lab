@@ -94,8 +94,8 @@ NFR-SEC-003,STK-011;STK-003,FEAT-019,BR-005;BR-010;BR-025,AC-NFR-SEC-003-01,Must
 NFR-SEC-003,STK-011;STK-003,FEAT-019,BR-005;BR-010;BR-025,AC-NFR-SEC-003-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-PDF
 NFR-PER-001,STK-011;STK-001,,,AC-NFR-PER-001-01,Should,not_implemented,not_executed,,,
 NFR-PER-001,STK-011;STK-001,,,AC-NFR-PER-001-02,Should,not_implemented,not_executed,,,
-NFR-REL-001,STK-011;STK-007,,BR-007;BR-018;BR-028,AC-NFR-REL-001-01,Must,not_implemented,not_executed,,,
-NFR-REL-001,STK-011;STK-007,,BR-007;BR-018;BR-028,AC-NFR-REL-001-02,Must,not_implemented,not_executed,,,
+NFR-REL-001,STK-011;STK-007,,BR-007;BR-018;BR-028,AC-NFR-REL-001-01,Must,implemented,passed,11-testing/test-report.md,src/tests/Integration/registration-race.php,TC-T081-REG-RACE
+NFR-REL-001,STK-011;STK-007,,BR-007;BR-018;BR-028,AC-NFR-REL-001-02,Must,implemented,passed,11-testing/test-report.md,src/tests/Integration/registration-race.php,TC-T081-REG-RACE
 NFR-REL-002,STK-011,,BR-024;BR-025,AC-NFR-REL-002-01,Should,not_implemented,not_executed,,,
 NFR-REL-002,STK-011,,BR-024;BR-025,AC-NFR-REL-002-02,Should,not_implemented,not_executed,,,
 NFR-USA-001,STK-002;STK-004;STK-006,,,AC-NFR-USA-001-01,Should,not_implemented,not_executed,,,

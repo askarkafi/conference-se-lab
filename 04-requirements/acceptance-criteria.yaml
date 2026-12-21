@@ -661,14 +661,16 @@
   requirement: NFR-REL-001
   scenario_type: normal
   scenario: در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-001-02
   requirement: NFR-REL-001
   scenario_type: negative_or_boundary
   scenario: هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-002-01
   requirement: NFR-REL-002
   scenario_type: normal
