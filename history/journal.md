@@ -564,3 +564,10 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 شش معیار عملکردی Must فاقد شاهد با آزمون‌های واقعی تطبیق و پوشش یافتند. دو UX مربوط به حداقل داوری و دلیل تغییر ظرفیت اصلاح شدند؛ ۶۱ آزمون محصول و ۱۰۲۰ وارسی و آزمون مثبت/منفی کنترل ردیابی موفق بود. معیارهای جامع NFR و تصویب نگه‌دارنده G4 باقی‌اند. بازبین مستقل AI تغییرات موضعی، تطبیق شش معیار و کنترل ردیابی را بررسی کرد و مانع دیگری برای ارائه نسخه پیدا نکرد؛ بازاجرای مستقل آزمون‌ها انجام نشد.
 
 **کار:** T-080، T-100، T-102 | **شواهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [tests/README.md](../tests/README.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
+
+## EVT-081 | 2026-12-21 | تصویب کیفیت برش‌ها G4 و آغاز آزمون یکپارچگی
+**نوع:** decision | **فاعل:** مالک در مقام نگه‌دارنده مخزن و Codex | **وضعیت:** observed
+
+مالک پس از گزارش بازبینی مستقل و موفقیت CI، ادغام PR ۲۱ نسخه 96a7e39a72f9d7af4d1b41314b57a79c97c4e258 و تصویب G4 و شروع T-081 را صریحاً تأیید کرد. ادغام df0beb2e18397066a32170604f2fd5459cdf1079 هر دو کامیت را حفظ کرد؛ CI اصلی و Pages موفق بودند. ده AC کیفیتی Must باز و G5/G6 در انتظار شواهد خود هستند.
+
+**کار:** T-080، T-081 | **شواهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [11-testing/test-report.md](../11-testing/test-report.md)، [tests/README.md](../tests/README.md)، [history/decisions.md](decisions.md)
