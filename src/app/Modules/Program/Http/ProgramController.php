@@ -52,6 +52,11 @@ final readonly class ProgramController
         return $this->perform($request,$locale,$conference,fn()=> $this->workflow->publish($this->actor($request),$conference));
     }
 
+    public function retryNotices(Request $request,string $locale,int $conference,int $publication): RedirectResponse
+    {
+        return $this->perform($request,$locale,$conference,fn()=> $this->workflow->retryNotices($this->actor($request),$conference,$publication));
+    }
+
     public function publicProgram(string $locale,int $conference): Response
     {
         return response()->view('program.public',$this->workflow->publicProgram($conference));

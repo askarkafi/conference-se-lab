@@ -25,7 +25,8 @@ final readonly class ProgramWorkflow
             return ['conference'=>$policy,'organizer'=>$organizer,'venues'=>$this->venues($conference)->orderBy('name')->lockForUpdate()->get(),
                 'sessions'=>$this->sessions($conference)->orderBy('starts_at')->orderBy('id')->lockForUpdate()->get(),
                 'presentations'=>$presentations,'presenterNames'=>$this->presenter->displayNames($presentations->pluck('presenter_id')->all()),
-                'papers'=>$this->acceptance->accepted($conference),'latest'=>$this->latest($conference,true)];
+                'papers'=>$this->acceptance->accepted($conference),'latest'=>$this->latest($conference,true),
+                'noticeSummary'=>$organizer ? $this->notices->summary($conference) : []];
         }, 3);
     }
 
@@ -49,8 +50,10 @@ final readonly class ProgramWorkflow
             $this->withinEvent($policy,$start,$end);
             $this->assertVenueFree($conference,$data['venue_id'],$start,$end,$session);
             if ($session !== null) {
-                foreach ($this->presentations($conference)->where('session_id',$session)->lockForUpdate()->get() as $presentation) {
-                    $this->assertPresenterFree($conference,$presentation->presenter_id,$start,$end,$session);
+                $presentations=$this->presentations($conference)->where('session_id',$session)->orderBy('presenter_id')->lockForUpdate()->get();
+                foreach ($presentations as $presentation) { $this->presenter->lock($presentation->presenter_id); }
+                foreach ($presentations as $presentation) {
+                    $this->assertPresenterFree($presentation->presenter_id,$start,$end,$session);
                 }
             }
             $values = ['venue_id'=>$data['venue_id'],'title'=>$data['title'],'starts_at'=>$start,'ends_at'=>$end];
@@ -84,7 +87,7 @@ final readonly class ProgramWorkflow
             $existing=$this->presentations($conference)->where('paper_id',$paper)->lockForUpdate()->first();
             if ($existing && $existing->session_id===$session && $existing->presenter_id===$presenter['id']) { return; }
             abort_if($existing,409,__('program.paper_assigned'));
-            $this->assertPresenterFree($conference,$presenter['id'],$slot->starts_at,$slot->ends_at);
+            $this->assertPresenterFree($presenter['id'],$slot->starts_at,$slot->ends_at);
             DB::table('program_presentations')->insert(['conference_id'=>$conference,'session_id'=>$session,
                 'paper_id'=>$paper,'presenter_id'=>$presenter['id']]);
             $this->event($actor,$conference,'program_presentation_added');
@@ -108,13 +111,15 @@ final readonly class ProgramWorkflow
             $sessions = $this->sessions($conference)->orderBy('starts_at')->orderBy('id')->lockForUpdate()->get();
             abort_if($sessions->isEmpty(),409,__('program.empty'));
             $venues=$this->venues($conference)->lockForUpdate()->pluck('name','id');
+            $presenters=$this->presentations($conference)->orderBy('presenter_id')->lockForUpdate()->pluck('presenter_id')->unique();
+            foreach ($presenters as $presenter) { $this->presenter->lock($presenter); }
             $items=[]; $recipients=[];
             foreach ($sessions as $session) {
                 $this->withinEvent($policy,$session->starts_at,$session->ends_at);
                 $this->assertVenueFree($conference,$session->venue_id,$session->starts_at,$session->ends_at,$session->id);
                 $talks=[];
                 foreach ($this->presentations($conference)->where('session_id',$session->id)->orderBy('id')->lockForUpdate()->get() as $presentation) {
-                    $this->assertPresenterFree($conference,$presentation->presenter_id,$session->starts_at,$session->ends_at,$session->id,$presentation->id);
+                    $this->assertPresenterFree($presentation->presenter_id,$session->starts_at,$session->ends_at,$session->id,$presentation->id);
                     $paper=$this->acceptance->paper($conference,$presentation->paper_id);
                     $talks[]=['title'=>$paper['title'],'presenter'=>$this->presenter->name($presentation->presenter_id)];
                     $recipients[]=$paper['author_id']; $recipients[]=$presentation->presenter_id;
@@ -137,6 +142,16 @@ final readonly class ProgramWorkflow
             $this->event($actor,$conference,'program_published');
             return $version;
         }, 3);
+    }
+
+    public function retryNotices(int $actor,int $conference,int $publication): void
+    {
+        DB::transaction(function () use ($actor,$conference,$publication): void {
+            $this->access($actor,$conference);
+            $this->required(DB::table('program_publications')->where('conference_id',$conference),$publication);
+            $this->notices->retry($conference,$publication);
+            $this->event($actor,$conference,'program_notice_retry');
+        },3);
     }
 
     public function publicProgram(int $conference): array
@@ -174,11 +189,11 @@ final readonly class ProgramWorkflow
         }
     }
 
-    private function assertPresenterFree(int $conference,int $presenter,string $start,string $end,?int $excludeSession=null,?int $excludePresentation=null): void
+    private function assertPresenterFree(int $presenter,string $start,string $end,?int $excludeSession=null,?int $excludePresentation=null): void
     {
         $query=DB::table('program_presentations as p')->join('program_sessions as s',function ($join): void {
             $join->on('s.id','=','p.session_id')->on('s.conference_id','=','p.conference_id');
-        })->where('p.conference_id',$conference)->where('p.presenter_id',$presenter)->where('s.starts_at','<',$end)->where('s.ends_at','>',$start);
+        })->where('p.presenter_id',$presenter)->where('s.starts_at','<',$end)->where('s.ends_at','>',$start);
         if ($excludePresentation!==null) { $query->where('p.id','<>',$excludePresentation); }
         elseif ($excludeSession!==null) { $query->where('s.id','<>',$excludeSession); }
         if ($query->lockForUpdate()->first(['p.id'])) {

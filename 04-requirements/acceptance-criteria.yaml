@@ -508,7 +508,7 @@
   scenario: ارائه‌دهنده دارای ارائه هم‌زمان یا اثر ردشده به نشست تخصیص نمی‌یابد.
   status: passed
   test_case_id: TC-T071-ASSIGN
-  execution_evidence: EVT-076, ProgramTest::test_presenter_conflict_published_acceptance_and_scope; program-race.php
+  execution_evidence: EVT-076, ProgramTest::test_presenter_conflict_published_acceptance_and_scope; EVT-077, ProgramTest::test_account_cannot_be_double_booked_across_conferences_without_disclosing_other_program; program-race.php
 - id: AC-FR-SCH-003-01
   requirement: FR-SCH-003
   scenario_type: normal

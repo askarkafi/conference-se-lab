@@ -45,6 +45,7 @@ Route::prefix('{locale}')->group(function (): void {
             Route::post('/sessions/{session}/presentations',[ProgramController::class,'assign'])->whereNumber('session')->name('program.assign');
             Route::delete('/presentations/{presentation}',[ProgramController::class,'removePresentation'])->whereNumber('presentation')->name('program.presentation.remove');
             Route::post('/publication',[ProgramController::class,'publish'])->name('program.publish');
+            Route::post('/publications/{publication}/notices/retry',[ProgramController::class,'retryNotices'])->whereNumber('publication')->name('program.notices.retry');
         });
         Route::get('/conferences/{conference}/registration-settings',[RegistrationController::class,'settings'])->whereNumber('conference')->name('registration.settings');
         Route::post('/conferences/{conference}/registration-settings',[RegistrationController::class,'save'])->whereNumber('conference')->name('registration.settings.save');

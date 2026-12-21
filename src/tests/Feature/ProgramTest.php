@@ -126,11 +126,62 @@ final class ProgramTest extends TestCase
         $this->assertDatabaseCount('program_publications',1);
     }
 
-    private function publishConference(Conference $conference): void
+    public function test_account_cannot_be_double_booked_across_conferences_without_disclosing_other_program(): void
+    {
+        $venue=$this->venue('Private hall A');$first=$this->slot($venue,'Private conference A session','09:00','10:00');
+        $paper=$this->paper('Accepted A','accepted');$this->assign($first,$paper,$this->presenter)->assertStatus(303);
+        $firstConference=$this->conference;
+        $this->conference=Conference::where('created_by',$this->other->id)->sole();
+        $this->publishConference($this->conference,'UTC');
+        $this->url='/en/conferences/'.$this->conference->id.'/program';
+        // Both conferences have UTC-equivalent event times, but display different local timezones.
+        $this->actingAs($this->other);
+        $venue=$this->venue('Hall B');$second=$this->slot($venue,'B session','05:30','06:30');
+        $secondPaper=$this->paper('Accepted B','accepted');
+        $this->assign($second,$secondPaper,$this->presenter)->assertUnprocessable()
+            ->assertJsonValidationErrors('presenter_email')->assertDontSee('Private hall A')->assertDontSee('Private conference A session');
+        $this->put($this->url.'/sessions/'.$second,$this->slotData($venue,'B adjacent','06:30','07:30'))->assertStatus(303);
+        $this->assign($second,$secondPaper,$this->presenter)->assertStatus(303);
+        $this->putJson($this->url.'/sessions/'.$second,$this->slotData($venue,'B overlapping','06:00','07:00'))->assertUnprocessable()->assertJsonValidationErrors('presenter_email');
+        $this->get('/en/conferences/'.$firstConference->id.'/program')->assertNotFound();
+        $this->assertDatabaseCount('program_presentations',2);
+    }
+
+    public function test_failed_program_notice_is_visible_and_retry_does_not_duplicate_publication(): void
+    {
+        $venue=$this->venue('A');$session=$this->slot($venue,'Notice session','09:00','10:00');
+        $paper=$this->paper('Accepted','accepted');$this->assign($session,$paper,$this->presenter)->assertStatus(303);
+        $this->post($this->url.'/publication')->assertStatus(303);
+        $publication=DB::table('program_publications')->sole();$notice=DB::table('program_notifications')->sole();
+        $delivery=$this->mock(\App\Modules\Notification\Application\InboxDelivery::class);
+        $error=new \RuntimeException('Synthetic program delivery failure');
+        $delivery->shouldReceive('deliverProgram')->once()->with($notice->id)->andThrow($error);
+        $job=Queue::connection('database')->pop(); self::assertNotNull($job);
+        try { $job->fire(); self::fail('Expected program delivery failure'); }
+        catch (\RuntimeException $failure) { self::assertSame($error,$failure); $job->fail($failure); }
+        $this->assertDatabaseHas('program_notifications',['id'=>$notice->id,'state'=>'failed']);
+        $this->get($this->url)->assertOk()->assertSee('Retry failed notices');
+        $this->get('/en/events/'.$this->conference->id.'/program')->assertSee('Notice session');
+        $retry=$this->url.'/publications/'.$publication->id.'/notices/retry';
+        $this->actingAs($this->other)->postJson($retry)->assertNotFound();
+        $this->app->forgetInstance(\App\Modules\Notification\Application\InboxDelivery::class);
+        $this->app->instance(\App\Modules\Notification\Application\InboxDelivery::class,new \App\Modules\Notification\Application\InboxDelivery());
+        $this->actingAs($this->organizer)->post($retry)->assertStatus(303);
+        $this->post($retry)->assertStatus(303);
+        $this->assertDatabaseCount('program_publications',1);
+        $this->assertDatabaseCount('program_notifications',1);
+        $this->assertDatabaseCount('jobs',1);
+        $job=Queue::connection('database')->pop(); self::assertNotNull($job);$job->fire();$job->delete();
+        $this->assertDatabaseHas('program_notifications',['id'=>$notice->id,'state'=>'delivered']);
+        $this->actingAs($this->presenter)->get('/en/notifications')->assertSee('Scientific program updated');
+    }
+
+    private function publishConference(Conference $conference,string $timezone='Asia/Tehran'): void
     {
         $service=app(ConferenceManagement::class);
-        $service->settings($conference->created_by,$conference->id,['title'=>$conference->title,'timezone'=>'Asia/Tehran',
-            'call_text'=>'Synthetic call','contact_email'=>'conference@example.test','event_start'=>'2027-02-01T09:00','event_end'=>'2027-02-02T09:00']);
+        $service->settings($conference->created_by,$conference->id,['title'=>$conference->title,'timezone'=>$timezone,
+            'call_text'=>'Synthetic call','contact_email'=>'conference@example.test','event_start'=>$timezone==='UTC'?'2027-02-01T05:30':'2027-02-01T09:00',
+            'event_end'=>$timezone==='UTC'?'2027-02-02T05:30':'2027-02-02T09:00']);
         $service->track($conference->created_by,$conference->id,null,['title'=>'Track A']);
         $service->schedule($conference->created_by,$conference->id,['submission_start'=>'2027-01-01T09:00','submission_end'=>'2027-01-10T17:00','review_start'=>'2027-01-01T09:00','review_end'=>'2027-01-10T17:00']);
         $service->publish($conference->created_by,$conference->id);

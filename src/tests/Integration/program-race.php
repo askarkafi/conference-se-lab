@@ -76,9 +76,9 @@ if ($first!=='SAVED' || $second!=='VALIDATION venue_id' || DB::table('program_se
 echo "PASS venue overlap race: $first; $second".PHP_EOL;
 $workflow->session($organizer->id,$con->id,null,slot($b,'Concurrent other venue'));
 $sessions=DB::table('program_sessions')->orderBy('id')->pluck('id')->all();
-$policy=$con->publication()->sole()->policy_version_id; $track=$con->tracks()->sole()->id;
-$papers=[];
-foreach (['Synthetic accepted A','Synthetic accepted B'] as $title) {
+function acceptedPaper(Conference $con,User $organizer,User $presenter,string $title): int
+{
+    $policy=$con->publication()->sole()->policy_version_id; $track=$con->tracks()->sole()->id;
     $paper=DB::table('papers')->insertGetId(['conference_id'=>$con->id,'track_id'=>$track,'corresponding_id'=>$presenter->id,
         'status'=>'accepted','request_key'=>(string)Str::uuid(),'request_fingerprint'=>str_repeat('a',64),'created_at'=>now(),'updated_at'=>now()]);
     DB::table('paper_versions')->insert(['conference_id'=>$con->id,'paper_id'=>$paper,'policy_version_id'=>$policy,'number'=>1,'request_key'=>(string)Str::uuid(),
@@ -88,7 +88,11 @@ foreach (['Synthetic accepted A','Synthetic accepted B'] as $title) {
         'outcome'=>'accepted','reason'=>'Synthetic','created_at'=>now(),'updated_at'=>now()]);
     DB::table('decision_publications')->insert(['conference_id'=>$con->id,'decision_id'=>$decision,'version'=>1,'actor_id'=>$organizer->id,
         'policy_version_id'=>$policy,'outcome'=>'accepted','reason'=>'Synthetic','valid_reviews'=>2,'published_at'=>now()]);
-    $papers[]=$paper;
+    return $paper;
+}
+$papers=[];
+foreach (['Synthetic accepted A','Synthetic accepted B'] as $title) {
+    $papers[]=acceptedPaper($con,$organizer,$presenter,$title);
 }
 [$first,$second]=race(startWorker('assign',$organizer->id,$con->id,['session'=>$sessions[0],'paper'=>$papers[0],'email'=>$presenter->email],'yes'),
     startWorker('assign',$organizer->id,$con->id,['session'=>$sessions[1],'paper'=>$papers[1],'email'=>$presenter->email],'no'));
@@ -97,3 +101,22 @@ echo "PASS presenter overlap race: $first; $second".PHP_EOL;
 [$first,$second]=race(startWorker('publish',$organizer->id,$con->id,[],'yes'),startWorker('publish',$organizer->id,$con->id,[],'no'));
 if ($first!=='PUBLISHED 1' || $second!=='PUBLISHED 1' || DB::table('program_publications')->count()!==1 || DB::table('program_notifications')->count()!==1 || DB::table('jobs')->count()!==1) { throw new RuntimeException("Publication race failed: $first / $second"); }
 echo "PASS publication race: $first; $second; publications 1; notices 1; jobs 1".PHP_EOL;
+
+$other=User::where('email','organizer.b@example.test')->sole();
+$otherCon=Conference::where('created_by',$other->id)->sole();
+$management->settings($other->id,$otherCon->id,['title'=>'Second program race','timezone'=>'Asia/Tehran','call_text'=>'Synthetic',
+    'contact_email'=>'other@example.test','event_start'=>'2027-02-01T12:30','event_end'=>'2027-02-02T12:30']);
+$management->track($other->id,$otherCon->id,null,['title'=>'Race']);
+$management->schedule($other->id,$otherCon->id,['submission_start'=>'2027-01-01T00:00','submission_end'=>'2027-01-10T00:00']);
+$management->publish($other->id,$otherCon->id);
+$workflow->venue($other->id,$otherCon->id,'Other Hall');
+$otherVenue=DB::table('program_venues')->where('conference_id',$otherCon->id)->value('id');
+$workflow->session($organizer->id,$con->id,null,['title'=>'UTC session','venue_id'=>$a,'starts_at'=>'2027-02-01T11:00','ends_at'=>'2027-02-01T12:00']);
+$workflow->session($other->id,$otherCon->id,null,['title'=>'Tehran session','venue_id'=>$otherVenue,'starts_at'=>'2027-02-01T14:30','ends_at'=>'2027-02-01T15:30']);
+$utcSlot=DB::table('program_sessions')->where('title','UTC session')->value('id');
+$tehranSlot=DB::table('program_sessions')->where('title','Tehran session')->value('id');
+$otherPaper=acceptedPaper($otherCon,$other,$presenter,'Second conference acceptance');
+[$first,$second]=race(startWorker('assign',$organizer->id,$con->id,['session'=>$utcSlot,'paper'=>$papers[1],'email'=>$presenter->email],'yes'),
+    startWorker('assign',$other->id,$otherCon->id,['session'=>$tehranSlot,'paper'=>$otherPaper,'email'=>$presenter->email],'no'));
+if ($first!=='ASSIGNED' || $second!=='VALIDATION presenter_email' || DB::table('program_presentations')->count()!==2) { throw new RuntimeException("Cross-conference presenter race failed: $first / $second"); }
+echo "PASS cross-conference presenter race: $first; $second".PHP_EOL;

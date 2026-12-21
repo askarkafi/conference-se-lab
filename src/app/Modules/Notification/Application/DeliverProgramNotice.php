@@ -11,10 +11,14 @@ final class DeliverProgramNotice implements ShouldQueue
     public int $tries = 3;
     public function __construct(public readonly int $noticeId) {}
 
-    public function handle(): void
+    public function handle(InboxDelivery $delivery): void
     {
-        DB::table('program_notifications')->where('id',$this->noticeId)->where('state','queued')
-            ->update(['state'=>'delivered','delivered_at'=>now()]);
+        DB::transaction(function () use ($delivery): void {
+            $notice=DB::table('program_notifications')->lockForUpdate()->find($this->noticeId);
+            if ($notice?->state==='queued') {
+                $delivery->deliverProgram($this->noticeId);
+            }
+        },3);
     }
 
     public function failed(?Throwable $error): void

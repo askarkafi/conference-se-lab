@@ -8,9 +8,15 @@ final class ProgramPresenter
 {
     public function byEmail(string $email): array
     {
-        $user = User::where('active', true)->where('email', $email)->sharedLock()->first();
+        $user = User::where('active', true)->where('email', $email)->lockForUpdate()->first();
         abort_unless($user, 422, __('program.invalid_presenter'));
         return ['id'=>$user->id, 'name'=>$user->name];
+    }
+
+    /** Serialize every scheduling operation for this globally identified account. */
+    public function lock(int $id): void
+    {
+        User::query()->lockForUpdate()->findOrFail($id,['id']);
     }
 
     public function displayNames(array $ids): array

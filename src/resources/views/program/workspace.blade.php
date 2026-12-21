@@ -16,6 +16,12 @@
 @if($data['organizer'])<form method="post" action="{{ route('program.publish',[$locale,$conference]) }}">@csrf<button class="primary-button">{{ __('program.publish') }}</button></form>@endif
 </x-panel>
 @if($data['organizer'])
+<x-panel heading-id="program-notices" :heading="__('program.notices')">
+@forelse($data['noticeSummary'] as $notice)
+<p>{{ __('program.notice_summary',['version'=>$notice->version,'state'=>__('program.notice_'.$notice->state),'count'=>$notice->total]) }}</p>
+@if($notice->state==='failed')<form method="post" action="{{ route('program.notices.retry',[$locale,$conference,$notice->publication_id]) }}">@csrf<button class="secondary-button">{{ __('program.retry') }}</button></form>@endif
+@empty<p>{{ __('program.no_notices') }}</p>@endforelse
+</x-panel>
 <x-panel heading-id="venues" :heading="__('program.venues')">
 <ul>@foreach($data['venues'] as $venue)<li dir="auto">{{ $venue->name }}</li>@endforeach</ul>
 <form method="post" class="conference-form" action="{{ route('program.venue',[$locale,$conference]) }}">@csrf
