@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 final class ConferencePermissions
 {
-    public const PERMISSIONS = ['delegate', 'audit', 'export', 'retention'];
+    public const PERMISSIONS = ['delegate', 'audit', 'export', 'retention', 'finance'];
 
     public function has(int $actor, int $conference, string $permission, bool $locked = false): bool
     {

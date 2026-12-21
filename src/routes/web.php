@@ -2,6 +2,7 @@
 
 use App\Modules\Conference\Http\WorkspaceController;
 use App\Modules\Conference\Http\ConferenceController;
+use App\Modules\Registration\Http\RegistrationController;
 use App\Modules\Conference\Http\AccessController;
 use App\Modules\Audit\Http\AuditController;
 use App\Modules\Identity\Http\EnsureActiveAccount;
@@ -33,6 +34,14 @@ Route::prefix('{locale}')->group(function (): void {
         Route::post('/events/{conference}/decision/{paper}/comments/{assignment}',[ResponseController::class,'release'])->whereNumber(['conference','paper','assignment'])->name('responses.release');
         Route::post('/conferences/{conference}/access/reviewer',[ReviewController::class,'administerReviewer'])->whereNumber('conference')->name('conferences.reviewer.grant');
         Route::post('/conferences/{conference}/access/reviewer/{reviewer}/revoke',[ReviewController::class,'revokeReviewer'])->whereNumber(['conference','reviewer'])->name('conferences.reviewer.revoke');
+        Route::get('/conferences/{conference}/registration-settings',[RegistrationController::class,'settings'])->whereNumber('conference')->name('registration.settings');
+        Route::post('/conferences/{conference}/registration-settings',[RegistrationController::class,'save'])->whereNumber('conference')->name('registration.settings.save');
+        Route::get('/finance',[RegistrationController::class,'financialConferences'])->name('registration.finance.index');
+        Route::get('/conferences/{conference}/finance',[RegistrationController::class,'finance'])->whereNumber('conference')->name('registration.finance');
+        Route::get('/events/{conference}/registration',[RegistrationController::class,'index'])->whereNumber('conference')->name('registration.index');
+        Route::post('/events/{conference}/registration',[RegistrationController::class,'register'])->whereNumber('conference')->name('registration.register');
+        Route::post('/events/{conference}/registration/{registration}/simulate',[RegistrationController::class,'simulate'])->whereNumber(['conference','registration'])->name('registration.simulate');
+        Route::post('/events/{conference}/registration/{registration}/cancel',[RegistrationController::class,'cancel'])->whereNumber(['conference','registration'])->name('registration.cancel');
         Route::get('/conferences/{conference}/audit',[AuditController::class,'show'])->whereNumber('conference')->name('conferences.audit');
         Route::post('/conferences/{conference}/audit/export',[AuditController::class,'export'])->whereNumber('conference')->name('conferences.audit.export');
         Route::get('/conferences/{conference}/access',[AccessController::class,'show'])->whereNumber('conference')->name('conferences.access');

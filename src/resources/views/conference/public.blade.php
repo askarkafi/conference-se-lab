@@ -8,6 +8,7 @@
     @endphp
     <div class="page-heading">
         <h1 dir="auto">{{ $snapshot['title'] }}</h1>
+        <a class="secondary-button" href="{{ route('registration.index',[app()->getLocale(),request()->route('conference')]) }}">{{ __('registration.title') }}</a>
         @if ($open && ! empty($snapshot['track_options']))
             <div class="conference-actions">
                 <a class="primary-button" href="{{ route('papers.create', [app()->getLocale(), request()->route('conference')]) }}">{{ __('papers.submit') }}</a>

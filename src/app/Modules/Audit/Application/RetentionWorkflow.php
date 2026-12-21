@@ -9,6 +9,7 @@ use App\Modules\Review\Contracts\AuditProjection as ReviewAudit;
 use App\Modules\Decision\Contracts\AuditProjection as DecisionAudit;
 use App\Modules\Submission\Contracts\Retention as SubmissionRetention;
 use App\Modules\Review\Contracts\Retention as ReviewRetention;
+use App\Modules\Registration\Contracts\AuditProjection as RegistrationAudit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -18,7 +19,7 @@ final readonly class RetentionWorkflow
 {
     public function __construct(private ConferenceRecords $conference,private ConferencePermissions $permissions,
         private IdentityAudit $identity,private \App\Modules\Identity\Contracts\ScientificAccess $accounts,private ReviewAudit $reviewAudit,private DecisionAudit $decisionAudit,
-        private SubmissionRetention $papers,private ReviewRetention $reviews) {}
+        private SubmissionRetention $papers,private ReviewRetention $reviews,private RegistrationAudit $registration) {}
 
     public function policy(int $conference): array
     {
@@ -63,7 +64,7 @@ final readonly class RetentionWorkflow
             $entries=[...$this->papers->candidates($conference),...$this->reviews->candidates($conference)];
         }
         $before=now()->subDays($policy['audit_days'])->toDateTimeString();
-        foreach (['identity_audit'=>$this->identity,'review_audit'=>$this->reviewAudit,'decision_audit'=>$this->decisionAudit] as $kind=>$owner) {
+        foreach (['identity_audit'=>$this->identity,'review_audit'=>$this->reviewAudit,'decision_audit'=>$this->decisionAudit,'registration_audit'=>$this->registration] as $kind=>$owner) {
             foreach ($owner->expired($conference,$before) as $id) { $entries[]=['kind'=>$kind,'id'=>$id]; }
         }
         return $entries;
@@ -132,7 +133,7 @@ final readonly class RetentionWorkflow
         if (($data['conference']??null)!==$conference || !is_array($data['entries']??null)) { throw new RuntimeException('Invalid retention ledger scope'); }
         foreach ($data['entries'] as $entry) {
             if (!is_int($entry['id']??null) || $entry['id']<1 || !in_array($entry['kind']??null,
-                ['paper_versions','final_paper_versions','reviews','review_comment_publications','author_review_responses','identity_audit','review_audit','decision_audit'],true)) {
+                ['paper_versions','final_paper_versions','reviews','review_comment_publications','author_review_responses','identity_audit','review_audit','decision_audit','registration_audit'],true)) {
                 throw new RuntimeException('Invalid retention ledger entry');
             }
         }
@@ -147,6 +148,7 @@ final readonly class RetentionWorkflow
             'identity_audit'=>$this->identity->deleteExpired($conference,$id),
             'review_audit'=>$this->reviewAudit->deleteExpired($conference,$id),
             'decision_audit'=>$this->decisionAudit->deleteExpired($conference,$id),
+            'registration_audit'=>$this->registration->deleteExpired($conference,$id),
         };
     }
 }
