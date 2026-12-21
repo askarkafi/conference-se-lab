@@ -611,14 +611,16 @@
   requirement: NFR-SEC-001
   scenario_type: normal
   scenario: تمام آزمون‌های منفی تعریف‌شده در ماتریس دسترسی بدون افشای داده پاس می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-ACCESS
+  execution_evidence: EVT-083, DecisionTest::test_integrated_defensive_access_matrix_and_localized_workflow; test_integrated_defensive_mutation_matrix_preserves_private_records
 - id: AC-NFR-SEC-001-02
   requirement: NFR-SEC-001
   scenario_type: negative_or_boundary
   scenario: هر پاسخ دارای داده ممنوع شکست معیار است، حتی اگر UI آن را نمایش ندهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-ACCESS
+  execution_evidence: EVT-083, DecisionTest::test_integrated_defensive_access_matrix_and_localized_workflow; test_integrated_defensive_mutation_matrix_preserves_private_records
 - id: AC-NFR-SEC-002-01
   requirement: NFR-SEC-002
   scenario_type: normal
@@ -649,39 +651,45 @@
   requirement: NFR-PER-001
   scenario_type: normal
   scenario: آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.
-  status: not_executed
-  test_case_id: null
+  status: failed
+  test_case_id: TC-T081-LOAD
+  execution_evidence: EVT-083, quality-http.py; 50 users, 1000 papers, 1246 HTTP 200, p95 26.642s, 0% 5xx
 - id: AC-NFR-PER-001-02
   requirement: NFR-PER-001
   scenario_type: negative_or_boundary
   scenario: عبور از هر آستانه یا نبود ثبت محیط به معنی عدم احراز معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOAD
+  execution_evidence: EVT-083, quality-http.py; actual threshold violation returned pass=false
 - id: AC-NFR-REL-001-01
   requirement: NFR-REL-001
   scenario_type: normal
   scenario: در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-001-02
   requirement: NFR-REL-001
   scenario_type: negative_or_boundary
   scenario: هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-002-01
   requirement: NFR-REL-002
   scenario_type: normal
   scenario: بازیابی داده مصنوعی به اهداف زمانی می‌رسد و مطابق Q-006 و BR-025 حذف‌های سررسیدشده یا ثبت‌شده پس از
     پشتیبان پیش از بازگشایی دسترسی اعمال می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-RESTORE
+  execution_evidence: EVT-083, quality-restore.php; actual SQL and files restored, signed replay, RPO 1.487s, RTO 2.690s
 - id: AC-NFR-REL-002-02
   requirement: NFR-REL-002
   scenario_type: negative_or_boundary
   scenario: عبور از یکی از اهداف زمانی یا دسترس‌پذیر شدن داده مشمول حذف پس از بازیابی، معیار را مردود می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-RESTORE
+  execution_evidence: EVT-083, quality-restore.php; middleware 503 before replay, expired bytes removed, unrelated file hash preserved
 - id: AC-NFR-USA-001-01
   requirement: NFR-USA-001
   scenario_type: normal
@@ -699,14 +707,16 @@
   requirement: NFR-LOC-001
   scenario_type: normal
   scenario: در هر دو زبان، ارسال، ثبت‌نام و مشاهده برنامه بدون بریدگی و با زمان صحیح قابل انجام است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOCALE
+  execution_evidence: EVT-083, quality-browser.mjs; two actual submissions and registrations, 12 viewport/locale checks
 - id: AC-NFR-LOC-001-02
   requirement: NFR-LOC-001
   scenario_type: negative_or_boundary
   scenario: چیدمان معکوس غلط، زمان نادرست یا متن ترجمه‌نشده در مسیرهای منتخب شکست معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOCALE
+  execution_evidence: EVT-083, quality-browser.mjs; correct RTL/LTR, no document overflow or untranslated keys, UTC 09:00 shown
 - id: AC-NFR-ACC-001-01
   requirement: NFR-ACC-001
   scenario_type: normal
@@ -737,11 +747,13 @@
   requirement: NFR-PRI-001
   scenario_type: normal
   scenario: بازبینی مجموعه داده و لاگ‌های نمونه فقط داده ساختگی و بدون اسرار را نشان می‌دهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-PRIVACY
+  execution_evidence: EVT-083, quality-privacy.php; 53 synthetic accounts, 1002 version rows, 2 real synthetic PDFs, 1 log, 0 violations; isolated upload verified
 - id: AC-NFR-PRI-001-02
   requirement: NFR-PRI-001
   scenario_type: negative_or_boundary
   scenario: کشف داده شخصی واقعی یا اعتبارنامه محرمانه بدون مجوز، شکست و توقف انتشار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-PRIVACY
+  execution_evidence: EVT-083, quality-privacy.php; synthetic forbidden log marker detected, violations 1 and exit 1

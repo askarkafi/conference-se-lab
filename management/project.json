@@ -2,12 +2,12 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.2-rc1",
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "گزارش کیفیت برش‌ها و بسته درخواست G4 در انتظار بازبینی است.",
-    "focus_task": "T-080",
+    "product_status": "نتایج آزمون T-081 ثبت شد؛ هدف کارایی محیط فعلی محقق نشد و G5 در انتظار تعیین تکلیف شواهد است.",
+    "focus_task": "T-081",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
-    "approval": "G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است."
+    "approval": "G0 تا G4 طبق شواهد و اختیارات رجیستری تعیین تکلیف شده‌اند. G4 در EVT-081 تصویب شد. ارزیابی دانشگاهی مسیر مستقل دارد."
   },
   "phases": [
     {
@@ -258,7 +258,7 @@
       "id": "G4",
       "title": "کیفیت پیاده‌سازی برش‌ها",
       "owner_role": "نگه‌دارنده مخزن",
-      "status": "pending",
+      "status": "passed",
       "requires": [
         "G3"
       ],
@@ -266,9 +266,14 @@
         "برای هر برش G3 محلی، بازبینی کد و تست مرتبط، شواهد و trace",
         "شکست بحرانی و امنیتی حل شده یا انتشار متوقف"
       ],
-      "reviewer": null,
-      "evidence": [],
-      "event": null
+      "reviewer": "مالک در مقام نگه‌دارنده مخزن؛ تأیید صریح بسته G4 روی 96a7e39",
+      "evidence": [
+        "11-testing/code-quality-report.md",
+        "tests/README.md",
+        "04-requirements/traceability.csv",
+        "history/decisions.md"
+      ],
+      "event": "EVT-081"
     },
     {
       "id": "G5",
@@ -1223,24 +1228,24 @@
       "definition_of_done": [
         "گزارش بازبینی و تست هر برش، عیوب و درخواست G4"
       ],
-      "status": "in_review",
+      "status": "done",
       "actual_start": "2026-12-21",
-      "actual_end": null,
-      "reviewer": "نگه‌دارنده مخزن و بازبین مستقل",
+      "actual_end": "2026-12-21",
+      "reviewer": "بازبین مستقل AI و مالک در مقام نگه‌دارنده مخزن، تأیید G4 و ادغام 96a7e39",
       "evidence": [
         "11-testing/code-quality-report.md",
         "tests/README.md",
         "04-requirements/traceability.csv"
       ],
-      "event": "EVT-080",
-      "note": "شش شاهد عملکردی Must تطبیق و اجرا شدند. دو بهبود UX در فرم تصمیم و تغییر ظرفیت داور اصلاح شدند. ۶۱ آزمون محصول با ۱۰۲۰ وارسی و کنترل مثبت و منفی ردیابی موفق‌اند. ۱۰ معیار Must کیفیتی در T-081/T-090 باقی‌اند. بسته G4 در انتظار بازبینی و تأیید نگه‌دارنده است."
+      "event": "EVT-081",
+      "note": "گزارش کیفیت برش‌ها و شش شاهد عملکردی Must و دو UX پس از بازبینی مستقل و تأیید مالک ادغام شدند؛ G4 مصوب، آزمون جامع NFR در T-081 باقی است."
     },
     {
       "id": "T-081",
       "phase": "P-08",
       "title": "آزمون یکپارچگی و ویژگی‌های کیفی",
       "role": "مهندس آزمون",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         8,
         18
@@ -1263,13 +1268,17 @@
       "definition_of_done": [
         "آزمون‌های واقعی جریان کامل، امنیت، بار و بازیابی، trace و G5"
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_progress",
+      "actual_start": "2026-12-21",
       "actual_end": null,
-      "reviewer": null,
-      "evidence": [],
-      "event": null,
-      "note": ""
+      "reviewer": "مسئول آزمون، بازبین مستقل و مالک محصول",
+      "evidence": [
+        "11-testing/test-report.md",
+        "11-testing/defects.md",
+        "04-requirements/traceability.csv"
+      ],
+      "event": "EVT-083",
+      "note": "ماتریس دفاعی، بازیابی واقعی، بومی‌سازی و حریم داده موفق شدند؛ هدف p95 در محیط توسعه داخلی Windows ناموفق است. TLS مقصد و آزمون دستی دسترس‌پذیری باقی‌اند. G5 pending."
     },
     {
       "id": "T-082",

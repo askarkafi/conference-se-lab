@@ -5104,14 +5104,16 @@ Scenario: Active conflict blocks assignment
   requirement: NFR-SEC-001
   scenario_type: normal
   scenario: تمام آزمون‌های منفی تعریف‌شده در ماتریس دسترسی بدون افشای داده پاس می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-ACCESS
+  execution_evidence: EVT-083, DecisionTest::test_integrated_defensive_access_matrix_and_localized_workflow; test_integrated_defensive_mutation_matrix_preserves_private_records
 - id: AC-NFR-SEC-001-02
   requirement: NFR-SEC-001
   scenario_type: negative_or_boundary
   scenario: هر پاسخ دارای داده ممنوع شکست معیار است، حتی اگر UI آن را نمایش ندهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-ACCESS
+  execution_evidence: EVT-083, DecisionTest::test_integrated_defensive_access_matrix_and_localized_workflow; test_integrated_defensive_mutation_matrix_preserves_private_records
 - id: AC-NFR-SEC-002-01
   requirement: NFR-SEC-002
   scenario_type: normal
@@ -5142,39 +5144,45 @@ Scenario: Active conflict blocks assignment
   requirement: NFR-PER-001
   scenario_type: normal
   scenario: آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.
-  status: not_executed
-  test_case_id: null
+  status: failed
+  test_case_id: TC-T081-LOAD
+  execution_evidence: EVT-083, quality-http.py; 50 users, 1000 papers, 1246 HTTP 200, p95 26.642s, 0% 5xx
 - id: AC-NFR-PER-001-02
   requirement: NFR-PER-001
   scenario_type: negative_or_boundary
   scenario: عبور از هر آستانه یا نبود ثبت محیط به معنی عدم احراز معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOAD
+  execution_evidence: EVT-083, quality-http.py; actual threshold violation returned pass=false
 - id: AC-NFR-REL-001-01
   requirement: NFR-REL-001
   scenario_type: normal
   scenario: در اجرای هم‌زمان تنها تعداد مجاز رکورد و یک رسید برای مرجع یکسان ثبت می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-001-02
   requirement: NFR-REL-001
   scenario_type: negative_or_boundary
   scenario: هر رکورد تکراری، ظرفیت منفی یا بیش‌فروشی شکست معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-REG-RACE
+  execution_evidence: EVT-082, registration-race.php run-many
 - id: AC-NFR-REL-002-01
   requirement: NFR-REL-002
   scenario_type: normal
   scenario: بازیابی داده مصنوعی به اهداف زمانی می‌رسد و مطابق Q-006 و BR-025 حذف‌های سررسیدشده یا ثبت‌شده پس از
     پشتیبان پیش از بازگشایی دسترسی اعمال می‌شوند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-RESTORE
+  execution_evidence: EVT-083, quality-restore.php; actual SQL and files restored, signed replay, RPO 1.487s, RTO 2.690s
 - id: AC-NFR-REL-002-02
   requirement: NFR-REL-002
   scenario_type: negative_or_boundary
   scenario: عبور از یکی از اهداف زمانی یا دسترس‌پذیر شدن داده مشمول حذف پس از بازیابی، معیار را مردود می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-RESTORE
+  execution_evidence: EVT-083, quality-restore.php; middleware 503 before replay, expired bytes removed, unrelated file hash preserved
 - id: AC-NFR-USA-001-01
   requirement: NFR-USA-001
   scenario_type: normal
@@ -5192,14 +5200,16 @@ Scenario: Active conflict blocks assignment
   requirement: NFR-LOC-001
   scenario_type: normal
   scenario: در هر دو زبان، ارسال، ثبت‌نام و مشاهده برنامه بدون بریدگی و با زمان صحیح قابل انجام است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOCALE
+  execution_evidence: EVT-083, quality-browser.mjs; two actual submissions and registrations, 12 viewport/locale checks
 - id: AC-NFR-LOC-001-02
   requirement: NFR-LOC-001
   scenario_type: negative_or_boundary
   scenario: چیدمان معکوس غلط، زمان نادرست یا متن ترجمه‌نشده در مسیرهای منتخب شکست معیار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-LOCALE
+  execution_evidence: EVT-083, quality-browser.mjs; correct RTL/LTR, no document overflow or untranslated keys, UTC 09:00 shown
 - id: AC-NFR-ACC-001-01
   requirement: NFR-ACC-001
   scenario_type: normal
@@ -5230,14 +5240,16 @@ Scenario: Active conflict blocks assignment
   requirement: NFR-PRI-001
   scenario_type: normal
   scenario: بازبینی مجموعه داده و لاگ‌های نمونه فقط داده ساختگی و بدون اسرار را نشان می‌دهد.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-PRIVACY
+  execution_evidence: EVT-083, quality-privacy.php; 53 synthetic accounts, 1002 version rows, 2 real synthetic PDFs, 1 log, 0 violations; isolated upload verified
 - id: AC-NFR-PRI-001-02
   requirement: NFR-PRI-001
   scenario_type: negative_or_boundary
   scenario: کشف داده شخصی واقعی یا اعتبارنامه محرمانه بدون مجوز، شکست و توقف انتشار است.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T081-PRIVACY
+  execution_evidence: EVT-083, quality-privacy.php; synthetic forbidden log marker detected, violations 1 and exit 1
 "><td><a href="../04-requirements/acceptance-criteria.yaml"><bdi dir="ltr">04-requirements/acceptance-criteria.yaml</bdi></a></td><td><span class="ltr">04-requirements/acceptance-criteria.yaml</span></td><td><a href="../04-requirements/acceptance-criteria.yaml">فایل اصلی</a></td></tr><tr data-search="جمع‌بندی نهایی ممیزی T-020 | تکمیل ممیزی و مسیر پیگیری 04-requirements/audit-closeout-review.md 04-requirements # جمع‌بندی نهایی ممیزی T-020 | تکمیل ممیزی و مسیر پیگیری
 
 **تاریخ** 2026-12-10 · **وضعیت وظیفه** `done` با تصمیم انسانی `EVT-013` · **تهیه‌کننده** Codex در نقش تحلیلگر
@@ -8584,7 +8596,7 @@ strategy.md، test-cases، code-quality-report.md، test-report.md، defects.md�
 [راهنمای روش](../handbook/06-testing.md)، [نقشه راه](../ROADMAP.md)، [گیت‌ها](../management/gates.md) و [وظایف](../management/backlog.md) را بخوانید. مسیرها مقصد پیشنهادی هستند؛ وجود این README به معنی تکمیل مصنوع نیست. از [قالب‌ها](../01-templates/foundation/README.md) استفاده کنید. هر خروجی با تاریخ و وضعیت، منبع، شناسه مرتبط، مالک و معیار تکمیل ثبت شود. پس از کار، رخداد و تحویل را به‌روز کنید.
 "><td><a href="docs/11-testing--README.html">راهبرد، طراحی و شواهد آزمون</a></td><td><span class="ltr">11-testing/README.md</span></td><td><a href="../11-testing/README.md">فایل اصلی</a></td></tr><tr data-search="گزارش کیفیت برش‌ها | T-080 — درخواست بازبینی G4 11-testing/code-quality-report.md 11-testing # گزارش کیفیت برش‌ها | T-080 — درخواست بازبینی G4
 
-**مبنا:** `595322cb0adfecb25eb55ed90cb88ab6ca345233` از main و نقطه شروع `61d33cd`؛ تاریخ 2026-12-21. **وضعیت:** در بازبینی. **نقش:** Codex بررسی و آزمون؛ بازبین مستقل و نگه‌دارنده مخزن. ورودی [ماتریس ردیابی](../04-requirements/traceability.csv)، [معیارها](../04-requirements/acceptance-criteria.yaml)، [شواهد آزمون](../tests/README.md)، [معیار گیت‌ها](../management/gates.md) و [تاریخچه رخداد](../history/journal.md). پیش‌نیازها G3 و T-060/061/062/063/064/070/071 در رجیستری تکمیل شده‌اند. بررسی کیفیت برش‌ها، اصلاحات موضعی و تطبیق شاهد در محدوده مجاز است؛ آزمون جامع یکپارچگی و بار، استقرار عملیاتی و پذیرش انسانی در وظایف مربوط‌اند.
+**مبنا:** `595322cb0adfecb25eb55ed90cb88ab6ca345233` از main و نقطه شروع `61d33cd`؛ تاریخ 2026-12-21. **وضعیت:** بسته مصوب G4 در EVT-081. **نقش:** Codex بررسی و آزمون؛ بازبین مستقل و نگه‌دارنده مخزن. ورودی [ماتریس ردیابی](../04-requirements/traceability.csv)، [معیارها](../04-requirements/acceptance-criteria.yaml)، [شواهد آزمون](../tests/README.md)، [معیار گیت‌ها](../management/gates.md) و [تاریخچه رخداد](../history/journal.md). پیش‌نیازها G3 و T-060/061/062/063/064/070/071 در رجیستری تکمیل شده‌اند. بررسی کیفیت برش‌ها، اصلاحات موضعی و تطبیق شاهد در محدوده مجاز است؛ آزمون جامع یکپارچگی و بار، استقرار عملیاتی و پذیرش انسانی در وظایف مربوط‌اند.
 
 ## شواهد هر برش
 
@@ -8620,7 +8632,83 @@ strategy.md، test-cases، code-quality-report.md، test-report.md، defects.md�
 کنترل رد پیوند نامعتبر، کد ناموجود و ادعای اجرای بدون شاهد برای Must پیاده‌شده به `validate_requirements.py` و دو آزمون مثبت و منفی افزوده شد؛ تست‌های متمرکز موفق بودند. ۵۲ نیازمندی، ۱۰۹ معیار و ردیف ردیابی با اولویت‌های مصوب ثابت‌اند. از ۸۳ معیار Must، ۷۳ معیار عملکردی شاهد passed دارند و ده معیار کیفیتی NFR در انتظار آزمون جامع‌اند. دو معیار NFR-MNT-001 (Should) نیز شاهد کنترل مثبت و منفی دارند. مطالبه G4 به کیفیت برش‌های پیاده‌شده مربوط است؛ G5 به آزمون جامع و NFR و G6 به پذیرش انسانی پایلوت.
 
 بازبینی مستقل هر برش قبلاً ثبت شده است. عامل مستقل AI تغییرات موضعی T-080، تطبیق شش معیار، کنترل ردیابی و دو UX را از نظر کد و شواهد مرور کرد و مانع مشخصی برای ارائه نسخه پیدا نکرد؛ بازاجرای مستقل آزمون‌ها انجام نشد. در محدوده شواهد، مانع بحرانی شناخته‌شده ثبت نشده است؛ نتیجه نهایی G4 تابع بازبینی مستقل و تصمیم نگه‌دارنده است. موارد باز از [رجیستری مسائل](../management/issues.md) حذف نشده‌اند. شواهد پیشین برای اجرای هدف ۲۰ درخواست هم‌زمان، کارایی ۵۰ کاربر/۱۰۰۰ اثر، جداسازی همه کانال‌ها، TLS، بازگشت از پشتیبان واقعی، دسترس‌پذیری جامع و سنجش انسانی کافی نیستند. مسیر T-081 برای آزمون‌های جامع و G5، T-082 برای کاربردپذیری انسانی و T-090 برای استقرار واقعی حفظ می‌شود. موارد تکمیلی T-072 طبق EVT-078 پس از G5 برنامه‌ریزی شده‌اند.
-"><td><a href="docs/11-testing--code-quality-report.html">گزارش کیفیت برش‌ها | <bdi dir="ltr">T-080</bdi> — درخواست بازبینی G4</a></td><td><span class="ltr">11-testing/code-quality-report.md</span></td><td><a href="../11-testing/code-quality-report.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>12-deployment</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="استقرار و عملیات 12-deployment/README.md 12-deployment # استقرار و عملیات
+
+## تعیین تکلیف رسمی G4
+
+مالک در مقام نگه‌دارنده مخزن پس از گزارش بازبینی مستقل و موفقیت کنترل‌های نسخه `96a7e39`، ادغام PR ۲۱ و G4 را در EVT-081 تأیید کرد. G5 و پذیرش پایلوت به نتایج آزمون جامع و تصمیم‌های مجاز بعدی وابسته‌اند.
+"><td><a href="docs/11-testing--code-quality-report.html">گزارش کیفیت برش‌ها | <bdi dir="ltr">T-080</bdi> — درخواست بازبینی G4</a></td><td><span class="ltr">11-testing/code-quality-report.md</span></td><td><a href="../11-testing/code-quality-report.md">فایل اصلی</a></td></tr><tr data-search="یافته‌های آزمون T-081 11-testing/defects.md 11-testing # یافته‌های آزمون T-081
+
+| شناسه | نتیجه و شاهد | مسیر پیگیری |
+| --- | --- | --- |
+| VAL-05 / NFR-PER-001 | p95 برابر ۲۶٫۶۴۲ ثانیه در سرور داخلی Windows؛ حد ۲ ثانیه، ۵۰ کاربر، ۱۰۰۰ اثر، ۱۲۴۶ پاسخ ۲۰۰، صفر خطای 5xx. | مالک اختلال دسترسی در جریان کار را گزارش کرد. سهم اختلال از زمان HTTP اندازه‌گیری نشده است. نتیجه درباره ظرفیت محصول قطعی نیست؛ تعیین تکلیف پس از شاهد معتبر در محیط نماینده. |
+| AUD-015 / NFR-SEC-002 | هش گذرواژه مصنوعی بررسی شد؛ TLS غیرمحلی آزمون نشده. | T-090 و شواهد اتصال واقعی. |
+| VAL-10 / NFR-ACC-001 | بردار Tab و برچسب‌های فرم‌های منتخب موفق؛ مرور دستی جامع و صفحه‌خوان انجام نشده. | کنترل دستی منتخب پیش از پذیرش مربوط. |
+
+[گزارش دقیق آزمون‌ها](test-report.md)
+"><td><a href="docs/11-testing--defects.html">یافته‌های آزمون <bdi dir="ltr">T-081</bdi></a></td><td><span class="ltr">11-testing/defects.md</span></td><td><a href="../11-testing/defects.md">فایل اصلی</a></td></tr><tr data-search="گزارش و پروتکل آزمون یکپارچگی و ویژگی‌های کیفی | T-081 11-testing/test-report.md 11-testing # گزارش و پروتکل آزمون یکپارچگی و ویژگی‌های کیفی | T-081
+
+**نسخه مبنا:** `df0beb2e18397066a32170604f2fd5459cdf1079` از main. **وضعیت:** در حال آزمون، نه گزارش پذیرش. **تاریخ شروع:** 2026-12-21. **نقش:** Codex مهندس آزمون؛ بازبین مستقل و مسئول آزمون/مالک. **پیش‌نیاز:** T-080 done و G4 passed در EVT-081. **مراجع:** [معیارهای پذیرش](../04-requirements/acceptance-criteria.yaml)، [ردیابی](../04-requirements/traceability.csv)، [گزارش کیفیت](code-quality-report.md)، [راهنمای محلی](../12-deployment/dev-run.md)، [گیت‌ها](../management/gates.md)، [SAD](../08-architecture/sad.md). دامنه مجاز: آزمون جامع روی داده مصنوعی و محیط مجزا، رفع عیب‌های واقعی با حفظ معماری، شواهد آزمون و ردیابی. سیاست، توسعه اختیاری، داده واقعی، هاست مشترک موجود و تصویب گیت در این مرحله خارج از اختیار اجرای آزمون‌اند.
+
+## پروتکل و معیار موفقیت پیش از اجرا
+
+| حوزه | معیار و شاهد مورد انتظار | وضعیت آغاز |
+| --- | --- | --- |
+| گردش کامل علمی و اجرایی | ایجاد کنفرانس، ارسال، غربال، دعوت، داوری، تصمیم، ثبت‌نام و برنامه منتشرشده، کنترل نقش و کنفرانس دوم، بدون ادغام داده | شواهد برش‌ها موجود؛ ترکیب جامع باید بررسی شود |
+| NFR-SEC-001 | ماتریس مسیرهای خصوصی UI/API/فایل/صادرات؛ بررسی پاسخ کامل و نبود داده ممنوع در هر سناریوی منفی، حتی متن پنهان | not_executed برای آزمون جامع |
+| NFR-SEC-002 | هش گذرواژه، نبود اعتبارنامه متنی، TLS در محیط غیرمحلی با شاهد پیکربندی و اتصال؛ مقصد مستقل عملیاتی در T-090 | TLS مقصد هنوز آزموده نشده |
+| NFR-REL-001 | ۲۰ درخواست هم‌زمان تکراری تخصیص/پرداخت یا آخرین ظرفیت؛ کنترل تعداد رکورد، یک رسید، نبود ظرفیت منفی یا بیش‌فروشی | رقابت‌های ۲ فرایند قبلاً موفق؛ سنجش ۲۰ درخواست باقی |
+| NFR-PER-001 | ۵۰ کاربر هم‌زمان، ۱۰۰۰ اثر مصنوعی، ۱۰ دقیقه، p95 حداکثر ۲ ثانیه و خطای سرور کمتر از ۱٪؛ ثبت نسخه، محیط و پروفایل | not_executed |
+| NFR-REL-002 | نسخه پشتیبان واقعی داده مصنوعی و فایل، RPO حداکثر ۲۴ ساعت و RTO حداکثر ۲ ساعت، اجرای دفتر حذف قبل از بازگشایی؛ شاهد زمانی و نبود داده حذف‌شده | بازپخش شبیه‌سازی‌شده T-064 موجود؛ بازیابی واقعی آزمایش نشده |
+| NFR-LOC-001/NFR-ACC-001 | ارسال، ثبت‌نام، برنامه در فارسی/انگلیسی، دسکتاپ/موبایل، بررسی جهت، زمان، بریدگی و متن ترجمه‌نشده؛ کنترل صفحه‌کلید و نام دسترس‌پذیر | آزمون‌های نمونه برش‌ها موجود؛ مرور جامع باقی |
+| NFR-PRI-001 | نمونه پایگاه، فایل و لاگ مصنوعی با منشأ مشخص؛ بررسی عدم داده واقعی یا راز و توقف انتشار در کشف مورد ممنوع | not_executed برای نمونه جامع |
+| NFR-USA-001 | حداقل پنج نماینده انسانی و ۸۰٪ موفقیت هر سه وظیفه نقش بدون کمک؛ T-082 | خارج از اجرای خودکار T-081 |
+
+## روش و حدود محیط
+
+اجرای PHPUnit و سناریوهای هم‌زمانی فقط از `src` روی `conferencese_test` محلی جدا با MariaDB 10.11 و داده مصنوعی قابل بازسازی انجام می‌شود. برای آزمون بار، نمونه مستقل و فرآیند وب محلی و زمان ثبت‌شده لازم است؛ تست CI به خودی خود شاهد سنجه بار یا TLS مقصد نیست. برای بازیابی، پایگاه مبدأ و مقصد مجزا و فایل‌های مصنوعی استفاده و اثر حذف پس از پشتیبان آزموده می‌شود. شواهد زمان اندازه‌گیری، محیط، شکست و اصلاح واقعی ثبت می‌شوند. [نحوه اجرای محلی](../12-deployment/dev-run.md). آزمون‌هایی که انجام نشده‌اند در ردیابی not_executed می‌مانند. G5 تا تکمیل معیارهای آن و تأیید مسئول آزمون و مالک باز می‌ماند.
+
+## آزمون هم‌زمانی NFR-REL-001 | EVT-082
+
+روی MariaDB 10.11.18 جداگانه و داده مصنوعی، فرمان `php tests/Integration/registration-race.php run-many` از پوشه src اجرا شد. بیست فرایند PHP پس از آمادگی همگی با یک مانع شروع آزاد شدند. برای آخرین ظرفیت ۱ رزرو و ۱۹ پاسخ 409 در ۳٫۲۵۸ ثانیه ثبت شد. بیست درخواست پرداخت شبیه‌سازی‌شده همان رزرو در ۰٫۴ ثانیه موفق شدند و فقط یک پرداخت، یک رسید و یک ثبت‌نام تأییدشده در پایگاه باقی ماند. این مدت از آغاز آزادسازی فرایندها تا جمع‌آوری نتایج است. معیارهای AC-NFR-REL-001-01/02 در محدوده سناریوی ثبت‌نام/پرداخت مصوب موفق‌اند. آزمون بار HTTP ده دقیقه‌ای و هدف RTO/RPO هنوز باقی‌اند.
+
+## کنترل دفاعی تازه از مبنای `44266d2`
+
+آزمون `DecisionTest::test_integrated_defensive_access_matrix_and_localized_workflow` به‌صورت متمرکز روی MariaDB 10.11.18 مجزا اجرا شد. ۱ آزمون با ۱۸۷ وارسی در ۴۶٫۲۸۱ ثانیه موفق بود. ۱۷ مسیر خواندن خصوصی، فایل، تصمیم، غربال، داوری، مالی، ثبت‌نام مدیریتی، برنامه و ممیزی در هر دو زبان با حساب نامرتبط پاسخ ۴۰۴ و بدون نشانگرهای داده ممنوع داشتند. صادرات و انتشار بدون اختیار نیز رد شدند. در بافت نویسنده و داور به ترتیب دلیل تصمیم داخلی و نام نویسنده پنهان بود. گردش انتشار تصمیم، ایجاد برنامه و ثبت‌نام رایگان موفق شد. هش حساب مصنوعی با Hash::check معتبر بود و مقدار ذخیره‌شده با گذرواژه متنی برابر نبود.
+
+این شاهد به ماتریس تعریف‌شده و کنترل‌های مسیر خواندن، صادرات و انتشار مربوط است. مسیرهای تغییر دیگر شواهد قبلی برش‌ها دارند؛ تطبیق جامع تمام مسیرها هنوز در گزارش نهایی لازم است. TLS غیرمحلی در محیط استقرار آزمایش نشده است. بررسی HTML در دو زبان جهت و زمان ۰۹:۰۰ را تأیید کرد؛ اندازه صفحه و کاربردپذیری صفحه‌کلید نیازمند آزمون مرورگر هستند.
+
+## آزمون تغییرهای غیرمجاز و نتیجه امنیت
+
+`DecisionTest::test_integrated_defensive_mutation_matrix_preserves_private_records` در همان MariaDB مجزا در ۷٫۰۲۹ ثانیه با ۷۰ وارسی موفق شد. ۲۱ عملیات تغییر یا دریافت هویت با حساب نامرتبط، شامل مجوز، داوری، غربال، تصمیم، برنامه، ثبت‌نام مدیریتی و انصراف، با ۴۰۴ و نبود نشانگرهای محرمانه رد شدند. شمار تخصیص‌ها و تصمیم‌ها و وضعیت اثر پس از درخواست‌ها وارسی شد. همراه با ماتریس خواندن ۱۷ مسیر در دو زبان و کنترل صادرات، فایل و اعلان در آزمون‌های برش‌های پذیرفته‌شده، دو معیار NFR-SEC-001 در ماتریس تعریف‌شده شاهد موفق دارند. حساب مصنوعی با هش معتبر بررسی شد. TLS غیرمحلی و اعتبارنامه در مقصد استقرار مستقل هنوز شاهد اجرایی ندارند (NFR-SEC-002، T-090).
+
+## آزمون بار NFR-PER-001
+
+نسخه محصول `44266d2`، Windows 10 build 19045 با ۸ پردازنده منطقی، PHP 8.4.24، MariaDB 10.11.18، سرور توسعه داخلی PHP با ریشه public و یک فرایند، روی loopback 8059. ابزار `quality-http-fixture.php` پنجاه حساب مصنوعی و هزار اثر متاداده‌ای (۲۰ اثر هر حساب) ساخت. ابزار `quality-http.py` پس از ورود واقعی همه ۵۰ حساب، درخواست‌های متناوب فهرست آثار و صفحه وضعیت هر کاربر را بدون مکث عمدی با ۵۰ کارگر برای ۶۰۰ ثانیه آغاز کرد. محدودیت ورود ده درخواست در دقیقه رعایت شد و انتظار ورود در سنجش منظور نشد. پایان آخرین پاسخ در ۶۲۳٫۴۰۳ ثانیه بود. ۱۲۴۶ درخواست همگی ۲۰۰، نرخ 5xx صفر، p95 برابر ۲۶٫۶۴۲ ثانیه بود. هدف حداکثر ۲ ثانیه احراز نشد و ابزار pass=false گزارش کرد. AC-NFR-PER-001-01 failed و AC-NFR-PER-001-02 passed (تشخیص عبور از حد) است. سرور داخلی Windows فقط یک فرایند پاسخ‌گو دارد. مالک گزارش کرد که در جریان کار توقف‌های طولانی ناشی از اختلال دسترسی Codex به برنامه رخ داده است. ابزار زمان درخواست HTTP را از آغاز تا دریافت کامل پاسخ اندازه گرفت، اما زمان توقف فرایند/میزبان را جداگانه ثبت نکرد. بنابراین عدد ۲۶٫۶۴۲ ثانیه شاهد مشاهده‌شده همین اجرای محلی است و علت آن یا ظرفیت واقعی محصول را تعیین نمی‌کند. نتیجه برای احراز کارایی محصول به تنهایی کافی نیست.
+
+## بازیابی NFR-REL-002
+
+`quality-restore.php` با دو کنفرانس و دو PDF مصنوعی واقعی اجرا شد. روی MariaDB مجزا، `mariadb-dump --single-transaction conferencese_test` فایل ۷۱۶۵۰ بایتی ساخت و فایل‌ها جداگانه کپی شدند. پس از نسخه پشتیبان، حذف سررسیدشده کنفرانس اول اجرا شد و دفتر امضاشده بیرون از نسخه پشتیبان نگهداری شد. SQL در schema مستقل `conferencese_restore_e123403a5100` وارد و فایل‌ها در پوشه مجزا بازیابی شدند. در حالت restore_pending، واسط guard پاسخ ۵۰۳ داد؛ قبل از replay هش هر دو فایل با نسخه اصلی برابر بود. پس از بازپخش دفتر، فایل مشمول حذف و نشانگر حذف در DB بررسی، هش کنفرانس دوم حفظ و guard پس از بازگشایی ۲۰۰ شد. فاصله ساخت پشتیبان تا رخداد آزمایشی ۱٫۴۸۷ ثانیه و زمان بازیابی تا بازگشایی ۲٫۶۹۰ ثانیه بود. هر دو هدف RPO/RTO در نمونه کوچک آزمایشی برقرارند؛ بازیابی مقصد عملیاتی و پشتیبان زمان‌بندی‌شده در T-090 باقی‌اند.
+
+## بومی‌سازی و دسترس‌پذیری
+
+Edge Headless 159 با `quality-browser.mjs` در ۱۲ حالت (سه صفحه ارسال، ثبت‌نام و برنامه × دو زبان × ۳۹۰ و ۱۴۴۰ پیکسل) بررسی شد. تمام جهت‌نماها صحیح و overflow افقی سند، کلید ترجمه خام و فیلد بدون برچسب مشاهده نشدند. ساعت ۰۹:۰۰ در چهار حالت برنامه دیده شد. در مرورگر واقعی دو PDF مصنوعی بارگذاری و دو ثبت‌نام رایگان تأیید شدند؛ خطای JavaScript صفر بود. با ۲۴ فشردن Tab در هر زبان، فیلدهای عنوان، چکیده، محور، هم‌نویسنده، PDF، تأیید و دکمه قابل دستیابی بودند. این شاهد برای NFR-LOC-001 موفق است؛ دسترس‌پذیری خودکار نیز شاهد جزئی دارد، اما آزمون دستی و صفحه‌خوان و بررسی کامل تمرکز/پیام خطا هنوز اجرا نشده‌اند و ACهای NFR-ACC-001 بازند. آزمون کاربردپذیری نمایندگان انسانی T-082 است.
+
+## حریم داده و جداسازی محیط
+
+`quality-privacy.php` پس از مرورگر ۵۳ حساب مصنوعی، ۱۰۰۲ نسخه، دو PDF واقعی مطابق هش فایل ساختگی و یک لاگ را بررسی کرد؛ صفر مورد ممنوع. در اجرای اول مرورگر، دو فایل مصنوعی به علت تنظیم ناقص محیط PHP در مسیر ذخیره محلی پیش‌فرض نوشته شده بودند. شناسه و هش دقیق هر دو با رکورد آزمایشی تطبیق و فقط همان دو فایل به فضای مجزا منتقل شدند. با تنظیم `variables_order=EGPCS` و مسیر موقت/ذخیره مجزا، یک بارگذاری واقعی مستقل اجرا و قرارگیری فایل در ریشه مجزا ثابت شد (۵۳ حساب، ۱۰۰۱ نسخه، یک PDF و صفر یافته). آزمون منفی جداگانه با نشانگر ساختگی outside@example.invalid یک مورد ممنوع تشخیص داد و با کد ۱ متوقف شد. معیارهای NFR-PRI-001 برای نمونه مصنوعی آزمایش‌شده موفق‌اند. هیچ داده واقعی برای آزمون استفاده نشد.
+
+## تصمیم G5 و شواهد باقی‌مانده
+
+شاهد موجود شامل آزمون گردش علمی و اجرایی یکپارچه، آزمون‌های قبلی مرز ماژول و تراکنش، دو کنفرانس و کنترل جداسازی، چهار رقابت برنامه و آزمون بیست درخواست ثبت‌نام و پرداخت، دو ماتریس دفاعی جدید، مهاجرت و برداشت/ورود SQL و فایل و حذف پس از بازیابی، بومی‌سازی و حریم داده است. هدف کارایی در اجرای محلی ثبت‌شده احراز نشده و به علت گزارش اختلال محیط، نتیجه قطعی درباره ظرفیت محصول قابل استنباط نیست. TLS مقصد و کنترل عملیاتی آن طبق T-090 هنوز احراز نشده، دسترس‌پذیری دستی و آزمون انسانی نیز باقی‌اند. G5 برای بررسی تصمیم مالک و مسئول آزمون باز می‌ماند. بررسی کارایی روی محیط چندکارگر نماینده با همان پروفایل، تعیین تکلیف شکست Should با شاهد یا تصمیم مجاز و بررسی تکمیلی امنیت/TLS در مقصد ضروری‌اند.
+
+در T-072 سه Should و سه Could باقی‌اند که بعد از G5 طبق EVT-078 برنامه‌ریزی شده‌اند. T-082 پذیرش و آزمون انسانی و T-090 استقرار آزمایشی هر دو به G5 وابسته‌اند؛ T-100/T-102 ادامه ثبت پژوهش و آموزش و T-101 ارزیابی دانشگاهی بعد از پذیرش است.
+
+### بازتولید کنترل‌ها
+
+از `src` و با تنظیمات محیطی پایگاه `conferencese_test` روی MariaDB آزمایشی جدا، `php vendor/bin/phpunit --filter test_integrated_defensive_access_matrix_and_localized_workflow` و فیلتر `test_integrated_defensive_mutation_matrix_preserves_private_records` آزمون‌های متمرکز را اجرا می‌کنند. برای بار، فایل خروجی JSON از `php tests/Integration/quality-http-fixture.php` را در پوشه محلی خارج Git ذخیره کنید؛ این فرمان schema آزمون را تازه‌سازی می‌کند. سرور PHP را از `public` با router Laravel، loopback 8059، `APP_ENV=testing`، `SESSION_DRIVER=file`، مسیر مستقل `LARAVEL_STORAGE_PATH` و `variables_order=EGPCS` و پوشه موقت بارگذاری جدا راه‌اندازی کنید. `python tests/Integration/quality-http.py &lt;fixture.json&gt;` پروفایل کامل را اجرا می‌کند. بعد از پایان بار و از ریشه مخزن `node src/tests/Integration/quality-browser.mjs &lt;conference-id&gt;` اجرا شود. ابزار Edge از نمایه محلی جدا استفاده می‌کند. `php tests/Integration/quality-privacy.php` از src روی همان schema و ذخیره مجزا وضعیت داده را بررسی می‌کند.
+
+برای بازیابی با ذخیره جدا و همان schema آزمایشی، `php tests/Integration/quality-restore.php prepare` خروجی JSON مبدأ را می‌دهد. از SQL و پوشه papers پشتیبان بگیرید. `php tests/Integration/quality-restore.php delete &lt;fixture.json&gt; &lt;ledger.json&gt;` دفتر مستقل را ثبت می‌کند. SQL و فایل را در schema تازه به نام `conferencese_restore_&lt;12-hex&gt;` و پوشه مستقل بازیابی کنید، با `APP_RESTORE_PENDING=true` و همان کلید آزمایشی `php tests/Integration/quality-restore.php restore &lt;fixture.json&gt; &lt;ledger.json&gt;` را اجرا کنید. زمان پشتیبان و بازگشایی با ساعت محیط اندازه‌گیری شود. هیچ کدام از این مراحل روی محیط موجود محصول اجرا نشوند.
+"><td><a href="docs/11-testing--test-report.html">گزارش و پروتکل آزمون یکپارچگی و ویژگی‌های کیفی | <bdi dir="ltr">T-081</bdi></a></td><td><span class="ltr">11-testing/test-report.md</span></td><td><a href="../11-testing/test-report.md">فایل اصلی</a></td></tr></tbody></table></div></section><section class="catalog-group"><h2>12-deployment</h2><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>مسیر</th><th>منبع</th></tr></thead><tbody><tr data-search="استقرار و عملیات 12-deployment/README.md 12-deployment # استقرار و عملیات
 
 **نسخه:** 0.2 | **تاریخ:** 2026-12-03 | **نوع:** راهنمای آموزشی و اجرایی (نه مصنوع مصوب محصول)
 
@@ -8905,7 +8993,7 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 "><td><a href="docs/CONTRIBUTING.html">راهنمای همکاری انسان و عامل</a></td><td><span class="ltr">CONTRIBUTING.md</span></td><td><a href="../CONTRIBUTING.md">فایل اصلی</a></td></tr><tr data-search="نقشه راه آموزشی مهندسی نرم‌افزار LEARNING-ROADMAP.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه راه آموزشی مهندسی نرم‌افزار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 این مسیر برای یادگیری هم‌زمان با کار طراحی شده است. ساعت‌ها برآورد مطالعه و تمرین فردی‌اند، نه زمان واقعی. پس از مسیر مشترک و نقش، فصل مربوط به مأموریت را بخوانید؛ خواندن همه فایل‌ها پیش از شروع لازم نیست. خروجی تمرین جایگزین مصنوع واقعی یا گیت نیست.
 
@@ -9084,18 +9172,18 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 "><td><a href="docs/LEARNING-ROADMAP.html">نقشه راه آموزشی مهندسی نرم‌افزار</a></td><td><span class="ltr">LEARNING-ROADMAP.md</span></td><td><a href="../LEARNING-ROADMAP.md">فایل اصلی</a></td></tr><tr data-search="LICENSE LICENSE ریشه"><td><a href="../LICENSE">LICENSE</a></td><td><span class="ltr">LICENSE</span></td><td><a href="../LICENSE">فایل اصلی</a></td></tr><tr data-search="وضعیت معتبر پروژه PROJECT-STATUS.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # وضعیت معتبر پروژه
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
-**وضعیت محصول:** گزارش کیفیت برش‌ها و بسته درخواست G4 در انتظار بازبینی است.
+**وضعیت محصول:** نتایج آزمون T-081 ثبت شد؛ هدف کارایی محیط فعلی محقق نشد و G5 در انتظار تعیین تکلیف شواهد است.
 
-**اختیار:** G0 تا G3 طبق شواهد رجیستری تعیین تکلیف شده‌اند. G3 در EVT-050 تصویب شد. ارزیابی و پذیرش دانشگاهی در مسیر مستقل است.
+**اختیار:** G0 تا G4 طبق شواهد و اختیارات رجیستری تعیین تکلیف شده‌اند. G4 در EVT-081 تصویب شد. ارزیابی دانشگاهی مسیر مستقل دارد.
 
 ## اقدام پیشنهادی جاری
-**T-080 — بازبینی مجموعه برش‌ها و G4** | در بازبینی | مالک نقش: بازبین/آزمون | نفرساعت برآوردی: 4–8
+**T-081 — آزمون یکپارچگی و ویژگی‌های کیفی** | در حال انجام | مالک نقش: مهندس آزمون | نفرساعت برآوردی: 8–18
 
-شش شاهد عملکردی Must تطبیق و اجرا شدند. دو بهبود UX در فرم تصمیم و تغییر ظرفیت داور اصلاح شدند. ۶۱ آزمون محصول با ۱۰۲۰ وارسی و کنترل مثبت و منفی ردیابی موفق‌اند. ۱۰ معیار Must کیفیتی در T-081/T-090 باقی‌اند. بسته G4 در انتظار بازبینی و تأیید نگه‌دارنده است.
+ماتریس دفاعی، بازیابی واقعی، بومی‌سازی و حریم داده موفق شدند؛ هدف p95 در محیط توسعه داخلی Windows ناموفق است. TLS مقصد و آزمون دستی دسترس‌پذیری باقی‌اند. G5 pending.
 
-معیار تکمیل: گزارش بازبینی و تست هر برش، عیوب و درخواست G4
+معیار تکمیل: آزمون‌های واقعی جریان کامل، امنیت، بار و بازیابی، trace و G5
 
 [جزئیات وظیفه‌ها](management/backlog.md) | [تحویل قبلی](history/handover.md) | [نقشه مطالعه](onboarding/roles.md)
 
@@ -9118,10 +9206,10 @@ observations.csv، پروتکل مقایسه، داده ناشناس مجاز، 
 هیچ کار آماده ثبت نشده.
 
 ## دروازه‌ها
-4 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
+5 از 8 گیت عبور تأییدشده دارند. [معیارها](management/gates.md). وضعیت وظیفه با تصویب محصول یکی نیست.
 
 ## داده‌های قبلی و محدودیت‌ها
-نسخه ۰٫۱ snapshot است؛ آمار تحویل در [کنترل اولیه](05-validation/structural-check.json) و [گزارش اعتبارسنجی](04-requirements/validation-report.md) ثبت شده. تاریخچه [روزنگار](history/journal.md). 28 مورد باز ثبت شده‌اند. تاریخ آینده و افراد تعیین نشده؛ ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند.
+نسخه ۰٫۱ snapshot است؛ آمار تحویل در [کنترل اولیه](05-validation/structural-check.json) و [گزارش اعتبارسنجی](04-requirements/validation-report.md) ثبت شده. تاریخچه [روزنگار](history/journal.md). 27 مورد باز ثبت شده‌اند. تاریخ آینده و افراد تعیین نشده؛ ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند.
 "><td><a href="docs/PROJECT-STATUS.html">وضعیت معتبر پروژه</a></td><td><span class="ltr">PROJECT-STATUS.md</span></td><td><a href="../PROJECT-STATUS.md">فایل اصلی</a></td></tr><tr data-search="ConferenceSE Lab README.en.md ریشه # ConferenceSE Lab
 
 An educational and research case study of AI-augmented, specification-driven software engineering for an academic conference management system. The working documents are in Persian. **Foundation v0.3; requirements draft v0.1; no product implementation or approved architecture yet.**
@@ -9174,7 +9262,7 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 "><td><a href="docs/README.html">ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</a></td><td><span class="ltr">README.md</span></td><td><a href="../README.md">فایل اصلی</a></td></tr><tr data-search="نقشه راه توسعه محصول و چرخه مهندسی ROADMAP.md ریشه &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه راه توسعه محصول و چرخه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 این برنامه مسیر محصول خاص کنفرانس است؛ ترتیب وابستگی مهم‌تر از شماره تکرار است. پالایش، UX و تحلیل معماری می‌توانند با پیش‌نیاز کافی موازی شوند؛ کد محصول بعد از گیت. برآوردها اولیه و بدون تعهد زمانی‌اند. برای آموزش [نقشه آموزشی](LEARNING-ROADMAP.md) را ببینید.
 
@@ -9277,8 +9365,8 @@ Python 3.10+؛ از ریشه مخزن `python engineering-tools/validate.py` و 
 
 | وظیفه | وضعیت | نفرساعت | وابستگی | گیت |
 | --- | --- | --- | --- | --- |
-| T-080 بازبینی مجموعه برش‌ها و G4 | در بازبینی | 4–8 | T-060، T-061، T-062، T-063، T-070، T-071، T-064 | G3 |
-| T-081 آزمون یکپارچگی و ویژگی‌های کیفی | در انتظار پیش‌نیاز | 8–18 | T-080 | G4 |
+| T-080 بازبینی مجموعه برش‌ها و G4 | تحویل‌شده | 4–8 | T-060، T-061، T-062، T-063، T-070، T-071، T-064 | G3 |
+| T-081 آزمون یکپارچگی و ویژگی‌های کیفی | در حال انجام | 8–18 | T-080 | G4 |
 | T-082 پذیرش پایلوت و دموی استاد | در انتظار پیش‌نیاز | 4–8 | T-081، T-031 | G0، G1، G5 |
 
 
@@ -9757,6 +9845,10 @@ F01/F02/F08 و مفهوم F10 و راهنمای رسمی Claude در بررسی 
 ## ترتیب کارهای تکمیلی T-072 | EVT-078
 
 مالک محصول در ۲۰۲۶-۱۲-۲۱ تعویق موارد تکمیلی باقیمانده تا پس از G4/G5 را با حفظ اولویت‌های مصوب تأیید کرد. FR-PUB-001 (نسخه نهایی) و FR-REV-008 (پاسخ نویسنده) قبلاً پیاده شده‌اند. FR-PUB-002 (صادرات نشر)، FR-ATT-001/002 (حضور و گواهی) از Should؛ FR-REV-009/010 (پیشنهاد تخصیص و ترجیح) و FR-WKS-001 (کارگاه) از Could در T-072 پس از G5 باقی می‌مانند. پیش‌نیاز G5 به زمان اجرای T-072 افزوده شد؛ دامنه ۵۲ نیازمندی، اولویت‌های Must/Should/Could و معیارهای گیت‌ها تغییر نکردند. VAL-09 و RISK-002 تا شواهد ظرفیت و ارزیابی آموزشی در مسیر مربوط بازند.
+
+## تصویب G4 کیفیت برش‌ها | EVT-081
+
+مالک پروژه در مقام نگه‌دارنده مخزن در ۲۰۲۶-۱۲-۲۱، بسته کیفیت نسخه `96a7e39`، ادغام PR ۲۱ و آغاز T-081 را پس از بازبینی مستقل و موفقیت کنترل‌ها تصویب کرد. ادغام `df0beb2` پس از بررسی CI و انتشار آموزشی تأیید شد. G4 به کیفیت برش‌ها مربوط است و ده معیار کیفی Must و G5/G6 همچنان در مسیر آزمون و تصمیم جداگانه بازند.
 "><td><a href="docs/history--decisions.html">تاریخچه تصمیمات راهبری و پیشنهادهای مهندسی</a></td><td><span class="ltr">history/decisions.md</span></td><td><a href="../history/decisions.md">فایل اصلی</a></td></tr><tr data-search="history/events.json history/events.json history"><td><a href="../history/events.json"><bdi dir="ltr">history/events.json</bdi></a></td><td><span class="ltr">history/events.json</span></td><td><a href="../history/events.json">فایل اصلی</a></td></tr><tr data-search="تاریخچه Git و منشأ نسخه‌ها history/git-history.md history # تاریخچه Git و منشأ نسخه‌ها
 
 دو ZIP واقعی تحویل‌شده (۰٫۱ و ۰٫۲) به ترتیب وارد Git شده‌اند. کامیت‌های import در زمان آماده‌سازی نسخه ۰٫۳ ساخته شده‌اند و **کامیت‌های واقعی تاریخی ۲۹ نوامبر نیستند**. تاریخ رخدادهای قبلی فقط در رجیستری `history/events.json` با منشأ ثبت می‌شود. هیچ نام همکلاسی، استاد یا کاربر به عنوان نویسنده کامیت جعل نشده است؛ شناسه محلی «Repository preparation» و دامنه example.invalid برای import و آماده‌سازی به کار رفته، و باید برای کارهای آتی هویت واقعی تنظیم شود.
@@ -9861,6 +9953,18 @@ PR ۱۹ با تأیید مالک برای `84ca057` و پس از بازبینی 
 ## تحویل T-080 برای بازبینی کیفیت G4
 
 [گزارش کیفیت](../11-testing/code-quality-report.md) شواهد هشت برش، شش معیار Must، اصلاح UXها و ردیابی را جمع کرده است. ۶۱ آزمون/۱۰۲۰ وارسی موفق بودند. G4 pending تا تأیید نگه‌دارنده؛ T-081 گام بعدی پس از احراز G4 است. معیارهای جامع امنیت، کارایی، بازیابی، انطباق رابط و داده مصنوعی در وظایف مربوط بازند.
+
+## آغاز T-081 پس از G4
+
+مالک ادغام PR ۲۱ و G4 روی `96a7e39` را تصویب کرد. ادغام `df0beb2` و CI اصلی و Pages موفق بودند؛ G4 passed و T-080 done شد. [پروتکل و گزارش در حال تکامل T-081](../11-testing/test-report.md) معیارهای آزمون جامع را مشخص می‌کند. T-082 و T-090 تابع شواهد و G5 باقی‌اند.
+
+## پیشرفت T-081
+
+آزمون بیست درخواست ثبت‌نام و پرداخت به نتیجه موفق رسید. [شواهد و پروتکل](../11-testing/test-report.md). بررسی جامع امنیت، بار، بازیابی، بومی‌سازی و حریم داده باقی است. G5 باز است.
+
+## نتایج آزمون جامع T-081
+
+[گزارش آزمون](../11-testing/test-report.md) و [یافته‌ها](../11-testing/defects.md) به‌روز شدند. امنیت ماتریس، بازیابی کوچک، حریم داده و بومی‌سازی موفق‌اند. هدف بار p95 در محیط داخلی ناموفق است؛ TLS مقصد و کنترل دستی دسترس‌پذیری بازند. G5 هنوز pending است و T-081 برای تعیین تکلیف شواهد در حال انجام می‌ماند.
 "><td><a href="docs/history--handover.html">آخرین تحویل کار | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handover.md</span></td><td><a href="../history/handover.md">فایل اصلی</a></td></tr><tr data-search="آخرین تحویل کار | Handover history/handovers/HO-001-v0.2.md history # آخرین تحویل کار | Handover
 
 **نسخه زیرساخت:** 0.2 | **تاریخ تدوین:** 2026-12-03
@@ -10185,7 +10289,7 @@ T-050 برای بازبینی راهبر فنی/آزمون ارائه شد. [ط�
 "><td><a href="docs/history--handovers--HO-004-first-prototype.html">تحویل آغاز نمونه و مسیرهای موازی | <bdi dir="ltr">HO-004</bdi></a></td><td><span class="ltr">history/handovers/HO-004-first-prototype.md</span></td><td><a href="../history/handovers/HO-004-first-prototype.md">فایل اصلی</a></td></tr><tr data-search="روزنگار و تاریخچه مهندسی history/journal.md history &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -10748,6 +10852,27 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 شش معیار عملکردی Must فاقد شاهد با آزمون‌های واقعی تطبیق و پوشش یافتند. دو UX مربوط به حداقل داوری و دلیل تغییر ظرفیت اصلاح شدند؛ ۶۱ آزمون محصول و ۱۰۲۰ وارسی و آزمون مثبت/منفی کنترل ردیابی موفق بود. معیارهای جامع NFR و تصویب نگه‌دارنده G4 باقی‌اند. بازبین مستقل AI تغییرات موضعی، تطبیق شش معیار و کنترل ردیابی را بررسی کرد و مانع دیگری برای ارائه نسخه پیدا نکرد؛ بازاجرای مستقل آزمون‌ها انجام نشد.
 
 **کار:** T-080، T-100، T-102 | **شواهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [tests/README.md](../tests/README.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
+
+## EVT-081 | 2026-12-21 | تصویب کیفیت برش‌ها G4 و آغاز آزمون یکپارچگی
+**نوع:** decision | **فاعل:** مالک در مقام نگه‌دارنده مخزن و Codex | **وضعیت:** observed
+
+مالک پس از گزارش بازبینی مستقل و موفقیت CI، ادغام PR ۲۱ نسخه 96a7e39a72f9d7af4d1b41314b57a79c97c4e258 و تصویب G4 و شروع T-081 را صریحاً تأیید کرد. ادغام df0beb2e18397066a32170604f2fd5459cdf1079 هر دو کامیت را حفظ کرد؛ CI اصلی و Pages موفق بودند. ده AC کیفیتی Must باز و G5/G6 در انتظار شواهد خود هستند.
+
+**کار:** T-080، T-081 | **شواهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [11-testing/test-report.md](../11-testing/test-report.md)، [tests/README.md](../tests/README.md)، [history/decisions.md](decisions.md)
+
+## EVT-082 | 2026-12-21 | آزمون بیست درخواست هم‌زمان ثبت‌نام و پرداخت
+**نوع:** review | **فاعل:** Codex، مهندس آزمون | **وضعیت:** observed
+
+MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده رد ظرفیت؛ بیست پاسخ پرداخت موفق با یک پرداخت و رسید. زمان آزادسازی تا جمع‌آوری پاسخ به ترتیب ۳٫۲۵۸ و ۰٫۴ ثانیه. شاخه T-070 پس از احراز ادغام در main و نبود worktree وابسته جمع شد. T-081 و G5 باز هستند.
+
+**کار:** T-081 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
+
+## EVT-083 | 2026-12-21 | آزمون جامع دفاعی، بار، بازیابی و بومی‌سازی
+**نوع:** review | **فاعل:** Codex، مهندس آزمون | **وضعیت:** observed
+
+۲ آزمون متمرکز جدید ۲۵۷ وارسی موفق، مرورگر دو زبانه ۱۲ حالت موفق، بازیابی SQL و فایل با دفتر حذف موفق، حریم داده نمونه مصنوعی و توقف منفی موفق. آزمون بار ۵۰ کاربر/۱۰۰۰ اثر، ۱۲۴۶ پاسخ ۲۰۰ و p95 ۲۶٫۶۴۲ ثانیه؛ هدف ناموفق. TLS غیرمحلی و دسترس‌پذیری دستی باز است. G5 در انتظار تعیین تکلیف موارد و تأیید مسئول آزمون است.
+
+**کار:** T-081، T-100، T-102 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [11-testing/defects.md](../11-testing/defects.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
 "><td><a href="docs/history--journal.html">روزنگار و تاریخچه مهندسی</a></td><td><span class="ltr">history/journal.md</span></td><td><a href="../history/journal.md">فایل اصلی</a></td></tr><tr data-search="history/v0.1-manifest.json history/v0.1-manifest.json history"><td><a href="../history/v0.1-manifest.json"><bdi dir="ltr">history/v0.1-manifest.json</bdi></a></td><td><span class="ltr">history/v0.1-manifest.json</span></td><td><a href="../history/v0.1-manifest.json">فایل اصلی</a></td></tr><tr data-search="راهنمای بسته آموزشی | سامانه مدیریت کنفرانس history/v0.1-originals/README.md history # راهنمای بسته آموزشی | سامانه مدیریت کنفرانس
 
 **نسخه:** 0.1 | **تاریخ:** ۱۴۰۵/۰۹/۰۸ (2026-11-29) | **وضعیت:** راهنمای تحویل نسخه 0.1
@@ -10830,7 +10955,7 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 "><td><a href="docs/management--artifact-map.html">نقشه مصنوعات و تحویل‌های مهندسی</a></td><td><span class="ltr">management/artifact-map.md</span></td><td><a href="../management/artifact-map.md">فایل اصلی</a></td></tr><tr data-search="فهرست کارهای مهندسی و معیار تکمیل management/backlog.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # فهرست کارهای مهندسی و معیار تکمیل
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 منبع: project.json. «آماده» فقط حاصل وابستگی و گیت است، نه انتصاب فرد یا اجازه تغییر. مسیر خروجی برنامه‌ریزی‌شده ممکن است هنوز وجود نداشته باشد.
 
@@ -10858,8 +10983,8 @@ Laravel 13، PHP 8.4 و MariaDB 10.11 با Migration، Identity، اختیار �
 | T-070 | ثبت‌نام و پرداخت آزمایشی | توسعه‌دهنده | تحویل‌شده | 8–18 |
 | T-071 | برنامه علمی و جلوگیری از تداخل | توسعه‌دهنده | تحویل‌شده | 8–16 |
 | T-072 | امکانات تکمیلی در صورت ظرفیت | راهبر/توسعه‌دهنده | در انتظار پیش‌نیاز | 6–24 |
-| T-080 | بازبینی مجموعه برش‌ها و G4 | بازبین/آزمون | در بازبینی | 4–8 |
-| T-081 | آزمون یکپارچگی و ویژگی‌های کیفی | مهندس آزمون | در انتظار پیش‌نیاز | 8–18 |
+| T-080 | بازبینی مجموعه برش‌ها و G4 | بازبین/آزمون | تحویل‌شده | 4–8 |
+| T-081 | آزمون یکپارچگی و ویژگی‌های کیفی | مهندس آزمون | در حال انجام | 8–18 |
 | T-082 | پذیرش پایلوت و دموی استاد | استاد/آزمون | در انتظار پیش‌نیاز | 4–8 |
 | T-090 | بسته استقرار و تحویل فنی | مسئول عملیات | در انتظار پیش‌نیاز | 6–12 |
 | T-100 | ثبت داده ارزیابی در تمام تکرارها | پژوهشگر | در حال انجام | 4–10 |
@@ -11241,7 +11366,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 مالک در EVT-078 تعویق موارد تکمیلی باقی‌مانده تا پس از G4/G5 را تصویب کرد. FR-PUB-001 و FR-REV-008 قبلاً پیاده شده‌اند. FR-PUB-002، FR-ATT-001/002، FR-REV-009/010 و FR-WKS-001 برای ارزیابی ظرفیت پس از G5 در این وظیفه باقی می‌مانند. اولویت و محدوده مصوب تغییر نکرده است.
 
 ## T-080 | بازبینی مجموعه برش‌ها و G4
-**مرحله:** P-08 | **وضعیت:** در بازبینی | **نقش:** بازبین/آزمون | **فرد:** Codex | **برآورد:** 4–8 نفرساعت
+**مرحله:** P-08 | **وضعیت:** تحویل‌شده | **نقش:** بازبین/آزمون | **فرد:** Codex | **برآورد:** 4–8 نفرساعت
 
 **پیش‌نیاز:** T-060, T-061, T-062, T-063, T-070, T-071, T-064 | **گیت لازم:** G3
 
@@ -11251,14 +11376,14 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** گزارش بازبینی و تست هر برش، عیوب و درخواست G4
 
-**تاریخ واقعی:** 2026-12-21 تا نامشخص | **بازبین:** نگه‌دارنده مخزن و بازبین مستقل | **رخداد:** EVT-080
+**تاریخ واقعی:** 2026-12-21 تا 2026-12-21 | **بازبین:** بازبین مستقل AI و مالک در مقام نگه‌دارنده مخزن، تأیید G4 و ادغام 96a7e39 | **رخداد:** EVT-081
 
 **شاهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [tests/README.md](../tests/README.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
 
-شش شاهد عملکردی Must تطبیق و اجرا شدند. دو بهبود UX در فرم تصمیم و تغییر ظرفیت داور اصلاح شدند. ۶۱ آزمون محصول با ۱۰۲۰ وارسی و کنترل مثبت و منفی ردیابی موفق‌اند. ۱۰ معیار Must کیفیتی در T-081/T-090 باقی‌اند. بسته G4 در انتظار بازبینی و تأیید نگه‌دارنده است.
+گزارش کیفیت برش‌ها و شش شاهد عملکردی Must و دو UX پس از بازبینی مستقل و تأیید مالک ادغام شدند؛ G4 مصوب، آزمون جامع NFR در T-081 باقی است.
 
 ## T-081 | آزمون یکپارچگی و ویژگی‌های کیفی
-**مرحله:** P-08 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** مهندس آزمون | **فرد:** تخصیص‌نیافته | **برآورد:** 8–18 نفرساعت
+**مرحله:** P-08 | **وضعیت:** در حال انجام | **نقش:** مهندس آزمون | **فرد:** Codex | **برآورد:** 8–18 نفرساعت
 
 **پیش‌نیاز:** T-080 | **گیت لازم:** G4
 
@@ -11268,11 +11393,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** آزمون‌های واقعی جریان کامل، امنیت، بار و بازیابی، trace و G5
 
-**تاریخ واقعی:** نامشخص تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** —
+**تاریخ واقعی:** 2026-12-21 تا نامشخص | **بازبین:** مسئول آزمون، بازبین مستقل و مالک محصول | **رخداد:** EVT-083
 
-**شاهد:** هنوز ثبت نشده
+**شاهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [11-testing/defects.md](../11-testing/defects.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
 
-
+ماتریس دفاعی، بازیابی واقعی، بومی‌سازی و حریم داده موفق شدند؛ هدف p95 در محیط توسعه داخلی Windows ناموفق است. TLS مقصد و آزمون دستی دسترس‌پذیری باقی‌اند. G5 pending.
 
 ## T-082 | پذیرش پایلوت و دموی استاد
 **مرحله:** P-08 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** استاد/آزمون | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
@@ -11361,7 +11486,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 "><td><a href="docs/management--backlog.html">فهرست کارهای مهندسی و معیار تکمیل</a></td><td><span class="ltr">management/backlog.md</span></td><td><a href="../management/backlog.md">فایل اصلی</a></td></tr><tr data-search="دروازه‌های کنترل کیفیت management/gates.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # دروازه‌های کنترل کیفیت
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 گیت فقط با شواهد و تأیید مجاز تغییر می‌کند؛ صرف تولید فایل یا موفقیت آزمون ساختاری کافی نیست.
 
@@ -11371,7 +11496,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 | G1 | بازبینی نمونه اولیه | مالک محصول/نماینده نقش‌ها | عبور تأییدشده |
 | G2 | آمادگی معماری | راهبر فنی | عبور تأییدشده |
 | G3 | آمادگی برش اول | راهبر فنی/آزمون | عبور تأییدشده |
-| G4 | کیفیت پیاده‌سازی برش‌ها | نگه‌دارنده مخزن | در انتظار تأیید |
+| G4 | کیفیت پیاده‌سازی برش‌ها | نگه‌دارنده مخزن | عبور تأییدشده |
 | G5 | کیفیت یکپارچگی | مسئول آزمون | در انتظار تأیید |
 | G6 | پذیرش پایلوت | استاد/نماینده ذی‌نفع | در انتظار تأیید |
 | G7 | ارزیابی مطالعه موردی | استاد/مسئول پژوهش | در انتظار تأیید |
@@ -11412,12 +11537,12 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 **شاهد:** [09-design/conference/create-conference.md](../09-design/conference/create-conference.md)، [10-specifications/conference/create-conference.md](../10-specifications/conference/create-conference.md)، [history/decisions.md](../history/decisions.md) | **بازبین:** کاربر در نقش مالک محصول و راهبر فنی، تأیید صریح بسته G3 در 6357e8b | **رخداد:** EVT-050
 
 ## G4 | کیفیت پیاده‌سازی برش‌ها
-**پیش‌نیاز:** G3 | **وضعیت:** در انتظار تأیید | **مالک نقش:** نگه‌دارنده مخزن
+**پیش‌نیاز:** G3 | **وضعیت:** عبور تأییدشده | **مالک نقش:** نگه‌دارنده مخزن
 
 - برای هر برش G3 محلی، بازبینی کد و تست مرتبط، شواهد و trace
 - شکست بحرانی و امنیتی حل شده یا انتشار متوقف
 
-**شاهد:** ثبت نشده | **بازبین:** ثبت نشده | **رخداد:** —
+**شاهد:** [11-testing/code-quality-report.md](../11-testing/code-quality-report.md)، [tests/README.md](../tests/README.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [history/decisions.md](../history/decisions.md) | **بازبین:** مالک در مقام نگه‌دارنده مخزن؛ تأیید صریح بسته G4 روی 96a7e39 | **رخداد:** EVT-081
 
 ## G5 | کیفیت یکپارچگی
 **پیش‌نیاز:** G4 | **وضعیت:** در انتظار تأیید | **مالک نقش:** مسئول آزمون
@@ -11447,7 +11572,7 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 "><td><a href="docs/management--gates.html">دروازه‌های کنترل کیفیت</a></td><td><span class="ltr">management/gates.md</span></td><td><a href="../management/gates.md">فایل اصلی</a></td></tr><tr data-search="management/issues.json management/issues.json management"><td><a href="../management/issues.json"><bdi dir="ltr">management/issues.json</bdi></a></td><td><span class="ltr">management/issues.json</span></td><td><a href="../management/issues.json">فایل اصلی</a></td></tr><tr data-search="پرسش‌ها، یافته‌ها و ریسک‌های باز management/issues.md management &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # پرسش‌ها، یافته‌ها و ریسک‌های باز
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌اند. تعیین گیت و اولویت پیشنهادی در این تحویل، تصمیم محصول نیست؛ در ممیزی تأیید شود.
 
@@ -11496,7 +11621,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 | AUD-015 | قابلیت سنجش حفاظت اعتبارنامه و فایل | بالا | مدیر سامانه / بازبین امنیت | T-081 / G5 | open | [مرجع](../04-requirements/audit-report.md) |
 | AUD-016 | معیار کاربردپذیری و دامنه آزمون بومی‌سازی | بالا | تحلیلگر / بازبین آزمون | T-082 / G6 | open | [مرجع](../04-requirements/audit-report.md) |
 | AUD-017 | ردیابی فرایندی STK-012 و کنترل نگهداشت | متوسط | راهبر مهندسی / مسئول پژوهش | T-100 / G7 | open | [مرجع](../04-requirements/audit-report.md) |
-| UX-001 | نمایش الزام دلیل تغییر ظرفیت داور کنار فیلد | پایین | توسعه‌دهنده / بازبین رابط | T-080 / G4 | open | [مرجع](../tests/README.md) |
+| UX-001 | نمایش الزام دلیل تغییر ظرفیت داور کنار فیلد | پایین | توسعه‌دهنده / بازبین رابط | T-080 / G4 | resolved | [مرجع](../tests/README.md) |
 
 ## اقدامات
 - **Q-001:** سیاست مصوب آزمایشی در EVT-042. آزمون محصول و تصویب دانشگاهی در مسیر مستقل خود ثبت می‌شوند. | اثر: امنیت، اعتبارسنجی | پاسخ: EVT-042 و بسته تصمیم T-021. حساب، مقاله و داوری ساختگی در پایلوت.
@@ -11513,36 +11638,36 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 - **VAL-02:** شواهد آزمون اجرا در AUD-007 و AUD-008 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: Q-002/Q-008 در EVT-042 مصوب پایلوت شدند. BR-008 و AC-FR-REV-002-03 توقف مورد مشکوک را ثبت می‌کنند.
 - **VAL-03:** سیاست Q-008 و BR-010 و معیارهای FR-REV-005 مشخص‌اند. فایل خودافشاگر، فراداده و مسیر بررسی انسانی در محصول آزموده شوند. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-04:** آزمون رقابت ظرفیت و تکرار پاسخ در AUD-010 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: Q-004، BR-028 و UC-09 انقضا، پاسخ دیرهنگام و بررسی مالی را مشخص کردند.
-- **VAL-05:** اهداف Q-005 برای آزمایش مصوب‌اند. سنجه‌های بار و بازیابی روی محصول و محیط مشخص اندازه‌گیری شوند. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
+- **VAL-05:** اهداف Q-005 برای آزمایش مصوب‌اند. سنجه‌های بار و بازیابی روی محصول و محیط مشخص اندازه‌گیری شوند. EVT-083: بازیابی کوچک آزمایشی موفق؛ p95=26.642s در پروفایل مصوب Windows ناموفق. اجرای مجدد روی محیط چندکارگر نماینده و تصمیم مسئول آزمون باقی است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-06:** نسخه و دسترسی محصول بیرونی همچنان محدودیت شاهد است. در صورت استفاده از آن در ادعای مقایسه، نسخه یا دمو معتبر و تاریخ بررسی ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-07:** شاهد محصول در AUD-006 و VAL-12 باز است. | اثر: تغییر اعتبار داوری قبل و بعد از انتشار. BR-009، FR-DEC-001/002، Q-003 و مدل تصمیم در RE-06. | پاسخ: Q-003 و معیار FR-DEC-002 کنترل مجدد هنگام انتشار و FR-DEC-003 اصلاح نسخه‌دار را پوشش می‌دهند.
 - **VAL-08:** آزمون مجوز محصول در AUD-001 باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ماتریس RE-06 و AC-FR-IAM-002-03 منع اعطای اختیار به خود و خارج از اختیار تفویض را صریح کردند.
 - **VAL-09:** اولویت‌های مصوب حفظ شدند. پیش از اجرای قابلیت اختیاری، برآورد ظرفیت و تصمیم اجرا یا تعویق در T-072 ثبت شود. تناسب این محدوده با هدف آموزشی در G7 جدا بررسی شود. مالک محصول در EVT-078 تعویق امکانات تکمیلی باقی‌مانده تا پس از G4/G5 را تأیید کرد؛ برآورد ظرفیت و تناسب آموزشی در T-072/G7 همچنان باز است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
-- **VAL-10:** شواهد فنی UX فقط مسیرهای بررسی‌شده را پوشش می‌دهند. دامنه آزمون دسترس‌پذیری، صفحه‌کلید، پیام خطا و محدودیت صفحه‌خوان ثبت شود. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
+- **VAL-10:** شواهد فنی UX فقط مسیرهای بررسی‌شده را پوشش می‌دهند. دامنه آزمون دسترس‌پذیری، صفحه‌کلید، پیام خطا و محدودیت صفحه‌خوان ثبت شود. EVT-083: بررسی Edge، Tab و برچسب‌های منتخب موفق؛ کنترل دستی و صفحه‌خوان هنوز انجام نشده. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-11:** قالب و رضایت نشر برای آزمایش در Q-007 تعیین شدند. نشر واقعی نیازمند تأیید حقوق و فرمت ناشر و آزمون خروجی است. | اثر: طبق گزارش اعتبارسنجی ۰٫۱ | پاسخ: ثبت نشده
 - **VAL-12:** گزارش فنی AI و آزمون برش دورریختنی جای RE-07 محصول نیستند. شواهد آزمون اجرایی محصول در پذیرش G6 ثبت شوند. | اثر: آزمون اجرایی محصول و پذیرش G6. عبارت RE-09 درباره یافته‌های بالا نیازمند تصریح مرز G0 و G6 است. | پاسخ: ثبت نشده
 - **RISK-001:** تصمیم‌ها، مرور و تحویل نسخه‌دار شدند. ارزش آن‌ها در ورود خواننده تازه و ارزیابی آموزشی هنوز باید مشاهده شود. | اثر: انتقال نامطمئن | پاسخ: ثبت نشده
 - **RISK-002:** دامنه مهندسی در EVT-046 تثبیت شد. در برنامه‌ریزی مراحل، ظرفیت واقعی و مصالحه‌های زمانی ثبت شوند. تعیین تکلیف ریسک در G7 بر پایه شواهد ظرفیت و تصمیم استاد درباره تناسب با درس است. | اثر: تاخیر یا افت کیفیت | پاسخ: ثبت نشده
 - **RISK-003:** بازبینی مستقل AI شاهد مستقیم انسانی آزمون محصول نیست. انتظار آزمون مستقل از کد، خصوصاً آزمون منفی، قبل از اجرای محصول مشخص شود. | اثر: پذیرش کاذب | پاسخ: ثبت نشده
 - **RISK-004:** کنترل همگامی در به‌روزرسانی بعدی تکرار شود. | اثر: تعارض منبع و نما | پاسخ: اصل ۰٫۱ آرشیو شد و نسخه نامزد و نماهای مرتبط جدا هستند. هش‌ها و بازتولید نماها کنترل شدند.
-- **AUD-001:** BR-001 منابع سراسری را از منابع کنفرانس جدا می‌کند و معیارهای IAM تغییر غیرمجاز و خوداعطایی را رد می‌کنند. خواندن و تغییر خارج از محدوده در محصول آزموده شوند. | اثر: BR-001، FR-IAM-002/003، NFR-SEC-001. مرتبط با Q-008، VAL-08. | پاسخ: ثبت نشده
+- **AUD-001:** BR-001 منابع سراسری را از منابع کنفرانس جدا می‌کند و معیارهای IAM تغییر غیرمجاز و خوداعطایی را رد می‌کنند. خواندن و تغییر خارج از محدوده در محصول آزموده شوند. EVT-083: ماتریس دفاعی خواندن و تغییر و صادرات با ۲۵۷ وارسی موفق شد. | اثر: BR-001، FR-IAM-002/003، NFR-SEC-001. مرتبط با Q-008، VAL-08. | پاسخ: ثبت نشده
 - **AUD-002:** FR-CON-002 و معیارهای آن محور معتبر همان کنفرانس را می‌خواهند. مرزهای پنجره و اثر تمدید مطابق FR-CON-003 در مشخصات برش ایجاد کنفرانس و آزمون مرزی تثبیت شوند. | اثر: BR-002/003، FR-CON-002/003. مرتبط با Q-010. | پاسخ: ثبت نشده
 - **AUD-003:** در طراحی فراخوان، فهرست مجاز داده عمومی، زمان نشر و منع دسترسی به داده خصوصی قبل از انتشار را به معیارهای برش وصل کنید. | اثر: BR-020، FR-CON-004، AC-FR-CON-004-01/02. مرتبط با Q-010. | پاسخ: ثبت نشده
 - **AUD-004:** اجرای سناریوها در مسیر آزمون محصول VAL-12 باز است. | اثر: FR-IAM-001، AC-FR-IAM-001-01/02. مرتبط با VAL-08. | پاسخ: AC-FR-IAM-001-03/04 خلأ معیار پذیرش بازیابی موفق، نامعتبر و منقضی را رفع کردند.
 - **AUD-005:** در برش ارسال، نویسنده مسئول، نگهداری تاریخچه نسخه و رد غربال با دلیل را در طراحی و آزمون مرزی پوشش دهید. | اثر: BR-004/005/006، FR-SUB-001/002/004. مرتبط با Q-010، VAL-03. | پاسخ: ثبت نشده
 - **AUD-006:** Q-003 و مدل RE-06 ثبت داخلی، انتشار و اصلاح نسخه‌دار را جدا کردند. نگاشت نمای نویسنده و اثر بر نسخه نهایی در برش تصمیم و آزمون اجرا باقی است. | اثر: BR-012/013/014/026، FR-SUB-003/005، FR-REV-008، FR-DEC-001/003، RE-06. مرتبط با Q-003، Q-010، VAL-07. | پاسخ: ثبت نشده
 - **AUD-007:** Q-002 و معیارهای FR-REV-002/004/007 مورد مشکوک، انقضا و اعتبار داوری به‌موقع را پوشش می‌دهند. چرخه دعوت و مصرف ظرفیت در برش داوری آزموده شوند. | اثر: BR-006/007/011، FR-REV-001/004/006/007. مرتبط با Q-002، Q-003، VAL-07. | پاسخ: ثبت نشده
-- **AUD-008:** Q-008، BR-010 و معیارهای FR-REV-005 حد دسترسی استثنایی، فراداده و بررسی انسانی را مشخص کردند. کانال‌های واقعی محصول و فایل مشکوک باید آزموده شوند. | اثر: BR-010، FR-REV-005/010 و ACهای متناظر. مرتبط با Q-002، Q-008، VAL-03. | پاسخ: ثبت نشده
+- **AUD-008:** Q-008، BR-010 و معیارهای FR-REV-005 حد دسترسی استثنایی، فراداده و بررسی انسانی را مشخص کردند. کانال‌های واقعی محصول و فایل مشکوک باید آزموده شوند. EVT-083: ماتریس فایل، هویت و داده ممنوع در پاسخ کامل موفق؛ محدودیت خودافشایی انسانی باقی است. | اثر: BR-010، FR-REV-005/010 و ACهای متناظر. مرتبط با Q-002، Q-008، VAL-03. | پاسخ: ثبت نشده
 - **AUD-009:** Q-007 شرایط نسخه نهایی، رضایت و فیلدهای پایلوت را تعیین کرد. نسخه رضایت و کنترل عملی خروجی در صورت انتخاب برش تکمیلی پیگیری شوند. | اثر: BR-015/023، FR-PUB-001/002. مرتبط با Q-007، VAL-11. | پاسخ: ثبت نشده
 - **AUD-010:** Q-004 و BR-028 مهلت و پاسخ دیرهنگام را تعیین کردند. رقابت آخرین ظرفیت، تطبیق مالی و تکرار callback در برش پرداخت آزموده شوند. | اثر: BR-017/018/028، FR-REG-003/005، NFR-REL-001. مرتبط با Q-004، VAL-04. | پاسخ: ثبت نشده
 - **AUD-011:** شرط سازگاری و انتشار اتمی جدول برنامه، آثار واجد شرایط و بازه‌های هم‌پوشان در برش برنامه با حالت‌های مرزی پوشش داده شوند. بازبینی EVT-077 دامنه حساب سراسری برای تداخل را روشن کرد و چهار رقابت واقعی موفق بودند؛ پذیرش یکپارچه و تعیین تکلیف رسمی در T-080/T-081 پیگیری شود. | اثر: BR-019/020، FR-SCH-001/002/003. مرتبط با Q-010. | پاسخ: ثبت نشده
 - **AUD-012:** Q-009 گواهی را در پایلوت به حضور معتبر محدود کرد. لغو، گواهی و ظرفیت مستقل کارگاه در صورت ورود به برش اختیاری تعیین و آزموده شوند. | اثر: BR-021/022، FR-ATT-001/002 و FR-WKS-001. مرتبط با Q-009، VAL-09. | پاسخ: ثبت نشده
 - **AUD-013:** برای اعلان تصمیم، شناسه منطقی و نسخه درخواست، مخاطب، وضعیت ارسال و ممیزی را در طراحی برش ثبت و شکست و تکرار را در محصول بررسی کنید. تلاش مجدد اعلان ناموفق برنامه و حفظ نسخه منتشرشده در EVT-077 با آزمون ProgramTest بررسی شد؛ تحویل بیرونی و کنترل یکپارچه در T-081/T-090 باقی است. | اثر: BR-024، FR-DEC-002، FR-NTF-001، FR-AUD-001. مرتبط با Q-006، Q-008. | پاسخ: ثبت نشده
-- **AUD-014:** Q-006 و Q-008 و معیار NFR-REL-002 به نگهداری، حذف پس از بازیابی و مجوز محدود اشاره دارند. صادرات و بازیابی واقعی در محیط آزمون وارسی شوند. | اثر: BR-025، FR-AUD-002، NFR-PRI-001. مرتبط با Q-001، Q-006. | پاسخ: ثبت نشده
-- **AUD-015:** مرز PDF به ۲۰ MiB معادل ۲۰۹۷۱۵۲۰ بایت و آزمون یک بایت بیشتر تصریح شد. دامنه TLS، پیکربندی هش و کنترل واقعی فایل و مجوز در آزمون محصول بازند. | اثر: NFR-SEC-002/003 و ACهای متناظر. مرتبط با VAL-03، Q-008. | پاسخ: ثبت نشده
+- **AUD-014:** Q-006 و Q-008 و معیار NFR-REL-002 به نگهداری، حذف پس از بازیابی و مجوز محدود اشاره دارند. صادرات و بازیابی واقعی در محیط آزمون وارسی شوند. EVT-083: بازیابی واقعی و replay، نمونه حریم داده و توقف در نشانگر ساختگی موفق شدند. | اثر: BR-025، FR-AUD-002، NFR-PRI-001. مرتبط با Q-001، Q-006. | پاسخ: ثبت نشده
+- **AUD-015:** مرز PDF به ۲۰ MiB معادل ۲۰۹۷۱۵۲۰ بایت و آزمون یک بایت بیشتر تصریح شد. دامنه TLS، پیکربندی هش و کنترل واقعی فایل و مجوز در آزمون محصول بازند. EVT-083: هش حساب مصنوعی بررسی شد؛ TLS واقعی مقصد هنوز در T-090 باقی است. | اثر: NFR-SEC-002/003 و ACهای متناظر. مرتبط با VAL-03، Q-008. | پاسخ: ثبت نشده
 - **AUD-016:** AC-NFR-USA-001 سنجه ۸۰٪ افراد در انجام هر سه وظیفه را روشن می‌کند. اندازه‌گیری انسانی و بومی‌سازی محصول جداگانه سنجیده شوند. بازبینی AI به‌عنوان کاربر شمارش نمی‌شود. | اثر: NFR-USA-001 با AC-NFR-USA-001-01/02 و NFR-LOC-001. مرتبط با Q-010. | پاسخ: ثبت نشده
 - **AUD-017:** مسیر STK-012 به T-100/T-101/G7 و شواهد نسخه‌دار ثبت شد. کفایت شواهد آموزشی و نگهداشت در ارزیابی مطالعه بررسی شوند. | اثر: STK-012، NFR-MNT-001، RE-08، T-100. مرتبط با Q-010، GOV-D05. | پاسخ: ثبت نشده
-- **UX-001:** در تغییر ظرفیت داور موجود، الزام دلیل در فرم مشخص شود و پیام اعتبارسنجی کنار فیلد دلیل در فارسی و انگلیسی نمایش داده شود. تغییر معتبر با دلیل موفق و تغییر بدون دلیل رد شود. اصلاح هر دو فرم و آزمون پیام کنار فیلد و پذیرش با دلیل در EVT-080 ثبت شد؛ تأیید نسخه نهایی باقی است. | اثر: T-064؛ فرم مدیریت داور؛ بازبینی مستقل PR #18 روی 0cde409. غیرمسدودکننده. | پاسخ: ثبت نشده
+- **UX-001:** در تغییر ظرفیت داور موجود، الزام دلیل در فرم مشخص شود و پیام اعتبارسنجی کنار فیلد دلیل در فارسی و انگلیسی نمایش داده شود. تغییر معتبر با دلیل موفق و تغییر بدون دلیل رد شود. اصلاح هر دو فرم و آزمون پیام کنار فیلد و پذیرش با دلیل در EVT-080 ثبت شد؛ تأیید نسخه نهایی باقی است. | اثر: T-064؛ فرم مدیریت داور؛ بازبینی مستقل PR #18 روی 0cde409. غیرمسدودکننده. | پاسخ: EVT-080 و تأیید نسخه 96a7e39 در EVT-081؛ پیام الزام دلیل کنار فرم‌های مدیریت داور، رد بدون دلیل و پذیرش با دلیل در ReviewTest و AccessAuditTest آزموده شد.
 "><td><a href="docs/management--issues.html">پرسش‌ها، یافته‌ها و ریسک‌های باز</a></td><td><span class="ltr">management/issues.md</span></td><td><a href="../management/issues.md">فایل اصلی</a></td></tr><tr data-search="management/project.json management/project.json management"><td><a href="../management/project.json"><bdi dir="ltr">management/project.json</bdi></a></td><td><span class="ltr">management/project.json</span></td><td><a href="../management/project.json">فایل اصلی</a></td></tr><tr data-search="روش مدیریت کار، برنامه زمانی و تغییر وضعیت management/workflow.md management # روش مدیریت کار، برنامه زمانی و تغییر وضعیت
 
 **نسخه زیرساخت:** 0.3 | **تاریخ تدوین:** 2026-12-03
@@ -11618,7 +11743,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 "><td><a href="docs/onboarding--independence-test.html">پروتکل آزمون استقلال و انتقال پروژه</a></td><td><span class="ltr">onboarding/independence-test.md</span></td><td><a href="../onboarding/independence-test.md">فایل اصلی</a></td></tr><tr data-search="onboarding/roles.json onboarding/roles.json onboarding"><td><a href="../onboarding/roles.json"><bdi dir="ltr">onboarding/roles.json</bdi></a></td><td><span class="ltr">onboarding/roles.json</span></td><td><a href="../onboarding/roles.json">فایل اصلی</a></td></tr><tr data-search="نقشه مطالعه بر اساس نقش onboarding/roles.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # نقشه مطالعه بر اساس نقش
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 ابتدا [مسیر مشترک](START.md) را طی کنید. زمان‌ها تقریبی‌اند و شامل تمرین نیستند. نقش عامل را همراه با نقش تخصصی بخوانید.
 
@@ -11636,7 +11761,7 @@ Q/VAL از اسناد نسخه ۰٫۱ با وضعیت باز وارد شده‌�
 "><td><a href="docs/onboarding--roles.html">نقشه مطالعه بر اساس نقش</a></td><td><span class="ltr">onboarding/roles.md</span></td><td><a href="../onboarding/roles.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | عامل هوش مصنوعی onboarding/roles/agent.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | عامل هوش مصنوعی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** کار محدود، مستقل از ابزار و قابل تحویل
 
@@ -11668,7 +11793,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--agent.html">مسیر نقش | عامل هوش مصنوعی</a></td><td><span class="ltr">onboarding/roles/agent.md</span></td><td><a href="../onboarding/roles/agent.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | تحلیلگر دامنه و نیازمندی onboarding/roles/analyst.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | تحلیلگر دامنه و نیازمندی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** ممیزی و پالایش پیش‌نویس واقعی
 
@@ -11702,7 +11827,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--analyst.html">مسیر نقش | تحلیلگر دامنه و نیازمندی</a></td><td><span class="ltr">onboarding/roles/analyst.md</span></td><td><a href="../onboarding/roles/analyst.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | معمار نرم‌افزار onboarding/roles/architect.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | معمار نرم‌افزار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** استخراج محرک‌ها و طراحی مبتنی بر ریسک
 
@@ -11733,7 +11858,7 @@ T-040 | محرک‌های معماری و تحلیل گزینه‌ها | تحو�
 "><td><a href="docs/onboarding--roles--architect.html">مسیر نقش | معمار نرم‌افزار</a></td><td><span class="ltr">onboarding/roles/architect.md</span></td><td><a href="../onboarding/roles/architect.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | طراح UI/UX onboarding/roles/designer.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | طراح UI/UX
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** اعتبارسنجی مسیرهای نقش و نیاز
 
@@ -11764,7 +11889,7 @@ T-030 | نمونه UX کم‌هزینه و مرور سناریو | تحویل‌
 "><td><a href="docs/onboarding--roles--designer.html">مسیر نقش | طراح <bdi dir="ltr">UI/UX</bdi></a></td><td><span class="ltr">onboarding/roles/designer.md</span></td><td><a href="../onboarding/roles/designer.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | توسعه‌دهنده و طراح تفصیلی onboarding/roles/developer.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | توسعه‌دهنده و طراح تفصیلی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** ادامه برش‌های مصوب با طراحی و تست
 
@@ -11798,7 +11923,7 @@ T-050 | طراحی و مشخصات برش ایجاد کنفرانس | تحویل
 "><td><a href="docs/onboarding--roles--developer.html">مسیر نقش | توسعه‌دهنده و طراح تفصیلی</a></td><td><span class="ltr">onboarding/roles/developer.md</span></td><td><a href="../onboarding/roles/developer.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مدیر پروژه و نگه‌دارنده onboarding/roles/manager.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مدیر پروژه و نگه‌دارنده
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** کنترل پیشرفت، ریسک، ظرفیت و انتقال
 
@@ -11830,7 +11955,7 @@ T-020 | ممیزی محتوایی مستقل بسته ۰٫۱ | تحویل‌شد
 "><td><a href="docs/onboarding--roles--manager.html">مسیر نقش | مدیر پروژه و نگه‌دارنده</a></td><td><span class="ltr">onboarding/roles/manager.md</span></td><td><a href="../onboarding/roles/manager.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مسئول عملیات و استقرار onboarding/roles/operations.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مسئول عملیات و استقرار
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** تحویل تکرارپذیر و بازیابی
 
@@ -11859,7 +11984,7 @@ T-090 | بسته استقرار و تحویل فنی | در انتظار پیش�
 "><td><a href="docs/onboarding--roles--operations.html">مسیر نقش | مسئول عملیات و استقرار</a></td><td><span class="ltr">onboarding/roles/operations.md</span></td><td><a href="../onboarding/roles/operations.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | دانشجو و پژوهشگر onboarding/roles/student.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | دانشجو و پژوهشگر
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** درک روش علمی، ارزش و محدودیت AI
 
@@ -11889,7 +12014,7 @@ T-100 | ثبت داده ارزیابی در تمام تکرارها | در حا�
 "><td><a href="docs/onboarding--roles--student.html">مسیر نقش | دانشجو و پژوهشگر</a></td><td><span class="ltr">onboarding/roles/student.md</span></td><td><a href="../onboarding/roles/student.md">فایل اصلی</a></td></tr><tr data-search="مسیر نقش | مهندس آزمون و امنیت onboarding/roles/tester.md onboarding &lt;!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. --&gt;
 # مسیر نقش | مهندس آزمون و امنیت
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-20**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-21**
 
 **هدف:** تست از نیازمندی، مستقل از کد
 
@@ -12125,4 +12250,8 @@ PHP 8.4.24، PHPUnit 12.5.48 و MariaDB 10.11.18، پایگاه محلی جدا 
 اجرای کامل PHPUnit روی PHP 8.4.24، PHPUnit 12.5.48 و MariaDB 10.11.18 جدا با داده مصنوعی، ۶۱ آزمون و ۱۰۲۰ وارسی موفق در ۹۰٫۶۰۶ ثانیه داشت. شش معیار عملکردی فاقد شاهد با وارسی‌های مرتبط و دو بهبود UX با آزمون‌های مثبت و منفی تکمیل شدند. دو آزمون متمرکز کنترل مثبت و منفی ردیابی Must پیاده‌شده در ابزار مهندسی موفق بودند. [گزارش کیفیت و محدودیت‌ها](../11-testing/code-quality-report.md).
 
 ساخت Vite، هر ۱۵ آزمون ابزار مهندسی، کنترل ۲۲۳ نمای درگاه، ۴۴۶۸ پیوند محلی و اعتبارسنجی نیازمندی و رجیستری‌ها موفق بودند.
-"><td><a href="docs/tests--README.html">آزمون‌های اجرایی محصول</a></td><td><span class="ltr">tests/README.md</span></td><td><a href="../tests/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><script>const q=document.querySelector('#q');q.addEventListener('input',()=>{let s=q.value.toLocaleLowerCase().trim();document.querySelectorAll('tr[data-search]').forEach(r=>r.hidden=!r.dataset.search.toLocaleLowerCase().includes(s));document.querySelectorAll('.catalog-group').forEach(g=>g.hidden=!g.querySelector('tr[data-search]:not([hidden])'));});</script></main><footer>آخرین ثبت: <span class="ltr">2026-12-20</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>
+
+## آزمون جامع T-081 (EVT-082/083)
+
+[نتایج و شواهد واقعی](../11-testing/test-report.md) شامل رقابت ۲۰ درخواست، دو ماتریس دفاعی جدید با ۲۵۷ وارسی، پروفایل بار شکست‌خورده در p95، بازیابی SQL و فایل، مرورگر و نمونه حریم داده است.
+"><td><a href="docs/tests--README.html">آزمون‌های اجرایی محصول</a></td><td><span class="ltr">tests/README.md</span></td><td><a href="../tests/README.md">فایل اصلی</a></td></tr></tbody></table></div></section><script>const q=document.querySelector('#q');q.addEventListener('input',()=>{let s=q.value.toLocaleLowerCase().trim();document.querySelectorAll('tr[data-search]').forEach(r=>r.hidden=!r.dataset.search.toLocaleLowerCase().includes(s));document.querySelectorAll('.catalog-group').forEach(g=>g.hidden=!g.querySelector('tr[data-search]:not([hidden])'));});</script></main><footer>آخرین ثبت: <span class="ltr">2026-12-21</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

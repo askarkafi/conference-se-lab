@@ -43,7 +43,7 @@ if (in_array($argv[1]??'', ['register','pay'],true)) {
     catch (Throwable $failure) { echo 'ERROR '.$failure->getMessage().PHP_EOL; exit(1); }
     exit;
 }
-if (($argv[1]??'')!=='run') { throw new LogicException('Specify run'); }
+if (!in_array($argv[1]??'', ['run','run-many'],true)) { throw new LogicException('Specify run or run-many'); }
 if (Artisan::call('migrate:fresh',['--force'=>true])!==0 || Artisan::call('db:seed',['--force'=>true])!==0) { throw new RuntimeException('Fixture setup failed'); }
 $chair=User::where('email','organizer.a@example.test')->sole();
 $first=User::where('email','member@example.test')->sole();
@@ -70,6 +70,43 @@ function race(array $left,array $right): array
     foreach ([$a,$b] as $streams) { foreach ($streams as $stream) { fclose($stream); } }
     if (proc_close($first)!==0 || proc_close($second)!==0) { throw new RuntimeException('Worker failed'); }
     return [$resultA,$resultB];
+}
+if ($argv[1]==='run-many') {
+    function concurrent(array $workers): array
+    {
+        foreach ($workers as [$process,$pipes]) { fwrite($pipes[0],"go\n"); }
+        $results=[];
+        foreach ($workers as [$process,$pipes]) {
+            $results[]=trim(fgets($pipes[1]));
+            foreach ($pipes as $pipe) { fclose($pipe); }
+            if (proc_close($process)!==0) { throw new RuntimeException('Worker failed'); }
+        }
+        return $results;
+    }
+    $workers=[];
+    for ($n=1;$n<=20;$n++) {
+        $user=User::create(['name'=>'Synthetic participant '.$n,'email'=>'race-'.$n.'@example.test','password'=>'Synthetic!123','active'=>true]);
+        $workers[]=startWorker('register',$user->id,$con->id,(string)Str::uuid(),'no');
+    }
+    $started=microtime(true);
+    $outcomes=concurrent($workers);
+    $successes=array_filter($outcomes,fn($result)=>str_starts_with($result,'REGISTERED '));
+    if (count($successes)!==1 || count(array_filter($outcomes,fn($result)=>$result==='HTTP 409'))!==19 || DB::table('registrations')->count()!==1) {
+        throw new RuntimeException('Capacity invariant failed: '.json_encode($outcomes));
+    }
+    $registration=DB::table('registrations')->sole();
+    echo 'PASS 20 registration requests: 1 reserved, 19 conflicts; seconds '.round(microtime(true)-$started,3).PHP_EOL;
+    $workers=[];
+    for ($n=1;$n<=20;$n++) {
+        $workers[]=startWorker('pay',$registration->user_id,$con->id,(string)$registration->id,'no');
+    }
+    $started=microtime(true);
+    $outcomes=concurrent($workers);
+    if (count(array_filter($outcomes,fn($result)=>$result==='PAID'))!==20 || DB::table('registration_payments')->count()!==1 || DB::table('registration_receipts')->count()!==1 || DB::table('registrations')->count()!==1 || DB::table('registrations')->sole()->state!=='confirmed') {
+        throw new RuntimeException('Payment invariant failed: '.json_encode($outcomes));
+    }
+    echo 'PASS 20 payment requests: 1 payment, 1 receipt, 1 confirmed registration; seconds '.round(microtime(true)-$started,3).PHP_EOL;
+    exit;
 }
 [$a,$b]=race(startWorker('register',$first->id,$con->id,(string)Str::uuid(),'yes'),startWorker('register',$second->id,$con->id,(string)Str::uuid(),'no'));
 if (!str_starts_with($a,'REGISTERED ') || $b!=='HTTP 409' || DB::table('registrations')->count()!==1) { throw new RuntimeException("Capacity race failed: $a / $b"); }

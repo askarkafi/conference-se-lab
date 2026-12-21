@@ -127,6 +127,92 @@ final class DecisionTest extends TestCase
         $this->assertSame('final_submitted',$paper->fresh()->status);
     }
 
+    public function test_integrated_defensive_access_matrix_and_localized_workflow(): void
+    {
+        $paper=$this->screened();
+        $assignments=$this->twoReviews($paper);
+        $conference=$this->conference->id;
+        $version=$paper->currentVersion()->firstOrFail();
+        $outsider=User::create(['name'=>'Synthetic outsider','email'=>'outsider@example.test','password'=>'Synthetic!123','active'=>true]);
+        $secret='Synthetic private decision marker';
+        $this->actingAs($this->chair)->post("/en/events/$conference/decision/$paper->id/record",['outcome'=>'accepted','reason'=>$secret])->assertStatus(303);
+        $paths=["conferences/$conference","conferences/$conference/edit","conferences/$conference/access","conferences/$conference/audit",
+            "conferences/$conference/registration-settings","conferences/$conference/finance","conferences/$conference/program",
+            "events/$conference/screening","events/$conference/screening/$paper->id","events/$conference/screening/$paper->id/files/$version->id",
+            "events/$conference/review/$paper->id","events/$conference/decision/$paper->id","events/$conference/result/$paper->id",
+            "papers/$paper->id","papers/$paper->id/files/$version->id","reviews/{$assignments[0][0]}","reviews/{$assignments[0][0]}/file"];
+        foreach (['fa'=>'rtl','en'=>'ltr'] as $locale=>$direction) {
+            $this->actingAs($outsider);
+            foreach ($paths as $path) {
+                $this->get("/$locale/$path")->assertNotFound()->assertDontSee($secret)->assertDontSee($paper->currentVersion->title)->assertDontSee($version->private_path);
+            }
+            $this->postJson("/$locale/conferences/$conference/audit/export",['fields'=>['paper_id','name'],'purpose'=>'data_owner_request'])->assertNotFound()->assertDontSee($secret);
+            $this->postJson("/$locale/events/$conference/decision/$paper->id/publish")->assertNotFound();
+            $this->actingAs($this->author)->get("/$locale/events/$conference/result/$paper->id")->assertOk()->assertDontSee($secret)->assertSee('dir="'.$direction.'"',false);
+            $reviewer=User::findOrFail($assignments[0][1]);
+            $this->actingAs($reviewer)->get("/$locale/reviews/{$assignments[0][0]}")->assertOk()->assertDontSee($this->author->name)->assertDontSee($secret);
+        }
+        $this->assertDatabaseCount('decision_publications',0);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('Synthetic!123',$outsider->fresh()->password));
+        $this->assertNotSame('Synthetic!123',$outsider->fresh()->password);
+        $this->actingAs($this->chair)->post("/en/events/$conference/decision/$paper->id/publish")->assertStatus(303);
+        $this->post("/en/conferences/$conference/registration-settings",['capacity'=>20,'amount'=>0,'reservation_minutes'=>15,'opens_at'=>'2027-01-01T00:00','closes_at'=>'2027-01-10T00:00'])->assertStatus(303);
+        $program="/en/conferences/$conference/program";
+        $this->post($program.'/venues',['name'=>'Synthetic hall'])->assertStatus(303);
+        $venue=DB::table('program_venues')->sole();
+        $this->post($program.'/sessions',['venue_id'=>$venue->id,'title'=>'Synthetic session','starts_at'=>'2027-02-01T09:00','ends_at'=>'2027-02-01T10:00'])->assertStatus(303);
+        $session=DB::table('program_sessions')->sole();
+        $this->post($program.'/sessions/'.$session->id.'/presentations',['paper_id'=>$paper->id,'presenter_email'=>$this->author->email])->assertStatus(303);
+        $this->post($program.'/publication')->assertStatus(303);
+        foreach (['fa'=>'rtl','en'=>'ltr'] as $locale=>$direction) {
+            $this->actingAs($this->author)->get("/$locale/events/$conference/papers")->assertOk()->assertSee('dir="'.$direction.'"',false);
+            $this->get("/$locale/events/$conference/registration")->assertOk()->assertSee('dir="'.$direction.'"',false);
+            $this->get("/$locale/events/$conference/program")->assertOk()->assertSee('dir="'.$direction.'"',false)->assertSee('09:00')->assertSee('Synthetic session')->assertDontSee($secret);
+        }
+        $this->post('/en/events/'.$conference.'/registration',['request_key'=>(string)Str::uuid()])->assertStatus(303);
+        $this->assertDatabaseHas('registrations',['conference_id'=>$conference,'user_id'=>$this->author->id,'state'=>'confirmed']);
+    }
+
+    public function test_integrated_defensive_mutation_matrix_preserves_private_records(): void
+    {
+        $paper=$this->screened();$assignments=$this->twoReviews($paper);$c=$this->conference->id;
+        $assignment=$assignments[0][0];$reviewer=DB::table('review_assignments')->where('id',$assignment)->value('reviewer_id');
+        $version=$paper->currentVersion()->firstOrFail()->id;
+        $outsider=User::create(['name'=>'Synthetic mutation outsider','email'=>'mutation-outsider@example.test','password'=>'Synthetic!123','active'=>true]);
+        $this->actingAs($outsider);
+        $review="/en/events/$c/review/$paper->id";
+        $cases=[
+            ['POST',"/en/conferences/$c/access",['user_id'=>$outsider->id,'track_id'=>$this->track,'action'=>'grant']],
+            ['POST',"/en/conferences/$c/access/reviewer",['user_id'=>$outsider->id,'capacity'=>2]],
+            ['POST',"/en/conferences/$c/tracks",['track_title'=>'Synthetic unauthorized']],
+            ['POST',"/en/conferences/$c/publication",[]],
+            ['POST',"/en/conferences/$c/program/venues",['name'=>'Synthetic unauthorized']],
+            ['POST',"/en/conferences/$c/program/publication",[]],
+            ['POST',"/en/conferences/$c/registration-settings",['capacity'=>1,'amount'=>0,'reservation_minutes'=>15,'opens_at'=>'2027-01-01T00:00','closes_at'=>'2027-01-10T00:00']],
+            ['POST',"/en/events/$c/screening/$paper->id",['version_id'=>$version,'outcome'=>'pass','reviewed'=>'1']],
+            ['POST',"/en/events/$c/screening/$paper->id/inspect",['version_id'=>$version,'inspection_reason'=>'Synthetic check']],
+            ['POST',"$review/grant",['user_id'=>$outsider->id,'capacity'=>1]],
+            ['POST',"$review/assess",['reviewer_id'=>$reviewer,'outcome'=>'clear','reason'=>'Synthetic check','identity_relation'=>'distinct','affiliation_relation'=>'distinct','collaboration_relation'=>'none']],
+            ['POST',"$review/invite",['reviewer_id'=>$reviewer,'expiration'=>'2027-01-04T00:00:00Z']],
+            ['POST',"$review/identities",['reviewer_id'=>$reviewer,'reason'=>'Synthetic check']],
+            ['POST',"$review/revoke",['reviewer_id'=>$reviewer]],
+            ['POST',"$review/$assignment/cancel",['reason'=>'Synthetic check']],
+            ['POST',"$review/$assignment/resume",['reason'=>'Synthetic check']],
+            ['POST',"/en/reviews/$assignment/response",['response'=>'decline']],
+            ['POST',"/en/reviews/$assignment/submit",['quality'=>2,'originality'=>2,'comment'=>'Synthetic check']],
+            ['POST',"/en/reviews/$assignment/report",['kind'=>'disclosure','reason'=>'Synthetic check']],
+            ['POST',"/en/papers/$paper->id/withdrawal",[]],
+            ['POST',"/en/events/$c/decision/$paper->id/record",['outcome'=>'rejected','reason'=>'Synthetic check']],
+        ];
+        foreach ($cases as [$method,$path,$payload]) {
+            $this->json($method,$path,$payload)->assertNotFound()->assertDontSee($this->author->name)->assertDontSee('Anonymous paper');
+        }
+        $this->assertDatabaseCount('review_assignments',2);
+        $this->assertDatabaseCount('scientific_decisions',0);
+        $this->assertDatabaseCount('program_venues',0);
+        $this->assertSame('under_review',$paper->fresh()->status);
+    }
+
     public function test_publication_rechecks_conflict_and_preserves_internal_decision(): void
     {
         $paper=$this->screened(); $assignments=$this->twoReviews($paper);
