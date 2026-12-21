@@ -21,4 +21,5 @@ return [
     'anonymous_verified' => 'محرمانگی متن بررسی شد',
     'release_comment' => 'انتشار نظر ناشناس',
     'responses' => 'پاسخ به نظر داوری',
+    'minimum_required' => 'برای ثبت یا انتشار تصمیم حداقل :minimum داوری معتبر لازم است.',
 ];

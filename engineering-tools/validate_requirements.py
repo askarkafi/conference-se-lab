@@ -11,6 +11,18 @@ def index(p):
  if len(result)!=len(d):raise ValueError('duplicate ids: '+p)
  return result
 
+def implemented_must_errors(root, row, acceptance):
+ if row['priority'] != 'Must' or row['implementation_status'] != 'implemented':
+  return []
+ errors=[]
+ ac_id=row['acceptance_id']
+ for field in ('design_id','code_ref'):
+  ref=row[field]
+  if not ref or not (root/ref).exists():errors.append(f'{ac_id} missing implementation link {field}')
+ if row['test_status'] != 'passed' or not row['test_case_id'] or not acceptance.get('execution_evidence'):
+  errors.append(f'{ac_id} implemented Must lacks successful execution evidence')
+ return errors
+
 def main():
  F=index('03-domain/feature-catalog.yaml');B=index('03-domain/business-rules.yaml');K=index('04-requirements/stakeholder-requirements.yaml');Q=index('04-requirements/requirements.yaml');A=index('04-requirements/acceptance-criteria.yaml');T=tab('04-requirements/traceability.csv');err=[]
  def need(v,m):
@@ -27,5 +39,6 @@ def main():
   if not q or not a:continue
   for field,key in [('stakeholder_ids','stakeholder_needs'),('feature_ids','domain_features'),('rule_ids','business_rules')]:need(set(filter(None,r[field].split(';')))==set(q[key]),'trace mismatch '+r['acceptance_id']+' '+field)
   need(r['priority']==q['priority'],'trace priority '+r['acceptance_id']);need(r['test_status']==a['status'],'trace test state '+r['acceptance_id']);need((r['test_case_id'] or None)==(a.get('test_case_id') or None),'trace TC '+r['acceptance_id'])
+  err.extend(implemented_must_errors(R,r,a))
  print(json.dumps({'features':len(F),'rules':len(B),'stakeholder_needs':len(K),'requirements':len(Q),'acceptance':len(A),'trace_rows':len(T),'result':'FAIL' if err else 'PASS','errors':err,'scope':'structural only; approval_ref/execution_evidence presence not verification of human approval or test evidence'},ensure_ascii=False,indent=2));return int(bool(err))
 if __name__=='__main__':sys.exit(main())

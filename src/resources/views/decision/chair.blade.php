@@ -15,9 +15,10 @@
 @if(!$data['publication'])
 <x-panel heading-id="internal" :heading="__('decisions.internal')">
 @if($data['decision'])<p>{{ __('papers.state.'.$data['decision']->outcome) }}</p><p dir="auto">{{ $data['decision']->reason }}</p>@endif
+@if($data['valid']<$data['minimum'])<p id="decision-minimum" class="field-error" role="status">{{ __('decisions.minimum_required',['minimum'=>$data['minimum']]) }}</p>@endif
 <form class="conference-form" method="post" action="{{ route('decisions.record',$params) }}">@csrf
 <x-field name="outcome" :label="__('decisions.outcome')"><select id="outcome" name="outcome"><option value="accepted">{{ __('papers.state.accepted') }}</option><option value="rejected">{{ __('papers.state.rejected') }}</option></select></x-field>
-<x-field name="reason" :label="__('papers.reason')"><textarea id="reason" name="reason" maxlength="5000" required>{{ old('reason',$data['decision']?->reason) }}</textarea></x-field><button class="primary-button">{{ __('decisions.record') }}</button></form>
+<x-field name="reason" :label="__('papers.reason')"><textarea id="reason" name="reason" maxlength="5000" required>{{ old('reason',$data['decision']?->reason) }}</textarea></x-field><button class="primary-button" @disabled($data['valid']<$data['minimum'])>{{ __('decisions.record') }}</button></form>
 @if($data['decision'])<form method="post" action="{{ route('decisions.publish',$params) }}">@csrf<button class="primary-button" @disabled($data['valid']<$data['minimum'])>{{ __('decisions.publish') }}</button></form>@endif
 </x-panel>
 @else

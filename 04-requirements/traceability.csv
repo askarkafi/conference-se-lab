@@ -2,7 +2,7 @@
 FR-CON-001,STK-001,FEAT-001,BR-001,AC-FR-CON-001-01,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T060-CREATE
 FR-CON-001,STK-001,FEAT-001,BR-001,AC-FR-CON-001-02,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T060-CREATE
 FR-CON-002,STK-001;STK-013,FEAT-002;FEAT-010;FEAT-011,BR-002;BR-003,AC-FR-CON-002-01,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T060-PUBLISH
-FR-CON-002,STK-001;STK-013,FEAT-002;FEAT-010;FEAT-011,BR-002;BR-003,AC-FR-CON-002-02,Must,not_implemented,not_executed,,,
+FR-CON-002,STK-001;STK-013,FEAT-002;FEAT-010;FEAT-011,BR-002;BR-003,AC-FR-CON-002-02,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T080-CON
 FR-CON-003,STK-001;STK-003,FEAT-003,BR-003;BR-024,AC-FR-CON-003-01,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-WINDOW
 FR-CON-003,STK-001;STK-003,FEAT-003,BR-003;BR-024,AC-FR-CON-003-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-WINDOW
 FR-CON-004,STK-001;STK-013,FEAT-008;FEAT-009,BR-020,AC-FR-CON-004-01,Must,implemented,passed,09-design/conference/create-conference.md,src/app/Modules/Conference,TC-T060-PUBLIC
@@ -20,14 +20,14 @@ FR-SUB-001,STK-002,FEAT-012;FEAT-013;FEAT-014,BR-003;BR-004,AC-FR-SUB-001-01,Mus
 FR-SUB-001,STK-002,FEAT-012;FEAT-013;FEAT-014,BR-003;BR-004,AC-FR-SUB-001-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-REGISTER
 FR-SUB-002,STK-002;STK-003,FEAT-016,BR-003;BR-005,AC-FR-SUB-002-01,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-REVISE
 FR-SUB-002,STK-002;STK-003,FEAT-016,BR-003;BR-005,AC-FR-SUB-002-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-REVISE
-FR-SUB-003,STK-002,FEAT-017,BR-001;BR-014,AC-FR-SUB-003-01,Must,not_implemented,not_executed,,,
-FR-SUB-003,STK-002,FEAT-017,BR-001;BR-014,AC-FR-SUB-003-02,Must,not_implemented,not_executed,,,
+FR-SUB-003,STK-002,FEAT-017,BR-001;BR-014,AC-FR-SUB-003-01,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T080-SUB-VIEW
+FR-SUB-003,STK-002,FEAT-017,BR-001;BR-014,AC-FR-SUB-003-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T080-SUB-VIEW
 FR-SUB-004,STK-003;STK-005,FEAT-013,BR-006,AC-FR-SUB-004-01,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-SCREEN
 FR-SUB-004,STK-003;STK-005,FEAT-013,BR-006,AC-FR-SUB-004-02,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T061-SCREEN
-FR-SUB-005,STK-002;STK-003,FEAT-018,BR-026,AC-FR-SUB-005-01,Must,not_implemented,not_executed,,,
+FR-SUB-005,STK-002;STK-003,FEAT-018,BR-026,AC-FR-SUB-005-01,Must,implemented,passed,09-design/submission/management.md,src/app/Modules/Submission,TC-T080-WITHDRAW
 FR-SUB-005,STK-002;STK-003,FEAT-018,BR-026,AC-FR-SUB-005-02,Must,implemented,passed,09-design/decision/management.md,src/app/Modules/Submission,TC-T063-WITHDRAW
 FR-REV-001,STK-003;STK-004;STK-005,FEAT-025;FEAT-028,BR-006;BR-007;BR-024,AC-FR-REV-001-01,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-INVITE
-FR-REV-001,STK-003;STK-004;STK-005,FEAT-025;FEAT-028,BR-006;BR-007;BR-024,AC-FR-REV-001-02,Must,not_implemented,not_executed,,,
+FR-REV-001,STK-003;STK-004;STK-005,FEAT-025;FEAT-028,BR-006;BR-007;BR-024,AC-FR-REV-001-02,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T080-ASSIGN
 FR-REV-002,STK-003;STK-004,FEAT-030;FEAT-031;FEAT-032,BR-008,AC-FR-REV-002-01,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-INVITE
 FR-REV-002,STK-003;STK-004,FEAT-030;FEAT-031;FEAT-032,BR-008,AC-FR-REV-002-02,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-CONFLICT
 FR-REV-002,STK-003;STK-004,FEAT-030;FEAT-031;FEAT-032,BR-008,AC-FR-REV-002-03,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-CONFLICT
@@ -36,7 +36,7 @@ FR-REV-003,STK-003;STK-004,FEAT-030,BR-009;BR-024,AC-FR-REV-003-02,Must,implemen
 FR-REV-004,STK-004;STK-003,FEAT-040;FEAT-023,BR-006;BR-007;BR-011,AC-FR-REV-004-01,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-INVITE
 FR-REV-004,STK-004;STK-003,FEAT-040;FEAT-023,BR-006;BR-007;BR-011,AC-FR-REV-004-02,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-RESPONSE
 FR-REV-005,STK-003;STK-004,FEAT-035;FEAT-007,BR-010;BR-024,AC-FR-REV-005-01,Must,implemented,passed,09-design/decision/management.md,src/app/Modules/Review,TC-T063-RESPONSE
-FR-REV-005,STK-003;STK-004,FEAT-035;FEAT-007,BR-010;BR-024,AC-FR-REV-005-02,Must,not_implemented,not_executed,,,
+FR-REV-005,STK-003;STK-004,FEAT-035;FEAT-007,BR-010;BR-024,AC-FR-REV-005-02,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T080-BLIND
 FR-REV-005,STK-003;STK-004,FEAT-035;FEAT-007,BR-010;BR-024,AC-FR-REV-005-03,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-IDENTITY
 FR-REV-006,STK-003;STK-004,FEAT-033;FEAT-034,BR-011,AC-FR-REV-006-01,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-INVITE
 FR-REV-006,STK-003;STK-004,FEAT-033;FEAT-034,BR-011,AC-FR-REV-006-02,Must,implemented,passed,09-design/review/management.md,src/app/Modules/Review,TC-T062-REVIEW-FORM
@@ -104,7 +104,7 @@ NFR-LOC-001,STK-013;STK-002;STK-006,,,AC-NFR-LOC-001-01,Must,not_implemented,not
 NFR-LOC-001,STK-013;STK-002;STK-006,,,AC-NFR-LOC-001-02,Must,not_implemented,not_executed,,,
 NFR-ACC-001,STK-013;STK-002;STK-006,,,AC-NFR-ACC-001-01,Should,not_implemented,not_executed,,,
 NFR-ACC-001,STK-013;STK-002;STK-006,,,AC-NFR-ACC-001-02,Should,not_implemented,not_executed,,,
-NFR-MNT-001,STK-011,,,AC-NFR-MNT-001-01,Should,not_implemented,not_executed,,,
-NFR-MNT-001,STK-011,,,AC-NFR-MNT-001-02,Should,not_implemented,not_executed,,,
+NFR-MNT-001,STK-011,,,AC-NFR-MNT-001-01,Should,implemented,passed,11-testing/code-quality-report.md,engineering-tools/validate_requirements.py,TC-T080-TRACE
+NFR-MNT-001,STK-011,,,AC-NFR-MNT-001-02,Should,implemented,passed,11-testing/code-quality-report.md,engineering-tools/validate_requirements.py,TC-T080-TRACE
 NFR-PRI-001,STK-011,,BR-025,AC-NFR-PRI-001-01,Must,not_implemented,not_executed,,,
 NFR-PRI-001,STK-011,,BR-025,AC-NFR-PRI-001-02,Must,not_implemented,not_executed,,,

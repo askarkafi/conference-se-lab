@@ -203,7 +203,9 @@ final class DecisionTest extends TestCase
         $member=$workflow->grant($this->chair->id,$this->conference->id,$this->other->id,1); $this->clearance($paper,$member);
         $id=$workflow->invite($this->chair->id,$this->conference->id,$paper->id,$member,'2027-01-04T00:00:00Z');
         $workflow->respond($this->other->id,$id,true); $workflow->submit($this->other->id,$id,['quality'=>4,'originality'=>4,'comment'=>'Review']);
-        $this->actingAs($this->chair)->post('/en/events/'.$this->conference->id.'/decision/'.$paper->id.'/record',['outcome'=>'accepted','reason'=>'Insufficient'])->assertConflict();
+        $this->actingAs($this->chair)->get('/en/events/'.$this->conference->id.'/decision/'.$paper->id)->assertOk()->assertSee('At least 2 valid reviews are required');
+        $this->get('/fa/events/'.$this->conference->id.'/decision/'.$paper->id)->assertOk()->assertSee('حداقل 2 داوری معتبر');
+        $this->post('/en/events/'.$this->conference->id.'/decision/'.$paper->id.'/record',['outcome'=>'accepted','reason'=>'Insufficient'])->assertConflict();
         $this->assertDatabaseCount('scientific_decisions',0);
     }
 

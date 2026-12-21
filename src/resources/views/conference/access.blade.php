@@ -17,6 +17,6 @@
 <form class="conference-form" method="post" action="{{ route('conferences.reviewer.grant',[app()->getLocale(),$conference]) }}">@csrf
 <label>{{ __('access.user') }}<input name="user_id" type="number" min="1" required></label>
 <x-field name="capacity" :label="__('reviews.capacity')"><input id="capacity" name="capacity" type="number" min="1" max="65535" required></x-field>
-<label>{{ __('papers.reason') }}<input name="reason" maxlength="500"></label><button class="primary-button">{{ __('reviews.grant') }}</button></form>
+<div class="form-field"><label for="reviewer-grant-reason">{{ __('papers.reason') }}</label><input id="reviewer-grant-reason" name="reason" maxlength="500" value="{{ old('reason') }}" aria-describedby="reviewer-grant-hint @error('reason','reviewerGrant') reviewer-grant-error @enderror"><small id="reviewer-grant-hint">{{ __('reviews.capacity_reason_required') }}</small>@error('reason','reviewerGrant')<p id="reviewer-grant-error" class="field-error" role="alert">{{ $message }}</p>@enderror</div><button class="primary-button">{{ __('reviews.grant') }}</button></form>
 </x-panel>
 @endsection

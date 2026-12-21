@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from validate import load,check_records,check_graph,baseline,check_links
 from build_views import generate,source_files,state
+from validate_requirements import implemented_must_errors,index,tab
 R=Path(__file__).resolve().parents[1]
 class FoundationChecks(unittest.TestCase):
  def setUp(self):
@@ -55,5 +56,16 @@ class FoundationChecks(unittest.TestCase):
    local_skill.parent.mkdir(parents=True)
    local_skill.touch()
    self.assertEqual(set(source_files(root)),{app/'README.md'})
+ def test_implemented_must_evidence_links(self):
+  acceptance=index('04-requirements/acceptance-criteria.yaml')
+  rows=tab('04-requirements/traceability.csv')
+  self.assertEqual([error for row in rows for error in implemented_must_errors(R,row,acceptance[row['acceptance_id']])],[])
+ def test_implemented_must_rejects_missing_link_or_execution_evidence(self):
+  row=next(row for row in tab('04-requirements/traceability.csv') if row['priority']=='Must' and row['implementation_status']=='implemented')
+  acceptance=index('04-requirements/acceptance-criteria.yaml')[row['acceptance_id']]
+  self.assertTrue(implemented_must_errors(R,dict(row,design_id='missing-design.md'),acceptance))
+  self.assertTrue(implemented_must_errors(R,dict(row,code_ref=''),acceptance))
+  self.assertTrue(implemented_must_errors(R,dict(row,test_status='not_executed'),acceptance))
+  self.assertTrue(implemented_must_errors(R,row,dict(acceptance,execution_evidence=None)))
  def test_links(self):self.assertEqual(check_links(R)[0],[])
 if __name__=='__main__':unittest.main()

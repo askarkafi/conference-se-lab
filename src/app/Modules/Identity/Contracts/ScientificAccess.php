@@ -5,6 +5,7 @@ namespace App\Modules\Identity\Contracts;
 use App\Modules\Identity\Infrastructure\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 final class ScientificAccess
 {
@@ -30,7 +31,9 @@ final class ScientificAccess
         abort_unless($capacity > 0 && $capacity <= 65535, 422);
         $existing = DB::table('conference_reviewers')->where('conference_id', $conference)->where('user_id', $user)->lockForUpdate()->first();
         if ($existing !== null) {
-            abort_unless($reason !== null && trim($reason) !== '', 422);
+            if ($reason === null || trim($reason) === '') {
+                throw ValidationException::withMessages(['reason'=>__('reviews.capacity_reason_required')])->errorBag('reviewerGrant');
+            }
             DB::table('conference_reviewers')->where('id', $existing->id)->update(['capacity' => $capacity, 'revoked_at' => null]);
             return $existing->id;
         }
