@@ -599,3 +599,10 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 بررسی کد روی 5b6c235 دو بار خواندن اطلاعات انتشار و سیاست را نشان داد. رقابت در کش Blade فرضیهٔ قابل بررسی است. بازبینی به شواهد ثبت‌شده محدود بود. تصمیم مسئول آزمون و مالک باز است.
 
 **کار:** T-081، T-100، T-102 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [management/gates.md](../management/gates.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
+
+## EVT-086 | 2026-12-26 | کاهش خواندن‌های مقاله و ردیابی پاسخ‌های خطادار
+**نوع:** review | **فاعل:** Codex، مهندس آزمون | **وضعیت:** observed
+
+اصلاح خواندن مقاله و ثبت شناسهٔ خطا در 6978c8b با ۶۴ آزمون Feature و ۱۲۰۴ وارسی موفق بررسی شد. نتیجهٔ بار EVT-084 ناموفق است. شاهد TLS مستقل و کنترل دستی دسترس‌پذیری بازند. G5 pending. درس آزمون، تفکیک شواهد تعداد خواندن و ردیابی خطا از سنجش زمان پاسخ است.
+
+**کار:** T-081، T-100، T-102 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [src/tests/Feature/PapersTest.php](../src/tests/Feature/PapersTest.php)، [src/tests/Feature/PaperErrorContextTest.php](../src/tests/Feature/PaperErrorContextTest.php)

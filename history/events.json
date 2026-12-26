@@ -2466,5 +2466,29 @@
         "EVT-084"
       ]
     }
+  },
+  {
+    "id": "EVT-086",
+    "date": "2026-12-26",
+    "kind": "review",
+    "status": "observed",
+    "actor": "Codex، مهندس آزمون",
+    "title": "کاهش خواندن‌های مقاله و ردیابی پاسخ‌های خطادار",
+    "detail": "اصلاح خواندن مقاله و ثبت شناسهٔ خطا در 6978c8b با ۶۴ آزمون Feature و ۱۲۰۴ وارسی موفق بررسی شد. نتیجهٔ بار EVT-084 ناموفق است. شاهد TLS مستقل و کنترل دستی دسترس‌پذیری بازند. G5 pending. درس آزمون، تفکیک شواهد تعداد خواندن و ردیابی خطا از سنجش زمان پاسخ است.",
+    "tasks": [
+      "T-081",
+      "T-100",
+      "T-102"
+    ],
+    "evidence": [
+      "11-testing/test-report.md",
+      "src/tests/Feature/PapersTest.php",
+      "src/tests/Feature/PaperErrorContextTest.php"
+    ],
+    "relations": {
+      "after": [
+        "EVT-085"
+      ]
+    }
   }
 ]
