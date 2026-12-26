@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="fa" viewBox="0 0 850 398" role="img" aria-labelledby="name description">
+<title id="name">انتشار پس از افت تعداد داوری معتبر</title><desc id="description">ابتدا تصمیم داخلی ثبت می‌شود. تعارض شمار معتبر را کم می‌کند. کنترل دوباره در زمان انتشار، تصمیم داخلی را حفظ و انتشار و اعلان را متوقف می‌کند.</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#345773"/></marker></defs>
+<rect width="850" height="398" rx="15" fill="#edf4f6"/>
+<g font-family="Vazirmatn, Tahoma, sans-serif">
+<text x="425" y="35" text-anchor="middle" direction="rtl" font-size="21" fill="#16304a">انتشار پس از افت تعداد داوری معتبر</text>
+<path d="M579 100 H537" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<path d="M314 100 H263" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<path d="M151 137 V227" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<text x="151" y="189" text-anchor="middle" direction="rtl" font-size="15" fill="#16304a">بازشماری</text>
+<path d="M261 266 H313" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<path d="M261 289 V332 H700 V306" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<rect x="579" y="63" width="242" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="700" y="95" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">۱. ثبت داخلی</text><text x="700" y="121" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">دو داوری معتبر</text>
+<rect x="314" y="63" width="222" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="425" y="95" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">۲. گزارش تعارض</text><text x="425" y="121" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">یک داوری معتبر</text>
+<rect x="41" y="63" width="220" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="151" y="95" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">۳. تلاش برای انتشار</text><text x="151" y="121" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">حداقل لازم در مثال دو</text>
+<rect x="41" y="229" width="220" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="151" y="261" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">رد درخواست</text><text x="151" y="287" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">HTTP 409</text>
+<rect x="315" y="229" width="220" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="425" y="261" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">اثر عمومی</text><text x="425" y="287" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">صفر انتشار و صفر اعلان</text>
+<rect x="579" y="229" width="242" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="700" y="261" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">اثر خصوصی</text><text x="700" y="287" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">تصمیم ثبت‌شده محفوظ</text>
+<text x="425" y="374" text-anchor="middle" direction="rtl" font-size="16" fill="#16304a">این ترتیب از سناریوی آزمون تصمیم استخراج شده است. هر دو اثر پایینی پس از رد مشاهده می‌شوند.</text>
+</g></svg>

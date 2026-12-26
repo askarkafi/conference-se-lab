@@ -164,7 +164,8 @@
       "reading": [
         "handbook/07-deployment-evaluation.md",
         "05-validation/evaluation-plan.md",
-        "01-templates/foundation/ai-run.md"
+        "01-templates/foundation/ai-run.md",
+        "handbook/09-product-case.md"
       ],
       "exercise": "زمان تولید و بازبینی را جدا ثبت کنید؛ یک خطای AI و اصلاح انسانی را مستند کنید.",
       "deliverable": "گزارش مطالعه موردی و G7، مسیر تکامل"
@@ -1442,11 +1443,15 @@
         "handbook/03-prototyping.md",
         "history/events.json",
         "history/decisions.md",
-        "history/git-history.md"
+        "history/git-history.md",
+        "07-prototypes/ux-review.md",
+        "11-testing/test-report.md",
+        "09-design/appearance/theme-design.md"
       ],
       "outputs": [
         "handbook/08-audit-to-prototype-case.md",
-        "portal/case-timeline.html"
+        "portal/case-timeline.html",
+        "handbook/09-product-case.md"
       ],
       "definition_of_done": [
         "درگاه زمان‌محور از رجیستری رخداد و برنامه تولید شود و دانسته آغازین، مبانی، نقش‌ها، تصمیم و پیشنهاد، کار موازی و بازگشت، تصاویر و شواهد نسخه‌دار و تمرین را همراه هر تکرار نشان دهد.",
@@ -1458,10 +1463,11 @@
       "reviewer": null,
       "evidence": [
         "handbook/08-audit-to-prototype-case.md",
-        "history/handovers/HO-004-first-prototype.md"
+        "history/handovers/HO-004-first-prototype.md",
+        "handbook/09-product-case.md"
       ],
-      "event": "EVT-087",
-      "note": "اولویت موقت مالک، پیوند روایت پس از EVT-038 به کد، شواهد، تمرین و بازخورد T-031 است. مرور خواننده تازه در انتظار اجراست."
+      "event": "EVT-088",
+      "note": "مسیر مطالعه از EVT-038 تا EVT-088 با هفت درس، شواهد T-031 و OBS-025، نمودار، کد و تمرین برای بازبینی انسانی آماده است. اجرای مرور خوانندهٔ تازه و ثبت بازخورد واقعی برای تکمیل باقی است."
     }
   ]
 }

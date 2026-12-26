@@ -9,6 +9,27 @@ class FoundationChecks(unittest.TestCase):
  def setUp(self):
   self.p=load(R,'management/project.json');self.r=load(R,'onboarding/roles.json');self.e=load(R,'history/events.json');self.i=load(R,'management/issues.json')
  def errors(self):return check_records(R,self.p,self.r,self.e,self.i)
+ def test_case_lessons_link_both_ways(self):
+  from build_views import CASE_CHAPTER,docurl,lesson_ranges
+  import re
+  raw=(R/CASE_CHAPTER).read_text(encoding="utf-8")
+  events=load(R,"history/events.json")
+  lessons=lesson_ranges(raw,events)
+  site=generate(R)
+  chapter=site[docurl(CASE_CHAPTER)]
+  timeline=site["portal/case-timeline.html"]
+  covered=[event for _,ids in lessons for event in ids]
+  self.assertEqual(covered,[e["id"] for e in events if "EVT-038"<=e["id"]<="EVT-088"])
+  for _,ids in lessons:
+   self.assertEqual(chapter.count('id="lesson-'+ids[0]+'"'),1)
+   for event in ids:
+    self.assertIn('case-timeline.html#'+event+'"',chapter)
+    card=timeline.split('id="'+event+'"',1)[1].split('</div>',1)[0]
+    self.assertIn('#lesson-'+ids[0]+'"',card)
+  self.assertEqual(chapter.count('<details>'),raw.count('> **پاسخ راهنما**'))
+  for image in re.findall(r'<img src="([^"]+)"',chapter):
+   self.assertTrue((R/docurl(CASE_CHAPTER)).parent.joinpath(image).is_file(),image)
+
  def test_valid(self):self.assertEqual(self.errors(),[])
  def test_cycle(self):self.assertTrue(check_graph({'a':['b'],'b':['a']},'x'))
  def test_unknown_dependency(self):self.assertTrue(check_graph({'a':['b']},'x'))

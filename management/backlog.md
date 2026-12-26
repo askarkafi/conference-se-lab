@@ -518,14 +518,14 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **پیش‌نیاز:** T-020 | **گیت لازم:** ندارد
 
-**ورودی:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/03-prototyping.md](../handbook/03-prototyping.md)، [history/events.json](../history/events.json)، [history/decisions.md](../history/decisions.md)، [history/git-history.md](../history/git-history.md)
+**ورودی:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/03-prototyping.md](../handbook/03-prototyping.md)، [history/events.json](../history/events.json)، [history/decisions.md](../history/decisions.md)، [history/git-history.md](../history/git-history.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [11-testing/test-report.md](../11-testing/test-report.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
 
-**مقصد خروجی:** `handbook/08-audit-to-prototype-case.md`، `portal/case-timeline.html`
+**مقصد خروجی:** `handbook/08-audit-to-prototype-case.md`، `portal/case-timeline.html`، `handbook/09-product-case.md`
 
 **معیار تکمیل:** درگاه زمان‌محور از رجیستری رخداد و برنامه تولید شود و دانسته آغازین، مبانی، نقش‌ها، تصمیم و پیشنهاد، کار موازی و بازگشت، تصاویر و شواهد نسخه‌دار و تمرین را همراه هر تکرار نشان دهد.؛ مرور آموزشی نسخه بعد با بازخورد واقعی T-031 و شاهد T-100 تکمیل و با یک خواننده تازه ارزیابی شود.
 
-**تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-087
+**تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-088
 
-**شاهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [handbook/09-product-case.md](../handbook/09-product-case.md)
 
-اولویت موقت مالک، پیوند روایت پس از EVT-038 به کد، شواهد، تمرین و بازخورد T-031 است. مرور خواننده تازه در انتظار اجراست.
+مسیر مطالعه از EVT-038 تا EVT-088 با هفت درس، شواهد T-031 و OBS-025، نمودار، کد و تمرین برای بازبینی انسانی آماده است. اجرای مرور خوانندهٔ تازه و ثبت بازخورد واقعی برای تکمیل باقی است.
