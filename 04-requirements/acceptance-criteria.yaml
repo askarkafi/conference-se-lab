@@ -653,7 +653,7 @@
   scenario: آزمون بار مشخص با داده مصنوعی و گزارش محیط به هدف p95 و نرخ خطا می‌رسد.
   status: failed
   test_case_id: TC-T081-LOAD
-  execution_evidence: EVT-083, quality-http.py; 50 users, 1000 papers, 1246 HTTP 200, p95 26.642s, 0% 5xx
+  execution_evidence: EVT-084, quality-http.py; 50 users, 1000 papers, 6695 requests, p95 7.808s, error rate 0.0008961911874533233. Prior failure EVT-083.
 - id: AC-NFR-PER-001-02
   requirement: NFR-PER-001
   scenario_type: negative_or_boundary
