@@ -18,6 +18,12 @@ final class ConferencePermissions
         return ($locked ? $query->lockForUpdate() : $query)->first() !== null;
     }
 
+    public function hasAnyConference(int $actor, string $permission): bool
+    {
+        return DB::table('conference_permissions')->where('user_id', $actor)
+            ->where('permission', $permission)->whereNull('revoked_at')->exists();
+    }
+
     public function conferences(int $actor, string $permission): array
     {
         return DB::table('conference_permissions')->where('user_id',$actor)->where('permission',$permission)->whereNull('revoked_at')->pluck('conference_id')->all();

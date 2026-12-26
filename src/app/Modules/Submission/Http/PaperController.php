@@ -59,13 +59,19 @@ final readonly class PaperController
 
         $current = $paper->currentVersion()->firstOrFail();
 
+        $initial = $paper->isInInitialScreening();
+        $final = in_array($paper->status, ['accepted', 'final_submitted'], true);
+        $windows = $this->conference->paperWindows($paper->conference_id, $initial, $final);
+
         return view('papers.show', [
             'paper' => $paper, 'versions' => $versions, 'current' => $current,
-            'call' => $this->conference->published($paper->conference_id), 'authors' => $authors,
-            'flagged' => $this->workflow->flagged($current),
-            'finalVersions' => DB::table('final_paper_versions')->where('paper_id',$paper->id)->get(['id','number']),
-            'finalWindow' => $this->conference->published($paper->conference_id,false,'final')['allowed'],
-            'withdrawalPending' => DB::table('paper_withdrawal_requests')->where('paper_id',$paper->id)->exists(),
+            'revisionWindow' => $windows['revision'], 'authors' => $authors,
+            'flagged' => $initial && $this->workflow->flagged($current),
+            'finalVersions' => $final
+                ? DB::table('final_paper_versions')->where('paper_id', $paper->id)->get(['id', 'number'])
+                : [],
+            'finalWindow' => $windows['final'],
+            'withdrawalPending' => ! $initial && DB::table('paper_withdrawal_requests')->where('paper_id', $paper->id)->exists(),
         ]);
     }
 

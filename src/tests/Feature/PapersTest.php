@@ -59,6 +59,21 @@ final class PapersTest extends TestCase
         $this->travelTo(Carbon::parse('2027-01-02T05:30:00Z'));
     }
 
+    public function test_author_detail_reads_only_the_relevant_window_and_related_data(): void
+    {
+        $this->actingAs($this->author);
+        $paper = $this->submit();
+        DB::enableQueryLog();
+        $this->get('/en/papers/'.$paper->id)->assertOk()->assertSee('name="anonymous"', false)
+            ->assertDontSee('id="final-pdf"', false);
+        $queries = collect(DB::getQueryLog())->pluck('query');
+        DB::disableQueryLog();
+        self::assertCount(1, $queries->filter(fn ($sql) => str_contains($sql, 'conference_publications')));
+        foreach (['conference_tracks', 'final_paper_versions', 'paper_withdrawal_requests'] as $table) {
+            self::assertFalse($queries->contains(fn ($sql) => str_contains($sql, $table)), $table);
+        }
+    }
+
     public function test_versioned_submission_window_inclusive_start_exclusive_end_and_extension(): void
     {
         $this->actingAs($this->author);

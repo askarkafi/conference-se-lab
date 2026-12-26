@@ -106,6 +106,8 @@ final class DecisionTest extends TestCase
         $this->get('/en/notifications')->assertSee('Accepted');
         $this->actingAs($this->other)->get($result)->assertNotFound();
         $this->get('/en/notifications')->assertDontSee('Accepted');
+        $this->actingAs($this->author)->get('/en/papers/'.$paper->id)
+            ->assertOk()->assertSee('id="final-pdf"', false)->assertDontSee('name="anonymous"', false);
         $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
         $this->assertSame('final_submitted',$paper->fresh()->status);
         $program='/en/conferences/'.$this->conference->id.'/program';
