@@ -606,3 +606,10 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 اصلاح خواندن مقاله و ثبت شناسهٔ خطا در 6978c8b با ۶۴ آزمون Feature و ۱۲۰۴ وارسی موفق بررسی شد. نتیجهٔ بار EVT-084 ناموفق است. شاهد TLS مستقل و کنترل دستی دسترس‌پذیری بازند. G5 pending. درس آزمون، تفکیک شواهد تعداد خواندن و ردیابی خطا از سنجش زمان پاسخ است.
 
 **کار:** T-081، T-100، T-102 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [src/tests/Feature/PapersTest.php](../src/tests/Feature/PapersTest.php)، [src/tests/Feature/PaperErrorContextTest.php](../src/tests/Feature/PaperErrorContextTest.php)
+
+## EVT-087 | 2026-12-26 | تغییر موقت اولویت به یادگیری و توقف آزمون بار
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک خواست شواهد قبلی حفظ شوند و تکمیل درگاه به اولویت جاری برسد. در P-07 دو برش تحویل شده و T-072 طبق EVT-078 در انتظار G5 است. نمای مرحله اکنون تحویل جزئی را از وظایف فرزند استخراج می‌کند.
+
+**کار:** T-081، T-102 | **شواهد:** [management/project.json](../management/project.json)، [11-testing/test-report.md](../11-testing/test-report.md)، [11-testing/defects.md](../11-testing/defects.md)

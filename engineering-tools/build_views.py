@@ -137,6 +137,7 @@ def generate(root):
   if tt and all(s in ('done','cancelled') for s in tt):return 'تحویل‌شده (نه الزاماً مصوب)'
   if any(s in ('in_progress','in_review') for s in tt):return 'در جریان'
   if any(s=='ready' for s in tt):return 'آماده اقدام'
+  if 'done' in tt:return f'تحویل جزئی ({tt.count("done")} از {len(tt)} وظیفه)'
   return 'برنامه آینده'
  def mhead(t):return f'# {t}\n\n**زیرساخت {meta["foundation_version"]} | نیازمندی {meta["requirements_version"]} | آخرین ثبت: {meta["updated"]}**\n\n'
  md('PROJECT-STATUS.md',mhead('وضعیت معتبر پروژه')+f'''**وضعیت محصول:** {meta['product_status']}
