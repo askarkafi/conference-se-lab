@@ -37,7 +37,7 @@
             {{ $versions->links() }}
         </x-panel>
         @if (in_array($paper->status, ['submitted', 'screened'], true))
-            @if ($call['allowed'])
+            @if ($revisionWindow)
                 <x-panel heading-id="revision" :heading="__('papers.revise')">
                     <form class="conference-form paper-form" method="post" enctype="multipart/form-data" action="{{ route('papers.revise', $params) }}">
                         @csrf

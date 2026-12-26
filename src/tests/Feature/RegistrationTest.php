@@ -116,6 +116,10 @@ final class RegistrationTest extends TestCase
         app(ConferencePermissions::class)->provision($this->chair->id,$this->conference->id,$this->other->id,'finance');
         $this->actingAs($this->other)->get($finance)->assertOk()->assertSee('150');
         $this->get('/en/finance')->assertOk()->assertSee($this->conference->title);
+        $this->get('/en/papers')->assertSee('href="'.route('registration.finance.index', 'en').'"', false);
+        $this->actingAs($this->author)->get('/en/papers')
+            ->assertDontSee('href="'.route('registration.finance.index', 'en').'"', false);
+        $this->actingAs($this->other);
         $report=$workflow->finance($this->other->id,$this->conference->id); self::assertSame(150,$report['total']);
         $other=Conference::where('created_by',$this->other->id)->sole();
         $this->publish($other);

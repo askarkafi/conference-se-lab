@@ -9,6 +9,18 @@ use LogicException;
 
 final class SubmissionConference
 {
+    public function paperWindows(int $id, bool $initial, bool $final): array
+    {
+        Conference::where('status', 'published')->findOrFail($id, ['id']);
+        $publication = ConferencePublication::query()->findOrFail($id, ['conference_id', 'policy_version_id']);
+        $instant = now();
+
+        return [
+            'revision' => $initial && $publication->policy->windowDecision('submission', $instant)['allowed'],
+            'final' => $final && $publication->policy->windowDecision('final', $instant)['allowed'],
+        ];
+    }
+
     public function published(int $id, bool $locked = false, string $stage = 'submission'): array
     {
         if ($locked && DB::transactionLevel() === 0) {

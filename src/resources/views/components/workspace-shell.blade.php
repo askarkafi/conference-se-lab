@@ -21,7 +21,7 @@
             </a>
             <a href="{{ route('reviews.inbox', app()->getLocale()) }}" @if(request()->routeIs('reviews.inbox', 'reviews.show')) aria-current="page" @endif>{{ __('reviews.title') }}</a>
             <a href="{{ route('decisions.inbox',app()->getLocale()) }}">{{ __('decisions.notifications') }}</a>
-            @if(app(\App\Modules\Identity\Contracts\ConferencePermissions::class)->conferences(auth()->id(),'finance'))
+            @if(app(\App\Modules\Identity\Contracts\ConferencePermissions::class)->hasAnyConference(auth()->id(), 'finance'))
                 <a href="{{ route('registration.finance.index',app()->getLocale()) }}">{{ __('registration.finance') }}</a>
             @endif
         </nav>
