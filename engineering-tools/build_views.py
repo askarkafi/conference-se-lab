@@ -90,6 +90,10 @@ def lesson_body(body, lessons):
     return body.replace('</h1>', '</h1>' + lesson_nav(lessons, ''), 1)
 
 
+# Pages publishes documentation only. Keep product sources on the reviewed main revision.
+CASE_BLOB = 'https://github.com/askarkafi/conference-se-lab/blob/3867245213a7b85d61181e7ca3a400b73921da6a/'
+
+
 def case_timeline(events, tasks, phases, states, mds, lessons):
     dest = 'portal/case-timeline.html'
 
@@ -134,7 +138,12 @@ def case_timeline(events, tasks, phases, states, mds, lessons):
             caption = esc(image['caption'])
             illustration_html = (f'<figure><img src="{src}" alt="{caption}" loading="lazy" '
                                  f'style="display:block;max-width:100%;height:auto"><figcaption>{caption}</figcaption></figure>')
-        evidence = ' · '.join(link(docurl(path) if path in mds else path, path) for path in event['evidence'])
+        evidence = ' · '.join(
+            f'<a href="{CASE_BLOB}{quote(path)}">{esc(path)}</a>'
+            if path.startswith('src/') and path not in mds
+            else link(docurl(path) if path in mds else path, path)
+            for path in event['evidence']
+        )
         cards.append(
             f'<div class="tile" id="{identifier}"><p class="small"><code>{identifier}</code> '
             f'<time datetime="{esc(event["date"])}">{esc(event["date"])}</time> · {esc(kind)} · {status}</p>'

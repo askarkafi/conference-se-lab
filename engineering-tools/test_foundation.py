@@ -18,6 +18,8 @@ class FoundationChecks(unittest.TestCase):
   site=generate(R)
   chapter=site[docurl(CASE_CHAPTER)]
   timeline=site["portal/case-timeline.html"]
+  self.assertNotIn('href="../src/',timeline)
+  self.assertNotIn('href="../../src/',chapter)
   covered=[event for _,ids in lessons for event in ids]
   self.assertEqual(covered,[e["id"] for e in events if "EVT-038"<=e["id"]<="EVT-088"])
   for _,ids in lessons:
