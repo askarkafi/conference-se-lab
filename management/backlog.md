@@ -35,7 +35,7 @@
 | T-090 | بسته استقرار و تحویل فنی | مسئول عملیات | در انتظار پیش‌نیاز | 6–12 |
 | T-100 | ثبت داده ارزیابی در تمام تکرارها | پژوهشگر | در حال انجام | 4–10 |
 | T-101 | جمع‌بندی مطالعه موردی و مسیر تکامل | پژوهشگر/استاد | در انتظار پیش‌نیاز | 6–12 |
-| T-102 | تدوین درس عملی از ممیزی نیازمندی تا نمونه تعاملی | نویسنده آموزشی / مسئول پژوهش | در حال انجام | ثبت نشده |
+| T-102 | مطالعهٔ موردی از ممیزی نیازمندی تا ارزیابی محصول اجرایی | نویسنده آموزشی / مسئول پژوهش | در حال انجام | ثبت نشده |
 
 ## T-001 | تولید بسته اولیه تحلیل دامنه و نیازمندی
 **مرحله:** P-00 | **وضعیت:** تحویل‌شده | **نقش:** تحلیلگر | **فرد:** تخصیص‌نیافته | **برآورد:** ثبت نشده نفرساعت
@@ -439,11 +439,11 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 **معیار تکمیل:** آزمون‌های واقعی جریان کامل، امنیت، بار و بازیابی، trace و G5
 
-**تاریخ واقعی:** 2026-12-21 تا نامشخص | **بازبین:** مسئول آزمون، بازبین مستقل و مالک محصول | **رخداد:** EVT-086
+**تاریخ واقعی:** 2026-12-21 تا نامشخص | **بازبین:** مسئول آزمون، بازبین مستقل و مالک محصول | **رخداد:** EVT-087
 
 **شاهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [11-testing/defects.md](../11-testing/defects.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)
 
-اصلاح خواندن مقاله و ثبت شناسهٔ خطا در 6978c8b با ۶۴ آزمون Feature و ۱۲۰۴ وارسی موفق بررسی شد. نتیجهٔ بار EVT-084 ناموفق است. شاهد TLS مستقل و کنترل دستی دسترس‌پذیری بازند. G5 pending.
+به درخواست مالک، اجرای بار فعلاً متوقف است. در EVT-084 از ۶۶۹۵ درخواست، ۶ پاسخ ۵۰۰ و p95 برابر ۷٫۸۰۸ ثانیه ثبت شد. ریسک کارایی، علت خطاها، TLS مقصد مستقل و کنترل دستی دسترس‌پذیری بازند. با فراهم شدن هر شاهد، بررسی همان مورد ادامه یابد. اجرای مجدد بار به تصمیم تازه مالک وابسته است. G5 باز است.
 
 ## T-082 | پذیرش پایلوت و دموی استاد
 **مرحله:** P-08 | **وضعیت:** در انتظار پیش‌نیاز | **نقش:** استاد/آزمون | **فرد:** تخصیص‌نیافته | **برآورد:** 4–8 نفرساعت
@@ -513,19 +513,19 @@ Q-001 تا Q-010 و شش ملاحظه برای طراحی و کنفرانس آز
 
 
 
-## T-102 | تدوین درس عملی از ممیزی نیازمندی تا نمونه تعاملی
+## T-102 | مطالعهٔ موردی از ممیزی نیازمندی تا ارزیابی محصول اجرایی
 **مرحله:** P-10 | **وضعیت:** در حال انجام | **نقش:** نویسنده آموزشی / مسئول پژوهش | **فرد:** Codex | **برآورد:** ثبت نشده نفرساعت
 
 **پیش‌نیاز:** T-020 | **گیت لازم:** ندارد
 
-**ورودی:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/03-prototyping.md](../handbook/03-prototyping.md)، [history/events.json](../history/events.json)، [history/decisions.md](../history/decisions.md)، [history/git-history.md](../history/git-history.md)
+**ورودی:** [04-requirements/audit-closeout-review.md](../04-requirements/audit-closeout-review.md)، [07-prototypes/ux/README.md](../07-prototypes/ux/README.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [handbook/03-prototyping.md](../handbook/03-prototyping.md)، [history/events.json](../history/events.json)، [history/decisions.md](../history/decisions.md)، [history/git-history.md](../history/git-history.md)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)، [11-testing/test-report.md](../11-testing/test-report.md)، [09-design/appearance/theme-design.md](../09-design/appearance/theme-design.md)
 
-**مقصد خروجی:** `handbook/08-audit-to-prototype-case.md`، `portal/case-timeline.html`
+**مقصد خروجی:** `handbook/08-audit-to-prototype-case.md`، `portal/case-timeline.html`، `handbook/09-product-case.md`
 
 **معیار تکمیل:** درگاه زمان‌محور از رجیستری رخداد و برنامه تولید شود و دانسته آغازین، مبانی، نقش‌ها، تصمیم و پیشنهاد، کار موازی و بازگشت، تصاویر و شواهد نسخه‌دار و تمرین را همراه هر تکرار نشان دهد.؛ مرور آموزشی نسخه بعد با بازخورد واقعی T-031 و شاهد T-100 تکمیل و با یک خواننده تازه ارزیابی شود.
 
-**تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-020
+**تاریخ واقعی:** 2026-12-10 تا نامشخص | **بازبین:** تعیین نشده | **رخداد:** EVT-088
 
-**شاهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)
+**شاهد:** [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [history/handovers/HO-004-first-prototype.md](../history/handovers/HO-004-first-prototype.md)، [handbook/09-product-case.md](../handbook/09-product-case.md)
 
-چهار مفهوم کنترل دسترسی، جداسازی، هم‌زمانی و Idempotency در فصل زمان‌محور با نسخه‌های شواهد و تمرین افزوده شدند. بازخورد T-031 و مرور خواننده تازه بازند.
+مسیر مطالعه از EVT-038 تا EVT-088 با هفت درس، شواهد T-031 و OBS-025، نمودار، کد و تمرین برای بازبینی انسانی آماده است. اجرای مرور خوانندهٔ تازه و ثبت بازخورد واقعی برای تکمیل باقی است.

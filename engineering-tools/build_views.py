@@ -49,7 +49,52 @@ def bidi_body(text):
 
 CSS='''*{box-sizing:border-box}html{direction:rtl;scroll-behavior:smooth}body{margin:0;background:#f4f6f7;color:#233644;font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px}a{color:#176965;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:2px solid #197c7b;outline-offset:3px}header{background:#173c4a;color:#fff;padding:22px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #bba06b}header a{color:white}header small{color:#d9e8e7}header strong{display:block;font-size:22px}nav{background:#fff;border-bottom:1px solid #dce5e7;padding:12px 4%;display:flex;flex-wrap:wrap;gap:12px 24px}main{max-width:1180px;margin:26px auto;padding:0 24px 32px}article{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:26px 36px;max-width:1080px;margin:auto}h1,h2,h3{line-height:1.65;color:#173c4a;break-after:avoid}h1{font-size:29px;margin:0 0 16px}h2{font-size:21px;border-bottom:1px solid #dce5e7;padding-bottom:7px;margin-top:30px}h3{font-size:17px}p{margin:10px 0}.lead{font-size:16px;color:#425763}.hero{background:#fff;border:1px solid #dce5e7;border-right:5px solid #267e78;border-radius:12px;padding:22px 26px}.eyebrow{font-size:12px;color:#64747d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.tile{background:white;border:1px solid #dce5e7;border-radius:10px;padding:16px 18px}.tile h3{margin:0 0 6px}.tile p{margin:0 0 6px;font-size:14px}.metric{font-size:26px;color:#173c4a;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}.metrics .tile{padding:12px 16px}.small,small{font-size:12px;color:#61747c}.tag{display:inline-block;background:#edf2f2;border-radius:5px;padding:2px 7px;font-size:12px;color:#3b5055}.ready{background:#e2f1e8;color:#215e43}.warning{background:#fff8e9;border-right:4px solid #bf9853;padding:10px 14px;border-radius:6px;margin:12px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:#fff}th,td{text-align:right;vertical-align:top;padding:8px 10px;border:1px solid #dce5e7;overflow-wrap:anywhere}th{background:#234c58;color:#fff}tr:nth-child(even) td{background:#f7f9f9}code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}code{background:#edf1f3;padding:2px 4px;overflow-wrap:anywhere}pre{padding:12px;background:#eef3f4;white-space:pre-wrap;text-align:left}ol,ul{padding-right:25px}input{width:100%;font:inherit;padding:12px;border:1px solid #aebfc2;border-radius:8px;background:white}footer{max-width:1180px;margin:auto;padding:20px 24px;color:#667881;font-size:12px;border-top:1px solid #dce5e7}details{margin:10px 0;padding:10px 14px;background:white;border:1px solid #dce5e7;border-radius:8px}summary{cursor:pointer;font-weight:bold} .tasklist{list-style:none;padding:0}.tasklist li{padding:8px 0;border-bottom:1px solid #e8eded}.tasklist a{font-weight:bold}.sectionlink{font-weight:bold} @media(max-width:650px){main{padding:0 12px 20px;margin-top:14px}article{padding:16px}h1{font-size:23px}header{padding:15px}nav{gap:9px}table{font-size:12px}}@media print{body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0}article,.tile,.hero{box-shadow:none;border:0;padding:0}header,nav,footer,input,.no-print{display:none}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}a{color:#222} @page{size:A4;margin:16mm}}'''
 
-def case_timeline(events, tasks, phases, states, mds):
+CASE_CHAPTER = 'handbook/09-product-case.md'
+CASE_HEADING = re.compile(r'^## (.+?) [|] (EVT-\d{3})–(EVT-\d{3})$', re.MULTILINE)
+
+
+def lesson_ranges(raw, events):
+    # The chapter headings are the only index. Never infer a lesson from a task number.
+    lessons = []
+    identifiers = [event['id'] for event in events]
+    previous = None
+    for title, start, end in CASE_HEADING.findall(raw):
+        first, last = identifiers.index(start), identifiers.index(end)
+        if first > last or (previous is not None and first != previous + 1):
+            raise ValueError(f'Check lesson boundaries at {start}')
+        lessons.append((title, identifiers[first:last + 1]))
+        previous = last
+    if not lessons:
+        raise ValueError('Missing case study lessons')
+    return lessons
+
+
+def lesson_nav(lessons, path):
+    entries = ''.join(
+        f'<li><a href="{esc(path)}#lesson-{ids[0]}">{esc(title)}</a> '
+        f'<bdi class="small">{ids[0]} – {ids[-1]}</bdi></li>' for title, ids in lessons
+    )
+    return f'<nav aria-label="درس‌های محصول"><ol class="lesson-list">{entries}</ol></nav>'
+
+
+def lesson_body(body, lessons):
+    starts = iter(identifiers[0] for _, identifiers in lessons)
+    def section(match):
+        if 'EVT-' not in match[1]:
+            return match[0]
+        return f'<h2 id="lesson-{next(starts)}" tabindex="-1">{match[1]}</h2>'
+
+    body = re.sub(r'<h2>(.*?)</h2>', section, body)
+    body = re.sub(r'<blockquote>\s*<p><strong>پاسخ راهنما</strong>\s*—\s*(.*?)</p>\s*</blockquote>',
+                  r'<details><summary>پاسخ راهنما</summary><p>\1</p></details>', body, flags=re.S)
+    return body.replace('</h1>', '</h1>' + lesson_nav(lessons, ''), 1)
+
+
+# Pages publishes documentation only. Keep product sources on the reviewed main revision.
+CASE_BLOB = 'https://github.com/askarkafi/conference-se-lab/blob/3867245213a7b85d61181e7ca3a400b73921da6a/'
+
+
+def case_timeline(events, tasks, phases, states, mds, lessons):
     dest = 'portal/case-timeline.html'
 
     def link(path, label):
@@ -63,6 +108,9 @@ def case_timeline(events, tasks, phases, states, mds):
     kinds = {'delivery': 'تحویل', 'authorization': 'مجوز انسانی', 'planning': 'برنامه‌ریزی',
              'review': 'بازبینی', 'start': 'آغاز', 'decision': 'ثبت تصمیم'}
     relations = {'after': 'ادامه بر پایه', 'parallel': 'کار موازی با', 'revisits': 'بازگشت به'}
+    chapter = relpath(dest, docurl(CASE_CHAPTER))
+    lesson_links = {event_id: f'<a href="{chapter}#lesson-{ids[0]}">درس مرتبط · {esc(title)}</a>'
+                    for title, ids in lessons for event_id in ids}
     cards = []
     for event in sorted(events, key=lambda row: row['date']):
         identifier = esc(event['id'])
@@ -90,12 +138,18 @@ def case_timeline(events, tasks, phases, states, mds):
             caption = esc(image['caption'])
             illustration_html = (f'<figure><img src="{src}" alt="{caption}" loading="lazy" '
                                  f'style="display:block;max-width:100%;height:auto"><figcaption>{caption}</figcaption></figure>')
-        evidence = ' · '.join(link(docurl(path) if path in mds else path, path) for path in event['evidence'])
+        evidence = ' · '.join(
+            f'<a href="{CASE_BLOB}{quote(path)}">{esc(path)}</a>'
+            if path.startswith('src/') and path not in mds
+            else link(docurl(path) if path in mds else path, path)
+            for path in event['evidence']
+        )
         cards.append(
             f'<div class="tile" id="{identifier}"><p class="small"><code>{identifier}</code> '
             f'<time datetime="{esc(event["date"])}">{esc(event["date"])}</time> · {esc(kind)} · {status}</p>'
             f'<h3>{esc(event["title"])}</h3><p><strong>فاعل ثبت‌شده</strong> {esc(event["actor"])}</p>'
             + (f'<p><strong>مرحله و وظیفه</strong> {esc(phase_names)} · {task_links}</p>' if task_links else '')
+            + ('<p>' + lesson_links[identifier] + '</p>' if identifier in lesson_links else '')
             + context_html + f'<p>{esc(event["detail"])}</p>'
             + (f'<ul>{relation_html}</ul>' if relation_html else '')
             + f'<p><strong>شواهد</strong> {evidence}</p>'
@@ -122,7 +176,7 @@ def case_timeline(events, tasks, phases, states, mds):
     return (
         '<article><h1>مسیر زمان‌محور مطالعه موردی</h1>'
         '<p>رخدادها به‌ترتیب تاریخ و ترتیب ثبت در هر روز آمده‌اند. دامنه هر تأیید را از شواهد همان رخداد بخوانید.</p>'
-        f'<p>{references}</p><h2>رخدادها و شواهد</h2>{"".join(cards)}'
+        f'<p>{references}</p><h2>از آزمایش معماری تا سنجش کیفیت</h2>{lesson_nav(lessons, chapter)}<h2>رخدادها و شواهد</h2>{"".join(cards)}'
         f'<h2>برنامه جاری و پیش‌نیازها</h2><ul class="tasklist">{"".join(plan)}</ul></article>'
     )
 
@@ -137,6 +191,7 @@ def generate(root):
   if tt and all(s in ('done','cancelled') for s in tt):return 'تحویل‌شده (نه الزاماً مصوب)'
   if any(s in ('in_progress','in_review') for s in tt):return 'در جریان'
   if any(s=='ready' for s in tt):return 'آماده اقدام'
+  if 'done' in tt:return f'تحویل جزئی ({tt.count("done")} از {len(tt)} وظیفه)'
   return 'برنامه آینده'
  def mhead(t):return f'# {t}\n\n**زیرساخت {meta["foundation_version"]} | نیازمندی {meta["requirements_version"]} | آخرین ثبت: {meta["updated"]}**\n\n'
  md('PROJECT-STATUS.md',mhead('وضعیت معتبر پروژه')+f'''**وضعیت محصول:** {meta['product_status']}
@@ -167,7 +222,9 @@ def generate(root):
 **خروجی:** {x['deliverable']}
 
 '''+table(['وظیفه','وضعیت','نفرساعت','وابستگی','گیت'],[(t['id']+' '+t['title'],STATUS[S[t['id']]],hours(t),'، '.join(t['depends_on']) or '—','، '.join(t['required_gates']) or '—') for t in p['tasks'] if t['phase']==x['id']]) for x in p['phases'])+'\n[فهرست تفصیلی کار](management/backlog.md) | [گیت‌ها](management/gates.md) | [روش مدیریت](management/workflow.md).')
- md('LEARNING-ROADMAP.md',mhead('نقشه راه آموزشی مهندسی نرم‌افزار')+'''این مسیر برای یادگیری هم‌زمان با کار طراحی شده است. ساعت‌ها برآورد مطالعه و تمرین فردی‌اند، نه زمان واقعی. پس از مسیر مشترک و نقش، فصل مربوط به مأموریت را بخوانید؛ خواندن همه فایل‌ها پیش از شروع لازم نیست. خروجی تمرین جایگزین مصنوع واقعی یا گیت نیست.
+ md('LEARNING-ROADMAP.md',mhead('نقشه راه آموزشی مهندسی نرم‌افزار')+'''[از ممیزی تا نمونه](handbook/08-audit-to-prototype-case.md) ← [هفت درس از معماری تا کیفیت](handbook/09-product-case.md) · [رخدادها و شواهد](portal/case-timeline.html)
+
+این مسیر برای یادگیری هم‌زمان با کار طراحی شده است. ساعت‌ها برآورد مطالعه و تمرین فردی‌اند، نه زمان واقعی. پس از مسیر مشترک و نقش، فصل مربوط به مأموریت را بخوانید؛ خواندن همه فایل‌ها پیش از شروع لازم نیست. خروجی تمرین جایگزین مصنوع واقعی یا گیت نیست.
 
 '''+table(['مرحله','دانش و مهارت','ساعت پیشنهادی'],[(x['id']+' '+x['title'],x['learning'],x['study_hours']) for x in p['phases']])+ '\n'.join(f'''\n## {x['id']} | {x['title']}
 **هدف آموزشی:** {x['learning']} | **زمان:** {x['study_hours']} ساعت
@@ -244,10 +301,17 @@ def generate(root):
   nav=[('خانه و مسیر ورود','index.html'),('وضعیت',docurl('PROJECT-STATUS.md')),('نقشه محصول',docurl('ROADMAP.md')),('نقشه آموزشی',docurl('LEARNING-ROADMAP.md')),('نقش‌ها',docurl('onboarding/roles.md')),('تاریخچه',docurl('history/journal.md')),('فهرست فایل‌ها','portal/catalog.html')]
   links=''.join(f'<a href="{esc(relpath(dest,a))}">{esc(b)}</a>' for b,a in nav)
   raw=f'<a href="{esc(relpath(dest,source))}">منبع Markdown</a> | ' if source else ''
-  return f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(ttl)}</title><style>{CSS}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت {esc(meta["foundation_version"])}</small><strong>ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی">{links}</nav><main>{content}</main><footer>{raw}آخرین ثبت: <span class="ltr">{esc(meta["updated"])}</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>\n'
+  style=CSS
+  if dest in (docurl(CASE_CHAPTER), 'portal/case-timeline.html'):
+   style+='''.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.55rem 2rem;padding:1rem 2rem;background:#edf4f6;border-radius:.8rem}.lesson-list li{padding:.3rem}.lesson-list bdi{display:block;direction:ltr;text-align:right}article h2[id^=lesson-]{border-top:3px solid #307875;padding-block-start:1.5rem;margin-block-start:3rem;scroll-margin-top:1rem}article img{max-width:100%;height:auto;display:block;margin:auto;border:1px solid #cad9de;border-radius:.6rem}article pre{direction:ltr;text-align:left;overflow:auto;white-space:pre;max-width:100%}article pre code{white-space:pre;overflow-wrap:normal;word-break:normal}article details{background:#edf4f6;border-radius:.7rem;padding:.75rem 1rem;margin-block:1rem}article summary{cursor:pointer;color:#14514d;font-weight:bold}article a:focus-visible,article summary:focus-visible{outline:3px solid #a34a10;outline-offset:3px}@media print{article details>p{display:block}article img{max-height:70vh}}'''
+  return f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(ttl)}</title><style>{style}</style></head><body><header><small>مطالعه موردی مهندسی نرم‌افزار · زیرساخت {esc(meta["foundation_version"])}</small><strong>ConferenceSE Lab | سامانه مدیریت کنفرانس علمی</strong></header><nav aria-label="ناوبری اصلی">{links}</nav><main>{content}</main><footer>{raw}آخرین ثبت: <span class="ltr">{esc(meta["updated"])}</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>\n'
+ lessons=lesson_ranges((root/CASE_CHAPTER).read_text(encoding='utf-8'),events)
  for f in mds:
   raw=out.get(f) or (root/f).read_text(encoding='utf-8'); raw=raw.replace(GEN,''); dest=docurl(f); name=next((x.lstrip('# ').strip() for x in raw.splitlines() if x.startswith('# ')),f)
   body=markdown(raw)
+  if f==CASE_CHAPTER:
+   body=re.sub(r'src="([^"]*)"',lambda m:'src="'+esc(resolved_link(f,dest,html.unescape(m.group(1))))+'"',body)
+   body=lesson_body(body,lessons)
   body=re.sub(r'href="([^"]*)"',lambda m:'href="'+esc(resolved_link(f,dest,html.unescape(m.group(1))))+'"',body)
   body=body.replace('<table>','<div class="tablewrap"><table>').replace('</table>','</table></div>')
   out[dest]=chrome(dest,name,'<article>'+bidi_body(body)+'</article>',f)
@@ -256,14 +320,14 @@ def generate(root):
  def tag(s):return f'<span class="tag {"ready" if s=="ready" else ""}">{esc(STATUS[s])}</span>'
  def tile(title,body,link):return f'<div class="tile"><h3>{title}</h3><p>{esc(body)}</p>{link}</div>'
  timeline_path='portal/case-timeline.html'
- out[timeline_path]=chrome(timeline_path,'مسیر زمان‌محور مطالعه موردی',case_timeline(events,ts,ph,S,mds))
+ out[timeline_path]=chrome(timeline_path,'مسیر زمان‌محور مطالعه موردی',case_timeline(events,ts,ph,S,mds,lessons))
  dest='index.html'
  rolecards=''.join(tile(esc(r['title']),r['goal'],ma(dest,'onboarding/roles/'+r['id']+'.md',f'مسیر مطالعه · {sum(a["minutes"] for a in r["reading"])} دقیقه')) for r in roles)
  steps=[('۱. شناخت پروژه','onboarding/START.md','مسیر مشترک و آزمون درک'),('۲. قوانین همکاری','02-governance/operating-model.md','اختیار، نقش، کنترل تغییر و امنیت'),('۳. وضعیت معتبر','PROJECT-STATUS.md','اقدام بعدی و گیت‌ها'),('۴. انتخاب نقش','onboarding/roles.md','مطالعه فقط اسناد ضروری'),('۵. مطالعه تاریخچه','history/handover.md','آخرین تحویل و ادامه کار'),('۶. اجرای مأموریت','management/backlog.md','ورودی، پیش‌نیاز و معیار تکمیل')]
  steps_html=''.join(tile(esc(a),c,ma(dest,b,'باز کردن راهنما')) for a,b,c in steps)
  metrics=[(len(p['phases']),'مرحله مهندسی'),(len(p['tasks']),'وظیفه برنامه'),(len(p['gates']),'دروازه کیفیت'),(len(roles),'مسیر نقش'),(sum(g['status']=='passed' for g in gs.values()),'گیت عبور کرده')]
  timeline_entry=tile('مسیر زمان‌محور مطالعه موردی','رخدادها، شواهد، تصمیم‌ها و بازگشت‌های پروژه را کنار تمرین‌های آموزشی مرور کنید.',anchor(dest,timeline_path,'مشاهده خط زمانی'))
- body=f'''<section class="hero"><div class="eyebrow">نقطه ورود مشترک انسان و عامل</div><h1>نقشه ورود، یادگیری و ادامه پروژه</h1><p class="lead">{esc(meta['product_status'])}.</p><div class="warning">نسخه زیرساخت {esc(meta['foundation_version'])} با نیازمندی‌های {esc(meta['requirements_version'])} متفاوت است. {esc(meta['approval'])}.</div><h3>اقدام بعدی پیشنهادی: <span class="ltr">{esc(focus['id'])}</span> — {esc(focus['title'])}</h3><p>{esc('؛ '.join(focus['definition_of_done']))}</p>{tag(S[focus['id']])} · {anchor(dest,'portal/tasks/'+focus['id']+'.html','جزئیات و ورودی‌های مأموریت')}</section><div class="metrics">'''+''.join(f'<div class="tile"><div class="metric">{n}</div><div class="small">{esc(l)}</div></div>' for n,l in metrics)+f'''</div><h2>از اینجا وارد شوید؛ به ترتیب ۶ قدم</h2><div class="grid">{steps_html}</div><h2>مسیر مطالعه اختصاصی شما</h2><p>پس از مسیر مشترک، نقش خود را انتخاب کنید. اگر عامل هستید، علاوه بر مسیر عامل، مسیر تخصصی واقعی را بخوانید.</p><div class="grid">{rolecards}</div>{timeline_entry}<h2>دو نقشه راه مکمل</h2><div class="grid">'''+tile('مسیر آموزشی','چه چیزی یاد بگیریم؟ مطالعه، تمرین، زمان تقریبی و ارتباط با محصول.',ma(dest,'LEARNING-ROADMAP.md','مشاهده مراحل آموزشی'))+tile('مسیر محصول','چه چیزی تولید کنیم؟ وضعیت، وابستگی، خروجی و معیار تکمیل.',ma(dest,'ROADMAP.md','مشاهده نقشه توسعه'))+f'''</div><h2>نمای جاری مراحل</h2><div class="tablewrap"><table><thead><tr><th>مرحله</th><th>وضعیت</th><th>زمان نسبی</th><th>تحویل</th></tr></thead><tbody>'''+''.join(f'<tr><td><span class="ltr">{esc(x["id"])}</span> {esc(x["title"])}</td><td>{esc(phase_status(x["id"]))}</td><td>{esc(x["window"])}</td><td>{esc(x["deliverable"])}</td></tr>' for x in p['phases'])+'''</tbody></table></div><h2>مأموریت‌های آماده از نظر وابستگی</h2><ul class="tasklist">'''+''.join(f'<li>{anchor(dest,"portal/tasks/"+t["id"]+".html",t["id"]+" | "+t["title"])} · {esc(t["role"])}</li>' for t in ready)+'''</ul><p class="small">آماده بودن به معنی انتصاب فرد یا مجوز خودکار نیست.</p><h2>مستندات و تاریخچه</h2><div class="grid">'''+tile('کتابچه مهندسی','هفت فصل آموزشی از چرخه تا ارزیابی.',ma(dest,'handbook/README.md','کتابچه'))+tile('قالب‌ها','قالب‌های DA/RE قبلی و قالب‌های عملی مراحل آینده.',ma(dest,'01-templates/foundation/README.md','قالب‌های تکمیلی'))+tile('مرجع حقیقت','مکان هر قلم و قواعد همگام‌سازی.',ma(dest,'02-governance/source-of-truth.md','رجیستری'))+tile('مصنوعات قبلی','مجلدهای Word و PDF نسخه ثابت ۰٫۱؛ هنوز مصوب نیستند.',anchor(dest,'06-reading/index.html','مجلدهای قبلی'))+tile('مسائل و ریسک‌ها',f'{len(issues)} پرسش، یافته و ریسک ثبت‌شده.',ma(dest,'management/issues.md','مشاهده مسائل'))+tile('تاریخچه و تصمیم','روزنگار رخدادها و تصمیم‌ها؛ بدون جعل Git گذشته.',ma(dest,'history/journal.md','روزنگار'))+tile('نقشه مصنوعات','مرجع ۱۷ مصنوع DA/RE و تحویل‌های برنامه‌ریزی‌شده معماری، طراحی و آزمون.',ma(dest,'management/artifact-map.md','فهرست مصنوعات'))+tile('آزمون استقلال','پروتکل ارزیابی ورود همکار ناآشنا؛ هنوز اجرای مستقل انجام نشده.',ma(dest,'onboarding/independence-test.md','پروتکل انتقال'))+tile('فهرست قابل جست‌وجو','همه فایل‌های منبع، نمودارها، مجلدها و ابزارها.',anchor(dest,'portal/catalog.html','جست‌وجوی فایل‌ها'))+tile('راهنمای انتشار و Clone','تاریخچه Git، مشارکت، تنظیم GitHub و مسیر شروع.',ma(dest,'publication/github-setup.md','راهنمای انتشار'))+tile('راهنمای عامل','دستور مشترک مستقل از ابزار، ورود و تحویل.',ma(dest,'AGENTS.md','AGENTS.md'))+'</div>'
+ body=f'''<section class="hero"><div class="eyebrow">نقطه ورود مشترک انسان و عامل</div><h1>نقشه ورود، یادگیری و ادامه پروژه</h1><p class="lead">{esc(meta['product_status'])}.</p><div class="warning">نسخه زیرساخت {esc(meta['foundation_version'])} با نیازمندی‌های {esc(meta['requirements_version'])} متفاوت است. {esc(meta['approval'])}.</div><h3>اقدام بعدی پیشنهادی: <span class="ltr">{esc(focus['id'])}</span> — {esc(focus['title'])}</h3><p>{esc('؛ '.join(focus['definition_of_done']))}</p>{tag(S[focus['id']])} · {anchor(dest,'portal/tasks/'+focus['id']+'.html','جزئیات و ورودی‌های مأموریت')}</section><div class="metrics">'''+''.join(f'<div class="tile"><div class="metric">{n}</div><div class="small">{esc(l)}</div></div>' for n,l in metrics)+f'''</div><h2>از اینجا وارد شوید؛ به ترتیب ۶ قدم</h2><div class="grid">{steps_html}</div><h2>مسیر مطالعه اختصاصی شما</h2><p>پس از مسیر مشترک، نقش خود را انتخاب کنید. اگر عامل هستید، علاوه بر مسیر عامل، مسیر تخصصی واقعی را بخوانید.</p><div class="grid">{rolecards}</div>{tile('از معماری تا کیفیت محصول','هفت درس عملی با شواهد نسخه‌دار، نمودار و پاسخ تمرین',ma(dest,CASE_CHAPTER,'ورود به درس‌ها'))}{timeline_entry}<h2>دو نقشه راه مکمل</h2><div class="grid">'''+tile('مسیر آموزشی','چه چیزی یاد بگیریم؟ مطالعه، تمرین، زمان تقریبی و ارتباط با محصول.',ma(dest,'LEARNING-ROADMAP.md','مشاهده مراحل آموزشی'))+tile('مسیر محصول','چه چیزی تولید کنیم؟ وضعیت، وابستگی، خروجی و معیار تکمیل.',ma(dest,'ROADMAP.md','مشاهده نقشه توسعه'))+f'''</div><h2>نمای جاری مراحل</h2><div class="tablewrap"><table><thead><tr><th>مرحله</th><th>وضعیت</th><th>زمان نسبی</th><th>تحویل</th></tr></thead><tbody>'''+''.join(f'<tr><td><span class="ltr">{esc(x["id"])}</span> {esc(x["title"])}</td><td>{esc(phase_status(x["id"]))}</td><td>{esc(x["window"])}</td><td>{esc(x["deliverable"])}</td></tr>' for x in p['phases'])+'''</tbody></table></div><h2>مأموریت‌های آماده از نظر وابستگی</h2><ul class="tasklist">'''+''.join(f'<li>{anchor(dest,"portal/tasks/"+t["id"]+".html",t["id"]+" | "+t["title"])} · {esc(t["role"])}</li>' for t in ready)+'''</ul><p class="small">آماده بودن به معنی انتصاب فرد یا مجوز خودکار نیست.</p><h2>مستندات و تاریخچه</h2><div class="grid">'''+tile('کتابچه مهندسی','هفت فصل آموزشی از چرخه تا ارزیابی.',ma(dest,'handbook/README.md','کتابچه'))+tile('قالب‌ها','قالب‌های DA/RE قبلی و قالب‌های عملی مراحل آینده.',ma(dest,'01-templates/foundation/README.md','قالب‌های تکمیلی'))+tile('مرجع حقیقت','مکان هر قلم و قواعد همگام‌سازی.',ma(dest,'02-governance/source-of-truth.md','رجیستری'))+tile('مصنوعات قبلی','مجلدهای Word و PDF نسخه ثابت ۰٫۱؛ هنوز مصوب نیستند.',anchor(dest,'06-reading/index.html','مجلدهای قبلی'))+tile('مسائل و ریسک‌ها',f'{len(issues)} پرسش، یافته و ریسک ثبت‌شده.',ma(dest,'management/issues.md','مشاهده مسائل'))+tile('تاریخچه و تصمیم','روزنگار رخدادها و تصمیم‌ها؛ بدون جعل Git گذشته.',ma(dest,'history/journal.md','روزنگار'))+tile('نقشه مصنوعات','مرجع ۱۷ مصنوع DA/RE و تحویل‌های برنامه‌ریزی‌شده معماری، طراحی و آزمون.',ma(dest,'management/artifact-map.md','فهرست مصنوعات'))+tile('آزمون استقلال','پروتکل ارزیابی ورود همکار ناآشنا؛ هنوز اجرای مستقل انجام نشده.',ma(dest,'onboarding/independence-test.md','پروتکل انتقال'))+tile('فهرست قابل جست‌وجو','همه فایل‌های منبع، نمودارها، مجلدها و ابزارها.',anchor(dest,'portal/catalog.html','جست‌وجوی فایل‌ها'))+tile('راهنمای انتشار و Clone','تاریخچه Git، مشارکت، تنظیم GitHub و مسیر شروع.',ma(dest,'publication/github-setup.md','راهنمای انتشار'))+tile('راهنمای عامل','دستور مشترک مستقل از ابزار، ورود و تحویل.',ma(dest,'AGENTS.md','AGENTS.md'))+'</div>'
  out[dest]=chrome(dest,'درگاه مهندسی پروژه',body)
  dest='portal/catalog.html'; grouped={}
  for f in sorted(files):grouped.setdefault(f.split('/')[0] if '/' in f else 'ریشه',[]).append(f)

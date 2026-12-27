@@ -606,3 +606,17 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 اصلاح خواندن مقاله و ثبت شناسهٔ خطا در 6978c8b با ۶۴ آزمون Feature و ۱۲۰۴ وارسی موفق بررسی شد. نتیجهٔ بار EVT-084 ناموفق است. شاهد TLS مستقل و کنترل دستی دسترس‌پذیری بازند. G5 pending. درس آزمون، تفکیک شواهد تعداد خواندن و ردیابی خطا از سنجش زمان پاسخ است.
 
 **کار:** T-081، T-100، T-102 | **شواهد:** [11-testing/test-report.md](../11-testing/test-report.md)، [src/tests/Feature/PapersTest.php](../src/tests/Feature/PapersTest.php)، [src/tests/Feature/PaperErrorContextTest.php](../src/tests/Feature/PaperErrorContextTest.php)
+
+## EVT-087 | 2026-12-26 | تغییر موقت اولویت به یادگیری و توقف آزمون بار
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک خواست شواهد قبلی حفظ شوند و تکمیل درگاه به اولویت جاری برسد. در P-07 دو برش تحویل شده و T-072 طبق EVT-078 در انتظار G5 است. نمای مرحله اکنون تحویل جزئی را از وظایف فرزند استخراج می‌کند.
+
+**کار:** T-081، T-102 | **شواهد:** [management/project.json](../management/project.json)، [11-testing/test-report.md](../11-testing/test-report.md)، [11-testing/defects.md](../11-testing/defects.md)
+
+## EVT-088 | 2026-12-26 | تدوین هفت درس از آزمایش معماری تا سنجش کیفیت برای مرور انسانی
+**نوع:** delivery | **فاعل:** Codex، نویسنده آموزشی | **وضعیت:** observed
+
+تا EVT-086 شواهد محصول در خط زمانی موجود بود و فصل مطالعه در آزمایش اولیه متوقف می‌شد. هفت درس با تصاویر آرشیوی، نمودارهای آموزشی، قطعه‌های نسخه‌دار، بررسی بازخورد محدود مالک و تمرین پژوهشی به مسیر افزوده شد. EVT-087 اثر تصمیم توقف بار بر تفسیر شواهد را نشان می‌دهد. ارزیابی خوانندهٔ تازه در انتظار اجراست. مرور فنی در Edge در دو عرض ۳۹۰ و ۱۴۴۰ انجام شد. هر پنج تصویر بار گرفت و هشت پاسخ باز شد. آزمون پیوند رفت‌وبرگشت ۵۱ رخداد موفق شد. بازخورد خوانندهٔ تازه هنوز ثبت نشده است.
+
+**کار:** T-102، T-100 | **شواهد:** [handbook/09-product-case.md](../handbook/09-product-case.md)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)

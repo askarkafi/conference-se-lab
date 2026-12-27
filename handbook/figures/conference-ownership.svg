@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="fa" viewBox="0 0 850 398" role="img" aria-labelledby="name description">
+<title id="name">مالکیت و اختیار ایجاد کنفرانس</title><desc id="description">هر عضویت به یک سازمان و یک حساب تعلق دارد. کنفرانس به سازمان مالک و حساب سازنده ارجاع می‌دهد.</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#345773"/></marker></defs>
+<rect width="850" height="398" rx="15" fill="#edf4f6"/>
+<g font-family="Vazirmatn, Tahoma, sans-serif">
+<text x="425" y="35" text-anchor="middle" direction="rtl" font-size="21" fill="#16304a">مالکیت و اختیار ایجاد کنفرانس</text>
+<path d="M566 111 H528" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<path d="M284 111 H322" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<path d="M159 148 V297 H282" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<text x="160" y="230" text-anchor="middle" direction="rtl" font-size="15" fill="#16304a">مالک</text>
+<path d="M691 148 V297 H568" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<text x="690" y="230" text-anchor="middle" direction="rtl" font-size="15" fill="#16304a">سازنده</text>
+<path d="M425 148 V258" stroke="#345773" fill="none" stroke-width="2" marker-end="url(#end)"/>
+<text x="425" y="218" text-anchor="middle" direction="rtl" font-size="15" fill="#16304a">بررسی مجوز ایجاد</text>
+<rect x="566" y="74" width="250" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="691" y="106" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">حساب کاربری</text><text x="691" y="132" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">شناسه و وضعیت حساب</text>
+<rect x="34" y="74" width="250" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="159" y="106" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">سازمان</text><text x="159" y="132" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">شناسه و وضعیت سازمان</text>
+<rect x="324" y="74" width="202" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="425" y="106" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">عضویت</text><text x="425" y="132" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">نقش و زمان لغو</text>
+<rect x="284" y="260" width="282" height="74" rx="12" fill="#ffffff" stroke="#90b4c3"/><text x="425" y="292" text-anchor="middle" direction="rtl" font-size="19" fill="#16304a">کنفرانس</text><text x="425" y="318" text-anchor="middle" direction="rtl" font-size="15" fill="#345773">سازمان مالک و حساب سازنده</text>
+<text x="425" y="374" text-anchor="middle" direction="rtl" font-size="16" fill="#16304a">دو پیوند افقی بالا از هر طرف یک به چندند. پیکان میانی کنترل اختیار است.</text>
+</g></svg>

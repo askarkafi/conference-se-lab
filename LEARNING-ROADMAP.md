@@ -3,6 +3,8 @@
 
 **زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-26**
 
+[از ممیزی تا نمونه](handbook/08-audit-to-prototype-case.md) ← [هفت درس از معماری تا کیفیت](handbook/09-product-case.md) · [رخدادها و شواهد](portal/case-timeline.html)
+
 این مسیر برای یادگیری هم‌زمان با کار طراحی شده است. ساعت‌ها برآورد مطالعه و تمرین فردی‌اند، نه زمان واقعی. پس از مسیر مشترک و نقش، فصل مربوط به مأموریت را بخوانید؛ خواندن همه فایل‌ها پیش از شروع لازم نیست. خروجی تمرین جایگزین مصنوع واقعی یا گیت نیست.
 
 | مرحله | دانش و مهارت | ساعت پیشنهادی |
@@ -171,6 +173,7 @@
 1. [handbook/07-deployment-evaluation.md](handbook/07-deployment-evaluation.md)
 2. [05-validation/evaluation-plan.md](05-validation/evaluation-plan.md)
 3. [01-templates/foundation/ai-run.md](01-templates/foundation/ai-run.md)
+4. [handbook/09-product-case.md](handbook/09-product-case.md)
 
 **تمرین:** زمان تولید و بازبینی را جدا ثبت کنید؛ یک خطای AI و اصلاح انسانی را مستند کنید.
 
