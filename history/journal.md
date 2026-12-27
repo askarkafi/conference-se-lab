@@ -627,3 +627,10 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 مالک اولویت را به سه قابلیت Should در T-072 داد. T-070 و T-071 تکمیل و G3 تصویب شده‌اند. طبق EVT-078 شروع برش به G5 وابسته است. CR-003 برای تقدم محدود این سه قابلیت در انتظار تصمیم مالک است. کد محصول و آزمون‌های این برش پس از تعیین اختیار آغاز می‌شوند.
 
 **کار:** T-072 | **شواهد:** [history/decisions.md](decisions.md)، [management/project.json](../management/project.json)، [management/workflow.md](../management/workflow.md)
+
+## EVT-090 | 2026-12-27 | تأیید CR-003 و آغاز سه قابلیت مصوب T-072
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.
+
+**کار:** T-072 | **شواهد:** [history/decisions.md](decisions.md)، [09-design/extensions/management.md](../09-design/extensions/management.md)، [10-specifications/extensions/management.md](../10-specifications/extensions/management.md)

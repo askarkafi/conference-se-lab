@@ -2562,5 +2562,27 @@
         "EVT-078"
       ]
     }
+  },
+  {
+    "id": "EVT-090",
+    "date": "2026-12-27",
+    "kind": "decision",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "تأیید CR-003 و آغاز سه قابلیت مصوب T-072",
+    "detail": "CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.",
+    "tasks": [
+      "T-072"
+    ],
+    "evidence": [
+      "history/decisions.md",
+      "09-design/extensions/management.md",
+      "10-specifications/extensions/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-089"
+      ]
+    }
   }
 ]
