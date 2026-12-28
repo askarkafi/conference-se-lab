@@ -2,9 +2,9 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.2-rc1",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.",
+    "product_status": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است.",
     "focus_task": "T-072",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G4 طبق شواهد و اختیارات رجیستری تعیین تکلیف شده‌اند. G4 در EVT-081 تصویب شد. ارزیابی دانشگاهی مسیر مستقل دارد."
@@ -1191,7 +1191,7 @@
         "تصمیم محدوده Should/Could پیش از کار؛ در صورت تعویق با تصمیم لغو و اثر ثبت شود",
         "شاهد شش معیار FR-ATT-001/002 و FR-PUB-002، مرز ماژول، آزمون و بازبینی مستقل و انسانی پیش از تحویل. شواهد یکپارچگی برش برای ارزیابی G5 ارائه شوند."
       ],
-      "status": "in_progress",
+      "status": "in_review",
       "actual_start": "2026-12-27",
       "actual_end": null,
       "reviewer": null,
@@ -1199,10 +1199,15 @@
         "history/decisions.md",
         "04-requirements/vision-and-scope.md",
         "09-design/extensions/management.md",
-        "10-specifications/extensions/management.md"
+        "10-specifications/extensions/management.md",
+        "src/tests/Feature/RegistrationTest.php",
+        "src/tests/Feature/DecisionTest.php",
+        "11-testing/test-report.md",
+        "04-requirements/traceability.csv",
+        "12-deployment/dev-run.md"
       ],
-      "event": "EVT-090",
-      "note": "CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است."
+      "event": "EVT-091",
+      "note": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است."
     },
     {
       "id": "T-080",

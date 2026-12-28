@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-27**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-28**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -634,3 +634,10 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.
 
 **کار:** T-072 | **شواهد:** [history/decisions.md](decisions.md)، [09-design/extensions/management.md](../09-design/extensions/management.md)، [10-specifications/extensions/management.md](../10-specifications/extensions/management.md)
+
+## EVT-091 | 2026-12-28 | تحویل حضور، گواهی و بسته نشر برای بازبینی
+**نوع:** delivery | **فاعل:** Codex | **وضعیت:** observed
+
+سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است. در اجرای ایزوله، نمایش مقاله پیش از فایل نهایی اصلاح و تمام DecisionTest دوباره اجرا شد. شواهد ۶۰ آزمون دیگر حفظ شدند.
+
+**کار:** T-072 | **شواهد:** [src/tests/Feature/RegistrationTest.php](../src/tests/Feature/RegistrationTest.php)، [src/tests/Feature/DecisionTest.php](../src/tests/Feature/DecisionTest.php)، [11-testing/test-report.md](../11-testing/test-report.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)

@@ -2584,5 +2584,32 @@
         "EVT-089"
       ]
     }
+  },
+  {
+    "id": "EVT-091",
+    "date": "2026-12-28",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "Codex",
+    "title": "تحویل حضور، گواهی و بسته نشر برای بازبینی",
+    "detail": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است. در اجرای ایزوله، نمایش مقاله پیش از فایل نهایی اصلاح و تمام DecisionTest دوباره اجرا شد. شواهد ۶۰ آزمون دیگر حفظ شدند.",
+    "tasks": [
+      "T-072"
+    ],
+    "evidence": [
+      "src/tests/Feature/RegistrationTest.php",
+      "src/tests/Feature/DecisionTest.php",
+      "11-testing/test-report.md",
+      "04-requirements/traceability.csv",
+      "12-deployment/dev-run.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-090"
+      ],
+      "revisits": [
+        "EVT-089"
+      ]
+    }
   }
 ]

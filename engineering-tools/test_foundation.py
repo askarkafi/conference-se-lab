@@ -21,7 +21,7 @@ class FoundationChecks(unittest.TestCase):
   self.assertNotIn('href="../src/',timeline)
   self.assertNotIn('href="../../src/',chapter)
   covered=[event for _,ids in lessons for event in ids]
-  self.assertEqual(covered,[e["id"] for e in events if "EVT-038"<=e["id"]<="EVT-088"])
+  self.assertEqual(covered,[e["id"] for e in events if "EVT-038"<=e["id"]<="EVT-091"])
   for _,ids in lessons:
    self.assertEqual(chapter.count('id="lesson-'+ids[0]+'"'),1)
    for event in ids:
