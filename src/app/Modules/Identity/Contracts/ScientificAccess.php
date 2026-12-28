@@ -15,6 +15,12 @@ final class ScientificAccess
         return User::query()->where('active', true)->sharedLock()->findOrFail($id)->name;
     }
 
+    public function chairConferences(int $actor): array
+    {
+        return DB::table('conference_scientific_roles')->where('user_id', $actor)
+            ->whereNull('track_id')->whereNull('revoked_at')->pluck('conference_id')->all();
+    }
+
     /** A null track grants conference-wide scientific authority. */
     public function scopes(int $actor, int $conference, bool $locked = false): Collection
     {
@@ -23,6 +29,7 @@ final class ScientificAccess
 
         return ($locked ? $roles->sharedLock() : $roles)->pluck('track_id');
     }
+
     public function grantReviewer(int $actor, int $conference, int $user, int $capacity, ?string $reason = null): int
     {
         $this->lockActiveName($actor);

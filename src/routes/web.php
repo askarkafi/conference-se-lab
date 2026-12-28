@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Attendance\Http\AttendanceController;
+use App\Modules\Publication\Http\PublicationController;
 use App\Modules\Conference\Http\WorkspaceController;
 use App\Modules\Conference\Http\ConferenceController;
 use App\Modules\Registration\Http\RegistrationController;
@@ -49,6 +51,24 @@ Route::prefix('{locale}')->group(function (): void {
         });
         Route::get('/conferences/{conference}/registration-settings',[RegistrationController::class,'settings'])->whereNumber('conference')->name('registration.settings');
         Route::post('/conferences/{conference}/registration-settings',[RegistrationController::class,'save'])->whereNumber('conference')->name('registration.settings.save');
+        Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+        Route::get('/publication', [PublicationController::class, 'index'])->name('publication.index');
+        Route::prefix('/conferences/{conference}')->whereNumber('conference')->group(function (): void {
+            Route::get('/attendance', [AttendanceController::class, 'desk'])->name('attendance.desk');
+            Route::post('/attendance/{registration}/check-in', [AttendanceController::class, 'checkIn'])
+                ->whereNumber('registration')->name('attendance.checkin');
+            Route::post('/attendance/{registration}/issue', [AttendanceController::class, 'issue'])
+                ->whereNumber('registration')->name('attendance.issue');
+            Route::get('/certificates/{reference}', [AttendanceController::class, 'certificate'])
+                ->whereUuid('reference')->name('attendance.certificate');
+            Route::post('/certificates/{reference}/revoke', [AttendanceController::class, 'revoke'])
+                ->whereUuid('reference')->name('attendance.revoke');
+            Route::get('/publication', [PublicationController::class, 'preview'])->name('publication.preview');
+            Route::post('/publication/export', [PublicationController::class, 'export'])->name('publication.export');
+            Route::post('/papers/{paper}/consent/{version}', [PublicationController::class, 'consent'])
+                ->whereNumber(['paper', 'version'])->name('publication.consent');
+        });
+
         Route::get('/finance',[RegistrationController::class,'financialConferences'])->name('registration.finance.index');
         Route::get('/conferences/{conference}/finance',[RegistrationController::class,'finance'])->whereNumber('conference')->name('registration.finance');
         Route::get('/events/{conference}/registration',[RegistrationController::class,'index'])->whereNumber('conference')->name('registration.index');

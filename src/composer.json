@@ -5,6 +5,7 @@
     "require": {
         "php": "~8.4.0",
         "ext-pdo_mysql": "*",
+        "ext-zip": "*",
         "laravel/framework": "^13.17"
     },
     "require-dev": {

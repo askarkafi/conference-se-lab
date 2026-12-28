@@ -80,6 +80,117 @@ final class DecisionTest extends TestCase
         return $ids;
     }
 
+    public function test_publication_requires_announced_acceptance_current_file_and_consent(): void
+    {
+        [$paper, $prefix] = $this->internalAcceptance();
+        $event = $this->conference->id;
+        $url = '/en/conferences/'.$event.'/publication';
+        $this->actingAs($this->other)->get($url)->assertNotFound();
+        $this->actingAs($this->author)->post($url.'/export', ['purpose'=>'proceedings'])->assertNotFound();
+        $this->actingAs($this->chair)->get($url)->assertOk()->assertViewHas('rows', []);
+        $this->actingAs($this->chair)->post($prefix.'/publish')->assertStatus(303);
+        $this->get($url)->assertOk()->assertSee(__('extensions.missing_final'));
+        $this->post($url.'/export', ['purpose'=>'proceedings'])->assertConflict();
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
+        $file = DB::table('final_paper_versions')->sole();
+        $this->get('/fa/papers/'.$paper->id)->assertOk()->assertSee('name="grant"', false);
+        $consent = '/en/conferences/'.$event.'/papers/'.$paper->id.'/consent/'.$file->id;
+        $this->actingAs($this->other)->post($consent,['grant'=>1])->assertNotFound();
+        $this->actingAs($this->chair)->get($url)->assertOk()->assertSee(__('extensions.no_consent'));
+        $this->post($url.'/export', ['purpose'=>'proceedings'])->assertConflict();
+        $this->assertDatabaseCount('publication_exports', 0);
+        $this->actingAs($this->author)->post($consent,['grant'=>1])->assertStatus(303);
+        $this->get('/en/papers/'.$paper->id)->assertOk()->assertSee(__('extensions.withdraw'));
+        $this->actingAs($this->chair)->get('/fa/publication')->assertOk()->assertSee($this->conference->title);
+        $this->get($url)->assertSee(__('extensions.ready'));
+        $this->postJson($url.'/export', ['purpose'=>'other'])->assertUnprocessable();
+        $this->actingAs($this->author)->post($consent,['grant'=>0])->assertStatus(303);
+        $this->actingAs($this->chair)->post($url.'/export', ['purpose'=>'proceedings'])->assertConflict();
+        $this->assertDatabaseCount('publication_exports', 0);
+    }
+
+    private function internalAcceptance(): array
+    {
+        $paper=$this->screened(); $this->twoReviews($paper);
+        $prefix='/en/events/'.$this->conference->id.'/decision/'.$paper->id;
+        $this->actingAs($this->chair);
+        $this->post($prefix.'/record',['outcome'=>'accepted','reason'=>'Private chair reasoning'])->assertStatus(303);
+
+        return [$paper, $prefix];
+    }
+
+    public function test_publication_package_binds_consent_to_version_filters_names_and_scopes_authority(): void
+    {
+        [$paper, $prefix] = $this->internalAcceptance();
+        $this->actingAs($this->chair)->post($prefix.'/publish')->assertStatus(303);
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
+        $event = $this->conference->id;
+        $url = '/en/conferences/'.$event.'/publication';
+        $version = DB::table('final_paper_versions')->sole();
+        $consent = '/en/conferences/'.$event.'/papers/'.$paper->id.'/consent/';
+        $this->post($consent.$version->id, ['grant'=>1, 'include_names'=>1])->assertStatus(303);
+        $this->post('/en/conferences/'.($event+100).'/papers/'.$paper->id.'/consent/'.$version->id,['grant'=>1])->assertNotFound();
+        $this->actingAs($this->other)->get($url)->assertNotFound();
+        $this->actingAs($this->chair)->post('/en/conferences/'.($event+100).'/publication/export',['purpose'=>'proceedings'])->assertNotFound();
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
+        $latest = DB::table('final_paper_versions')->orderByDesc('number')->first();
+        self::assertNotSame($latest->id, $version->id);
+        $this->post($consent.$version->id, ['grant'=>1])->assertConflict();
+        $this->actingAs($this->chair)->post($url.'/export',['purpose'=>'proceedings'])->assertConflict();
+        $this->actingAs($this->author)->post($consent.$latest->id, ['grant'=>1])->assertStatus(303);
+        DB::table('paper_versions')->where('paper_id',$paper->id)->update(['title'=>"=2+2, Research"]);
+        $this->actingAs($this->chair)->get($url)->assertOk()->assertSee(__('extensions.ready'));
+        $archive = $this->post($url.'/export',['purpose'=>'proceedings'])->assertOk()
+            ->assertDownload('publication-'.$event.'.zip')->assertHeader('Content-Type','application/zip');
+        $this->checkArchive($archive, $paper, $latest, false);
+        $this->actingAs($this->author)->post($consent.$latest->id, ['grant'=>1, 'include_names'=>1])->assertStatus(303);
+        $archive = $this->actingAs($this->chair)->post($url.'/export',['purpose'=>'proceedings'])->assertOk();
+        $this->checkArchive($archive, $paper, $latest, true);
+        $this->assertDatabaseCount('publication_exports',2);
+        $this->assertDatabaseHas('identity_audit_events',['operation'=>'publication_export','actor_id'=>$this->chair->id]);
+        DB::table('conference_scientific_roles')->where('user_id',$this->chair->id)->update(['revoked_at'=>now()]);
+        $this->post($url.'/export',['purpose'=>'proceedings'])->assertNotFound();
+    }
+
+    public function test_export_rechecks_private_content_and_does_not_log_a_broken_archive_as_success(): void
+    {
+        [$paper, $prefix] = $this->internalAcceptance();
+        $this->actingAs($this->chair)->post($prefix.'/publish')->assertStatus(303);
+        $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
+        $event = $this->conference->id;
+        $url = '/en/conferences/'.$event.'/publication';
+        $version = DB::table('final_paper_versions')->sole();
+        $consent = '/en/conferences/'.$event.'/papers/'.$paper->id.'/consent/';
+        $this->post($consent.$version->id, ['grant'=>1])->assertStatus(303);
+        Storage::disk('papers')->put($version->private_path, 'different synthetic content');
+        $this->actingAs($this->chair)->post($url.'/export', ['purpose'=>'proceedings'])->assertConflict();
+        Storage::disk('papers')->delete($version->private_path);
+        $this->get($url)->assertOk()->assertSee(__('extensions.unavailable'));
+        $this->post($url.'/export', ['purpose'=>'proceedings'])->assertConflict();
+        $this->assertDatabaseCount('publication_exports', 0);
+        $this->assertDatabaseMissing('identity_audit_events', ['operation'=>'publication_export']);
+    }
+
+    private function checkArchive(\Illuminate\Testing\TestResponse $archive, Paper $paper, object $version, bool $include): void
+    {
+        $path = $archive->baseResponse->getFile()->getPathname();
+        $zip = new \ZipArchive();
+        self::assertTrue($zip->open($path));
+        try {
+            $name = 'paper-'.$paper->id.'-v'.$version->number.'.pdf';
+            self::assertSame(2,$zip->numFiles);
+            self::assertSame(Storage::disk('papers')->get($version->private_path), $zip->getFromName($name));
+            $csv = $zip->getFromName('metadata.csv');
+            self::assertStringNotContainsString($this->author->email, $csv);
+            self::assertStringNotContainsString('Private chair reasoning',$csv);
+            $row = str_getcsv(explode("\r\n", $csv)[1], ',', '"', '');
+            self::assertSame([(string)$paper->id, "'=2+2, Research", $include ? $this->author->name : '', $name], $row);
+        } finally {
+            $zip->close();
+            unlink($path);
+        }
+    }
+
     public function test_scientific_workflow_internal_secrecy_publication_notice_and_final(): void
     {
         $paper=$this->screened(); $this->twoReviews($paper);
@@ -107,7 +218,8 @@ final class DecisionTest extends TestCase
         $this->actingAs($this->other)->get($result)->assertNotFound();
         $this->get('/en/notifications')->assertDontSee('Accepted');
         $this->actingAs($this->author)->get('/en/papers/'.$paper->id)
-            ->assertOk()->assertSee('id="final-pdf"', false)->assertDontSee('name="anonymous"', false);
+            ->assertOk()->assertSee('id="final-pdf"', false)->assertDontSee('name="anonymous"', false)
+            ->assertDontSee('name="grant"', false);
         $this->actingAs($this->author)->post('/en/papers/'.$paper->id.'/final',['request_key'=>(string)Str::uuid(),'pdf'=>$this->payload()['pdf']])->assertStatus(303);
         $this->assertSame('final_submitted',$paper->fresh()->status);
         $program='/en/conferences/'.$this->conference->id.'/program';

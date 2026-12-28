@@ -408,14 +408,16 @@
   requirement: FR-PUB-002
   scenario_type: normal
   scenario: اثر واجد شرایط در فهرست صادرات و فایل خروجی درج می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-EXPORT
+  execution_evidence: "EVT-091, DecisionTest::test_publication_package_binds_consent_to_version_filters_names_and_scopes_authority"
 - id: AC-FR-PUB-002-02
   requirement: FR-PUB-002
   scenario_type: negative_or_boundary
   scenario: اثر فاقد رضایت یا نسخه نهایی از خروجی حذف و علت برای دبیر گزارش می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-EXPORT
+  execution_evidence: "EVT-091, DecisionTest::test_publication_requires_announced_acceptance_current_file_and_consent"
 - id: AC-FR-REG-001-01
   requirement: FR-REG-001
   scenario_type: normal
@@ -533,26 +535,30 @@
   requirement: FR-ATT-001
   scenario_type: normal
   scenario: ورود ثبت‌نام تأییدشده ثبت و شناسه حضور نمایش داده می‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-ENTRY
+  execution_evidence: "EVT-091, RegistrationTest::test_attendance_needs_confirmed_registration_and_scoped_admission_authority"
 - id: AC-FR-ATT-001-02
   requirement: FR-ATT-001
   scenario_type: negative_or_boundary
   scenario: ورود تکراری همان رکورد را نشان می‌دهد؛ ثبت‌نام نامعتبر ورود ایجاد نمی‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-ENTRY
+  execution_evidence: "EVT-091, RegistrationTest::test_attendance_needs_confirmed_registration_and_scoped_admission_authority"
 - id: AC-FR-ATT-002-01
   requirement: FR-ATT-002
   scenario_type: normal
   scenario: حضور معتبر یک گواهی قابل بازیابی ایجاد می‌کند.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-CERT
+  execution_evidence: "EVT-091, RegistrationTest::test_certificate_is_unique_private_retrievable_and_revocation_preserves_history"
 - id: AC-FR-ATT-002-02
   requirement: FR-ATT-002
   scenario_type: negative_or_boundary
   scenario: بدون حضور معتبر یا با درخواست تکراری، گواهی نامعتبر یا تکراری تولید نمی‌شود.
-  status: not_executed
-  test_case_id: null
+  status: passed
+  test_case_id: TC-T072-CERT
+  execution_evidence: "EVT-091, RegistrationTest::test_certificate_is_unique_private_retrievable_and_revocation_preserves_history"
 - id: AC-FR-NTF-001-01
   requirement: FR-NTF-001
   scenario_type: normal

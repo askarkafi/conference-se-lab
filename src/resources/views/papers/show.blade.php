@@ -55,6 +55,9 @@
         @if(in_array($paper->status,['accepted','final_submitted'],true))
         <x-panel heading-id="final-versions" :heading="__('decisions.final')">
         @foreach($finalVersions as $version)<p><a href="{{ route('papers.final.file',[...$params,$version->id]) }}">{{ __('papers.version',['number'=>$version->number]) }}</a></p>@endforeach
+        @if($finalVersions->isNotEmpty())
+            @include('publication.consent', ['latest' => collect($finalVersions)->sortByDesc('number')->first()])
+        @endif
         @if($finalWindow)<form class="conference-form" method="post" enctype="multipart/form-data" action="{{ route('papers.final',$params) }}">@csrf<input type="hidden" name="request_key" value="{{ old('request_key',(string) \Illuminate\Support\Str::uuid()) }}"><x-field name="pdf" :label="__('reviews.pdf')"><input id="final-pdf" name="pdf" type="file" accept="application/pdf" required></x-field><button class="primary-button">{{ __('decisions.final') }}</button></form>@endif
         </x-panel>@endif
         @if($withdrawalPending)<p class="notice">{{ __('decisions.withdrawal_requested') }}</p>@endif

@@ -2537,5 +2537,79 @@
         "EVT-087"
       ]
     }
+  },
+  {
+    "id": "EVT-089",
+    "date": "2026-12-27",
+    "kind": "planning",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "تغییر اولویت به T-072 و ارجاع وابستگی G5 برای تصمیم",
+    "detail": "مالک اولویت را به سه قابلیت Should در T-072 داد. T-070 و T-071 تکمیل و G3 تصویب شده‌اند. طبق EVT-078 شروع برش به G5 وابسته است. CR-003 برای تقدم محدود این سه قابلیت در انتظار تصمیم مالک است. کد محصول و آزمون‌های این برش پس از تعیین اختیار آغاز می‌شوند.",
+    "tasks": [
+      "T-072"
+    ],
+    "evidence": [
+      "history/decisions.md",
+      "management/project.json",
+      "management/workflow.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-088"
+      ],
+      "revisits": [
+        "EVT-078"
+      ]
+    }
+  },
+  {
+    "id": "EVT-090",
+    "date": "2026-12-27",
+    "kind": "decision",
+    "status": "observed",
+    "actor": "مالک پروژه و Codex",
+    "title": "تأیید CR-003 و آغاز سه قابلیت مصوب T-072",
+    "detail": "CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.",
+    "tasks": [
+      "T-072"
+    ],
+    "evidence": [
+      "history/decisions.md",
+      "09-design/extensions/management.md",
+      "10-specifications/extensions/management.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-089"
+      ]
+    }
+  },
+  {
+    "id": "EVT-091",
+    "date": "2026-12-28",
+    "kind": "delivery",
+    "status": "observed",
+    "actor": "Codex",
+    "title": "تحویل حضور، گواهی و بسته نشر برای بازبینی",
+    "detail": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است. در اجرای ایزوله، نمایش مقاله پیش از فایل نهایی اصلاح و تمام DecisionTest دوباره اجرا شد. شواهد ۶۰ آزمون دیگر حفظ شدند.",
+    "tasks": [
+      "T-072"
+    ],
+    "evidence": [
+      "src/tests/Feature/RegistrationTest.php",
+      "src/tests/Feature/DecisionTest.php",
+      "11-testing/test-report.md",
+      "04-requirements/traceability.csv",
+      "12-deployment/dev-run.md"
+    ],
+    "relations": {
+      "after": [
+        "EVT-090"
+      ],
+      "revisits": [
+        "EVT-089"
+      ]
+    }
   }
 ]

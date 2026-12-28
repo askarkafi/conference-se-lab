@@ -1,7 +1,7 @@
 <!-- نمای تولیدشده؛ منبع JSON است. دستی ویرایش نکنید. -->
 # روزنگار و تاریخچه مهندسی
 
-**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-26**
+**زیرساخت 0.3 | نیازمندی 0.2-rc1 | آخرین ثبت: 2026-12-28**
 
 این تاریخچه از بسته ۰٫۱ و گفتگوی راهبری حاضر بازسازی شده است؛ تاریخچه Git یا ساعات کار گذشته جعل نشده. رخداد تازه به events.json افزوده شود، رکورد قدیمی حفظ شود.
 
@@ -620,3 +620,24 @@ MariaDB جداگانه با داده مصنوعی. یک رزرو و نوزده �
 تا EVT-086 شواهد محصول در خط زمانی موجود بود و فصل مطالعه در آزمایش اولیه متوقف می‌شد. هفت درس با تصاویر آرشیوی، نمودارهای آموزشی، قطعه‌های نسخه‌دار، بررسی بازخورد محدود مالک و تمرین پژوهشی به مسیر افزوده شد. EVT-087 اثر تصمیم توقف بار بر تفسیر شواهد را نشان می‌دهد. ارزیابی خوانندهٔ تازه در انتظار اجراست. مرور فنی در Edge در دو عرض ۳۹۰ و ۱۴۴۰ انجام شد. هر پنج تصویر بار گرفت و هشت پاسخ باز شد. آزمون پیوند رفت‌وبرگشت ۵۱ رخداد موفق شد. بازخورد خوانندهٔ تازه هنوز ثبت نشده است.
 
 **کار:** T-102، T-100 | **شواهد:** [handbook/09-product-case.md](../handbook/09-product-case.md)، [handbook/08-audit-to-prototype-case.md](../handbook/08-audit-to-prototype-case.md)، [13-evaluation/observations.csv](../13-evaluation/observations.csv)، [07-prototypes/ux-review.md](../07-prototypes/ux-review.md)
+
+## EVT-089 | 2026-12-27 | تغییر اولویت به T-072 و ارجاع وابستگی G5 برای تصمیم
+**نوع:** planning | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+مالک اولویت را به سه قابلیت Should در T-072 داد. T-070 و T-071 تکمیل و G3 تصویب شده‌اند. طبق EVT-078 شروع برش به G5 وابسته است. CR-003 برای تقدم محدود این سه قابلیت در انتظار تصمیم مالک است. کد محصول و آزمون‌های این برش پس از تعیین اختیار آغاز می‌شوند.
+
+**کار:** T-072 | **شواهد:** [history/decisions.md](decisions.md)، [management/project.json](../management/project.json)، [management/workflow.md](../management/workflow.md)
+
+## EVT-090 | 2026-12-27 | تأیید CR-003 و آغاز سه قابلیت مصوب T-072
+**نوع:** decision | **فاعل:** مالک پروژه و Codex | **وضعیت:** observed
+
+CR-003 با تأیید مستقیم مالک فقط ثبت ورود، گواهی حضور و صادرات نشر را پیش از G5 مجاز کرد. FR-REV-009/010 و FR-WKS-001 به آینده موکول شدند. G5 باز و اجرای بار متوقف است.
+
+**کار:** T-072 | **شواهد:** [history/decisions.md](decisions.md)، [09-design/extensions/management.md](../09-design/extensions/management.md)، [10-specifications/extensions/management.md](../10-specifications/extensions/management.md)
+
+## EVT-091 | 2026-12-28 | تحویل حضور، گواهی و بسته نشر برای بازبینی
+**نوع:** delivery | **فاعل:** Codex | **وضعیت:** observed
+
+سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است. در اجرای ایزوله، نمایش مقاله پیش از فایل نهایی اصلاح و تمام DecisionTest دوباره اجرا شد. شواهد ۶۰ آزمون دیگر حفظ شدند.
+
+**کار:** T-072 | **شواهد:** [src/tests/Feature/RegistrationTest.php](../src/tests/Feature/RegistrationTest.php)، [src/tests/Feature/DecisionTest.php](../src/tests/Feature/DecisionTest.php)، [11-testing/test-report.md](../11-testing/test-report.md)، [04-requirements/traceability.csv](../04-requirements/traceability.csv)، [12-deployment/dev-run.md](../12-deployment/dev-run.md)

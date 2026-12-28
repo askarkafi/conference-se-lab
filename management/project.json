@@ -2,10 +2,10 @@
   "meta": {
     "foundation_version": "0.3",
     "requirements_version": "0.2-rc1",
-    "updated": "2026-12-26",
+    "updated": "2026-12-28",
     "project": "ConferenceSE Lab | سامانه مدیریت کنفرانس علمی",
-    "product_status": "گردش علمی، ثبت‌نام آزمایشی و برنامه علمی تا G4 تحویل شده‌اند. اولویت فعلی مرور مسیر آموزشی است. به درخواست مالک، اجرای بار فعلاً متوقف است. در EVT-084 از ۶۶۹۵ درخواست، ۶ پاسخ ۵۰۰ و p95 برابر ۷٫۸۰۸ ثانیه ثبت شد. ریسک کارایی، علت خطاها، TLS مقصد مستقل و کنترل دستی دسترس‌پذیری بازند. با فراهم شدن هر شاهد، بررسی همان مورد ادامه یابد. اجرای مجدد بار به تصمیم تازه مالک وابسته است. G5 باز است.",
-    "focus_task": "T-102",
+    "product_status": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است.",
+    "focus_task": "T-072",
     "schedule": "ترتیب نسبی و برآورد اولیه نفرساعت؛ تاریخ آینده و افراد هنوز تعیین نشده‌اند",
     "approval": "G0 تا G4 طبق شواهد و اختیارات رجیستری تعیین تکلیف شده‌اند. G4 در EVT-081 تصویب شد. ارزیابی دانشگاهی مسیر مستقل دارد."
   },
@@ -286,7 +286,8 @@
       ],
       "criteria": [
         "آزمون جریان کامل و مرز ماژول‌ها، داده دو کنفرانس، اعلان و تراکنش",
-        "مهاجرت، بازیابی آزمایشی و کنترل امنیت؛ ردیابی به Must"
+        "مهاجرت، بازیابی آزمایشی و کنترل امنیت؛ ردیابی به Must",
+        "در بازسنجی یکپارچگی، شواهد T-072 برای حضور، گواهی و نشر طبق CR-003 بررسی شوند."
       ],
       "reviewer": null,
       "evidence": [],
@@ -1160,9 +1161,9 @@
     {
       "id": "T-072",
       "phase": "P-07",
-      "title": "امکانات تکمیلی در صورت ظرفیت",
+      "title": "ثبت حضور، گواهی حضور و صادرات نشر",
       "role": "راهبر/توسعه‌دهنده",
-      "owner": null,
+      "owner": "Codex",
       "effort_hours": [
         6,
         24
@@ -1173,10 +1174,13 @@
       ],
       "required_gates": [
         "G3",
-        "G5"
+        "G4"
       ],
       "inputs": [
-        "04-requirements/vision-and-scope.md"
+        "04-requirements/vision-and-scope.md",
+        "03-domain/business-rules.yaml",
+        "04-requirements/acceptance-criteria.yaml",
+        "08-architecture/sad.md"
       ],
       "outputs": [
         "10-specifications/extensions",
@@ -1184,18 +1188,26 @@
         "tests"
       ],
       "definition_of_done": [
-        "تصمیم محدوده Should/Could پیش از کار؛ در صورت تعویق با تصمیم لغو و اثر ثبت شود"
+        "تصمیم محدوده Should/Could پیش از کار؛ در صورت تعویق با تصمیم لغو و اثر ثبت شود",
+        "شاهد شش معیار FR-ATT-001/002 و FR-PUB-002، مرز ماژول، آزمون و بازبینی مستقل و انسانی پیش از تحویل. شواهد یکپارچگی برش برای ارزیابی G5 ارائه شوند."
       ],
-      "status": "planned",
-      "actual_start": null,
+      "status": "in_review",
+      "actual_start": "2026-12-27",
       "actual_end": null,
       "reviewer": null,
       "evidence": [
         "history/decisions.md",
-        "04-requirements/vision-and-scope.md"
+        "04-requirements/vision-and-scope.md",
+        "09-design/extensions/management.md",
+        "10-specifications/extensions/management.md",
+        "src/tests/Feature/RegistrationTest.php",
+        "src/tests/Feature/DecisionTest.php",
+        "11-testing/test-report.md",
+        "04-requirements/traceability.csv",
+        "12-deployment/dev-run.md"
       ],
-      "event": "EVT-078",
-      "note": "مالک در EVT-078 تعویق موارد تکمیلی باقی‌مانده تا پس از G4/G5 را تصویب کرد. FR-PUB-001 و FR-REV-008 قبلاً پیاده شده‌اند. FR-PUB-002، FR-ATT-001/002، FR-REV-009/010 و FR-WKS-001 برای ارزیابی ظرفیت پس از G5 در این وظیفه باقی می‌مانند. اولویت و محدوده مصوب تغییر نکرده است."
+      "event": "EVT-091",
+      "note": "سه قابلیت CR-003 در d869864 برای بازبینی مستقل و مالک آماده‌اند. شش معیار عملکردی شاهد دارند. سه Could معوق، G5 باز و آزمون بار متوقف است."
     },
     {
       "id": "T-080",

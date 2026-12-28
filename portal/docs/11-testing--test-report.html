@@ -113,4 +113,33 @@
 <li>دسترس‌پذیری — مرور دستی با صفحه‌کلید، نام کنترل، پیام خطا و بازگشت تمرکز برای فرم‌های منتخب در هر دو زبان ثبت شود. شاهد خودکار <bdi dir="ltr">EVT-084</bdi> در گزارش باقی است.</li>
 <li>تصمیم — مسئول آزمون ردیابی و موارد باز را بررسی کند. پذیرش ریسک نیازمند دلیل، دامنه، مالک، تاریخ بازنگری و تأیید انسانی است. G5 در انتظار تصمیم است.</li>
 </ul>
-</article></main><footer><a href="../../11-testing/test-report.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-26</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>
+<h2><bdi dir="ltr">T-072</bdi> · <bdi dir="ltr">EVT-091</bdi> | حضور و نشر پیش از G5</h2>
+<p>در نسخه <code>d869864</code> با PHP 8.4، افزونه ZIP و MariaDB 10.11 محلی ایزوله روی پورت 65534، فقط با داده ساختگی، شش معیار <a href="../../04-requirements/traceability.csv">ردیابی</a> شاهد عملکردی دارند. دستورها از <code>src</code> پس از <a href="12-deployment--dev-run.html">راه‌اندازی آزمون</a> اجرا شدند.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>شناسه</th>
+  <th>شاهد</th>
+  <th>نتیجه قابل مشاهده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><bdi dir="ltr">TC-T072-ENTRY</bdi></td>
+  <td><a href="../../src/tests/Feature/RegistrationTest.php">RegistrationTest</a> · attendance و pending_payment</td>
+  <td>ثبت تکراری همان شناسه را برگرداند. پرداخت معلق، لغو، کنفرانس دیگر و اختیار ناکافی پذیرفته نشدند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">TC-T072-CERT</bdi></td>
+  <td>همان فایل · certificate</td>
+  <td>بدون ورود، صدور متوقف شد. پس از لغو ثبت‌نام، بازیابی گواهی فعال با تعارض متوقف شد. تکرار همان مرجع را داد. مالک توانست بازیابی کند و فرد بی‌اختیار نتوانست. ابطال مستدل، حفظ دلیل و صدور مجدد بررسی شدند.</td>
+</tr>
+<tr>
+  <td><bdi dir="ltr">TC-T072-EXPORT</bdi></td>
+  <td><a href="../../src/tests/Feature/DecisionTest.php">DecisionTest</a> · publication_requires، publication_package و export_rechecks</td>
+  <td>ورود به فهرست پس از اعلام، فایل و رضایت؛ علت حذف در پیش‌نمایش، امتناع از بسته خالی، رضایت نسخه جدید، لغو رضایت و سلب نقش. ZIP واقعی باز شد، PDF بایت‌به‌بایت و فیلدهای CSV با و بدون نام و عنوان فرمول‌مانند بررسی شدند. فایل تغییرکرده و فایل مفقود موفقیت ثبت نکردند.</td>
+</tr>
+</tbody>
+</table></div>
+<p>در <code>php <bdi dir="ltr">vendor/bin/phpunit</bdi></code> یک خطای ۵۰۰ در ۷۱ آزمون دیده شد. مجموعهٔ خالی نسخه‌ها پیش از بارگذاری، شرط فرم را رد نمی‌کرد. پس از اصلاح شرط و افزودن وارسی نبود فرم، <code>php <bdi dir="ltr">vendor/bin/phpunit</bdi> <bdi dir="ltr">tests/Feature/DecisionTest.php</bdi></code> با ۱۱ آزمون و ۴۴۲ وارسی در ۲۲٫۳۴۹ ثانیه موفق شد. از گزارش XML نخست، ۶۰ آزمون موفق خارج این کلاس با ۱۰۱۴ وارسی حفظ شد. پوشش تجمیعی ۷۱ آزمون متمایز و ۱۴۵۶ وارسی است. شش آزمون اختصاصی ۱۳۷ وارسی دارند. مرز ماژول، اعتبار Composer و ساخت Vite موفق بودند. بازبینی انسانی، رقابت چندفرایندی این برش، مرورگر و تحویل به ناشر بیرونی در این شاهد پوشش ندارند. G5 باز است و بار اجرا نشد.</p>
+</article></main><footer><a href="../../11-testing/test-report.md">منبع Markdown</a> | آخرین ثبت: <span class="ltr">2026-12-28</span> | نمای آفلاین تولیدشده؛ منبع اصلی مستندات مخزن است.</footer></body></html>

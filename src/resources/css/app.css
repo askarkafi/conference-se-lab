@@ -570,3 +570,29 @@ a.paper-row:hover { background: var(--ds-selection); }
 @media (prefers-reduced-motion: reduce) {
     .conference-row, .primary-button { transition: none; }
 }
+
+.extension-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--ds-divider);
+    overflow-wrap: anywhere;
+}
+.extension-row:last-child { border-block-end: 0; }
+.extension-row p { margin-block: .25rem 0; color: var(--ds-text-muted); }
+.extension-consent {
+    margin-block: 1.25rem;
+    padding-inline-start: 1rem;
+    border-inline-start: .2rem solid var(--ds-action);
+}
+.extension-consent label { display: flex; align-items: baseline; gap: .5rem; }
+.certificate-controls { display: grid; justify-items: start; gap: 1rem; }
+@media print {
+    body:has(#certificate) :is(.workspace-sidebar, .workspace-masthead, .workspace-bar, .certificate-controls) {
+        display: none;
+    }
+    body:has(#certificate) .workspace-shell { display: block; }
+}
