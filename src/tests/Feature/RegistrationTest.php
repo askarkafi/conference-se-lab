@@ -73,6 +73,80 @@ final class RegistrationTest extends TestCase
         $this->actingAs($actor)->post('/en/events/'.$this->conference->id.'/registration',['request_key'=>$key])->assertStatus(303);
         return DB::table('registrations')->where('request_key',$key)->value('id');
     }
+    public function test_attendance_needs_confirmed_registration_and_scoped_admission_authority(): void
+    {
+        $this->configure(0, 3);
+        $id = $this->register($this->author);
+        $second = $this->register($this->other);
+        $event = $this->conference->id;
+        $desk = '/en/conferences/'.$event.'/attendance';
+        $this->actingAs($this->chair)->get($desk)->assertNotFound();
+        $this->post($desk.'/'.$id.'/check-in')->assertNotFound();
+        $access = app(ConferencePermissions::class);
+        $access->provision($this->other->id, $event, $this->chair->id, 'attendance');
+        $this->get('/en/attendance')->assertOk()->assertSee($this->conference->title);
+        $this->get($desk)->assertOk()->assertSee('#'.$id);
+        $this->post($desk.'/'.$id.'/issue')->assertConflict();
+        $this->assertDatabaseCount('attendance_certificates', 0);
+        $this->post($desk.'/'.$id.'/check-in')->assertStatus(303)->assertSessionHas('entry_id');
+        $entry = DB::table('check_ins')->sole();
+        $this->post($desk.'/'.$id.'/check-in')->assertSessionHas('entry_id', $entry->id);
+        $this->assertDatabaseCount('check_ins', 1);
+        $this->get('/fa/conferences/'.$event.'/attendance')->assertOk()->assertSee('#'.$entry->id);
+        $other = Conference::where('created_by', $this->other->id)->sole();
+        $this->publish($other);
+        $access->provision($this->other->id, $other->id, $this->chair->id, 'attendance');
+        $this->post('/en/conferences/'.$other->id.'/attendance/'.$id.'/check-in')->assertNotFound();
+        $this->actingAs($this->other)->post('/en/events/'.$event.'/registration/'.$second.'/cancel')->assertStatus(303);
+        $this->actingAs($this->chair)->post($desk.'/'.$second.'/check-in')->assertConflict();
+        $this->assertDatabaseCount('check_ins', 1);
+        $access->revokePermission($this->other->id, $event, $this->chair->id, 'attendance');
+        $this->post($desk.'/'.$id.'/issue')->assertNotFound();
+    }
+
+    public function test_pending_payment_does_not_authorize_attendance(): void
+    {
+        $this->configure(150, 1);
+        $id = $this->register($this->author);
+        $event = $this->conference->id;
+        app(ConferencePermissions::class)->provision($this->other->id, $event, $this->chair->id, 'attendance');
+        $this->actingAs($this->chair)->post('/en/conferences/'.$event.'/attendance/'.$id.'/check-in')->assertConflict();
+        $this->assertDatabaseCount('check_ins', 0);
+    }
+
+    public function test_certificate_is_unique_private_retrievable_and_revocation_preserves_history(): void
+    {
+        $this->configure(0, 2);
+        $id = $this->register($this->author);
+        $event = $this->conference->id;
+        $desk = '/en/conferences/'.$event.'/attendance/'.$id;
+        app(ConferencePermissions::class)->provision($this->other->id, $event, $this->chair->id, 'attendance');
+        $this->actingAs($this->chair)->post($desk.'/check-in')->assertStatus(303);
+        $this->post($desk.'/issue')->assertStatus(303);
+        $record = DB::table('attendance_certificates')->sole();
+        $url = '/en/conferences/'.$event.'/certificates/'.$record->reference;
+        $this->post($desk.'/issue')->assertRedirect($url);
+        $this->assertDatabaseCount('attendance_certificates', 1);
+        $this->get($url)->assertOk()->assertSee($this->author->name)->assertSee($record->reference);
+        $this->actingAs($this->other)->get($url)->assertNotFound();
+        $this->actingAs($this->author)->get('/en/events/'.$event.'/registration')->assertOk()->assertSee($record->reference);
+        $this->get($url)->assertOk()->assertDontSee('Revoke certificate');
+        $this->post($url.'/revoke', ['reason' => 'Forbidden'])->assertNotFound();
+        $this->actingAs($this->chair)->post($url.'/revoke', ['reason' => ' '])->assertSessionHasErrors('reason');
+        $this->post($url.'/revoke', ['reason' => 'Incorrect name'])->assertStatus(303);
+        $this->post($url.'/revoke', ['reason' => 'Overwrite'])->assertStatus(303);
+        $this->assertDatabaseHas('attendance_certificates', ['reference'=>$record->reference, 'reason'=>'Incorrect name']);
+        $this->get($url)->assertOk()->assertSee('Certificate revoked');
+        $this->post($desk.'/issue')->assertStatus(303);
+        $this->assertDatabaseCount('attendance_certificates', 2);
+        self::assertSame(1, DB::table('attendance_certificates')->whereNull('revoked_at')->count());
+        self::assertSame(2, DB::table('identity_audit_events')->where('operation', 'certificate_issued')->count());
+        self::assertSame(1, DB::table('identity_audit_events')->where('operation', 'certificate_revoked')->count());
+        $this->actingAs($this->author)->post('/en/events/'.$event.'/registration/'.$id.'/cancel')->assertStatus(303);
+        $latest = DB::table('attendance_certificates')->whereNull('revoked_at')->sole();
+        $this->get('/en/conferences/'.$event.'/certificates/'.$latest->reference)->assertConflict();
+    }
+
     public function test_free_registration_is_idempotent_and_capacity_is_scoped(): void
     {
         $this->configure(0,1);

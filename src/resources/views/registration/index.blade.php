@@ -11,6 +11,12 @@
 @else<p>{{ __('registration.closed') }}</p>@endif
 </x-panel>
 <x-panel heading-id="history" :heading="__('registration.history')">
+@foreach($certificates as $certificate)
+    <p><a class="secondary-button" href="{{ route('attendance.certificate',[app()->getLocale(),$conference,$certificate->reference]) }}">
+        {{ __('extensions.certificate') }} · <bdi>{{ $certificate->reference }}</bdi>
+        @if($certificate->revoked_at) · {{ __('extensions.revoked') }} @endif
+    </a></p>
+@endforeach
 @foreach($registrations as $row)
 <p><bdi>#{{ $row->id }}</bdi> — {{ __('registration.'.$row->state) }}</p>
 @if($row->attempt)<p>{{ __('registration.reference') }} <bdi>{{ $row->attempt->reference }}</bdi> — {{ $row->attempt->amount }}</p>@endif
